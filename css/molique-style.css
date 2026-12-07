@@ -147,9 +147,21 @@
     --spacing-unit: 8px;
     /* Grid */
     --grid-gap: calc(var(--spacing-unit) * 3);
-    /* Other */
-    --border-radius: 14px;
-    --border-radius-lg: 28px;
+    /* Corners. --corner-shape is the curve every molique rounding uses
+       (squircle since 1.7.56; round = the classic arc). Circles and pills
+       always stay round, whatever this says.
+       A squircle reaches only about half as far into the corner as an arc of
+       the same radius, so where the browser draws it the radii grow by
+       --corner-radius-scale (see the @supports below) and a card looks just as
+       soft, only with a smoother transition. Where corner-shape is unsupported
+       (Firefox, Safari for now) the scale stays 1 and nothing changes.
+       Back to arcs: set BOTH on :root - --corner-shape: round and
+       --corner-radius-scale: 1. Your own radius from a token:
+       calc(8px * var(--corner-radius-scale)). */
+    --corner-shape: squircle;
+    --corner-radius-scale: 1;
+    --border-radius: calc(14px * var(--corner-radius-scale));
+    --border-radius-lg: calc(28px * var(--corner-radius-scale));
     --transition-speed: 0.22s; /* Base */
     --transition-speed-fast: 0.15s;
     --transition-speed-slow: 0.3s;
@@ -222,6 +234,13 @@
     --fw-semibold: 600;
     --fw-bold: 700;
     --fw-black: 900;
+  }
+  /* Only where the squircle is actually drawn: elsewhere a 1.6x arc would just
+     be a rounder card than before. */
+  @supports (corner-shape: squircle) {
+    :root {
+      --corner-radius-scale: 1.6;
+    }
   }
   /* =========================================
      COLORS - DARK MODE PALETTE
@@ -536,6 +555,7 @@
     outline: var(--focus-ring-width) solid var(--focus-ring-color);
     outline-offset: 2px;
     border-radius: var(--focus-ring-radius);
+    corner-shape: var(--corner-shape);
   }
   :focus:not(:focus-visible) {
     outline: none;
@@ -704,7 +724,8 @@
     color: var(--primary);
     background-color: var(--card-bg-subtle);
     padding: 0.2em 0.4em;
-    border-radius: 4px;
+    border-radius: calc(4px * var(--corner-radius-scale));
+    corner-shape: var(--corner-shape);
     word-break: break-word;
   }
   pre code {
@@ -1332,6 +1353,7 @@
   }
   .bento-grid > * {
     border-radius: var(--border-radius);
+    corner-shape: var(--corner-shape);
     overflow: hidden;
     /* Ensures the content fills the tile */
     display: flex;
@@ -1826,6 +1848,7 @@
     cursor: pointer;
     padding: calc(var(--spacing-unit) * 1) calc(var(--spacing-unit) * 2);
     border-radius: var(--border-radius);
+    corner-shape: var(--corner-shape);
     border: var(--btn-border-width) solid transparent;
     transition: background-color var(--transition-speed), border-color var(--transition-speed), color var(--transition-speed);
     /* Focus ring for accessibility */
@@ -2221,27 +2244,32 @@
     padding: calc(var(--spacing-unit) * 0.25) calc(var(--spacing-unit) * 0.75);
     font-size: 0.75rem;
     border-radius: calc(var(--border-radius) * 0.6);
+    corner-shape: var(--corner-shape);
   }
   .btn-sm {
     padding: calc(var(--spacing-unit) * 0.5) calc(var(--spacing-unit) * 1.5);
     font-size: 0.875rem;
     border-radius: calc(var(--border-radius) * 0.8);
+    corner-shape: var(--corner-shape);
   }
   .btn-md {
     padding: calc(var(--spacing-unit) * 1) calc(var(--spacing-unit) * 2);
     font-size: 1rem;
     border-radius: var(--border-radius);
+    corner-shape: var(--corner-shape);
   }
   .btn-lg {
     padding: calc(var(--spacing-unit) * 1.5) calc(var(--spacing-unit) * 3);
     font-size: 1.125rem;
     border-radius: calc(var(--border-radius) * 1.2);
+    corner-shape: var(--corner-shape);
     font-weight: var(--fw-bold);
   }
   .btn-xl {
     padding: calc(var(--spacing-unit) * 2) calc(var(--spacing-unit) * 4);
     font-size: 1.25rem;
     border-radius: calc(var(--border-radius) * 1.5);
+    corner-shape: var(--corner-shape);
     font-weight: var(--fw-bold);
   }
   /* =========================================
@@ -2288,6 +2316,7 @@
     padding: calc(var(--spacing-unit) * 1) calc(var(--spacing-unit) * 1.5);
     min-height: 32px !important;
     border-radius: var(--border-radius);
+    corner-shape: var(--corner-shape);
     cursor: pointer;
     transition: all var(--transition-speed) ease;
   }
@@ -2376,11 +2405,13 @@
   .btn-action-group.with-dividers > :first-child .btn-action {
     border-top-left-radius: var(--border-radius);
     border-bottom-left-radius: var(--border-radius);
+    corner-shape: var(--corner-shape);
   }
   .btn-action-group.with-dividers > :last-child,
   .btn-action-group.with-dividers > :last-child .btn-action {
     border-top-right-radius: var(--border-radius);
     border-bottom-right-radius: var(--border-radius);
+    corner-shape: var(--corner-shape);
   }
   /* =========================================
      6. MODERN EFFECTS (modifiers)
@@ -2402,6 +2433,7 @@
     position: absolute;
     inset: 0;
     border-radius: inherit;
+    corner-shape: inherit;
     box-shadow: 0 8px 25px -5px var(--primary);
     opacity: 0;
     transition: opacity 0.3s ease;
@@ -2451,6 +2483,7 @@
     width: 100%;
     height: 100%;
     border-radius: inherit;
+    corner-shape: inherit;
     background: var(--btn-3d-shadow);
     z-index: -1;
   }
@@ -2519,6 +2552,7 @@
     inset: 0;
     z-index: -1;
     border-radius: inherit;
+    corner-shape: inherit;
     box-shadow: 0 10px 20px rgba(var(--primary-rgb), 0.3);
     opacity: 0;
     transition: opacity 0.3s ease;
@@ -2691,6 +2725,7 @@
     inline-size: var(--_btn-spinner-size);
     block-size: var(--_btn-spinner-size);
     border-radius: 50%;
+    corner-shape: round;
     background: conic-gradient(from 0deg, color-mix(in srgb, currentColor 8%, transparent), currentColor);
     mask: radial-gradient(farthest-side, transparent calc(100% - var(--btn-spinner-thickness, 0.11em)), #000 calc(100% - var(--btn-spinner-thickness, 0.11em)));
     animation: btnLoadingSpin var(--spinner-speed, 0.7s) linear infinite;
@@ -2741,6 +2776,7 @@
     background-clip: padding-box;
     border: var(--input-border-width) solid var(--border-color);
     border-radius: var(--border-radius);
+    corner-shape: var(--corner-shape);
     transition: border-color var(--transition-speed), box-shadow var(--transition-speed);
     /* --- SIZE VARIANTS ---
        Work on any element carrying the .input class: input, select, and textarea.
@@ -2752,6 +2788,7 @@
     padding: var(--input-padding-y) calc(var(--spacing-unit) * 1.5);
     font-size: 0.8125rem; /* Smaller font */
     border-radius: calc(var(--border-radius) * 0.8);
+    corner-shape: var(--corner-shape);
     /* Override the global 44px mobile target size when using input-sm */
     min-height: 32px !important;
   }
@@ -2763,6 +2800,7 @@
     padding: var(--input-padding-y) calc(var(--spacing-unit) * 2.5);
     font-size: 1.125rem; /* Larger font */
     border-radius: calc(var(--border-radius) * 1.2);
+    corner-shape: var(--corner-shape);
     min-height: 56px !important;
   }
   .input:focus {
@@ -2902,6 +2940,7 @@
     align-items: stretch;
     width: 100%;
     border-radius: var(--border-radius);
+    corner-shape: var(--corner-shape);
     transition: box-shadow var(--transition-speed);
     /* Focus on the whole group */
   }
@@ -2952,10 +2991,12 @@
   .input-group > :first-child {
     border-top-left-radius: var(--border-radius) !important;
     border-bottom-left-radius: var(--border-radius) !important;
+    corner-shape: var(--corner-shape) !important;
   }
   .input-group > :last-child {
     border-top-right-radius: var(--border-radius) !important;
     border-bottom-right-radius: var(--border-radius) !important;
+    corner-shape: var(--corner-shape) !important;
   }
   .input-group {
     /* 4. ELEMENT-SPECIFIC RULES */
@@ -3089,12 +3130,14 @@
     background-color: var(--bg-body);
     border: 2px solid var(--border-color);
     border-radius: calc(var(--border-radius) / 2);
+    corner-shape: var(--corner-shape);
     cursor: pointer;
     transition: background var(--transition-speed), border-color var(--transition-speed);
     position: relative;
   }
   .form-check-input[type=radio] {
     border-radius: 50%;
+    corner-shape: round;
   }
   .form-check-input:checked {
     background-color: var(--primary);
@@ -3134,6 +3177,7 @@
     height: 24px;
     background-color: var(--border-color);
     border-radius: 50px;
+    corner-shape: round;
     position: relative;
     cursor: pointer;
     transition: background-color var(--transition-speed);
@@ -3149,6 +3193,7 @@
     height: 20px;
     background-color: #fff;
     border-radius: 50%;
+    corner-shape: round;
     transition: transform var(--transition-speed) cubic-bezier(0.4, 0, 0.2, 1);
     box-shadow: var(--shadow-sm);
   }
@@ -3165,9 +3210,11 @@
   }
   .form-switch-square .form-switch-input {
     border-radius: var(--border-radius);
+    corner-shape: var(--corner-shape);
   }
   .form-switch-square .form-switch-input::after {
     border-radius: calc(var(--border-radius) - 2px);
+    corner-shape: var(--corner-shape);
   }
   .form-switch-outline .form-switch-input {
     background-color: transparent;
@@ -3197,6 +3244,7 @@
     height: 8px;
     background: var(--border-color);
     border-radius: 50rem; /* pill shape - the same idiom as .tabs-pill */
+    corner-shape: round;
     outline: none;
     cursor: pointer;
     overflow: hidden;
@@ -3206,6 +3254,7 @@
     width: 20px;
     height: 20px;
     border-radius: 50%;
+    corner-shape: round;
     background: #fff;
     border: 2px solid var(--primary);
     box-shadow: -10010px 0 0 10000px var(--primary), 0 2px 5px rgba(0, 0, 0, 0.15);
@@ -3259,7 +3308,8 @@
     cursor: pointer;
     opacity: 0.6;
     transition: opacity var(--transition-speed), background-color var(--transition-speed);
-    border-radius: 4px;
+    border-radius: calc(4px * var(--corner-radius-scale));
+    corner-shape: var(--corner-shape);
   }
   input[type=date].input::-webkit-calendar-picker-indicator:hover,
   input[type=time].input::-webkit-calendar-picker-indicator:hover,
@@ -3277,6 +3327,7 @@
     background-color: transparent;
     border: 1px solid var(--border-color);
     border-radius: var(--border-radius);
+    corner-shape: var(--corner-shape);
     cursor: pointer;
     transition: border-color var(--transition-speed), box-shadow var(--transition-speed);
   }
@@ -3286,11 +3337,13 @@
   .input-color::-webkit-color-swatch {
     border: none;
     border-radius: calc(var(--border-radius) - 4px);
+    corner-shape: var(--corner-shape);
     box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1);
   }
   .input-color::-moz-color-swatch {
     border: none;
     border-radius: calc(var(--border-radius) - 4px);
+    corner-shape: var(--corner-shape);
     box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1);
   }
   .input-color:focus-visible {
@@ -3310,6 +3363,7 @@
     padding: calc(var(--spacing-unit) * 4);
     border: 2px dashed var(--border-color);
     border-radius: var(--border-radius);
+    corner-shape: var(--corner-shape);
     background-color: var(--bg-surface);
     transition: all var(--transition-speed);
     text-align: center;
@@ -3452,6 +3506,7 @@
     background-color: var(--bg-surface);
     border: 1px solid var(--border-color);
     border-radius: var(--border-radius);
+    corner-shape: var(--corner-shape);
     box-shadow: var(--shadow-md);
     /* z-index only matters in the fallback - in the top layer, opening
        order decides stacking, not z-index. */
@@ -3505,6 +3560,7 @@
     cursor: pointer;
     padding: calc(var(--spacing-unit) * 1) calc(var(--spacing-unit) * 1.5);
     border-radius: calc(var(--border-radius) / 2);
+    corner-shape: var(--corner-shape);
     transition: background-color var(--transition-speed);
   }
   .select-search-option:hover {
@@ -3571,6 +3627,7 @@
     background-color: var(--bg-surface);
     border: 1px solid var(--border-color);
     border-radius: var(--border-radius);
+    corner-shape: var(--corner-shape);
     cursor: pointer;
     transition: border-color var(--transition-speed), box-shadow var(--transition-speed);
   }
@@ -3588,6 +3645,7 @@
     padding: 4px 10px;
     font-size: 0.75rem;
     border-radius: 50px;
+    corner-shape: round;
     font-weight: var(--fw-medium);
   }
   .custom-select-dropdown {
@@ -3628,6 +3686,7 @@
     background-color: var(--bg-surface);
     border: 1px solid var(--border-color);
     border-radius: var(--border-radius-lg, 12px);
+    corner-shape: var(--corner-shape);
     box-shadow: var(--shadow-lg);
     overflow: hidden;
   }
@@ -3717,6 +3776,7 @@
     padding: calc(var(--spacing-unit) * 1.5);
     border: 1px solid var(--border-color);
     border-radius: var(--border-radius);
+    corner-shape: var(--corner-shape);
     cursor: pointer;
     transition: all var(--transition-speed);
   }
@@ -3743,6 +3803,7 @@
     background-color: var(--bg-body);
     border: 2px solid var(--border-color);
     border-radius: calc(var(--border-radius) / 2);
+    corner-shape: var(--corner-shape);
     cursor: pointer;
     transition: background var(--transition-speed), border-color var(--transition-speed);
   }
@@ -3790,6 +3851,7 @@
     background-color: var(--card-bg-subtle);
     border: 1px solid var(--border-color);
     border-radius: 50px;
+    corner-shape: round;
     box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
     transition: background-color var(--transition-speed), border-color var(--transition-speed);
   }
@@ -3802,6 +3864,7 @@
     height: 24px;
     background-color: var(--bg-surface);
     border-radius: 50%;
+    corner-shape: round;
     box-shadow: var(--shadow-sm), 0 2px 4px rgba(0, 0, 0, 0.1);
     transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
     z-index: 1;
@@ -4169,6 +4232,7 @@
   .navbar-pill .navbar-container {
     background-color: var(--navbar-pill-bg);
     border-radius: 999px;
+    corner-shape: round;
     padding-block: calc(var(--spacing-unit) * 1.5);
     /* Overrides .container's horizontal padding (higher specificity). */
     padding-inline: var(--navbar-pill-padding-x);
@@ -4378,6 +4442,7 @@
     background-image: radial-gradient(circle at 100% 0%, rgba(var(--primary-rgb), 0.06), transparent 55%);
     border: 1px solid var(--border-color);
     border-radius: var(--border-radius-lg, 16px);
+    corner-shape: var(--corner-shape);
     box-shadow: var(--shadow-lg), 0 20px 40px -20px rgba(0, 0, 0, 0.25);
     opacity: 0;
     transition: opacity 0.25s ease, transform 0.25s ease, display 0.25s allow-discrete;
@@ -4406,6 +4471,7 @@
     width: 30px;
     height: 30px;
     border-radius: var(--border-radius);
+    corner-shape: var(--corner-shape);
     background-color: rgba(var(--primary-rgb), 0.1);
     color: var(--primary);
   }
@@ -4421,6 +4487,7 @@
     padding: calc(var(--spacing-unit) * 0.75) calc(var(--spacing-unit) * 1);
     margin-inline: calc(var(--spacing-unit) * -1);
     border-radius: var(--border-radius);
+    corner-shape: var(--corner-shape);
     color: var(--text-muted);
     font-size: 0.875rem;
     text-decoration: none;
@@ -4460,6 +4527,7 @@
     gap: calc(var(--spacing-unit) * 1.5);
     padding: calc(var(--spacing-unit) * 3);
     border-radius: var(--border-radius);
+    corner-shape: var(--corner-shape);
     /* Gradient on literals, NOT var(--dark)/var(--primary): the card is
        deliberately ALWAYS dark with white text (like the sidebar), and dark
        mode inverts --dark to near-white and lightens --primary - with the
@@ -4474,6 +4542,7 @@
     width: 40px;
     height: 40px;
     border-radius: var(--border-radius);
+    corner-shape: var(--corner-shape);
     background-color: rgba(255, 255, 255, 0.15);
     font-size: 1.25rem;
   }
@@ -4496,6 +4565,7 @@
     margin-top: auto;
     padding: calc(var(--spacing-unit) * 1) calc(var(--spacing-unit) * 1.75);
     border-radius: var(--border-radius-pill, 999px);
+    corner-shape: round;
     background-color: rgba(255, 255, 255, 0.15);
     color: #fff;
     font-size: 0.8125rem;
@@ -4608,6 +4678,7 @@
     background-color: var(--bg-body);
     border: 1px solid var(--border-color);
     border-radius: var(--border-radius);
+    corner-shape: var(--corner-shape);
     box-shadow: var(--shadow-md);
     animation: dropdownMenuIn 0.2s ease;
     /* A11y: no entrance animation under prefers-reduced-motion. */
@@ -4799,6 +4870,7 @@
     background-color: var(--bg-surface);
     border: 1px solid var(--border-color);
     border-radius: var(--border-radius);
+    corner-shape: var(--corner-shape);
     box-shadow: var(--shadow-lg);
     /* Only [open]: a display on the bare class would beat the browser's
        dialog:not([open]) { display: none } and show a closed palette. */
@@ -4919,6 +4991,7 @@
     background: transparent;
     border: 0;
     border-radius: calc(var(--border-radius) / 2);
+    corner-shape: var(--corner-shape);
     color: var(--text-main);
     font: inherit;
     text-align: left;
@@ -4987,6 +5060,7 @@
     inline-size: var(--_cp-spinner-size);
     block-size: var(--_cp-spinner-size);
     border-radius: 50%;
+    corner-shape: round;
     background: conic-gradient(from 0deg, color-mix(in srgb, currentColor 8%, transparent), currentColor);
     mask: radial-gradient(farthest-side, transparent calc(100% - 0.11em), #000 calc(100% - 0.11em));
     animation: commandPaletteSpin var(--spinner-speed, 0.7s) linear infinite;
@@ -5071,10 +5145,12 @@
   .page-item:first-child .page-link {
     border-top-left-radius: var(--border-radius);
     border-bottom-left-radius: var(--border-radius);
+    corner-shape: var(--corner-shape);
   }
   .page-item:last-child .page-link {
     border-top-right-radius: var(--border-radius);
     border-bottom-right-radius: var(--border-radius);
+    corner-shape: var(--corner-shape);
   }
   .page-item.is-active .page-link {
     z-index: 1;
@@ -5097,6 +5173,7 @@
   .pagination-modern .page-link {
     position: relative;
     border-radius: var(--border-radius) !important; /* Every tile is rounded */
+    corner-shape: var(--corner-shape) !important;
     margin-left: 0;
     border: 1px solid transparent;
     background-color: var(--bg-surface);
@@ -5184,6 +5261,7 @@
        both on a light primary and on hover with a flipped var(--dark)) */
     color: var(--btn-text-light);
     border-radius: 50%;
+    corner-shape: round;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -5254,6 +5332,7 @@
     background-color: var(--card-bg-subtle);
     border: 1px solid var(--border-color);
     border-radius: var(--border-radius-pill, 999px);
+    corner-shape: round;
     color: var(--text-main);
     /* The trigger is a <button> - it doesn't inherit the font family automatically */
     font-family: inherit;
@@ -5318,6 +5397,7 @@
     position: absolute;
     inset: 0;
     border-radius: inherit;
+    corner-shape: inherit;
     box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
     pointer-events: none;
   }
@@ -5509,6 +5589,7 @@
     background-color: var(--bg-surface);
     border: 1px solid var(--border-color);
     border-radius: var(--border-radius);
+    corner-shape: var(--corner-shape);
     overflow: hidden; /* Prevents images from spilling past the rounded corners */
     transition: box-shadow var(--transition-speed), transform var(--transition-speed);
   }
@@ -5542,12 +5623,14 @@
   .card-overflow-visible > picture:first-child img {
     border-top-left-radius: inherit;
     border-top-right-radius: inherit;
+    corner-shape: inherit;
   }
   .card-overflow-visible > img:last-child,
   .card-overflow-visible > picture:last-child,
   .card-overflow-visible > picture:last-child img {
     border-bottom-left-radius: inherit;
     border-bottom-right-radius: inherit;
+    corner-shape: inherit;
   }
   .card-header {
     padding: calc(var(--spacing-unit) * 2);
@@ -5556,6 +5639,7 @@
     font-weight: var(--fw-bold);
     border-top-left-radius: calc(var(--border-radius) - 1px);
     border-top-right-radius: calc(var(--border-radius) - 1px);
+    corner-shape: var(--corner-shape);
   }
   .card-body {
     flex: 1 1 auto; /* Lets the card grow and fill the space in the Grid */
@@ -5571,6 +5655,7 @@
     margin-top: auto;
     border-bottom-left-radius: calc(var(--border-radius) - 1px);
     border-bottom-right-radius: calc(var(--border-radius) - 1px);
+    corner-shape: var(--corner-shape);
   }
   /* =========================================
      2. FEATURED BOX (Highlighted features)
@@ -5581,6 +5666,7 @@
     background-color: var(--bg-surface);
     border: 1px solid var(--border-color);
     border-radius: var(--border-radius);
+    corner-shape: var(--corner-shape);
     padding: calc(var(--spacing-unit) * 4);
     text-align: center;
     border-top: 4px solid var(--primary);
@@ -5594,6 +5680,7 @@
     position: absolute;
     inset: 0;
     border-radius: inherit;
+    corner-shape: inherit;
     box-shadow: var(--shadow-md);
     opacity: 0;
     transition: opacity var(--transition-speed);
@@ -5622,6 +5709,7 @@
     display: block;
     overflow: hidden;
     border-radius: var(--border-radius);
+    corner-shape: var(--corner-shape);
     text-decoration: none !important;
     color: #fff;
   }
@@ -5920,6 +6008,7 @@
   }
   .modal-context .card {
     border-radius: var(--border-radius);
+    corner-shape: var(--corner-shape);
   }
   .modal-context .card-header {
     display: flex;
@@ -5930,6 +6019,7 @@
     border-bottom: 1px solid var(--border-color);
     border-top-left-radius: calc(var(--border-radius) - 1px);
     border-top-right-radius: calc(var(--border-radius) - 1px);
+    corner-shape: var(--corner-shape);
   }
   .modal-context .card-header h3 {
     margin: 0;
@@ -5994,6 +6084,7 @@
     background: transparent;
     border: none;
     border-radius: calc(var(--border-radius) / 2);
+    corner-shape: var(--corner-shape);
     color: var(--text-main);
     font-weight: var(--fw-medium);
     text-align: left;
@@ -6105,6 +6196,7 @@
     max-width: 100%;
     max-height: 85vh;
     border-radius: var(--border-radius);
+    corner-shape: var(--corner-shape);
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
     user-select: none;
     will-change: transform, opacity;
@@ -6245,6 +6337,7 @@
     margin: calc(var(--spacing-unit) * 2);
     background-color: var(--bg-surface);
     border-radius: var(--border-radius-lg);
+    corner-shape: var(--corner-shape);
     box-shadow: var(--shadow-lg);
     display: flex;
     flex-direction: column;
@@ -6324,6 +6417,7 @@
     height: 72px;
     flex-shrink: 0;
     border-radius: 50%;
+    corner-shape: round;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -6340,6 +6434,7 @@
     max-height: 200px;
     object-fit: contain;
     border-radius: var(--border-radius);
+    corner-shape: var(--corner-shape);
   }
   .onboarding-slide-title {
     margin: 0;
@@ -6439,6 +6534,7 @@
     margin: 0;
     border: none;
     border-radius: 50%;
+    corner-shape: round;
     background-color: var(--border-color);
     cursor: pointer;
     position: relative;
@@ -6474,6 +6570,7 @@
     min-height: 36px;
     flex-shrink: 0;
     border-radius: 50%;
+    corner-shape: round;
     border: 1px solid var(--border-color);
     background-color: var(--bg-surface);
     color: var(--text-main);
@@ -6506,6 +6603,7 @@
     min-height: var(--target-size-min);
     padding: 0 calc(var(--spacing-unit) * 2.5);
     border-radius: 999px;
+    corner-shape: round;
     border: 1px solid var(--primary);
     background-color: var(--primary);
     color: var(--btn-text-light);
@@ -6535,6 +6633,7 @@
     background-color: var(--bg-surface);
     border: 1px solid var(--border-color);
     border-radius: var(--border-radius);
+    corner-shape: var(--corner-shape);
     box-shadow: var(--shadow-md);
     min-width: 160px;
     /* Positioned via CSS Anchor Positioning against the [popovertarget]
@@ -6620,6 +6719,7 @@
     background: transparent;
     border: none;
     border-radius: calc(var(--border-radius) / 2);
+    corner-shape: var(--corner-shape);
     color: var(--text-main);
     font-size: 0.875rem;
     font-weight: var(--fw-medium);
@@ -6658,6 +6758,7 @@
       border: none;
       border-top: 1px solid var(--border-color);
       border-radius: var(--border-radius-lg) var(--border-radius-lg) 0 0;
+      corner-shape: var(--corner-shape);
       padding: calc(var(--spacing-unit) * 3) calc(var(--spacing-unit) * 2);
       padding-bottom: env(safe-area-inset-bottom);
       box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.3);
@@ -6681,7 +6782,8 @@
       width: 40px;
       height: 4px;
       background-color: var(--border-color);
-      border-radius: 4px;
+      border-radius: calc(4px * var(--corner-radius-scale));
+      corner-shape: var(--corner-shape);
       margin: 0 auto calc(var(--spacing-unit) * 2) auto;
     }
     .popover-context {
@@ -6727,6 +6829,7 @@
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
     border-radius: var(--border-radius);
+    corner-shape: var(--corner-shape);
     border: 1px solid var(--border-color);
     background-color: var(--bg-body);
   }
@@ -6856,6 +6959,7 @@
       margin-bottom: calc(var(--spacing-unit) * 2);
       border: 1px solid var(--border-color);
       border-radius: var(--border-radius);
+      corner-shape: var(--corner-shape);
       background-color: var(--bg-surface);
       /* Reset the zebra-stripe background for cards */
       background-color: var(--bg-surface) !important;
@@ -6901,6 +7005,7 @@
     margin-bottom: calc(var(--spacing-unit) * 2);
     border: 1px solid var(--border-color);
     border-radius: var(--border-radius);
+    corner-shape: var(--corner-shape);
     background-color: var(--bg-surface);
     /* Reset the zebra-stripe background for cards */
     background-color: var(--bg-surface) !important;
@@ -6947,6 +7052,7 @@
     padding: calc(var(--spacing-unit) * 2) calc(var(--spacing-unit) * 3);
     border: 1px solid var(--border-color);
     border-radius: var(--border-radius);
+    corner-shape: var(--corner-shape);
     margin-bottom: calc(var(--spacing-unit) * 1);
     transition: box-shadow var(--transition-speed);
   }
@@ -6999,6 +7105,7 @@
     width: 40px;
     height: 40px;
     border-radius: 50%; /* Circle by default (avatar) */
+    corner-shape: round;
     background-color: var(--bg-body);
     color: var(--text-muted);
     flex-shrink: 0; /* Prevents the icon from being squeezed */
@@ -7007,6 +7114,7 @@
   }
   .data-row-compact .row-icon.icon-square {
     border-radius: var(--border-radius);
+    corner-shape: var(--corner-shape);
   }
   .data-row-compact {
     /* Middle part (title + details) */
@@ -7084,6 +7192,7 @@
     background-color: var(--bg-surface);
     border: 1px solid var(--border-color);
     border-radius: var(--border-radius);
+    corner-shape: var(--corner-shape);
     /* transform here is what animates the FLIP "make way" shift on
        siblings (js/modules/molique-sortable.js) - the dragged item itself
        gets transition:none below, since ITS transform must track the
@@ -7116,6 +7225,7 @@
     background: transparent;
     border: none;
     border-radius: var(--border-radius);
+    corner-shape: var(--corner-shape);
     color: var(--text-muted);
     cursor: grab;
     /* Without this, touch drag fights the browser's own scroll gesture -
@@ -7171,6 +7281,7 @@
   .accordion {
     border: 1px solid var(--border-color);
     border-radius: var(--border-radius);
+    corner-shape: var(--corner-shape);
     overflow: hidden;
     background-color: var(--bg-surface);
   }
@@ -7343,6 +7454,7 @@
     outline: var(--focus-ring-width) solid var(--focus-ring-color);
     outline-offset: -2px;
     border-radius: calc(var(--border-radius) * 0.5);
+    corner-shape: var(--corner-shape);
   }
   /* =========================================
      4b. PILL TABS (segmented control, sliding indicator - zero JS)
@@ -7365,6 +7477,7 @@
     border-bottom: none;
     background-color: var(--card-bg-subtle);
     border-radius: 50rem;
+    corner-shape: round;
     padding: calc(var(--spacing-unit) * 0.5);
     /* .tabs (flex-column) by default stretches the header and content to
        the same width (align-items: stretch) - that looks wrong for a
@@ -7392,6 +7505,7 @@
     text-align: center;
     border-bottom: none;
     border-radius: 50rem;
+    corner-shape: round;
     margin-bottom: 0;
     /* A column can shrink below a label's natural width (see minmax(0,
        ...) above) - when space runs out, the label should truncate with
@@ -7410,6 +7524,7 @@
     width: calc((100% - 8px) / var(--tab-count));
     background-color: var(--bg-surface);
     border-radius: 50rem;
+    corner-shape: round;
     box-shadow: var(--shadow-sm);
     /* Sliding the indicator: translateX(%) is measured relative to the
        indicator's OWN width, which = one grid column's width - hence a
@@ -7521,6 +7636,7 @@
     position: relative;
     min-height: 300px;
     border-radius: var(--border-radius);
+    corner-shape: var(--corner-shape);
     overflow: hidden;
     background-size: cover;
     background-position: center;
@@ -7564,6 +7680,7 @@
     background-color: var(--bg-surface);
     border: 1px solid var(--border-color);
     border-radius: 50%;
+    corner-shape: round;
     box-shadow: var(--shadow-md);
     color: var(--text-main);
     font-size: 1.25rem;
@@ -7615,6 +7732,7 @@
     min-height: 10px !important; /* Overrides the global 44px for buttons */
     flex: 0 0 auto; /* Prevents stretching in Flexbox */
     border-radius: 50%;
+    corner-shape: round;
     background-color: var(--border-color);
     border: none;
     cursor: pointer;
@@ -7691,10 +7809,12 @@
   .list-group-item:first-child {
     border-top-left-radius: var(--border-radius);
     border-top-right-radius: var(--border-radius);
+    corner-shape: var(--corner-shape);
   }
   .list-group-item:last-child {
     border-bottom-left-radius: var(--border-radius);
     border-bottom-right-radius: var(--border-radius);
+    corner-shape: var(--corner-shape);
     margin-bottom: 0;
   }
   .list-group-item.is-active {
@@ -7916,6 +8036,7 @@
     font-weight: var(--fw-bold);
     line-height: 1;
     border-radius: 50rem; /* Pill shape */
+    corner-shape: round;
     /* The same pair as .badge-secondary. With no background of its own, a badge
        without a variant was light text on a light page: present in the DOM,
        invisible on screen. */
@@ -7965,6 +8086,7 @@
     padding: calc(var(--spacing-unit) * 2);
     margin-bottom: calc(var(--spacing-unit) * 2);
     border-radius: var(--border-radius);
+    corner-shape: var(--corner-shape);
     border-left: 4px solid;
   }
   .alert-info {
@@ -8056,6 +8178,7 @@
     color: var(--text-main);
     border: 1px solid var(--border-color);
     border-radius: var(--border-radius);
+    corner-shape: var(--corner-shape);
     box-shadow: var(--shadow-lg);
     padding: calc(var(--spacing-unit) * 2) calc(var(--spacing-unit) * 3);
     min-width: 280px;
@@ -8158,6 +8281,7 @@
     width: 8px;
     height: 8px;
     border-radius: 50%;
+    corner-shape: round;
   }
   .status-dot {
     /* We define the background colors AND a variable for the shadow (Ping) */
@@ -8199,6 +8323,7 @@
     width: 8px;
     height: 8px;
     border-radius: 50%;
+    corner-shape: round;
     background: var(--ping-color);
     pointer-events: none;
     animation: pingDot 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
@@ -8301,6 +8426,7 @@
     color: var(--light);
     padding: calc(var(--spacing-unit) * 1) calc(var(--spacing-unit) * 1.5);
     border-radius: var(--border-radius);
+    corner-shape: var(--corner-shape);
     font-size: 0.75rem;
     font-weight: var(--fw-medium);
     /* Wraps, but only past --tooltip-max-width. Until 1.7.33 this was a bare
@@ -8492,6 +8618,7 @@
     padding: calc(var(--spacing-unit) * 1) calc(var(--spacing-unit) * 1.5);
     border: 0;
     border-radius: var(--border-radius);
+    corner-shape: var(--corner-shape);
     overflow: visible;
     background-color: var(--dark);
     color: var(--light);
@@ -8600,6 +8727,7 @@
     width: 0;
     height: 0;
     border-radius: var(--border-radius-lg);
+    corner-shape: var(--corner-shape);
     box-shadow: 0 0 0 9999px rgba(var(--backdrop-rgb), 0.72);
   }
   .tour-tooltip {
@@ -8627,6 +8755,7 @@
     background-color: var(--bg-surface);
     color: var(--text-main);
     border-radius: var(--border-radius-lg);
+    corner-shape: var(--corner-shape);
     box-shadow: var(--shadow-lg);
     padding: calc(var(--spacing-unit) * 3);
     display: flex;
@@ -8775,6 +8904,7 @@
     margin: 0;
     border: none;
     border-radius: 50%;
+    corner-shape: round;
     background-color: var(--border-color);
     cursor: pointer;
     position: relative;
@@ -8810,6 +8940,7 @@
     min-height: 32px;
     flex-shrink: 0;
     border-radius: 50%;
+    corner-shape: round;
     border: 1px solid var(--border-color);
     background-color: transparent;
     color: var(--text-main);
@@ -8842,6 +8973,7 @@
     min-height: 32px;
     padding: 0 calc(var(--spacing-unit) * 2);
     border-radius: 999px;
+    corner-shape: round;
     border: 1px solid var(--primary);
     background-color: var(--primary);
     color: var(--btn-text-light);
@@ -8861,6 +8993,7 @@
     width: 32px; /* Reduced from 64px */
     height: 32px;
     border-radius: 50%;
+    corner-shape: round;
     position: relative;
     display: inline-block;
     transition: all var(--transition-speed);
@@ -8909,6 +9042,7 @@
     height: 32px;
     border: 2px solid var(--border-color); /* Thinner border */
     border-radius: 50%;
+    corner-shape: round;
     background-color: transparent;
     position: relative;
     display: inline-flex;
@@ -9023,6 +9157,7 @@
     inline-size: var(--_spinner-size);
     block-size: var(--_spinner-size);
     border-radius: 50%;
+    corner-shape: round;
     background: conic-gradient(from 0deg, color-mix(in srgb, currentColor 8%, transparent), currentColor);
     mask: radial-gradient(farthest-side, transparent calc(100% - var(--_spinner-thickness)), #000 calc(100% - var(--_spinner-thickness)));
     /* transform only - the GPU rule. Animating the gradient's `from` angle
@@ -9107,6 +9242,7 @@
     background-color: var(--bg-surface);
     border: 1px solid var(--border-color);
     border-radius: var(--border-radius);
+    corner-shape: var(--corner-shape);
     padding: calc(var(--spacing-unit) * 4);
     text-align: center;
     /* Only transform in the transition - the hover box-shadow changes
@@ -9210,6 +9346,7 @@
     overflow: hidden;
     background-color: var(--border-color);
     border-radius: 50px;
+    corner-shape: round;
     margin-bottom: calc(var(--spacing-unit) * 2);
   }
   .progress-bar {
@@ -9272,6 +9409,7 @@
     width: var(--timeline-dot-size);
     height: var(--timeline-dot-size);
     border-radius: 50%;
+    corner-shape: round;
     background: var(--timeline-dot-color);
     border: 2px solid var(--bg-body);
     z-index: 2;
@@ -9291,6 +9429,7 @@
     width: var(--timeline-dot-size);
     height: var(--timeline-dot-size);
     border-radius: 50%;
+    corner-shape: round;
     background: var(--bg-body);
     border: 2px solid var(--border-color);
     color: var(--text-main);
@@ -9322,6 +9461,7 @@
     width: var(--timeline-dot-size);
     height: var(--timeline-dot-size);
     border-radius: 50%;
+    corner-shape: round;
     background: var(--bg-body);
     border: 2px solid var(--border-color);
     color: var(--text-main);
@@ -9399,6 +9539,7 @@
     width: 12px;
     height: 12px;
     border-radius: 50%;
+    corner-shape: round;
     background-color: var(--bg-surface);
     border: 2px solid var(--border-color);
     flex-shrink: 0;
@@ -9457,7 +9598,8 @@
     width: 100%;
     height: 6px;
     background-color: var(--border-color);
-    border-radius: 4px;
+    border-radius: calc(4px * var(--corner-radius-scale));
+    corner-shape: var(--corner-shape);
     margin-bottom: calc(var(--spacing-unit) * 1.5);
     transition: background-color var(--transition-speed);
   }
@@ -9500,6 +9642,7 @@
     width: 32px;
     height: 32px;
     border-radius: 50%;
+    corner-shape: round;
     background-color: var(--bg-surface);
     border: 2px solid var(--border-color);
     color: var(--text-muted);
@@ -9543,6 +9686,7 @@
     padding: calc(var(--spacing-unit) * 4);
     background: var(--bg-surface);
     border-radius: var(--border-radius);
+    corner-shape: var(--corner-shape);
     border: 1px solid var(--border-color);
   }
   .testimonial-quote {
@@ -9561,6 +9705,7 @@
     width: 50px;
     height: 50px;
     border-radius: 50%;
+    corner-shape: round;
     object-fit: cover;
   }
   .testimonial-name {
@@ -9613,6 +9758,7 @@
     border: 1px solid transparent;
     padding: calc(var(--spacing-unit) * 1) calc(var(--spacing-unit) * 2);
     border-radius: var(--border-radius);
+    corner-shape: var(--corner-shape);
     color: var(--text-muted);
     font-weight: var(--fw-medium);
     cursor: pointer;
@@ -9726,6 +9872,7 @@
     height: var(--val, 0%);
     background-color: var(--primary);
     border-radius: var(--border-radius) var(--border-radius) 0 0;
+    corner-shape: var(--corner-shape);
     transition: height var(--transition-speed-chart) cubic-bezier(0.2, 0.8, 0.2, 1);
   }
   .sparkline-bar:hover {
@@ -9756,6 +9903,7 @@
     width: 160px;
     height: 160px;
     border-radius: 50%;
+    corner-shape: round;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -9785,6 +9933,7 @@
     position: absolute;
     inset: 0;
     border-radius: inherit;
+    corner-shape: inherit;
     background: conic-gradient(var(--primary) var(--chart-val), var(--border-color) 0);
     -webkit-mask-image: radial-gradient(transparent 55%, black 56%);
     mask-image: radial-gradient(transparent 55%, black 56%);
@@ -9828,7 +9977,8 @@
     width: 100%;
   }
   .heatmap-cell {
-    border-radius: 4px;
+    border-radius: calc(4px * var(--corner-radius-scale));
+    corner-shape: var(--corner-shape);
     background-color: rgba(var(--primary-rgb), var(--val, 0.1));
     aspect-ratio: 1/1;
     animation: heatmapPop 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
@@ -10081,6 +10231,7 @@
     background-color: var(--bg-surface);
     border: 1px solid var(--border-color);
     border-radius: var(--border-radius);
+    corner-shape: var(--corner-shape);
     display: flex;
     flex-direction: column;
     gap: calc(var(--spacing-unit) * 1);
@@ -10132,6 +10283,7 @@
     background-color: rgba(var(--dark-rgb), 0.02);
     border: 2px dashed var(--border-color);
     border-radius: var(--border-radius);
+    corner-shape: var(--corner-shape);
   }
   .empty-state-icon {
     font-size: 3rem;
@@ -10159,6 +10311,7 @@
     background-color: var(--card-bg-subtle);
     border: 1px solid var(--border-color);
     border-radius: var(--border-radius);
+    corner-shape: var(--corner-shape);
   }
   .chart-nav-item {
     cursor: pointer;
@@ -10182,6 +10335,7 @@
     min-height: var(--target-size-min);
     padding: 0 calc(var(--spacing-unit) * 2);
     border-radius: calc(var(--border-radius) * 0.75);
+    corner-shape: var(--corner-shape);
     color: var(--text-muted);
     font-weight: var(--fw-medium);
     font-size: var(--text-sm);
@@ -10228,6 +10382,7 @@
     margin: calc(var(--spacing-unit) * 4) 0;
     border: 1px solid var(--border-color);
     border-radius: var(--border-radius);
+    corner-shape: var(--corner-shape);
     overflow: hidden;
     background-color: var(--bg-body);
     /* A safeguard against content blowing out the width */
@@ -10254,6 +10409,7 @@
        without it the code block has no edge at all. */
     border: 1px solid var(--code-border);
     border-radius: var(--border-radius);
+    corner-shape: var(--corner-shape);
     margin: 0;
     padding: 0;
     /* A safeguard against long code blowing out the width */
@@ -10287,6 +10443,7 @@
     border: 1px solid rgba(255, 255, 255, 0.2);
     padding: 4px 12px;
     border-radius: calc(var(--border-radius) / 2);
+    corner-shape: var(--corner-shape);
     font-size: 0.75rem;
     cursor: pointer;
     transition: all 0.2s ease;
@@ -10359,6 +10516,7 @@
     width: 3px;
     height: 3px;
     border-radius: 50%;
+    corner-shape: round;
     background: rgba(var(--footer-white-rgb), 0.25);
   }
   .footer-cols {
@@ -11930,6 +12088,7 @@
     border-top: 1px solid rgba(255, 255, 255, 0.4);
     box-shadow: var(--shadow-lg), inset 0 1px 2px rgba(255, 255, 255, 0.5);
     border-radius: var(--border-radius);
+    corner-shape: var(--corner-shape);
   }
   .bg-glass::before {
     content: "";
@@ -11976,6 +12135,7 @@
     z-index: -1;
     /* FIX: the pseudo-element must inherit its parent's rounding! */
     border-radius: inherit;
+    corner-shape: inherit;
     background: radial-gradient(circle at 0% 0%, rgba(var(--primary-rgb), 0.22) 0%, transparent 45%), radial-gradient(circle at 100% 100%, rgba(var(--info-rgb), 0.18) 0%, transparent 45%);
     pointer-events: none;
   }
@@ -11995,6 +12155,7 @@
     inset: 0;
     z-index: -1;
     border-radius: inherit;
+    corner-shape: inherit;
     background: radial-gradient(circle at 0% 0%, rgba(var(--primary-rgb), 0.09) 0%, transparent 45%), radial-gradient(circle at 100% 100%, rgba(var(--info-rgb), 0.07) 0%, transparent 45%);
     pointer-events: none;
   }
@@ -12090,38 +12251,55 @@
   /* =========================================
      2. BORDER RADIUS
      ========================================= */
+  /* Every rounding carries the global corner shape (--corner-shape, squircle
+     by default) and the fixed sizes grow with --corner-radius-scale, like the
+     tokens do. corner-shape is NOT !important here on purpose: the utilities
+     layer already beats components for normal declarations, and this way an
+     explicit .corner-shape-* (which is !important) or an inline style still
+     wins over the shape that comes with the size. */
   .rounded-0, .border-radius-0 {
     border-radius: 0 !important;
   }
   .rounded-1, .border-radius-1 {
-    border-radius: 4px !important;
+    border-radius: calc(4px * var(--corner-radius-scale)) !important;
+    corner-shape: var(--corner-shape);
   }
   .rounded-2, .border-radius-2 {
     border-radius: var(--border-radius) !important;
+    corner-shape: var(--corner-shape);
   }
   .rounded-3, .border-radius-3 {
     border-radius: var(--border-radius-lg, 16px) !important;
+    corner-shape: var(--corner-shape);
   }
   .rounded-4, .border-radius-4 {
-    border-radius: 24px !important;
+    border-radius: calc(24px * var(--corner-radius-scale)) !important;
+    corner-shape: var(--corner-shape);
   }
   .rounded-5, .border-radius-5 {
-    border-radius: 32px !important;
+    border-radius: calc(32px * var(--corner-radius-scale)) !important;
+    corner-shape: var(--corner-shape);
   }
+  /* A circle and a pill stay true arcs: a squircle at 50% is a rounded
+     square, not a circle. */
   .rounded-circle {
     border-radius: 50% !important;
+    corner-shape: round;
   }
   .rounded-pill {
     border-radius: 50rem !important;
+    corner-shape: round;
   }
   /* Rounding only specific sides */
   .rounded-top {
     border-top-left-radius: var(--border-radius) !important;
     border-top-right-radius: var(--border-radius) !important;
+    corner-shape: var(--corner-shape);
   }
   .rounded-bottom {
     border-bottom-left-radius: var(--border-radius) !important;
     border-bottom-right-radius: var(--border-radius) !important;
+    corner-shape: var(--corner-shape);
   }
   /* Removing rounding from specific sides */
   .rounded-top-0 {
@@ -12146,6 +12324,12 @@
      the element keeps its ordinary rounded corners - no fallback code needed.
      That also means .corner-shape-bevel is NOT a guaranteed bevel: where the
      cut must exist in every browser, .corner-cut-* is still the tool. */
+  /* Since 1.7.56 squircle is the global default (--corner-shape), so
+     .corner-shape-squircle matters only where that token was switched off;
+     .corner-shape-round is the opposite: one element back to a true arc. */
+  .corner-shape-round {
+    corner-shape: round !important;
+  }
   .corner-shape-squircle {
     corner-shape: squircle !important;
   }
@@ -12669,6 +12853,7 @@
        was added to the animation: a rotating irregular blob changes its
        outline over time, something a perfect circle can't do. */
     border-radius: 42% 58% 63% 37%/45% 38% 62% 55%;
+    corner-shape: round;
     /* A 50px blur, not 80px. At 80px each point's blur was BIGGER than
        the outline's irregularity (~60px on a 600px blob), so the organic
        shape blurred into a circle and the rotation stayed invisible. */
@@ -12693,6 +12878,7 @@
     right: -10%;
     /* A mirrored outline, so both blobs aren't the same shape. */
     border-radius: 63% 37% 42% 58%/62% 55% 45% 38%;
+    corner-shape: round;
     /* SEPARATE keyframes, not the same ones with a delay: previously both
        blobs moved in parallel in the same direction, which read as a
        shared sway instead of independent drift. */
@@ -12847,6 +13033,7 @@
   .hover-border-draw {
     position: relative;
     border-radius: var(--border-radius);
+    corner-shape: var(--corner-shape);
   }
   .hover-border-draw::before {
     content: "";
@@ -12872,6 +13059,7 @@
   .hover-border-trace {
     position: relative;
     border-radius: var(--border-radius);
+    corner-shape: var(--corner-shape);
   }
   .hover-border-trace::before {
     content: "";

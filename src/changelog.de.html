@@ -48,6 +48,40 @@
           style="--timeline-label-width: 110px"
         >
           <!-- ============================================================ -->
+          <!-- v1.7.56 -->
+          <!-- ============================================================ -->
+          <li class="timeline-item">
+            <div class="timeline-label">
+              <div class="fw-black text-5">v1.7.56</div>
+              <div class="text-muted text-4">Dezember 2026</div>
+            </div>
+            <div class="timeline-separator">
+              <div class="timeline-node node-primary"></div>
+              <div class="timeline-line"></div>
+            </div>
+            <div class="timeline-content">
+              <div class="card p-4">
+                <h2 class="text-3 text-primary fw-bold d-flex align-items-center mb-2">
+                  <span class="badge badge-danger mx-2 text-3">Änderung</span>
+                  Squircle statt Bogen in allen Ecken
+                </h2>
+                <p class="text-2 text-muted mb-3">
+                  Karten, Buttons, Eingabefelder, Alerts, Modals, Menüs und die Klassen <code>.rounded-*</code> haben jetzt Squircle-Ecken (natives <code>corner-shape</code>): Die Rundung geht fließend in die Kante über, ohne sichtbaren Ansatzpunkt. Am Markup ist nichts zu ändern.
+                </p>
+                <ul class="text-secondary mb-4">
+                  <li><strong>Größere Radien, wo der Squircle greift.</strong> Ein Squircle reicht nur halb so tief in die Ecke wie ein Bogen mit demselben Radius, eine Karte wirkte also kantiger. Deshalb wachsen die Radien in Chrome und Edge um das 1,6-Fache (<code>--border-radius</code> 14 → 22,4px, <code>--border-radius-lg</code> 28 → 44,8px). In Firefox und Safari, die <code>corner-shape</code> noch nicht kennen, sieht alles genau wie in 1.7.55 aus.</li>
+                  <li><strong>Kreise und Pillen bleiben rund:</strong> Avatare, Radios, Punkte, Spinner, Schalter, <code>.rounded-circle</code> und <code>.rounded-pill</code>. Ein Squircle bei 50% ist ein abgerundetes Quadrat, kein Kreis.</li>
+                  <li><strong>Neue Tokens:</strong> <code>--corner-shape</code> (Standard <code>squircle</code>) und <code>--corner-radius-scale</code> (1,6 oder 1). Zurück zum Bogen im ganzen Projekt: beide zusammen auf <code>:root</code>, <code>--corner-shape: round; --corner-radius-scale: 1;</code>.</li>
+                  <li><strong>Neue Klasse <code>.corner-shape-round</code></strong> holt den Bogen für ein einzelnes Element zurück.</li>
+                  <li><strong>Wenn du <code>--border-radius</code> überschreibst</strong>, behalte den Multiplikator: <code>calc(8px * var(--corner-radius-scale))</code>. Eine bloße Zahl ergibt in Chrome einen kantigeren Squircle als im Rest des Frameworks.</li>
+                  <li><strong>Eigenes CSS:</strong> Ein Element mit <code>border-radius: var(--border-radius)</code> bekommt den größeren Radius, den Squircle aber erst mit <code>corner-shape: var(--corner-shape)</code>. Eine eigene Kreis-Variante auf einer molique-Klasse (z. B. <code>.btn</code> mit <code>border-radius: 50%</code>) braucht <code>corner-shape: round</code>, sonst übernimmt sie den Squircle der Basisklasse.</li>
+                  <li><strong>Die ausgeschnittene Ecke im Dashboard-Header</strong> (<code>.dashboard-header-actions</code>) bleibt ein Bogen, weil sie an die runden Übergänge daneben anschließen muss.</li>
+                </ul>
+              </div>
+            </div>
+          </li>
+
+          <!-- ============================================================ -->
           <!-- v1.7.55 -->
           <!-- ============================================================ -->
           <li class="timeline-item">

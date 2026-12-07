@@ -1105,9 +1105,9 @@ export const CATEGORIES = [
         id: 'rounded-circle',
         classes: [['.rounded-circle', '.rounded-pill']],
         desc: {
-          pl: 'Idealne koło (50%) lub kształt pigułki.',
-          en: 'A perfect circle (50%) or a pill shape.',
-          de: 'Ein perfekter Kreis (50 %) oder eine Pillenform.',
+          pl: 'Idealne koło (50%) lub kształt pigułki. Zawsze prawdziwy łuk, także przy domyślnym squircle.',
+          en: 'A perfect circle (50%) or a pill shape. Always a true arc, even with the default squircle.',
+          de: 'Ein perfekter Kreis (50 %) oder eine Pillenform. Immer ein echter Bogen, auch beim Standard-Squircle.',
         },
         demo: '<div class="bg-primary rounded-circle" style="width: 20px; height: 20px; margin: 0 auto" ></div>',
         tags: ['radius'],
@@ -1136,11 +1136,11 @@ export const CATEGORIES = [
       },
       {
         id: 'corner-shape',
-        classes: [['.corner-shape-squircle', '.corner-shape-bevel', '.corner-shape-notch', '.corner-shape-scoop']],
+        classes: [['.corner-shape-round', '.corner-shape-squircle', '.corner-shape-bevel', '.corner-shape-notch', '.corner-shape-scoop']],
         desc: {
-          pl: 'Kształt istniejącego zaokrąglenia (natywne <code>corner-shape</code>): squircle, ścięcie, wcięcie schodkowe, wcięcie łukiem. Działa tylko z <code>border-radius</code> - promień wyznacza głębokość, więc do subtelnych narożników <code>.rounded-2</code>/<code>-3</code>. Ramka i cień idą za kształtem. Bez obsługi (poza Chromium) zostaje zwykłe zaokrąglenie; gdy ścięcie musi być wszędzie, <code>.corner-cut-*</code>.',
-          en: 'The shape of the existing rounding (native <code>corner-shape</code>): squircle, bevel, stepped notch, curved scoop. Only works with a <code>border-radius</code> - the radius sets the depth, so use <code>.rounded-2</code>/<code>-3</code> for subtle corners. Border and shadow follow the shape. Without support (outside Chromium) the ordinary rounding stays; when the cut must exist everywhere, use <code>.corner-cut-*</code>.',
-          de: 'Die Form der vorhandenen Rundung (natives <code>corner-shape</code>): Squircle, Abschrägung, Stufenkerbe, Bogenkerbe. Wirkt nur mit <code>border-radius</code> - der Radius bestimmt die Tiefe, für dezente Ecken also <code>.rounded-2</code>/<code>-3</code>. Rahmen und Schatten folgen der Form. Ohne Unterstützung (außerhalb von Chromium) bleibt die normale Rundung; muss der Schnitt überall existieren, <code>.corner-cut-*</code>.',
+          pl: 'Kształt istniejącego zaokrąglenia (natywne <code>corner-shape</code>): łuk, squircle, ścięcie, wcięcie schodkowe, wcięcie łukiem. Od 1.7.56 squircle jest domyślny w całym frameworku (token <code>--corner-shape</code>), więc <code>.corner-shape-round</code> przywraca łuk jednemu elementowi. Działa tylko z <code>border-radius</code> - promień wyznacza głębokość, więc do subtelnych narożników <code>.rounded-2</code>/<code>-3</code>. Ramka i cień idą za kształtem. Bez obsługi (poza Chromium) zostaje zwykłe zaokrąglenie; gdy ścięcie musi być wszędzie, <code>.corner-cut-*</code>.',
+          en: 'The shape of the existing rounding (native <code>corner-shape</code>): arc, squircle, bevel, stepped notch, curved scoop. Since 1.7.56 the squircle is the framework-wide default (the <code>--corner-shape</code> token), so <code>.corner-shape-round</code> brings the arc back on one element. Only works with a <code>border-radius</code> - the radius sets the depth, so use <code>.rounded-2</code>/<code>-3</code> for subtle corners. Border and shadow follow the shape. Without support (outside Chromium) the ordinary rounding stays; when the cut must exist everywhere, use <code>.corner-cut-*</code>.',
+          de: 'Die Form der vorhandenen Rundung (natives <code>corner-shape</code>): Bogen, Squircle, Abschrägung, Stufenkerbe, Bogenkerbe. Seit 1.7.56 ist der Squircle im ganzen Framework Standard (Token <code>--corner-shape</code>), daher holt <code>.corner-shape-round</code> den Bogen für ein einzelnes Element zurück. Wirkt nur mit <code>border-radius</code> - der Radius bestimmt die Tiefe, für dezente Ecken also <code>.rounded-2</code>/<code>-3</code>. Rahmen und Schatten folgen der Form. Ohne Unterstützung (außerhalb von Chromium) bleibt die normale Rundung; muss der Schnitt überall existieren, <code>.corner-cut-*</code>.',
         },
         demo: '<div class="bg-dark rounded-3 corner-shape-bevel" style="width: 20px; height: 20px; margin: 0 auto" ></div>',
         tags: ['radius'],

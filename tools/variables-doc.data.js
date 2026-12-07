@@ -120,8 +120,10 @@ export const GLOBAL = {
   '--navbar-h':            ['spacing', 'Wysokość globalnego navbara. Używana do odsuwania treści spod navbarów nakładkowych i do startu sidebara admina.'],
 
   /* --- radius --- */
-  '--border-radius':    ['radius', 'Domyślne zaokrąglenie: przyciski, inputy, karty, badge.'],
-  '--border-radius-lg': ['radius', 'Większe zaokrąglenie: modale, hero, kontenery wyróżnione.'],
+  '--corner-shape':        ['radius', 'Kształt każdego zaokrąglenia molique (natywne <code>corner-shape</code>). Od 1.7.56 domyślnie <code>squircle</code>; <code>round</code> to klasyczny łuk. Koła i pigułki zawsze zostają okrągłe. Poza Chromium deklaracja odpada i zostaje łuk.'],
+  '--corner-radius-scale': ['radius', 'Mnożnik promieni: 1.6 tam, gdzie przeglądarka rysuje squircle (sięga on w narożnik o połowę płycej niż łuk), wszędzie indziej 1. Powrót do łuków: na <code>:root</code> OBA - <code>--corner-shape: round</code> i <code>--corner-radius-scale: 1</code>. Własny promień z tokenu: <code>calc(8px * var(--corner-radius-scale))</code>.'],
+  '--border-radius':    ['radius', 'Domyślne zaokrąglenie: przyciski, inputy, karty, badge. 14px razy <code>--corner-radius-scale</code> (22,4px tam, gdzie działa squircle). Nadpisując, zachowaj mnożnik, inaczej squircle wyjdzie ostrzejszy niż reszta.'],
+  '--border-radius-lg': ['radius', 'Większe zaokrąglenie: modale, hero, kontenery wyróżnione. 28px razy <code>--corner-radius-scale</code>.'],
   '--transition-speed':        ['radius', 'Czas trwania przejść hover/focus. Baza - spójne tempo interfejsu.'],
   '--transition-speed-fast':   ['radius', 'Krótsze przejścia - mikrointerakcje typu hover na małych elementach.'],
   '--transition-speed-slow':   ['radius', 'Dłuższe przejścia - akordeony, wysuwane panele, chowane szuflady.'],

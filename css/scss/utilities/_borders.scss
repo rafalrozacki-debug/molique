@@ -53,19 +53,27 @@ $border-colors: (
 /* =========================================
    2. BORDER RADIUS
    ========================================= */
+/* Every rounding carries the global corner shape (--corner-shape, squircle
+   by default) and the fixed sizes grow with --corner-radius-scale, like the
+   tokens do. corner-shape is NOT !important here on purpose: the utilities
+   layer already beats components for normal declarations, and this way an
+   explicit .corner-shape-* (which is !important) or an inline style still
+   wins over the shape that comes with the size. */
 .rounded-0, .border-radius-0 { border-radius: 0 !important; }
-.rounded-1, .border-radius-1 { border-radius: 4px !important; }
-.rounded-2, .border-radius-2 { border-radius: var(--border-radius) !important; }
-.rounded-3, .border-radius-3 { border-radius: var(--border-radius-lg, 16px) !important; }
-.rounded-4, .border-radius-4 { border-radius: 24px !important; }
-.rounded-5, .border-radius-5 { border-radius: 32px !important; }
+.rounded-1, .border-radius-1 { border-radius: calc(4px * var(--corner-radius-scale)) !important; corner-shape: var(--corner-shape); }
+.rounded-2, .border-radius-2 { border-radius: var(--border-radius) !important; corner-shape: var(--corner-shape); }
+.rounded-3, .border-radius-3 { border-radius: var(--border-radius-lg, 16px) !important; corner-shape: var(--corner-shape); }
+.rounded-4, .border-radius-4 { border-radius: calc(24px * var(--corner-radius-scale)) !important; corner-shape: var(--corner-shape); }
+.rounded-5, .border-radius-5 { border-radius: calc(32px * var(--corner-radius-scale)) !important; corner-shape: var(--corner-shape); }
 
-.rounded-circle { border-radius: 50% !important; }
-.rounded-pill { border-radius: 50rem !important; }
+/* A circle and a pill stay true arcs: a squircle at 50% is a rounded
+   square, not a circle. */
+.rounded-circle { border-radius: 50% !important; corner-shape: round; }
+.rounded-pill { border-radius: 50rem !important; corner-shape: round; }
 
 /* Rounding only specific sides */
-.rounded-top { border-top-left-radius: var(--border-radius) !important; border-top-right-radius: var(--border-radius) !important; }
-.rounded-bottom { border-bottom-left-radius: var(--border-radius) !important; border-bottom-right-radius: var(--border-radius) !important; }
+.rounded-top { border-top-left-radius: var(--border-radius) !important; border-top-right-radius: var(--border-radius) !important; corner-shape: var(--corner-shape); }
+.rounded-bottom { border-bottom-left-radius: var(--border-radius) !important; border-bottom-right-radius: var(--border-radius) !important; corner-shape: var(--corner-shape); }
 
 /* Removing rounding from specific sides */
 .rounded-top-0 { border-top-left-radius: 0 !important; border-top-right-radius: 0 !important; }
@@ -85,6 +93,10 @@ $border-colors: (
    the element keeps its ordinary rounded corners - no fallback code needed.
    That also means .corner-shape-bevel is NOT a guaranteed bevel: where the
    cut must exist in every browser, .corner-cut-* is still the tool. */
+/* Since 1.7.56 squircle is the global default (--corner-shape), so
+   .corner-shape-squircle matters only where that token was switched off;
+   .corner-shape-round is the opposite: one element back to a true arc. */
+.corner-shape-round { corner-shape: round !important; }
 .corner-shape-squircle { corner-shape: squircle !important; }
 .corner-shape-bevel { corner-shape: bevel !important; }
 .corner-shape-notch { corner-shape: notch !important; }

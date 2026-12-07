@@ -161,9 +161,21 @@
   /* Grid */
   --grid-gap: calc(var(--spacing-unit) * 3);
 
-  /* Other */
-  --border-radius: 14px;
-  --border-radius-lg: 28px;
+  /* Corners. --corner-shape is the curve every molique rounding uses
+     (squircle since 1.7.56; round = the classic arc). Circles and pills
+     always stay round, whatever this says.
+     A squircle reaches only about half as far into the corner as an arc of
+     the same radius, so where the browser draws it the radii grow by
+     --corner-radius-scale (see the @supports below) and a card looks just as
+     soft, only with a smoother transition. Where corner-shape is unsupported
+     (Firefox, Safari for now) the scale stays 1 and nothing changes.
+     Back to arcs: set BOTH on :root - --corner-shape: round and
+     --corner-radius-scale: 1. Your own radius from a token:
+     calc(8px * var(--corner-radius-scale)). */
+  --corner-shape: squircle;
+  --corner-radius-scale: 1;
+  --border-radius: calc(14px * var(--corner-radius-scale));
+  --border-radius-lg: calc(28px * var(--corner-radius-scale));
   --transition-speed: 0.22s;      /* Base */
   --transition-speed-fast: 0.15s;
   --transition-speed-slow: 0.3s;
@@ -254,6 +266,14 @@
   --fw-semibold: 600;
   --fw-bold: 700;
   --fw-black: 900;
+}
+
+/* Only where the squircle is actually drawn: elsewhere a 1.6x arc would just
+   be a rounder card than before. */
+@supports (corner-shape: squircle) {
+  :root {
+    --corner-radius-scale: 1.6;
+  }
 }
 
 /* =========================================
