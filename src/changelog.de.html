@@ -48,6 +48,36 @@
           style="--timeline-label-width: 110px"
         >
           <!-- ============================================================ -->
+          <!-- v1.7.57 -->
+          <!-- ============================================================ -->
+          <li class="timeline-item">
+            <div class="timeline-label">
+              <div class="fw-black text-5">v1.7.57</div>
+              <div class="text-muted text-4">Dezember 2026</div>
+            </div>
+            <div class="timeline-separator">
+              <div class="timeline-node node-primary"></div>
+              <div class="timeline-line"></div>
+            </div>
+            <div class="timeline-content">
+              <div class="card p-4">
+                <h2 class="text-3 text-primary fw-bold d-flex align-items-center mb-2">
+                  <span class="badge badge-danger mx-2 text-3">Fehlerbehebung</span>
+                  Meldungen aus dem B2B-Panel: Punkte der Tour, Rail-Navigation auf dem Handy
+                </h2>
+                <p class="text-2 text-muted mb-3">
+                  Zwei Fehler, gemeldet aus einem Projekt, das sie bisher bei sich umgangen hat. Am Markup ist nichts zu ändern.
+                </p>
+                <ul class="text-secondary mb-4">
+                  <li><strong>Fortschrittspunkte in der Tour und auf den Willkommensfolien.</strong> Sie standen direkt neben „Überspringen“ statt mittig zwischen „Überspringen“ und den Buttons (gemessen: 12 px von „Überspringen“, 139 px bis zu den Buttons). Die Fußzeile hat <code>justify-content: space-between</code>, aber die Button-Gruppe hat <code>margin-left: auto</code>, und ein automatischer Rand nimmt den ganzen freien Platz, bevor <code>space-between</code> ihn verteilen kann. Jetzt wachsen <code>.tour-dots</code> und <code>.onboarding-dots</code> in diesen Platz (<code>flex: 1 1 auto</code>) und stehen in der Mitte. Kann entfernt werden: <code>.tour-dots { flex: 1 1 auto }</code> (und dasselbe für <code>.onboarding-dots</code>, falls ergänzt).</li>
+                  <li><strong>Navigation in <code>.admin-rail</code> auf dem Handy.</strong> Die Regeln der unteren Leiste (<code>@media (max-width: 768px)</code>) griffen bei jeder <code>.admin-nav</code> auf der Seite, daher wurde die Rail, die auf dem Handy über dem Inhalt steht, zu einer Reihe von Kacheln mit dem Icon über einer 0.65rem-Beschriftung, umbrochen auf mehrere Zeilen, ohne Trenner und ohne Hintergrund des aktiven Eintrags. Diese Regeln gelten jetzt nur für <code>.admin-sidebar</code>, wie die Varianten <code>.sidebar-md</code>/<code>.sidebar-sm</code> seit 1.7.33, und die Rail sieht auf dem Handy aus wie auf dem Monitor. Die untere Leiste bleibt unverändert. Kann entfernt werden: Regeln, die der Rail das waagerechte Layout zurückgeben (<code>.admin-rail .admin-nav-link</code> mit <code>flex-direction: row</code> und <code>.nav-text</code> mit <code>font-size: inherit</code>). Nach dem Update prüfen: Sollte die Rail auf dem Handy absichtlich wie die untere Leiste aussehen, muss das jetzt selbst eingerichtet werden.</li>
+                  <li><strong>Der Komponententest</strong> misst beide Fälle im Browser: die Lage der Punkte zu den Buttons und das Navigationslayout in der Rail und in der Sidebar bei 390 px. Auf dem CSS von vor der Korrektur scheitern alle sieben neuen Prüfungen.</li>
+                </ul>
+              </div>
+            </div>
+          </li>
+
+          <!-- ============================================================ -->
           <!-- v1.7.56 -->
           <!-- ============================================================ -->
           <li class="timeline-item">

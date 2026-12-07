@@ -83,12 +83,19 @@ $admin-brand-block-height: calc(var(--target-size-min) + var(--spacing-unit) * 4
   padding: 0;
   margin: 0;
 
+  /* The Bottom Nav branches in this file are SCOPED TO .admin-sidebar,
+     like the desktop variants below: only the sidebar becomes the bar on a
+     phone. Unscoped, they caught every .admin-nav on the page - the nav in
+     .admin-rail (which stacks ABOVE the content on a phone) turned into
+     a row of tiles with 0.65rem labels wrapped over several lines. */
   @media (max-width: 768px) {
-    flex-direction: row;
-    /* Even spacing for the main icons on the bar */
-    justify-content: space-around;
-    width: 100%;
-    gap: 0;
+    .admin-sidebar & {
+      flex-direction: row;
+      /* Even spacing for the main icons on the bar */
+      justify-content: space-around;
+      width: 100%;
+      gap: 0;
+    }
   }
 }
 
@@ -185,30 +192,32 @@ $admin-brand-block-height: calc(var(--target-size-min) + var(--spacing-unit) * 4
      MOBILE BOTTOM NAV
      ========================================= */
   @media (max-width: 768px) {
-    flex-direction: column;
-    justify-content: center;
-    padding: calc(var(--spacing-unit) * 1);
-    gap: 4px;
+    .admin-sidebar & {
+      flex-direction: column;
+      justify-content: center;
+      padding: calc(var(--spacing-unit) * 1);
+      gap: 4px;
 
-    /* FIX: flex: 1 makes all 5 icons split the space evenly */
-    flex: 1;
-    min-width: 0; /* Allows shrinking if the screen is very narrow */
+      /* FIX: flex: 1 makes all 5 icons split the space evenly */
+      flex: 1;
+      min-width: 0; /* Allows shrinking if the screen is very narrow */
 
-    .nav-text {
-      display: block;
-      font-size: 0.65rem;
-      white-space: normal;
-      text-align: center;
-      line-height: 1.1;
-    }
+      .nav-text {
+        display: block;
+        font-size: 0.65rem;
+        white-space: normal;
+        text-align: center;
+        line-height: 1.1;
+      }
 
-    &.is-active {
-      background-color: transparent;
-      /* NOT var(--primary) - the sidebar is always dark, and --primary
-         in light mode (#5145E5) only gives 2.3:1 on this background. See
-         --sidebar-active-accent in _root.scss. */
-      color: var(--sidebar-active-accent);
-      box-shadow: none;
+      &.is-active {
+        background-color: transparent;
+        /* NOT var(--primary) - the sidebar is always dark, and --primary
+           in light mode (#5145E5) only gives 2.3:1 on this background. See
+           --sidebar-active-accent in _root.scss. */
+        color: var(--sidebar-active-accent);
+        box-shadow: none;
+      }
     }
   }
 }
@@ -228,8 +237,11 @@ $admin-brand-block-height: calc(var(--target-size-min) + var(--spacing-unit) * 4
   border-bottom: calc(var(--spacing-unit) * 1) solid transparent;
   background-clip: content-box;
 
+  /* Only the Bottom Nav drops it - in .admin-rail it still separates groups. */
   @media (max-width: 768px) {
-    display: none;
+    .admin-sidebar & {
+      display: none;
+    }
   }
 }
 
@@ -237,7 +249,9 @@ $admin-brand-block-height: calc(var(--target-size-min) + var(--spacing-unit) * 4
   margin-top: auto !important;
 
   @media (max-width: 768px) {
-    display: none !important; /* Hide the bottom section on mobile */
+    .admin-sidebar & {
+      display: none !important; /* Hide the bottom section on mobile */
+    }
   }
 }
 

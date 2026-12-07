@@ -48,6 +48,36 @@
           style="--timeline-label-width: 110px"
         >
           <!-- ============================================================ -->
+          <!-- v1.7.57 -->
+          <!-- ============================================================ -->
+          <li class="timeline-item">
+            <div class="timeline-label">
+              <div class="fw-black text-5">v1.7.57</div>
+              <div class="text-muted text-4">December 2026</div>
+            </div>
+            <div class="timeline-separator">
+              <div class="timeline-node node-primary"></div>
+              <div class="timeline-line"></div>
+            </div>
+            <div class="timeline-content">
+              <div class="card p-4">
+                <h2 class="text-3 text-primary fw-bold d-flex align-items-center mb-2">
+                  <span class="badge badge-danger mx-2 text-3">Fix</span>
+                  Reports from the B2B panel: tour dots, rail navigation on a phone
+                </h2>
+                <p class="text-2 text-muted mb-3">
+                  Two defects reported from a project that had been working around them on its own side. Nothing to change in your markup.
+                </p>
+                <ul class="text-secondary mb-4">
+                  <li><strong>Progress dots in the tour and the welcome slides.</strong> They sat right next to "Skip" instead of midway between "Skip" and the buttons (measured: 12 px from "Skip", 139 px to the buttons). The footer has <code>justify-content: space-between</code>, but the button group has <code>margin-left: auto</code>, and an auto margin takes all the free space before <code>space-between</code> gets to share it. Now <code>.tour-dots</code> and <code>.onboarding-dots</code> grow into that space (<code>flex: 1 1 auto</code>) and sit in the middle. To remove: <code>.tour-dots { flex: 1 1 auto }</code> (and the same for <code>.onboarding-dots</code>, if you added it).</li>
+                  <li><strong>Navigation in <code>.admin-rail</code> on a phone.</strong> The bottom bar rules (<code>@media (max-width: 768px)</code>) caught every <code>.admin-nav</code> on the page, so the rail, which sits above the content on a phone, turned into a row of tiles with the icon above a 0.65rem label broken over several lines, with no dividers and no background on the active item. These rules now apply to <code>.admin-sidebar</code> only, like the <code>.sidebar-md</code>/<code>.sidebar-sm</code> variants since 1.7.33, and the rail looks on a phone the way it does on a monitor. The bottom bar is unchanged. To remove: the rules that put the rail back into a horizontal layout (<code>.admin-rail .admin-nav-link</code> with <code>flex-direction: row</code> and <code>.nav-text</code> with <code>font-size: inherit</code>). After updating, check: if the rail was meant to look like the bottom bar on a phone, you now have to set that up yourself.</li>
+                  <li><strong>The component test</strong> measures both cases in a browser: where the dots sit relative to the buttons, and the navigation layout in the rail and in the sidebar at 390 px. On the CSS from before the fix, all seven new checks fail.</li>
+                </ul>
+              </div>
+            </div>
+          </li>
+
+          <!-- ============================================================ -->
           <!-- v1.7.56 -->
           <!-- ============================================================ -->
           <li class="timeline-item">

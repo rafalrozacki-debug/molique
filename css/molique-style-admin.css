@@ -643,9 +643,14 @@
     list-style: none;
     padding: 0;
     margin: 0;
+    /* The Bottom Nav branches in this file are SCOPED TO .admin-sidebar,
+       like the desktop variants below: only the sidebar becomes the bar on a
+       phone. Unscoped, they caught every .admin-nav on the page - the nav in
+       .admin-rail (which stacks ABOVE the content on a phone) turned into
+       a row of tiles with 0.65rem labels wrapped over several lines. */
   }
   @media (max-width: 768px) {
-    .admin-nav {
+    .admin-sidebar .admin-nav {
       flex-direction: row;
       /* Even spacing for the main icons on the bar */
       justify-content: space-around;
@@ -746,7 +751,7 @@
        ========================================= */
   }
   @media (max-width: 768px) {
-    .admin-nav-link {
+    .admin-sidebar .admin-nav-link {
       flex-direction: column;
       justify-content: center;
       padding: calc(var(--spacing-unit) * 1);
@@ -755,14 +760,14 @@
       flex: 1;
       min-width: 0; /* Allows shrinking if the screen is very narrow */
     }
-    .admin-nav-link .nav-text {
+    .admin-sidebar .admin-nav-link .nav-text {
       display: block;
       font-size: 0.65rem;
       white-space: normal;
       text-align: center;
       line-height: 1.1;
     }
-    .admin-nav-link.is-active {
+    .admin-sidebar .admin-nav-link.is-active {
       background-color: transparent;
       /* NOT var(--primary) - the sidebar is always dark, and --primary
          in light mode (#5145E5) only gives 2.3:1 on this background. See
@@ -785,9 +790,10 @@
     border-top: calc(var(--spacing-unit) * 1) solid transparent;
     border-bottom: calc(var(--spacing-unit) * 1) solid transparent;
     background-clip: content-box;
+    /* Only the Bottom Nav drops it - in .admin-rail it still separates groups. */
   }
   @media (max-width: 768px) {
-    .admin-nav-divider {
+    .admin-sidebar .admin-nav-divider {
       display: none;
     }
   }
@@ -795,7 +801,7 @@
     margin-top: auto !important;
   }
   @media (max-width: 768px) {
-    .admin-nav-bottom {
+    .admin-sidebar .admin-nav-bottom {
       display: none !important; /* Hide the bottom section on mobile */
     }
   }

@@ -248,6 +248,44 @@ try {
   await page.setViewportSize({ width: 390, height: 800 });
   check('.admin-main gives the width back on a phone', parseFloat(await padding()) <= 16, await padding());
   check('... and keeps the room above the mobile nav', parseFloat(await style('#main', 'paddingBottom')) >= 80, await style('#main', 'paddingBottom'));
+
+  /* ---------- the Bottom Nav is the sidebar only ---------- */
+  // On a phone the sidebar's nav becomes the bottom bar: a row of tiles with
+  // small labels. Those rules caught every .admin-nav, so the nav in .admin-rail,
+  // which stacks above the content there, turned into the same tiles. Still at 390 px.
+  const navList = (id) => `<ul id="${id}" class="admin-nav"><li><a href="#" class="admin-nav-link is-active"><i>*</i><span class="nav-text">General settings</span></a></li>`
+    + `<li class="admin-nav-divider"></li><li><a href="#" class="admin-nav-link"><i>*</i><span class="nav-text">Users and roles</span></a></li></ul>`;
+  await page.setContent(`<!doctype html><html><head><style>${CSS}</style></head><body><div class="admin-layout">`
+    + `<aside class="admin-sidebar">${navList('side')}<ul id="side-bottom" class="admin-nav admin-nav-bottom"><li><a href="#" class="admin-nav-link">Log out</a></li></ul></aside>`
+    + `<aside class="admin-rail">${navList('rail')}</aside><main class="admin-main">x</main></div></body></html>`);
+  check('phone: the sidebar nav is still the bottom bar', (await style('#side', 'flexDirection')) === 'row' && (await style('#side .admin-nav-link', 'flexDirection')) === 'column');
+  check('phone: the bottom bar still drops its divider and lower section', (await style('#side .admin-nav-divider', 'display')) === 'none' && (await style('#side-bottom', 'display')) === 'none');
+  check('phone: the rail nav keeps its list', (await style('#rail', 'flexDirection')) === 'column', await style('#rail', 'flexDirection'));
+  check('phone: a rail link keeps its icon beside the label', (await style('#rail .admin-nav-link', 'flexDirection')) === 'row', await style('#rail .admin-nav-link', 'flexDirection'));
+  check('phone: a rail label keeps its size', parseFloat(await style('#rail .nav-text', 'fontSize')) >= 13, await style('#rail .nav-text', 'fontSize'));
+  check('phone: the rail keeps its divider', (await style('#rail .admin-nav-divider', 'display')) !== 'none');
+  check('phone: the active rail item keeps its background', (await style('#rail .is-active', 'backgroundColor')) !== noColour);
+  await page.setViewportSize({ width: 1200, height: 800 });
+
+  /* ---------- progress dots sit between the buttons ---------- */
+  // The nav group has margin-left: auto, which takes all the free space before
+  // space-between can share it, so the dots sat right next to "Skip".
+  const dots = (cls, dot) => `<div class="${cls}-dots">${`<button type="button" class="${dot}"></button>`.repeat(3)}</div>`;
+  await page.setContent(`<!doctype html><html><head><style>${CSS}</style></head><body>`
+    + `<div style="width:440px"><div class="onboarding-footer"><button type="button" class="onboarding-skip">Skip</button>${dots('onboarding', 'onboarding-dot')}`
+    + `<div class="onboarding-nav"><button type="button" class="onboarding-next">Next</button></div></div></div>`
+    + `<div style="width:300px"><div class="tour-tooltip-footer"><button type="button" class="tour-skip">Skip</button>${dots('tour', 'tour-dot')}`
+    + `<div class="tour-nav"><button type="button" class="tour-next">Next</button></div></div></div></body></html>`);
+  for (const [name, prefix, nav] of [['onboarding', '.onboarding', '.onboarding-nav'], ['tour', '.tour', '.tour-nav']]) {
+    const gaps = await page.evaluate(([p, n]) => {
+      const box = (s) => document.querySelector(s).getBoundingClientRect();
+      const dotList = document.querySelectorAll(`${p}-dots > *`);
+      const first = dotList[0].getBoundingClientRect();
+      const last = dotList[dotList.length - 1].getBoundingClientRect();
+      return [first.left - box(`${p}-skip`).right, box(n).left - last.right];
+    }, [prefix, nav]);
+    check(`${name}: the dots are centred between Skip and the buttons`, Math.abs(gaps[0] - gaps[1]) <= 2, gaps.map(Math.round).join(' / '));
+  }
 } catch (err) {
   check('the run reached the end', false, err.message);
 } finally {
