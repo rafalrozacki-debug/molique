@@ -246,6 +246,16 @@
                       genug Platz hat.
                     </td>
                   </tr>
+                  <tr>
+                    <td data-label="Klasse"><code class="fw-bold">.table-sort</code></td>
+                    <td data-label="Gruppe">Kopfzeile</td>
+                    <td data-label="Was sie macht">
+                      Ein sortierbarer Spaltenkopf (seit 1.7.62). Die
+                      Pfeilrichtung kommt aus <code>aria-sort</code> am
+                      <code>&lt;th&gt;</code> - siehe
+                      <a href="#sortieren">Sortieren per Spaltenkopf</a>.
+                    </td>
+                  </tr>
                 </tbody>
               </table>
             </div>
@@ -261,6 +271,138 @@
                 erledigen.
               </p>
             </div>
+
+            <h3 id="sortieren" class="text-6 fw-bold mb-2 mt-4">Sortieren per Spaltenkopf</h3>
+            <p class="text-muted mb-3">
+              <code>.table-sort</code> (seit 1.7.62) ist ein Link oder Button
+              im <code>&lt;th&gt;</code>. Die Pfeilrichtung kommt
+              <strong>ausschließlich</strong> aus <code>aria-sort</code> am
+              <code>&lt;th&gt;</code> - demselben Attribut, das ein Screenreader
+              vorliest. Pfeil und Ansage können also nicht auseinanderlaufen.
+              Die Beschriftung sieht aus wie ein normaler Spaltenkopf, nicht wie
+              ein Link, und die ganze Zelle ist klickbar. Das Framework bringt
+              kein JS mit: Listen sind oft paginiert, also bestimmt der Server
+              die Reihenfolge.
+            </p>
+            <div class="component-code mb-4">
+              <button class="btn-copy">Kopieren</button>
+              <pre><code>&lt;thead class="thead-light"&gt;
+  &lt;tr&gt;
+    &lt;!-- aktive Spalte: aria-sort steht NUR hier --&gt;
+    &lt;th aria-sort="ascending"&gt;
+      &lt;a class="table-sort" href="?sortierung=faellig-desc"&gt;
+        Fällig&lt;span class="sr-only"&gt;, absteigend sortieren&lt;/span&gt;
+      &lt;/a&gt;
+    &lt;/th&gt;
+    &lt;th class="text-end"&gt;
+      &lt;a class="table-sort" href="?sortierung=betrag"&gt;
+        Betrag&lt;span class="sr-only"&gt;, aufsteigend sortieren&lt;/span&gt;
+      &lt;/a&gt;
+    &lt;/th&gt;
+    &lt;!-- eine Spalte, die der Server nicht sortiert: normaler Text --&gt;
+    &lt;th&gt;Notizen&lt;/th&gt;
+  &lt;/tr&gt;
+&lt;/thead&gt;</code></pre>
+            </div>
+
+            <div class="component-showcase mb-4">
+              <div class="component-preview w-100 d-block">
+                <div class="grid-md-cols-3 gap-2 align-items-end mb-3">
+                  <div class="form-floating m-0 col-md-span-2">
+                    <input type="search" class="input" id="sortDemoSearch" placeholder=" " data-search-target="#sortDemoBody">
+                    <label for="sortDemoSearch">Kunden suchen</label>
+                  </div>
+                  <form method="get" class="d-flex gap-2 align-items-end" id="sortDemoForm">
+                    <div class="form-floating m-0 w-100">
+                      <select class="input" id="sortDemoSelect" name="sortierung">
+                        <option value="kunde">Kunde: A-Z</option>
+                        <option value="kunde-desc">Kunde: Z-A</option>
+                        <option value="faellig" selected>Fällig: nächste zuerst</option>
+                        <option value="faellig-desc">Fällig: späteste zuerst</option>
+                        <option value="betrag">Betrag: niedrigster zuerst</option>
+                        <option value="betrag-desc">Betrag: höchster zuerst</option>
+                      </select>
+                      <label for="sortDemoSelect">Sortieren</label>
+                    </div>
+                    <noscript><button type="submit" class="btn-secondary">Sortieren</button></noscript>
+                  </form>
+                </div>
+                <div class="table-wrapper w-100">
+                  <table class="table table-hover table-cards m-0" id="sortDemo">
+                    <thead class="thead-light">
+                      <tr>
+                        <th data-key="kunde"><a class="table-sort" href="?sortierung=kunde">Kunde<span class="sr-only">, aufsteigend sortieren</span></a></th>
+                        <th data-key="faellig" aria-sort="ascending"><a class="table-sort" href="?sortierung=faellig-desc">Fällig<span class="sr-only">, absteigend sortieren</span></a></th>
+                        <th data-key="betrag" class="text-md-end"><a class="table-sort" href="?sortierung=betrag">Betrag<span class="sr-only">, aufsteigend sortieren</span></a></th>
+                        <th>Notizen</th>
+                      </tr>
+                    </thead>
+                    <tbody id="sortDemoBody">
+                      <tr>
+                        <td data-label="Kunde" data-value="Hafenbau GmbH">Hafenbau GmbH</td>
+                        <td data-label="Fällig" data-value="2026-12-18">18.12.2026</td>
+                        <td data-label="Betrag" data-value="4920" class="text-md-end text-nowrap">4.920,00 €</td>
+                        <td data-label="Notizen">Abschlagsrechnung</td>
+                      </tr>
+                      <tr>
+                        <td data-label="Kunde" data-value="Öko Installationen">Öko Installationen</td>
+                        <td data-label="Fällig" data-value="2026-12-21">21.12.2026</td>
+                        <td data-label="Betrag" data-value="780" class="text-md-end text-nowrap">780,00 €</td>
+                        <td data-label="Notizen">-</td>
+                      </tr>
+                      <tr>
+                        <td data-label="Kunde" data-value="Nordstahl AG">Nordstahl AG</td>
+                        <td data-label="Fällig" data-value="2027-01-08">08.01.2027</td>
+                        <td data-label="Betrag" data-value="12350" class="text-md-end text-nowrap">12.350,00 €</td>
+                        <td data-label="Notizen">Zweite Rate</td>
+                      </tr>
+                      <tr>
+                        <td data-label="Kunde" data-value="Seeblick Großhandel">Seeblick Großhandel</td>
+                        <td data-label="Fällig" data-value="2027-01-02">02.01.2027</td>
+                        <td data-label="Betrag" data-value="2100" class="text-md-end text-nowrap">2.100,00 €</td>
+                        <td data-label="Notizen">-</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <div class="table-wrapper mb-3">
+              <table class="table table-sm">
+                <thead class="thead-light">
+                  <tr><th>Was</th><th>Wirkung</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><code>.table-sort</code></td><td>Auf einem <code>&lt;a&gt;</code> (der Server sortiert - der übliche Fall) oder einem <code>&lt;button type="button"&gt;</code> (Sie sortieren in JS). Übernimmt Farbe, Gewicht und Großbuchstaben des Spaltenkopfs; die ganze Zelle ist klickbar.</td></tr>
+                  <tr><td><code>aria-sort="ascending"</code><br><code>aria-sort="descending"</code></td><td>Am <code>&lt;th&gt;</code> der aktiven Spalte: Pfeil nach oben oder unten in der Akzentfarbe. Immer nur eine Spalte.</td></tr>
+                  <tr><td>kein <code>aria-sort</code></td><td>Ein gedämpftes Auf-ab-Zeichen: die Spalte lässt sich sortieren. <code>aria-sort="none"</code> sieht genauso aus.</td></tr>
+                  <tr><td><code>--table-sort-active-color</code></td><td>Farbe des Pfeils und des Spaltenkopfs unter dem Cursor, standardmäßig <code>--primary</code>. In <code>.thead-dark</code> und <code>.thead-primary</code> nimmt sie die Textfarbe an, weil Primary auf Primary verschwinden würde.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="text-muted text-4 mb-2">
+              <strong><code>.table-cards</code> blendet den Tabellenkopf aus -
+              und mit ihm das Sortieren.</strong> Auf dem Handy bleibt dann nur
+              das Feld „Sortieren“ über der Liste, wie im Beispiel. Eine eigene
+              Klasse gibt es dafür nicht: Es ist ein <code>.form-floating</code>
+              mit <code>select.input</code> in einem
+              <code>.grid-md-cols-3</code>-Raster - auf dem Handy nehmen beide
+              Felder die volle Breite ein, ab 768px steht das Sortierfeld
+              rechts. Feld und Spaltenkopf zeigen denselben Zustand, also
+              behalten Sie beide bei jeder Breite. Das Absenden bei Änderung
+              übernimmt die Anwendung (<code>select.form.requestSubmit()</code>);
+              ohne JS erledigt es der Button in <code>&lt;noscript&gt;</code>.
+            </p>
+            <p class="text-muted text-4 mb-4">
+              <code>aria-sort</code> sagt, wie die Liste jetzt sortiert ist, der
+              Text in <code>.sr-only</code>, was ein Klick tun wird. Sie brauchen
+              beides. Eine Spalte, die der Server nicht sortieren kann, bekommt
+              keinen Link zur Dekoration: Lassen Sie sie als normalen Text. Das
+              Beispiel oben sortiert die Zeilen an Ort und Stelle, statt die
+              Seite neu zu laden, aber das Markup ist genau das, was ein Server
+              liefern würde.
+            </p>
 
             <h3 class="text-6 fw-bold mb-2 mt-4">Live-Suche</h3>
             <p class="text-muted mb-3">
@@ -698,6 +840,59 @@
       </main>
     </div>
 
+    <script>
+      // Stands in for a server: in a real project the link reloads the list
+      // sorted by the database. Here the same markup is sorted in place.
+      (() => {
+        const table = document.getElementById('sortDemo');
+        const select = document.getElementById('sortDemoSelect');
+        const form = document.getElementById('sortDemoForm');
+        if (!table || !select || !form) return;
+        // What a click will do: the column sorted ascending flips to descending,
+        // any other column (or a descending one) sorts ascending.
+        const ACTION = { toDesc: ', absteigend sortieren', toAsc: ', aufsteigend sortieren' };
+        const heads = [...table.tHead.rows[0].cells];
+
+        const parse = (value) => {
+          const desc = value.endsWith('-desc');
+          return { key: desc ? value.slice(0, -5) : value, dir: desc ? 'desc' : 'asc' };
+        };
+
+        const apply = ({ key, dir }) => {
+          const col = heads.findIndex((th) => th.dataset.key === key);
+          if (col < 0) return;
+          const body = table.tBodies[0];
+          const rows = [...body.rows].sort((a, b) => {
+            const x = a.cells[col].dataset.value;
+            const y = b.cells[col].dataset.value;
+            const order = !isNaN(x) && !isNaN(y) ? x - y : x.localeCompare(y, 'de');
+            return dir === 'asc' ? order : -order;
+          });
+          body.append(...rows);
+
+          heads.forEach((th) => {
+            const link = th.querySelector('.table-sort');
+            if (!link) return;
+            const now = th.dataset.key === key ? dir : null;
+            if (now) th.setAttribute('aria-sort', now === 'asc' ? 'ascending' : 'descending');
+            else th.removeAttribute('aria-sort');
+            link.setAttribute('href', '?sortierung=' + th.dataset.key + (now === 'asc' ? '-desc' : ''));
+            link.querySelector('.sr-only').textContent = now === 'asc' ? ACTION.toDesc : ACTION.toAsc;
+          });
+          select.value = key + (dir === 'desc' ? '-desc' : '');
+        };
+
+        table.addEventListener('click', (e) => {
+          const link = e.target.closest('.table-sort');
+          if (!link) return;
+          e.preventDefault();
+          apply(parse(new URL(link.href).searchParams.get('sortierung') || ''));
+        });
+        select.addEventListener('change', () => apply(parse(select.value)));
+        form.addEventListener('submit', (e) => e.preventDefault());
+        apply(parse(select.value));
+      })();
+    </script>
     <script src="js/molique-script.js?v={{ __version }}"></script>
   </body>
 </html>

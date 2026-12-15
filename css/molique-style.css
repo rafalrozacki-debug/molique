@@ -585,8 +585,10 @@
      the VISUAL dot small (8-10px); .btn-icon is a fixed square/circle
      via --btn-icon-size and manages its own min-height for the same
      reason - this rule would otherwise inflate either into a tall pill/
-     rectangle regardless of that technique. */
-  button:not(.carousel-dot):not(.onboarding-dot):not(.tour-dot):not(.btn-icon),
+     rectangle regardless of that technique. .table-sort (a button in a
+     table header) gets its hit area from the whole header cell instead -
+     44px on the label would make the header row taller. */
+  button:not(.carousel-dot):not(.onboarding-dot):not(.tour-dot):not(.btn-icon):not(.table-sort),
   input:not([type=checkbox]):not([type=radio]):not([type=color]),
   select,
   textarea {
@@ -603,7 +605,7 @@
      Excluding those classes HERE, at the source, is the only place that
      can actually win - overriding it again downstream cannot. */
   @media (pointer: coarse) {
-    button:not(.carousel-dot):not(.onboarding-dot):not(.tour-dot):not(.btn-icon),
+    button:not(.carousel-dot):not(.onboarding-dot):not(.tour-dot):not(.btn-icon):not(.table-sort),
     input:not([type=checkbox]):not([type=radio]):not([type=color]),
     select,
     textarea,
@@ -6948,6 +6950,75 @@
   }
   .table-borderless tbody tr:last-child {
     border-bottom: none;
+  }
+  /* --- SORTABLE HEADER (since 1.7.62) ---
+     A link (sorting on the server - the usual case, lists are paginated) or a
+     button (sorting in JS) inside <th>. The direction is read ONLY from
+     aria-sort on the <th>: the same attribute a screen reader announces, so
+     the arrow and the announcement cannot drift apart. Zero JS.
+     The label inherits the header's color and weight - a table with sorting
+     must not look like a table full of links. */
+  .table-sort {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--spacing-unit) * 0.5);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: inherit;
+    text-decoration: none;
+    text-transform: inherit;
+    cursor: pointer;
+    transition: color var(--transition-speed);
+  }
+  .table-sort::before {
+    /* The whole header cell is the hit area, not just the label - in
+       .table-sm the label alone is about 12px tall. <th> is position: sticky,
+       which makes it the containing block. */
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .table-sort::after {
+    /* Muted up-down sign: "this column can be sorted". */
+    content: "";
+    flex: none;
+    width: 1em;
+    height: 1em;
+    background-color: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='none' stroke='black' stroke-width='24' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='80 100 128 52 176 100'/%3E%3Cpolyline points='80 156 128 204 176 156'/%3E%3C/svg%3E") no-repeat center/contain;
+    opacity: 0.4;
+    transition: opacity var(--transition-speed);
+  }
+  .table-sort:hover, .table-sort:focus-visible {
+    color: var(--table-sort-active-color, var(--primary));
+  }
+  .table-sort:hover::after, .table-sort:focus-visible::after {
+    opacity: 1;
+  }
+  /* The active column: a full arrow in the accent color. */
+  th[aria-sort=ascending] .table-sort::after,
+  th[aria-sort=descending] .table-sort::after {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='none' stroke='black' stroke-width='24' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='128' y1='216' x2='128' y2='40'/%3E%3Cpolyline points='56 112 128 40 200 112'/%3E%3C/svg%3E");
+    background-color: var(--table-sort-active-color, var(--primary));
+    opacity: 1;
+  }
+  th[aria-sort=descending] .table-sort::after {
+    rotate: 180deg;
+  }
+  /* On a dark or brand-colored header the accent (primary on primary) would
+     vanish, so the arrow, the hover and the focus ring take the text color. */
+  .thead-dark,
+  .thead-primary {
+    --table-sort-active-color: currentColor;
+  }
+  .thead-dark .table-sort:focus-visible,
+  .thead-primary .table-sort:focus-visible {
+    outline-color: currentColor;
   }
   /* --- MIXIN: turns a table into cards (mobile-first data) --- */
   /* Mobile version (automatic) */

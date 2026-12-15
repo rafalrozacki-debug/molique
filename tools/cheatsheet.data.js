@@ -226,6 +226,14 @@ export const TAGS = {
     pl: 'dzwiek wycisz',
     en: 'sound mute audio',
     de: 'ton stumm'
+  },
+  /* "sort" covers sortuj/sortowanie/sortować and sort/sorting/sortable;
+     German inflects as "sortieren/Sortierung", hence the longer stem.
+     "Order" words live in the order tag - rows about sorting carry both. */
+  sort: {
+    pl: 'sort',
+    en: 'sort',
+    de: 'sortier'
   }
 };
 
@@ -1948,6 +1956,18 @@ export const CATEGORIES = [
         tags: ['table', 'mobile', 'responsive'],
       },
       {
+        id: 'table-sort',
+        classes: [['.table-sort']],
+        desc: {
+          pl: 'Sortowalny nagłówek kolumny (od 1.7.62): <code>&lt;a&gt;</code> albo <code>&lt;button&gt;</code> w <code>&lt;th&gt;</code>. Kierunek strzałki bierze się WYŁĄCZNIE z <code>aria-sort</code> na <code>&lt;th&gt;</code>, klikalna jest cała komórka. Zero JS.',
+          en: 'A sortable column header (since 1.7.62): an <code>&lt;a&gt;</code> or <code>&lt;button&gt;</code> inside <code>&lt;th&gt;</code>. The arrow direction comes ONLY from <code>aria-sort</code> on the <code>&lt;th&gt;</code>; the whole cell is clickable. Zero JS.',
+          de: 'Ein sortierbarer Spaltenkopf (seit 1.7.62): <code>&lt;a&gt;</code> oder <code>&lt;button&gt;</code> im <code>&lt;th&gt;</code>. Die Pfeilrichtung kommt AUSSCHLIESSLICH aus <code>aria-sort</code> am <code>&lt;th&gt;</code>; die ganze Zelle ist klickbar. Ohne JS.',
+        },
+        demo: '-',
+        tags: ['table', 'sort', 'order', 'zerojs'],
+        source: 'docs-tables',
+      },
+      {
         id: 'data-row',
         classes: [['.data-row', '.data-row-actions']],
         desc: {
@@ -1989,7 +2009,7 @@ export const CATEGORIES = [
           de: 'Reihenfolge ändern - per Drag (Pointer Events) ODER den Buttons <code>data-sortable-up</code>/<code>-down</code>. Erfordert <code>data-sortable</code> am Container.',
         },
         demo: '-',
-        tags: ['order', 'a11y', 'mobile'],
+        tags: ['order', 'sort', 'a11y', 'mobile'],
       },
       {
         id: 'list-group',

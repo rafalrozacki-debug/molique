@@ -244,6 +244,15 @@
                       dość miejsca.
                     </td>
                   </tr>
+                  <tr>
+                    <td data-label="Klasa"><code class="fw-bold">.table-sort</code></td>
+                    <td data-label="Grupa">Nagłówek</td>
+                    <td data-label="Co robi">
+                      Sortowalny nagłówek kolumny (od 1.7.62). Kierunek strzałki
+                      bierze się z <code>aria-sort</code> na <code>&lt;th&gt;</code> -
+                      patrz <a href="#sortowanie">Sortowanie po nagłówku</a>.
+                    </td>
+                  </tr>
                 </tbody>
               </table>
             </div>
@@ -259,6 +268,136 @@
                 spójnie.
               </p>
             </div>
+
+            <h3 id="sortowanie" class="text-6 fw-bold mb-2 mt-4">Sortowanie po nagłówku</h3>
+            <p class="text-muted mb-3">
+              <code>.table-sort</code> (od 1.7.62) to link albo przycisk w
+              <code>&lt;th&gt;</code>. Kierunek strzałki bierze się
+              <strong>wyłącznie</strong> z <code>aria-sort</code> na
+              <code>&lt;th&gt;</code>, czyli z tego samego atrybutu, który
+              odczytuje czytnik ekranu. Strzałka i komunikat nie mogą się więc
+              rozjechać. Etykieta wygląda jak zwykły nagłówek, nie jak link, a
+              kliknąć można w dowolne miejsce komórki. Framework nie dokłada
+              JS: listy bywają stronicowane, więc kolejność ustala serwer.
+            </p>
+            <div class="component-code mb-4">
+              <button class="btn-copy">Kopiuj</button>
+              <pre><code>&lt;thead class="thead-light"&gt;
+  &lt;tr&gt;
+    &lt;!-- aktywna kolumna: aria-sort stoi TYLKO tutaj --&gt;
+    &lt;th aria-sort="ascending"&gt;
+      &lt;a class="table-sort" href="?sortuj=termin-desc"&gt;
+        Termin&lt;span class="sr-only"&gt;, sortuj malejąco&lt;/span&gt;
+      &lt;/a&gt;
+    &lt;/th&gt;
+    &lt;th class="text-end"&gt;
+      &lt;a class="table-sort" href="?sortuj=kwota"&gt;
+        Kwota&lt;span class="sr-only"&gt;, sortuj rosnąco&lt;/span&gt;
+      &lt;/a&gt;
+    &lt;/th&gt;
+    &lt;!-- kolumna, której serwer nie posortuje: zwykły tekst --&gt;
+    &lt;th&gt;Uwagi&lt;/th&gt;
+  &lt;/tr&gt;
+&lt;/thead&gt;</code></pre>
+            </div>
+
+            <div class="component-showcase mb-4">
+              <div class="component-preview w-100 d-block">
+                <div class="grid-md-cols-3 gap-2 align-items-end mb-3">
+                  <div class="form-floating m-0 col-md-span-2">
+                    <input type="search" class="input" id="sortDemoSearch" placeholder=" " data-search-target="#sortDemoBody">
+                    <label for="sortDemoSearch">Szukaj klienta</label>
+                  </div>
+                  <form method="get" class="d-flex gap-2 align-items-end" id="sortDemoForm">
+                    <div class="form-floating m-0 w-100">
+                      <select class="input" id="sortDemoSelect" name="sortuj">
+                        <option value="klient">Klient: A-Z</option>
+                        <option value="klient-desc">Klient: Z-A</option>
+                        <option value="termin" selected>Termin: najbliższy</option>
+                        <option value="termin-desc">Termin: najdalszy</option>
+                        <option value="kwota">Kwota: od najniższej</option>
+                        <option value="kwota-desc">Kwota: od najwyższej</option>
+                      </select>
+                      <label for="sortDemoSelect">Sortuj</label>
+                    </div>
+                    <noscript><button type="submit" class="btn-secondary">Sortuj</button></noscript>
+                  </form>
+                </div>
+                <div class="table-wrapper w-100">
+                  <table class="table table-hover table-cards m-0" id="sortDemo">
+                    <thead class="thead-light">
+                      <tr>
+                        <th data-key="klient"><a class="table-sort" href="?sortuj=klient">Klient<span class="sr-only">, sortuj rosnąco</span></a></th>
+                        <th data-key="termin" aria-sort="ascending"><a class="table-sort" href="?sortuj=termin-desc">Termin<span class="sr-only">, sortuj malejąco</span></a></th>
+                        <th data-key="kwota" class="text-md-end"><a class="table-sort" href="?sortuj=kwota">Kwota<span class="sr-only">, sortuj rosnąco</span></a></th>
+                        <th>Uwagi</th>
+                      </tr>
+                    </thead>
+                    <tbody id="sortDemoBody">
+                      <tr>
+                        <td data-label="Klient" data-value="Kowalski Budownictwo">Kowalski Budownictwo</td>
+                        <td data-label="Termin" data-value="2026-12-18">18.12.2026</td>
+                        <td data-label="Kwota" data-value="4920" class="text-md-end text-nowrap">4 920,00 zł</td>
+                        <td data-label="Uwagi">Faktura zaliczkowa</td>
+                      </tr>
+                      <tr>
+                        <td data-label="Klient" data-value="Ąbel Instalacje">Ąbel Instalacje</td>
+                        <td data-label="Termin" data-value="2026-12-21">21.12.2026</td>
+                        <td data-label="Kwota" data-value="780" class="text-md-end text-nowrap">780,00 zł</td>
+                        <td data-label="Uwagi">-</td>
+                      </tr>
+                      <tr>
+                        <td data-label="Klient" data-value="Łódzka Stal">Łódzka Stal</td>
+                        <td data-label="Termin" data-value="2027-01-08">08.01.2027</td>
+                        <td data-label="Kwota" data-value="12350" class="text-md-end text-nowrap">12 350,00 zł</td>
+                        <td data-label="Uwagi">Druga rata</td>
+                      </tr>
+                      <tr>
+                        <td data-label="Klient" data-value="Lubelska Hurtownia">Lubelska Hurtownia</td>
+                        <td data-label="Termin" data-value="2027-01-02">02.01.2027</td>
+                        <td data-label="Kwota" data-value="2100" class="text-md-end text-nowrap">2 100,00 zł</td>
+                        <td data-label="Uwagi">-</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <div class="table-wrapper mb-3">
+              <table class="table table-sm">
+                <thead class="thead-light">
+                  <tr><th>Co</th><th>Działanie</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><code>.table-sort</code></td><td>Na <code>&lt;a&gt;</code> (sortuje serwer, zwykły przypadek) albo na <code>&lt;button type="button"&gt;</code> (sortujesz w JS). Bierze kolor, wagę i wersaliki nagłówka; klikalna jest cała komórka.</td></tr>
+                  <tr><td><code>aria-sort="ascending"</code><br><code>aria-sort="descending"</code></td><td>Na <code>&lt;th&gt;</code> aktywnej kolumny: strzałka w górę albo w dół, w kolorze akcentu. Tylko jedna kolumna naraz.</td></tr>
+                  <tr><td>brak <code>aria-sort</code></td><td>Przygaszony znak „góra-dół”: kolumnę da się posortować. <code>aria-sort="none"</code> wygląda tak samo.</td></tr>
+                  <tr><td><code>--table-sort-active-color</code></td><td>Kolor strzałki i nagłówka pod kursorem, domyślnie <code>--primary</code>. W <code>.thead-dark</code> i <code>.thead-primary</code> bierze kolor tekstu, bo primary na tle primary by znikło.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="text-muted text-4 mb-2">
+              <strong><code>.table-cards</code> chowa nagłówek, a razem z nim
+              sortowanie.</strong> Na telefonie jedyną drogą do zmiany kolejności
+              jest wtedy pole „Sortuj” nad listą, jak w przykładzie wyżej. Nie
+              ma osobnej klasy: to <code>.form-floating</code> z
+              <code>select.input</code> w siatce
+              <code>.grid-md-cols-3</code> - na telefonie oba pola zajmują całą
+              szerokość, od 768 px pole „Sortuj” stoi z prawej. Pole i nagłówek
+              pokazują ten sam stan, więc zostaw je na każdej szerokości.
+              Wysyłkę formularza przy zmianie wyboru dokłada aplikacja
+              (<code>select.form.requestSubmit()</code>); bez JS działa
+              przycisk w <code>&lt;noscript&gt;</code>.
+            </p>
+            <p class="text-muted text-4 mb-4">
+              <code>aria-sort</code> mówi, jak jest teraz, a tekst w
+              <code>.sr-only</code> mówi, co zrobi kliknięcie. Potrzebne są oba.
+              Kolumnie, której serwer nie umie posortować, nie dawaj linku na
+              pokaz: zostaw zwykły tekst. Przykład wyżej przestawia wiersze na
+              miejscu i nie przeładowuje strony, ale markup jest dokładnie
+              taki, jaki zwróciłby serwer.
+            </p>
 
             <h3 class="text-6 fw-bold mb-2 mt-4">Wyszukiwarka na żywo</h3>
             <p class="text-muted mb-3">
@@ -684,6 +823,60 @@
       </main>
     </div>
 
+    <script>
+      // Stands in for a server: in a real project the link reloads the list
+      // sorted by the database. Here the same markup is sorted in place.
+      (() => {
+        const table = document.getElementById('sortDemo');
+        const select = document.getElementById('sortDemoSelect');
+        const form = document.getElementById('sortDemoForm');
+        if (!table || !select || !form) return;
+        // What a click will do: the column sorted ascending flips to descending,
+        // any other column (or a descending one) sorts ascending.
+        const ACTION = { toDesc: ', sortuj malejąco', toAsc: ', sortuj rosnąco' };
+        const heads = [...table.tHead.rows[0].cells];
+
+        const parse = (value) => {
+          const desc = value.endsWith('-desc');
+          return { key: desc ? value.slice(0, -5) : value, dir: desc ? 'desc' : 'asc' };
+        };
+
+        const apply = ({ key, dir }) => {
+          const col = heads.findIndex((th) => th.dataset.key === key);
+          if (col < 0) return;
+          const body = table.tBodies[0];
+          const rows = [...body.rows].sort((a, b) => {
+            const x = a.cells[col].dataset.value;
+            const y = b.cells[col].dataset.value;
+            const order = !isNaN(x) && !isNaN(y) ? x - y : x.localeCompare(y, 'pl');
+            return dir === 'asc' ? order : -order;
+          });
+          body.append(...rows);
+
+          heads.forEach((th) => {
+            const link = th.querySelector('.table-sort');
+            if (!link) return;
+            const active = th.dataset.key === key;
+            const now = active ? dir : null;
+            if (now) th.setAttribute('aria-sort', now === 'asc' ? 'ascending' : 'descending');
+            else th.removeAttribute('aria-sort');
+            link.setAttribute('href', '?sortuj=' + th.dataset.key + (now === 'asc' ? '-desc' : ''));
+            link.querySelector('.sr-only').textContent = now === 'asc' ? ACTION.toDesc : ACTION.toAsc;
+          });
+          select.value = key + (dir === 'desc' ? '-desc' : '');
+        };
+
+        table.addEventListener('click', (e) => {
+          const link = e.target.closest('.table-sort');
+          if (!link) return;
+          e.preventDefault();
+          apply(parse(new URL(link.href).searchParams.get('sortuj') || ''));
+        });
+        select.addEventListener('change', () => apply(parse(select.value)));
+        form.addEventListener('submit', (e) => e.preventDefault());
+        apply(parse(select.value));
+      })();
+    </script>
     <script src="js/molique-script.js?v={{ __version }}"></script>
   </body>
 </html>

@@ -204,6 +204,7 @@ export const COMPONENT = {
   '--table-padding-y':        ['Tabele', 'internal', 'Pionowy padding komórek.'],
   '--table-font-size':        ['Tabele', 'internal', 'Rozmiar tekstu w komórkach.'],
   '--table-header-font-size': ['Tabele', 'internal', 'Rozmiar tekstu w nagłówku tabeli.'],
+  '--table-sort-active-color': ['Tabele', 'api', 'Kolor strzałki aktywnej kolumny i nagłówka pod kursorem w <code>.table-sort</code>, domyślnie <code>--primary</code> (od 1.7.62). Ustawiasz na <code>:root</code> albo na tabeli. W <code>.thead-dark</code> i <code>.thead-primary</code> framework ustawia go na <code>currentColor</code>, bo primary na tle primary znika - własny kolor dla takiego nagłówka ustaw na samym <code>thead</code>.'],
 
   '--timeline-spacing':     ['Timeline', 'api', 'Odstęp pionowy między wydarzeniami.'],
   '--timeline-dot-size':    ['Timeline', 'api', 'Średnica kropki na osi.'],
