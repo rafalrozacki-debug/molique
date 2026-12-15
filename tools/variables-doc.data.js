@@ -284,6 +284,8 @@ export const COMPONENT = {
   '--_spinner-thickness':   ['Spinner', 'internal', 'Rozstrzygnięta grubość kreski pierścienia, domyślnie <code>0.125em</code>. Liczona od wielkości OTACZAJĄCEGO tekstu, nie od średnicy spinnera - dzięki temu mały spinner dostaje proporcjonalnie grubszą kreskę i zostaje czytelny.'],
   '--_btn-spinner-size':    ['Spinner', 'internal', 'Średnica pierścienia w przycisku w stanie <code>.is-loading</code>, domyślnie <code>1.15em</code>. Wejście publiczne to <code>--btn-spinner-size</code>.'],
   '--_cp-spinner-size':     ['Spinner', 'internal', 'Średnica pierścienia w wierszu wyszukiwania palety poleceń podczas pobierania wyników.'],
+
+  '--_toast-dir':           ['Toasty', 'internal', 'Kierunek wysuwania starszych kart: <code>1</code> w dół (górne rogi), <code>-1</code> w górę (dolne rogi). Ustawiany przez klasę pozycji kontenera.'],
 };
 
 /* ---------- Pure inputs from markup ----------
@@ -319,4 +321,10 @@ export const INPUT = {
   '--btn-spinner-size':      ['Spinner', 'Średnica pierścienia w przycisku <code>.is-loading</code>, domyślnie <code>1.15em</code>. Większa wartość nie zmieni szerokości przycisku - pierścień leży poza przepływem - ale może wyjść poza jego wysokość.'],
   '--btn-spinner-thickness': ['Spinner', 'Grubość kreski pierścienia w przycisku, domyślnie <code>0.11em</code> - nieco cieńsza niż w samodzielnym spinnerze, bo pierścień stoi na kolorowym tle, gdzie kontrast jest wyższy.'],
   '--btn-disabled-opacity':  ['Przyciski', 'Krycie przycisku z <code>disabled</code> albo <code>aria-disabled="true"</code>, domyślnie <code>0.5</code> (od 1.7.54). Nie dotyczy przycisku w trakcie ładowania (<code>.is-loading</code>, <code>aria-busy</code>) - ten zostaje w pełnym kolorze, żeby pierścień był wyraźny.'],
+  '--toast-stack-offset':    ['Toasty', 'O ile każda starsza karta wystaje spod poprzedniej w stosie toastów, domyślnie <code>10px</code> (od 1.7.61). Ustaw na <code>:root</code> - toasty buduje JS, więc nie ma markupu na <code>style=""</code>.'],
+  '--toast-stack-scale':     ['Toasty', 'O ile każda starsza karta jest mniejsza od poprzedniej, domyślnie <code>0.05</code> (5% na krok). <code>0</code> daje karty równej szerokości.'],
+  '--toast-stack-visible':   ['Toasty', 'Ile kart stosu widać naraz, łącznie z przednią, domyślnie <code>3</code>. Dalsze znikają z widoku, ale zostają w kolejce i wysuną się, gdy przyjdzie ich kolej.'],
+  '--_toast-depth':          ['Toasty', 'Miejsce toastu w stosie: 0 to przedni, 1 i dalsze leżą za nim. Ustawia je <code>molique-script.js</code> na każdym toaście (nie ustawiaj sam); z niej liczone jest przesunięcie, pomniejszenie, kolejność warstw i wygaszanie kart poza widoczną głębią.'],
+  '--_toast-front-h':        ['Toasty', 'Wysokość przedniego toastu, mierzona przez <code>molique-script.js</code> przy każdej zmianie stosu (nie ustawiaj sama). Karty za nim ją przejmują, żeby dłuższy komunikat schowany z tyłu nie wystawał spod przedniego.'],
+  '--_toast-front-w':        ['Toasty', 'Szerokość przedniego toastu, mierzona razem z wysokością (nie ustawiaj sama). Toast ma szerokość od treści (280-350px), więc bez niej dłuższy komunikat z tyłu wystawał bokiem spod krótszego przedniego.'],
 };

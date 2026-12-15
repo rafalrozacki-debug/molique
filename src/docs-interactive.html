@@ -599,6 +599,36 @@
               </table>
             </div>
 
+            <h3 class="text-6 fw-bold mb-2 mt-4">Stos: kilka toastów naraz</h3>
+            <p class="text-muted mb-3">
+              Od v1.7.61 toasty w jednym rogu układają się w stos: najnowszy z
+              przodu, starsze czekają za nim jako brzegi kart. To kolejka:
+              odlicza <strong>tylko przedni</strong> toast, a gdy zniknie,
+              następny wysuwa się do przodu i dopiero wtedy zaczyna swoje
+              odliczanie. Nic nie znika, zanim ktoś to przeczyta. Odliczanie
+              staje też, gdy kursor albo fokus jest na toaście. Karty z tyłu
+              są wyłączone z obsługi (<code>inert</code>), więc Tab nie trafia w
+              ich schowane przyciski.
+            </p>
+
+            <div class="component-showcase mb-4">
+              <div class="component-preview w-100 flex-wrap gap-2">
+                <button class="btn-primary" onclick="['Zapisano fakturę FV/12/2026', 'Wysłano e-mail do klienta', 'Brakuje numeru NIP w danych firmy', 'Nie udało się pobrać kursu walut'].forEach((m, i) => MoliqueToast.show({ message: m, type: ['success', 'info', 'warning', 'danger'][i] }))">Cztery toasty naraz</button>
+              </div>
+              <div class="component-code">
+                <button class="btn-copy">Kopiuj</button>
+                <pre><code>&lt;!-- Dawna kolumna zamiast stosu, dla całej strony --&gt;
+&lt;html lang="pl" data-toast-stack="off"&gt;
+
+/* Wygląd stosu: tokeny na :root */
+:root {
+  --toast-stack-offset: 10px;  /* ile wystaje każda starsza karta */
+  --toast-stack-scale: 0.05;   /* o ile jest mniejsza */
+  --toast-stack-visible: 3;    /* ile kart widać naraz */
+}</code></pre>
+              </div>
+            </div>
+
             <h3 class="text-6 fw-bold mb-2 mt-4">Dźwięk i wibracja</h3>
             <p class="text-muted mb-3">
               Od v1.7.58. Powiadomienie jest domyślnie ciche: dźwięk gra tylko
@@ -803,6 +833,17 @@
                   <tr>
                     <td data-label="Klasa"><code class="fw-bold">.is-closing</code></td>
                     <td data-label="Co robi">Stan znikania; nadaje go skrypt.</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Klasa">
+                      <code class="fw-bold">.toast-stack</code>,
+                      <code class="fw-bold">.is-front</code>
+                    </td>
+                    <td data-label="Co robi">
+                      Kontener w trybie stosu i przedni toast (od v1.7.61).
+                      Nadaje je skrypt; bez <code>data-toast-stack="off"</code>
+                      stos jest domyślny.
+                    </td>
                   </tr>
                 </tbody>
               </table>
@@ -1121,6 +1162,24 @@ okno.showModal();  // DOBRZE</code></pre>
                     wyciszenia. Sprawdź <code>MoliqueSound.isMuted()</code>
                     w konsoli. Kilka toastów wywołanych naraz daje jeden dźwięk,
                     a nie akord - to celowe.
+                  </p>
+                </div>
+              </details>
+
+              <details class="accordion-item" name="int-pulapki">
+                <summary class="accordion-header">
+                  <span class="badge badge-danger">8</span>
+                  <span>Dziesięć toastów naraz to długa kolejka</span>
+                </summary>
+                <div class="accordion-body">
+                  <p class="text-muted mb-3">
+                    W stosie odlicza tylko przedni toast, więc dziesięć
+                    komunikatów po 4 sekundy schodzi przez 40 sekund. Przy
+                    wielu błędach naraz (np. walidacja formularza z serwera)
+                    pokaż jeden toast zbiorczy („Popraw 5 pól”), a szczegóły
+                    przy polach. Jeśli projekt naprawdę potrzebuje wielu
+                    komunikatów odliczających jednocześnie, wróć do kolumny
+                    atrybutem <code>data-toast-stack="off"</code>.
                   </p>
                 </div>
               </details>

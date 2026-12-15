@@ -42,10 +42,17 @@ class El {
     this.className = '';
     this._text = '';
     this.listeners = {};
-    this.style = { cssText: '', animation: '' };
+    // setProperty, dataset, toggle, inert and offsetHeight: the stack (1.7.61)
+    // uses them. Its behaviour is tested in a real browser (toast-stack.test.js).
+    this.style = { cssText: '', animation: '', setProperty: (k, v) => { this.style[k] = v; } };
+    this.dataset = {};
+    this.inert = false;
+    this.offsetHeight = 48;
     this.popoverOpen = false;
     this.classList = {
-      add: (c) => { this.className = (this.className + ' ' + c).trim(); },
+      add: (c) => { if (!this.classList.contains(c)) this.className = (this.className + ' ' + c).trim(); },
+      remove: (c) => { this.className = this.className.split(/\s+/).filter((x) => x !== c).join(' '); },
+      toggle: (c, on) => { (on ?? !this.classList.contains(c)) ? this.classList.add(c) : this.classList.remove(c); },
       contains: (c) => this.className.split(/\s+/).includes(c),
     };
   }

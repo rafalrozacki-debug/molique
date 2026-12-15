@@ -4206,6 +4206,18 @@ export const CATEGORIES = [
         tags: ['feedback', 'state'],
         source: 'docs-interactive',
       },
+      {
+        id: 'toast-stack',
+        classes: [['.toast-stack', '.is-front']],
+        desc: {
+          pl: 'Stos toastów (od 1.7.61, domyślnie): najnowszy z przodu, starsze czekają za nim jako brzegi kart i odlicza tylko przedni, więc nic nie znika nieprzeczytane. Klasy nadaje skrypt. Pauza na najechanie i fokus. Dawna kolumna: <code>data-toast-stack="off"</code> na <code>&lt;html&gt;</code> albo <code>&lt;body&gt;</code>. Tokeny: <code>--toast-stack-offset</code>, <code>--toast-stack-scale</code>, <code>--toast-stack-visible</code>.',
+          en: 'The toast stack (since 1.7.61, the default): the newest in front, older ones wait behind it as card edges and only the front one counts down, so nothing expires unread. The script sets the classes. Pauses on hover and focus. The old column: <code>data-toast-stack="off"</code> on <code>&lt;html&gt;</code> or <code>&lt;body&gt;</code>. Tokens: <code>--toast-stack-offset</code>, <code>--toast-stack-scale</code>, <code>--toast-stack-visible</code>.',
+          de: 'Der Toast-Stapel (seit 1.7.61, Standard): der neueste vorne, ältere warten dahinter als Kartenkanten, und nur der vordere zählt herunter, sodass nichts ungelesen verschwindet. Die Klassen setzt das Skript. Pause bei Hover und Fokus. Die alte Spalte: <code>data-toast-stack="off"</code> auf <code>&lt;html&gt;</code> oder <code>&lt;body&gt;</code>. Tokens: <code>--toast-stack-offset</code>, <code>--toast-stack-scale</code>, <code>--toast-stack-visible</code>.',
+        },
+        demo: '-',
+        tags: ['feedback', 'state'],
+        source: 'docs-interactive',
+      },
     ],
   },
   {

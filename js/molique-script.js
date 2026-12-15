@@ -143,6 +143,68 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!soundModule.loaded) loadModule(soundModule);
   };
 
+  // STACK (since 1.7.61, the default): the newest toast in front, older ones
+  // wait behind it as card edges. It is a QUEUE: only the front toast counts
+  // down, and only while nobody points at it or has focus in it. A toast
+  // behind does not expire unseen; when the front one goes, the next comes
+  // forward and starts its own countdown. data-toast-stack="off" on <html> or
+  // <body> keeps the pre-1.7.61 column, unchanged (every toast counts down).
+  const toastStackOff = () =>
+    [document.documentElement, document.body].some((el) => el && el.dataset && el.dataset.toastStack === 'off');
+  const toastState = new WeakMap();
+
+  const runToast = (toast) => {
+    const s = toastState.get(toast);
+    if (!s || s.timer || s.hovered || s.focused) return;
+    s.startedAt = Date.now();
+    s.timer = setTimeout(s.close, s.remaining);
+    s.progress.style.animationPlayState = 'running';
+  };
+  const holdToast = (toast) => {
+    const s = toastState.get(toast);
+    if (!s) return;
+    if (s.timer) {
+      clearTimeout(s.timer);
+      s.timer = null;
+      s.remaining = Math.max(0, s.remaining - (Date.now() - s.startedAt));
+    }
+    s.progress.style.animationPlayState = 'paused';
+  };
+
+  // Newest first. A top container prepends new toasts, a bottom one appends.
+  const restackToasts = (container) => {
+    const live = [...container.children].filter(
+      (el) => el.classList.contains('toast') && !el.classList.contains('is-closing')
+    );
+    if (container.className.includes('toast-bottom')) live.reverse();
+    live.forEach((toast, depth) => {
+      toast.style.setProperty('--_toast-depth', String(depth));
+      toast.classList.toggle('is-front', depth === 0);
+      // A card behind is covered; inert keeps Tab out of its close button.
+      toast.inert = depth > 0;
+      if (depth === 0) runToast(toast);
+      else holdToast(toast);
+    });
+    if (live[0]) {
+      container.style.setProperty('--_toast-front-w', live[0].offsetWidth + 'px');
+      container.style.setProperty('--_toast-front-h', live[0].offsetHeight + 'px');
+    }
+  };
+
+  const watchToastFocus = (toast) => {
+    const s = toastState.get(toast);
+    const update = () => {
+      if (s.hovered || s.focused) holdToast(toast);
+      else if (toast.classList.contains('is-front')) runToast(toast);
+    };
+    toast.addEventListener('pointerenter', () => { s.hovered = true; update(); });
+    toast.addEventListener('pointerleave', () => { s.hovered = false; update(); });
+    toast.addEventListener('focusin', () => { s.focused = true; update(); });
+    toast.addEventListener('focusout', (e) => {
+      if (!toast.contains(e.relatedTarget)) { s.focused = false; update(); }
+    });
+  };
+
   // TREŚĆ KOMUNIKATU TO TEKST, NIE HTML (od 1.7.37). Do 1.7.36 `message`
   // wklejał się przez `innerHTML` w środek szablonu, więc każdy tekst
   // pochodzący spoza kodu - z adresu strony, z odpowiedzi serwera, z nazwy
@@ -166,6 +228,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!container) {
         container = document.createElement('div');
         container.className = 'toast-container ' + positionClass;
+        if (!toastStackOff()) container.classList.add('toast-stack');
         container.setAttribute('popover', 'manual');
         document.body.appendChild(container);
         container.showPopover();
@@ -196,10 +259,14 @@ document.addEventListener('DOMContentLoaded', () => {
       row.append(text, closeBtn);
       toast.append(row, progress);
       positionClass.includes('bottom') ? container.appendChild(toast) : container.prepend(toast);
-      
+
+      const stacked = container.classList.contains('toast-stack');
       let timeout;
       const removeToast = () => {
+        if (toast.classList.contains('is-closing')) return;
         toast.classList.add('is-closing');
+        // The next toast comes forward while this one fades on top of it.
+        if (stacked) restackToasts(container);
         toast.addEventListener('animationend', (e) => {
           if (e.animationName === 'toastExit') {
             toast.remove();
@@ -207,6 +274,14 @@ document.addEventListener('DOMContentLoaded', () => {
           }
         });
       };
+
+      if (stacked) {
+        toastState.set(toast, { remaining: ms, timer: null, progress, close: removeToast });
+        watchToastFocus(toast);
+        closeBtn.addEventListener('click', () => { holdToast(toast); removeToast(); });
+        restackToasts(container);
+        return;
+      }
       closeBtn.addEventListener('click', () => { clearTimeout(timeout); removeToast(); });
       timeout = setTimeout(removeToast, ms);
     }

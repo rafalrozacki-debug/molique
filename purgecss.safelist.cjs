@@ -3,7 +3,7 @@
  *
  * AUTO-GENERATED FILE - do not edit by hand.
  * Source: tools/gen-safelist.js   |   Regenerate with: node tools/gen-safelist.js
- * Generated: 2026-11-05
+ * Generated: 2026-12-15
  *
  * WHY THIS EXISTS: some molique classes never appear in the HTML - they're
  * added by JS at runtime (states, carousel/lightbox/toast markup).
@@ -36,6 +36,7 @@ const runtime = {
     'carousel-bg-sync',
     'carousel-dot',
     'carousel-dots',
+    'char-count',
     'command-palette',
     'command-palette-close',
     'command-palette-empty',
@@ -51,11 +52,15 @@ const runtime = {
     'custom-select-category',
     'custom-select-dropdown',
     'file-upload-name',
+    'form-switch',
+    'form-switch-input',
+    'form-switch-label',
     'fw-bold',
     'grid-auto',
     'icon',
     'icon-anim',
     'icon-anim-play',
+    'input',
     'js-resetting',
     'lang-suggest-actions',
     'lang-suggest-bar',
@@ -110,6 +115,7 @@ const runtime = {
     'toast-danger',
     'toast-info',
     'toast-progress',
+    'toast-stack',
     'toast-success',
     'toast-top-center',
     'toast-top-left',
@@ -134,7 +140,7 @@ const runtime = {
   // molique's state-class convention. A pattern instead of a literal list,
   // since it also protects classes toggled by YOUR OWN code (e.g.
   // .step.is-completed).
-  // Covers 21 .is-* classes in the CSS.
+  // Covers 26 .is-* classes in the CSS.
   // data-icon: the animated icons pick their motion by a name that only the
   // JS writes onto the icon, so the attribute is in no HTML that PurgeCSS reads.
   // Without this, every preset of the module is removed and all icons just pop.
@@ -184,6 +190,7 @@ const runtime = {
     'iconAnimRock',
     'iconAnimSearch',
     'iconAnimShake',
+    'iconAnimSnap',
     'iconAnimSpin',
     'iconAnimSpinCcw',
     'iconAnimSway',

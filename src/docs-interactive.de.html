@@ -613,6 +613,37 @@
               </table>
             </div>
 
+            <h3 class="text-6 fw-bold mb-2 mt-4">Stapel: mehrere Toasts zugleich</h3>
+            <p class="text-muted mb-3">
+              Seit v1.7.61 bilden die Toasts einer Ecke einen Stapel: der
+              neueste vorne, ältere warten dahinter als Kartenkanten. Das ist
+              eine Warteschlange: <strong>nur der vordere</strong> Toast zählt
+              herunter. Verschwindet er, rückt der nächste nach vorne und
+              beginnt erst dann seinen eigenen Countdown. Nichts verschwindet,
+              bevor es jemand lesen kann. Der Countdown hält auch an, solange
+              Zeiger oder Fokus auf dem Toast liegen. Die Karten dahinter sind
+              von der Bedienung ausgenommen (<code>inert</code>), damit Tab
+              nicht auf ihren verdeckten Buttons landet.
+            </p>
+
+            <div class="component-showcase mb-4">
+              <div class="component-preview w-100 flex-wrap gap-2">
+                <button class="btn-primary" onclick="['Rechnung RE/12/2026 gespeichert', 'E-Mail an den Kunden gesendet', 'Die Steuernummer der Firma fehlt', 'Wechselkurse konnten nicht geladen werden'].forEach((m, i) => MoliqueToast.show({ message: m, type: ['success', 'info', 'warning', 'danger'][i] }))">Vier Toasts zugleich</button>
+              </div>
+              <div class="component-code">
+                <button class="btn-copy">Kopieren</button>
+                <pre><code>&lt;!-- Die alte Spalte statt des Stapels, für die ganze Seite --&gt;
+&lt;html lang="de" data-toast-stack="off"&gt;
+
+/* Aussehen des Stapels: Tokens auf :root */
+:root {
+  --toast-stack-offset: 10px;  /* wie weit jede ältere Karte vorsteht */
+  --toast-stack-scale: 0.05;   /* wie viel kleiner sie ist */
+  --toast-stack-visible: 3;    /* wie viele Karten zugleich sichtbar sind */
+}</code></pre>
+              </div>
+            </div>
+
             <h3 class="text-6 fw-bold mb-2 mt-4">Ton und Vibration</h3>
             <p class="text-muted mb-3">
               Seit v1.7.58. Eine Benachrichtigung ist standardmäßig stumm: Sie
@@ -825,6 +856,18 @@
                   <tr>
                     <td data-label="Klasse"><code class="fw-bold">.is-closing</code></td>
                     <td data-label="Was sie macht">Der Zustand beim Verschwinden; wird vom Skript vergeben.</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Klasse">
+                      <code class="fw-bold">.toast-stack</code>,
+                      <code class="fw-bold">.is-front</code>
+                    </td>
+                    <td data-label="Was sie macht">
+                      Der Container im Stapelmodus und der vordere Toast (seit
+                      v1.7.61). Vergibt das Skript; ohne
+                      <code>data-toast-stack="off"</code> ist der Stapel
+                      Standard.
+                    </td>
                   </tr>
                 </tbody>
               </table>
@@ -1158,6 +1201,25 @@ meinDialog.showModal();  // RICHTIG</code></pre>
                     Sie <code>MoliqueSound.isMuted()</code> in der Konsole.
                     Mehrere gleichzeitig ausgelöste Toasts ergeben einen Ton,
                     keinen Akkord - das ist Absicht.
+                  </p>
+                </div>
+              </details>
+
+              <details class="accordion-item" name="int-pulapki">
+                <summary class="accordion-header">
+                  <span class="badge badge-danger">8</span>
+                  <span>Zehn Toasts zugleich ergeben eine lange Warteschlange</span>
+                </summary>
+                <div class="accordion-body">
+                  <p class="text-muted mb-3">
+                    Im Stapel zählt nur der vordere Toast herunter, zehn
+                    Meldungen zu je 4 Sekunden brauchen also 40 Sekunden. Bei
+                    vielen Fehlern zugleich (etwa serverseitige
+                    Formularvalidierung) zeigen Sie einen zusammenfassenden
+                    Toast („5 Felder korrigieren“) und die Details an den
+                    Feldern. Braucht ein Projekt wirklich viele gleichzeitig
+                    herunterzählende Meldungen, kehren Sie mit
+                    <code>data-toast-stack="off"</code> zur Spalte zurück.
                   </p>
                 </div>
               </details>

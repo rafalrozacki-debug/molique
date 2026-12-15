@@ -50,8 +50,11 @@
   font-size: 0.875rem;
   font-weight: var(--fw-medium);
 
-  /* Entry animation */
-  animation: toastEnter 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  /* Entry animation. NO fill-mode since 1.7.61: `forwards` held `opacity`
+     (and `transform`) at the end values for good. In the column that is
+     invisible - the end values equal the natural ones - but in the stack it
+     pinned opacity at 1, so cards beyond the visible depth never faded. */
+  animation: toastEnter 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
   will-change: transform, opacity;
 }
 
@@ -65,6 +68,76 @@
 .toast-danger { border-left: 4px solid var(--danger); }
 .toast-info { border-left: 4px solid var(--info); }
 .toast-warning { border-left: 4px solid var(--warning); }
+
+/* =========================================
+   STACK (since 1.7.61, the default)
+   =========================================
+   molique-script.js adds .toast-stack to the container unless the page has
+   data-toast-stack="off" on <html> or <body>. The newest toast is in front,
+   older ones wait behind it as card edges; only the front one counts down.
+   JS sets --_toast-depth (0 = front) on each toast and --_toast-front-h (the
+   front toast's height) on the container, and marks the front with .is-front.
+
+   All toasts share ONE grid cell, so they lie on top of each other. Depth is
+   drawn with the individual `translate` and `scale` properties, not with
+   `transform`: the entry and exit animations own `transform`, and the two
+   compose instead of fighting. */
+.toast-stack {
+  display: grid;
+}
+.toast-stack:is(.toast-top-left, .toast-top-center, .toast-top-right) {
+  align-items: start;
+  --_toast-dir: 1;
+}
+.toast-stack:is(.toast-bottom-left, .toast-bottom-center, .toast-bottom-right) {
+  align-items: end;
+  --_toast-dir: -1;
+}
+.toast-stack:is(.toast-top-left, .toast-bottom-left) { justify-items: start; }
+.toast-stack:is(.toast-top-center, .toast-bottom-center) { justify-items: center; }
+.toast-stack:is(.toast-top-right, .toast-bottom-right) { justify-items: end; }
+
+.toast-stack > .toast {
+  grid-area: 1 / 1;
+  /* Older cards peek out away from the screen edge: below the front one in
+     a top corner, above it in a bottom corner. */
+  translate: 0 calc(var(--_toast-depth, 0) * var(--toast-stack-offset, 10px) * var(--_toast-dir, 1));
+  scale: calc(1 - var(--_toast-depth, 0) * var(--toast-stack-scale, 0.05));
+  transform-origin: center calc(50% + 50% * var(--_toast-dir, 1));
+  z-index: calc(100 - var(--_toast-depth, 0));
+  /* Cards beyond the visible depth fade out; they are still queued. */
+  opacity: clamp(0, calc(var(--toast-stack-visible, 3) - var(--_toast-depth, 0)), 1);
+  transition:
+    translate 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    scale 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.35s ease;
+}
+
+/* A card behind takes the front card's size and hides its own text, so only
+   its edge shows. A toast is as wide as its text (280-350px), so without the
+   width a longer message behind stuck out sideways. */
+.toast-stack > .toast:not(.is-front) {
+  width: var(--_toast-front-w, auto);
+  height: var(--_toast-front-h, auto);
+}
+.toast-stack > .toast > * {
+  transition: opacity 0.2s ease;
+}
+.toast-stack > .toast:not(.is-front) > * {
+  opacity: 0;
+}
+
+/* The toast that is leaving stays on top while it fades. */
+.toast-stack > .toast.is-closing {
+  z-index: 101;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast-stack > .toast,
+  .toast-stack > .toast > * {
+    transition: none;
+  }
+}
 
 /* Time progress bar */
 .toast-progress {
@@ -103,6 +176,10 @@
     transform: none !important;
     align-items: center !important;
   }
+  /* No stack override needed here: the !important centring above is the
+     VERTICAL axis in the stack's grid, but every card has the front card's
+     height, so centred and edge-aligned are the same. (A fix for it was
+     tried and removed in 1.7.61: a mutation test showed it changed nothing.) */
   .toast {
     width: 100%;
     max-width: 100%;

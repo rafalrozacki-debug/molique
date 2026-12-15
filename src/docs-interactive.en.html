@@ -598,6 +598,37 @@
               </table>
             </div>
 
+            <h3 class="text-6 fw-bold mb-2 mt-4">Stack: several toasts at once</h3>
+            <p class="text-muted mb-3">
+              Since v1.7.61 the toasts of one corner form a stack: the newest
+              in front, older ones wait behind it as card edges. It is a
+              queue: <strong>only the front</strong> toast counts down, and
+              when it goes, the next one comes forward and only then starts
+              its own countdown. Nothing disappears before someone can read
+              it. The countdown also stops while the pointer or focus is on
+              the toast. The cards behind are taken out of interaction
+              (<code>inert</code>), so Tab does not land on their hidden
+              buttons.
+            </p>
+
+            <div class="component-showcase mb-4">
+              <div class="component-preview w-100 flex-wrap gap-2">
+                <button class="btn-primary" onclick="['Invoice INV/12/2026 saved', 'E-mail sent to the client', 'The company tax ID is missing', 'Could not fetch exchange rates'].forEach((m, i) => MoliqueToast.show({ message: m, type: ['success', 'info', 'warning', 'danger'][i] }))">Four toasts at once</button>
+              </div>
+              <div class="component-code">
+                <button class="btn-copy">Copy</button>
+                <pre><code>&lt;!-- The old column instead of the stack, for the whole page --&gt;
+&lt;html lang="en" data-toast-stack="off"&gt;
+
+/* Look of the stack: tokens on :root */
+:root {
+  --toast-stack-offset: 10px;  /* how far each older card sticks out */
+  --toast-stack-scale: 0.05;   /* how much smaller it is */
+  --toast-stack-visible: 3;    /* how many cards show at once */
+}</code></pre>
+              </div>
+            </div>
+
             <h3 class="text-6 fw-bold mb-2 mt-4">Sound and vibration</h3>
             <p class="text-muted mb-3">
               Since v1.7.58. A notification is silent by default: it plays a
@@ -803,6 +834,18 @@
                   <tr>
                     <td data-label="Class"><code class="fw-bold">.is-closing</code></td>
                     <td data-label="What it does">The dismissing state; applied by the script.</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Class">
+                      <code class="fw-bold">.toast-stack</code>,
+                      <code class="fw-bold">.is-front</code>
+                    </td>
+                    <td data-label="What it does">
+                      The container in stack mode and the front toast (since
+                      v1.7.61). Set by the script; without
+                      <code>data-toast-stack="off"</code> the stack is the
+                      default.
+                    </td>
                   </tr>
                 </tbody>
               </table>
@@ -1129,6 +1172,24 @@ myDialog.showModal();  // RIGHT</code></pre>
                     switch on. Check <code>MoliqueSound.isMuted()</code> in
                     the console. Several toasts raised at once make one sound,
                     not a chord - that is on purpose.
+                  </p>
+                </div>
+              </details>
+
+              <details class="accordion-item" name="int-pulapki">
+                <summary class="accordion-header">
+                  <span class="badge badge-danger">8</span>
+                  <span>Ten toasts at once make a long queue</span>
+                </summary>
+                <div class="accordion-body">
+                  <p class="text-muted mb-3">
+                    In the stack only the front toast counts down, so ten
+                    messages of 4 seconds each take 40 seconds to clear. For
+                    many errors at once (server-side form validation, for
+                    example) show one summary toast ("Fix 5 fields") and the
+                    details next to the fields. If a project really needs
+                    many messages counting down at the same time, go back to
+                    the column with <code>data-toast-stack="off"</code>.
                   </p>
                 </div>
               </details>

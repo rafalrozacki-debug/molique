@@ -48,6 +48,40 @@
           style="--timeline-label-width: 110px"
         >
           <!-- ============================================================ -->
+          <!-- v1.7.61 -->
+          <!-- ============================================================ -->
+          <li class="timeline-item">
+            <div class="timeline-label">
+              <div class="fw-black text-5">v1.7.61</div>
+              <div class="text-muted text-4">December 2026</div>
+            </div>
+            <div class="timeline-separator">
+              <div class="timeline-node node-primary"></div>
+              <div class="timeline-line"></div>
+            </div>
+            <div class="timeline-content">
+              <div class="card p-4">
+                <h2 class="text-3 text-primary fw-bold d-flex align-items-center mb-2">
+                  <span class="badge badge-danger mx-2 text-3">Change</span>
+                  Toasts form a stack instead of a column
+                </h2>
+                <p class="text-2 text-muted mb-3">
+                  Several notifications at once used to take half the screen, one below the other. Now the newest is in front and older ones wait behind it as card edges. The default look of every toast changes, your calls stay the same.
+                </p>
+                <ul class="text-secondary mb-4">
+                  <li><strong>A queue:</strong> only the front toast counts down. When it goes, the next one comes forward and only then starts its own countdown, so nothing disappears before someone can read it. The countdown stops while the pointer or focus is on the toast.</li>
+                  <li><strong>Cards behind</strong> take the front card's size, hide their content and carry <code>inert</code>, so Tab does not land on their buttons. Three cards show; further ones wait out of sight.</li>
+                  <li><strong>Tokens on <code>:root</code>:</strong> <code>--toast-stack-offset</code> (10px, how far each older card sticks out), <code>--toast-stack-scale</code> (0.05, how much smaller it is), <code>--toast-stack-visible</code> (3, how many cards show).</li>
+                  <li><strong>Back to the column:</strong> the <code>data-toast-stack="off"</code> attribute on <code>&lt;html&gt;</code> or <code>&lt;body&gt;</code>. Everything then works exactly as in 1.7.60: a column, every toast counting down at once.</li>
+                  <li><strong>Check after updating:</strong> places where you show many toasts at once. Ten messages of 4 seconds take 40 seconds to clear in the stack, so for many errors a single summary toast with the details next to the fields works better. If your project restyled <code>.toast-container</code> with its own CSS, also check that the stack still looks right.</li>
+                  <li><strong>The entry animation</strong> no longer holds its end state (<code>forwards</code>). Nothing changes in the column; in the stack, without this, cards beyond the visible depth would never fade.</li>
+                  <li><strong>Test:</strong> <code>npm run test:toast-stack</code>, 26 checks in a browser, on a phone width and with the stack off too. Each of 11 deliberately broken spots in the CSS and JS fails at least one check.</li>
+                </ul>
+              </div>
+            </div>
+          </li>
+
+          <!-- ============================================================ -->
           <!-- v1.7.60 -->
           <!-- ============================================================ -->
           <li class="timeline-item">
