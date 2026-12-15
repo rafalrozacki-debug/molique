@@ -69,6 +69,15 @@ const PAGES = {
     <label class="form-switch"><input type="checkbox" class="form-switch-input" id="box" data-sound-toggle><span class="form-switch-label">Sound</span></label>
     <button type="button" id="btn" data-sound-toggle>Sound</button>`),
   '/manual.html': SHELL('<script src="/js/modules/molique-sound.js" defer></script>'),
+  // The module renders into an OfflineAudioContext instead of the speakers,
+  // so the test can measure the SOUND itself, not only which notes started.
+  '/offline.html': SHELL(`<script>
+    window.AudioContext = class extends OfflineAudioContext {
+      constructor() { super(2, Math.round(44100 * 1.6), 44100); window.__offline = this; }
+      get state() { return 'running'; }
+      resume() { return Promise.resolve(); }
+    };
+  </script><script src="/js/modules/molique-sound.js" defer></script>`),
 };
 
 // 0.1 s of a 440 Hz tone, 8 kHz, 16-bit mono PCM: a real file to decode.
@@ -111,7 +120,7 @@ const RECORDER = () => {
     const osc = createOscillator.call(this);
     const start = osc.start.bind(osc);
     osc.start = (...a) => {
-      log.notes.push(osc.frequency.value);
+      log.notes.push(Math.round(osc.frequency.value)); // float32 inside
       return start(...a);
     };
     return osc;
@@ -208,22 +217,22 @@ try {
   /* ---------- 2. after an interaction ---------- */
   await toast(page, { message: 'x', type: 'success', sound: true });
   await settle(page);
-  check('success plays two rising notes', JSON.stringify(await notesAfter(page, 0)) === '[660,880]', JSON.stringify((await log(page)).notes));
+  check('success plays a rising triad D4 F#4 A4', JSON.stringify(await notesAfter(page, 0)) === '[294,370,440]', JSON.stringify((await log(page)).notes));
 
   let n = (await log(page)).notes.length;
   await toast(page, { message: 'x', type: 'danger', sound: true });
   await settle(page);
-  check('danger plays two falling low notes', JSON.stringify(await notesAfter(page, n)) === '[330,247]');
+  check('danger plays a low falling minor third', JSON.stringify(await notesAfter(page, n)) === '[220,184]');
 
   n = (await log(page)).notes.length;
   await toast(page, { message: 'x', type: 'warning', sound: true });
   await settle(page);
-  check('warning plays the same note twice', JSON.stringify(await notesAfter(page, n)) === '[587,587]');
+  check('warning plays the same note twice', JSON.stringify(await notesAfter(page, n)) === '[440,440]');
 
   n = (await log(page)).notes.length;
   await toast(page, { message: 'x', type: 'no-such-type', sound: true });
   await settle(page);
-  check('an unknown type sounds like info, as it looks like info', JSON.stringify(await notesAfter(page, n)) === '[740]');
+  check('an unknown type sounds like info, as it looks like info', JSON.stringify(await notesAfter(page, n)) === '[440,294]');
 
   n = (await log(page)).notes.length;
   await toast(page, { message: 'x' });
@@ -251,8 +260,10 @@ try {
     window.MoliqueSound.register('bad', { notes: [] }),
     window.MoliqueSound.register('bad', { notes: [[440, 100]], wave: 'noise' }),
     window.MoliqueSound.register('a.b', { notes: [[440, 100]] }),
+    window.MoliqueSound.register('bad', { notes: [[440, 100, 2]] }),
+    window.MoliqueSound.register('bad', { notes: [[440, 100]], room: 'yes' }),
   ]);
-  check('invalid definitions are refused, with a warning', invalid.every((v) => v === false) && warnings.length === 4, JSON.stringify(invalid) + ' ' + warnings.length);
+  check('invalid definitions are refused, with a warning', invalid.every((v) => v === false) && warnings.length === 6, JSON.stringify(invalid) + ' ' + warnings.length);
 
   await toast(page, { message: 'x', sound: '/ding.wav' });
   await settle(page, 500);
@@ -299,7 +310,7 @@ try {
   await toast(page, { message: 'Saved', type: 'success', sound: true });
   await waitForModule(page);
   await settle(page, 400);
-  check('click, then the first sound toast: the lazily loaded module still plays it', JSON.stringify((await log(page)).notes) === '[660,880]', JSON.stringify((await log(page)).notes));
+  check('click, then the first sound toast: the lazily loaded module still plays it', JSON.stringify((await log(page)).notes) === '[294,370,440]', JSON.stringify((await log(page)).notes));
 
   /* ---------- 7. a module that arrives too late ---------- */
   moduleDelay = 2000;
@@ -312,7 +323,7 @@ try {
   check('a sound whose module took 2 s is dropped, not played late', (await log(page)).notes.length === 0, JSON.stringify((await log(page)).notes));
   await toast(page, { message: 'x', type: 'info', sound: true });
   await settle(page);
-  check('... the next one plays normally', JSON.stringify((await log(page)).notes) === '[740]');
+  check('... the next one plays normally', JSON.stringify((await log(page)).notes) === '[440,294]');
 
   /* ---------- 8. toggles ---------- */
   await open(page, 'toggles.html');
@@ -331,7 +342,7 @@ try {
   await settle(page);
   check('the button switches sound back on, and the checkbox follows',
     !(await page.evaluate(() => window.MoliqueSound.isMuted())) && (await page.isChecked('#box')));
-  check('... with a short confirmation sound', JSON.stringify(await notesAfter(page, n)) === '[740]', JSON.stringify(await notesAfter(page, n)));
+  check('... with a short confirmation sound', JSON.stringify(await notesAfter(page, n)) === '[440,294]', JSON.stringify(await notesAfter(page, n)));
 
   await page.click('#box');
   await settle(page);
@@ -339,7 +350,7 @@ try {
   await page.click('#box');
   await settle(page);
   // A checkbox fires click AND change; counting both would confirm twice.
-  check('checking the box confirms once, not twice', JSON.stringify(await notesAfter(page, n)) === '[740]', JSON.stringify(await notesAfter(page, n)));
+  check('checking the box confirms once, not twice', JSON.stringify(await notesAfter(page, n)) === '[440,294]', JSON.stringify(await notesAfter(page, n)));
 
   await page.evaluate(() => {
     document.querySelector('#slot').insertAdjacentHTML('beforeend', '<input type="checkbox" id="late" data-sound-toggle>');
@@ -362,7 +373,60 @@ try {
   await toast(page, { message: 'x', type: 'success', sound: true });
   await settle(page, 400);
   check('a module enqueued by hand is not loaded twice', (await copies(page)) === 1);
-  check('... and plays the first sound', JSON.stringify((await log(page)).notes) === '[660,880]', JSON.stringify((await log(page)).notes));
+  check('... and plays the first sound', JSON.stringify((await log(page)).notes) === '[294,370,440]', JSON.stringify((await log(page)).notes));
+
+  /* ---------- 10. what it sounds like (since 1.7.59) ---------- */
+  // 1.7.58 sounded like a "blip": each note decayed from its first moment,
+  // the notes did not overlap and there was no space around them. These are
+  // the properties that made the reference sample sound finished.
+  const render = async (setup) => {
+    await open(page, 'offline.html');
+    await page.click('#act');
+    return page.evaluate(async (code) => {
+      // eslint-disable-next-line no-new-func
+      await new Function('return (' + code + ')()')();
+      const buffer = await window.__offline.startRendering();
+      return [Array.from(buffer.getChannelData(0)), Array.from(buffer.getChannelData(1))];
+    }, setup);
+  };
+  const measure = ([L, R]) => {
+    const HOP = 441;
+    const env = [];
+    for (let i = 0; i + HOP <= L.length; i += HOP) {
+      let s = 0;
+      for (let j = i; j < i + HOP; j++) s += ((L[j] + R[j]) / 2) ** 2;
+      env.push(Math.sqrt(s / HOP));
+    }
+    const max = Math.max(...env);
+    const rel = env.map((v) => (v > 0 ? 20 * Math.log10(v / max) : -200));
+    const onset = rel.findIndex((v) => v > -30);
+    let ll = 0, rr = 0, lr = 0;
+    for (let i = 0; i < L.length; i++) { ll += L[i] ** 2; rr += R[i] ** 2; lr += L[i] * R[i]; }
+    return { rel: rel.slice(onset), corr: lr / Math.sqrt(ll * rr) };
+  };
+
+  const info = measure(await render(`() => window.MoliqueSound.play('info')`));
+  const first = info.rel.slice(3, 9); // 30-90 ms into the first note
+  check('a note holds before it fades (30-90 ms within 3 dB)', Math.max(...first) - Math.min(...first) < 3, first.map((v) => v.toFixed(1)).join(' '));
+  const lead = Math.max(...info.rel.slice(0, 10));
+  const landing = Math.max(...info.rel.slice(11, 22));
+  check('the last note lands louder than the first (accent)', landing - lead >= 3, (landing - lead).toFixed(1) + ' dB');
+  const fades = info.rel.findIndex((v, i) => i > 25 && v < -50) * 10;
+  check('it rings out: -50 dB after 450-1000 ms, not after a blip', fades >= 450 && fades <= 1000, fades + ' ms');
+  check('there is a room around it: slightly wide stereo (corr 0.9-0.995)', info.corr > 0.9 && info.corr < 0.995, info.corr.toFixed(3));
+
+  const dry = measure(await render(`() => {
+    window.MoliqueSound.register('dry', { notes: [[440, 110, 0.5], [294, 110]], room: false });
+    return window.MoliqueSound.play('dry');
+  }`));
+  check('room: false plays dry (mono, corr > 0.999)', dry.corr > 0.999, dry.corr.toFixed(4));
+  // Measured on the DRY sound: with the room on, the reverb tail decides when
+  // the level reaches -50 dB, and a clipped "blip" release would hide behind it.
+  const top = dry.rel.indexOf(Math.max(...dry.rel.slice(11)));
+  const from = dry.rel.findIndex((v, i) => i > top && v < -3);
+  const to = dry.rel.findIndex((v, i) => i > top && v < -30);
+  const release = (to - from) * 10;
+  check('the last note fades softly: -3 to -30 dB in 100-250 ms', release >= 100 && release <= 250, release + ' ms');
 
   check('no page errors anywhere', errors.length === 0, errors.join(' | '));
 } catch (err) {
