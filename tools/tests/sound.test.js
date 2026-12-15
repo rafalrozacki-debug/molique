@@ -428,6 +428,33 @@ try {
   const release = (to - from) * 10;
   check('the last note fades softly: -3 to -30 dB in 100-250 ms', release >= 100 && release <= 250, release + ' ms');
 
+  /* ---------- 11. audible on a phone (since 1.7.60) ---------- */
+  // A phone speaker barely reproduces 184-220 Hz. As a pure sine, danger was
+  // 16-19 dB quieter there than the other presets - reported as "too quiet on
+  // the phone". The phone is modelled as a 2nd-order high-pass at 800 Hz
+  // (RBJ biquad, Q 0.707), applied to the real module's rendered output.
+  const phoneDb = ([L, R]) => {
+    const w0 = (2 * Math.PI * 800) / 44100, alpha = Math.sin(w0) / (2 * Math.SQRT1_2), cos = Math.cos(w0);
+    const a0 = 1 + alpha;
+    const b0 = (1 + cos) / 2 / a0, b1 = -(1 + cos) / a0, b2 = (1 + cos) / 2 / a0, a1 = (-2 * cos) / a0, a2 = (1 - alpha) / a0;
+    let x1 = 0, x2 = 0, y1 = 0, y2 = 0, sum = 0;
+    for (let i = 0; i < L.length; i++) {
+      const x = (L[i] + R[i]) / 2;
+      const y = b0 * x + b1 * x1 + b2 * x2 - a1 * y1 - a2 * y2;
+      x2 = x1; x1 = x; y2 = y1; y1 = y;
+      sum += y * y;
+    }
+    return 10 * Math.log10(sum / L.length);
+  };
+  const onPhone = {};
+  for (const name of ['success', 'info', 'warning', 'danger']) {
+    onPhone[name] = phoneDb(await render(`() => window.MoliqueSound.play('${name}')`));
+  }
+  const others = (onPhone.success + onPhone.info + onPhone.warning) / 3;
+  const gap = onPhone.danger - others;
+  check('danger is not quieter on a phone than the others (within 3 dB)', gap > -3, gap.toFixed(1) + ' dB');
+  check('... nor a jump louder (within +4 dB)', gap < 4, gap.toFixed(1) + ' dB');
+
   check('no page errors anywhere', errors.length === 0, errors.join(' | '));
 } catch (err) {
   check('the run reached the end', false, err.message);

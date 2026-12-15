@@ -98,7 +98,16 @@ const presets = {
   info: { wave: 'sine', notes: [[440, 110, 0.5], [293.66, 110]] },
   warning: { wave: 'sine', notes: [[440, 110, 0.5], [440, 110]] },
   // A3 down a pure minor third (6:5), lower and darker than the others.
-  danger: { wave: 'sine', notes: [[220, 110, 0.5], [183.5, 110]] },
+  // PHONES (1.7.60): a phone speaker barely moves air at 184-220 Hz, so as a
+  // pure sine this was 16-19 dB quieter there than the other presets (and
+  // 6.5 dB quieter even on good speakers: the ear is less sensitive down
+  // there). Turning it up would clip long before it helps. The 2nd-4th
+  // harmonics sit where the speaker does work, and the ear still hears the
+  // low pitch from them (missing fundamental). With +2.3 dB on top it lands
+  // within about 2 dB of the others on a flat speaker and on a phone model
+  // (2nd-order high-pass at 400 or 800 Hz, A-weighted). Levels above 1 are
+  // fine here: register() caps them for definitions of one's own.
+  danger: { harmonics: [1, 0.7, 0.45, 0.25], notes: [[220, 110, 0.65], [183.5, 110, 1.3]] },
 };
 const WAVES = ['sine', 'triangle', 'square', 'sawtooth'];
 
@@ -282,6 +291,21 @@ function removeUnlock() {
 
 /* ---------- 3. Playing ---------- */
 
+// A tone made of sine harmonics with the given amplitudes (1st = the pitch
+// itself). Web Audio normalises it to a peak of 1, so adding harmonics does
+// not raise the peak level. One wave per context and set of amplitudes.
+const waves = new Map();
+function waveOf(harmonics) {
+  const key = harmonics.join(',');
+  if (!waves.has(key)) {
+    const real = new Float32Array(harmonics.length + 1);
+    const imag = new Float32Array(harmonics.length + 1);
+    harmonics.forEach((amplitude, i) => { imag[i + 1] = amplitude; });
+    waves.set(key, ctx.createPeriodicWave(real, imag));
+  }
+  return waves.get(key);
+}
+
 function playNotes(def) {
   const out = def.room === false ? master : room;
   let at = ctx.currentTime + 0.01;
@@ -290,7 +314,8 @@ function playNotes(def) {
     const releaseAt = at + Math.max(ATTACK_S, step - HOLD_SHORTER_S);
     const oscillator = ctx.createOscillator();
     const envelope = ctx.createGain();
-    oscillator.type = def.wave;
+    if (def.harmonics) oscillator.setPeriodicWave(waveOf(def.harmonics));
+    else oscillator.type = def.wave;
     oscillator.frequency.value = frequency;
     // The short attack avoids the click a hard start makes; setTargetAtTime
     // gives the natural exponential fade of a struck tone.
