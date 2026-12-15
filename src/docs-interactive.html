@@ -523,7 +523,9 @@
   position: 'top-right',  // top-left | top-center | top-right
                           // bottom-left | bottom-center | bottom-right
   duration: 4000,         // ms
-  html: false             // true = message jako HTML (patrz tabela)
+  html: false,            // true = message jako HTML (patrz tabela)
+  sound: false,           // true = dźwięk typu | nazwa | adres pliku
+  vibrate: false          // true = wibracja typu | [ms, ms, ...]
 });</code></pre>
             </div>
 
@@ -573,8 +575,169 @@
                     <td data-label="Domyślnie"><code>false</code></td>
                     <td data-label="Uwagi">Tylko <code>true</code> włącza HTML w treści. Używaj wyłącznie z tekstem, który w całości pisze kod strony - nigdy z czymś, co przyszło od użytkownika albo z serwera.</td>
                   </tr>
+                  <tr>
+                    <td data-label="Parametr"><code>sound</code></td>
+                    <td data-label="Domyślnie"><code>false</code></td>
+                    <td data-label="Uwagi">
+                      Od v1.7.58. <code>true</code> gra dźwięk przypisany do
+                      <code>type</code>. Napis to nazwa dźwięku z
+                      <code>MoliqueSound.register()</code> albo adres pliku
+                      (<code>'/sounds/ding.mp3'</code>). Szczegóły niżej.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td data-label="Parametr"><code>vibrate</code></td>
+                    <td data-label="Domyślnie"><code>false</code></td>
+                    <td data-label="Uwagi">
+                      Od v1.7.58. <code>true</code> to krótki wzór zależny od
+                      <code>type</code>, tablica to własny wzór w
+                      milisekundach. Działa tylko na Androidzie - iPhone nie
+                      ma tej funkcji.
+                    </td>
+                  </tr>
                 </tbody>
               </table>
+            </div>
+
+            <h3 class="text-6 fw-bold mb-2 mt-4">Dźwięk i wibracja</h3>
+            <p class="text-muted mb-3">
+              Od v1.7.58. Powiadomienie jest domyślnie ciche: dźwięk gra tylko
+              wtedy, gdy wywołanie o niego poprosi. Moduł
+              <code>molique-sound.js</code> doładowuje się sam przy pierwszym
+              takim wywołaniu. Cztery wbudowane dźwięki, po jednym na typ,
+              powstają w przeglądarce (Web Audio API), więc nie ma żadnych
+              plików do pobrania. Przełącznik obok wycisza je na stałe w tej
+              przeglądarce.
+            </p>
+
+            <div class="component-showcase mb-4">
+              <div class="component-preview w-100 flex-wrap gap-2">
+                <button class="btn-success" onclick="MoliqueToast.show({ message: 'Zapisano zmiany', type: 'success', sound: true, vibrate: true })">Sukces</button>
+                <button class="btn-info" onclick="MoliqueToast.show({ message: 'Nowa wiadomość', type: 'info', sound: true, vibrate: true })">Informacja</button>
+                <button class="btn-warning" onclick="MoliqueToast.show({ message: 'Sesja wygaśnie za 5 minut', type: 'warning', sound: true, vibrate: true })">Ostrzeżenie</button>
+                <button class="btn-danger" onclick="MoliqueToast.show({ message: 'Nie udało się zapisać', type: 'danger', sound: true, vibrate: true })">Błąd</button>
+                <label class="form-switch">
+                  <input type="checkbox" class="form-switch-input" data-sound-toggle />
+                  <span class="form-switch-label">Dźwięk powiadomień</span>
+                </label>
+              </div>
+              <div class="component-code">
+                <button class="btn-copy">Kopiuj</button>
+                <pre><code>MoliqueToast.show({ message: 'Zapisano zmiany', type: 'success', sound: true });
+
+&lt;!-- Przełącznik wyciszenia (zaznaczony = dźwięk włączony) --&gt;
+&lt;label class="form-switch"&gt;
+  &lt;input type="checkbox" class="form-switch-input" data-sound-toggle&gt;
+  &lt;span class="form-switch-label"&gt;Dźwięk powiadomień&lt;/span&gt;
+&lt;/label&gt;</code></pre>
+              </div>
+            </div>
+
+            <div class="table-wrapper mb-4">
+              <table class="table table-sm table-hover table-cards">
+                <thead class="thead-light">
+                  <tr>
+                    <th>API</th>
+                    <th>Co robi</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td data-label="API"><code>[data-sound-toggle]</code></td>
+                    <td data-label="Co robi">
+                      Przełącznik wyciszenia: checkbox (zaznaczony = dźwięk
+                      włączony) albo przycisk (<code>aria-pressed</code>).
+                      Wszystkie przełączniki na stronie i w innych kartach
+                      trzymają ten sam stan. Wyciszenie obejmuje też wibrację
+                      i zostaje w <code>localStorage</code> pod kluczem
+                      <code>molique-sound</code>. Włączenie dźwięku gra krótkie
+                      potwierdzenie.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td data-label="API"><code>MoliqueSound.play(nazwa)</code></td>
+                    <td data-label="Co robi">
+                      Dźwięk bez toastu: <code>success</code>,
+                      <code>info</code>, <code>warning</code>,
+                      <code>danger</code>, nazwa z <code>register()</code> albo
+                      adres pliku. Zwraca Promise z <code>true</code>, gdy
+                      dźwięk naprawdę ruszył.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td data-label="API"><code>MoliqueSound.register(nazwa, definicja)</code></td>
+                    <td data-label="Co robi">
+                      Własny dźwięk: <code>{ wave: 'sine', notes: [[1046, 80],
+                      [1318, 120]] }</code> (częstotliwość w Hz i długość w ms,
+                      do 8 nut; <code>wave</code>: <code>sine</code>,
+                      <code>triangle</code>, <code>square</code>,
+                      <code>sawtooth</code>) albo adres pliku. Nadpisanie
+                      <code>success</code> czy <code>danger</code> zmienia
+                      dźwięk wszystkich toastów tego typu.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td data-label="API"><code>MoliqueSound.vibrate(typ | wzór)</code></td>
+                    <td data-label="Co robi">Wibracja bez toastu.</td>
+                  </tr>
+                  <tr>
+                    <td data-label="API"><code>MoliqueSound.setVolume(0-1)</code></td>
+                    <td data-label="Co robi">Głośność, domyślnie <code>0.3</code>.</td>
+                  </tr>
+                  <tr>
+                    <td data-label="API">
+                      <code>mute()</code>, <code>unmute()</code>,
+                      <code>toggle()</code>, <code>isMuted()</code>
+                    </td>
+                    <td data-label="Co robi">
+                      Wyciszenie z kodu, np. z własnego menu ustawień. Każda
+                      zmiana ogłasza zdarzenie <code>sound:change</code> na
+                      <code>document</code> (<code>detail.muted</code>).
+                    </td>
+                  </tr>
+                  <tr>
+                    <td data-label="API"><code>MoliqueSound.refresh()</code></td>
+                    <td data-label="Co robi">
+                      Ustawia stan przełącznika dodanego po starcie strony
+                      (np. z AJAX-a). Klikanie działa i bez tego, bo obsługa
+                      jest delegowana.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="p-4 bg-surface border rounded-2 mb-4">
+              <h3 class="fw-bold text-5 mb-2">Kiedy przeglądarka nie zagra</h3>
+              <ul class="text-4 text-muted mb-3">
+                <li>
+                  <strong>Przed pierwszym kliknięciem, dotknięciem albo
+                  klawiszem na stronie.</strong> To zasada przeglądarek, nie da
+                  się jej obejść. Powiadomienie z serwera na stronie, której
+                  nikt jeszcze nie dotknął, będzie ciche. Takiego dźwięku
+                  moduł nie odkłada na później, bo zagrałby przy następnym
+                  kliknięciu, gdy powiadomienia już nie ma.
+                </li>
+                <li>
+                  <strong>iPhone z włączonym przełącznikiem wyciszenia.</strong>
+                  Safari wtedy milczy i nic tego nie zmieni.
+                </li>
+                <li>
+                  <strong>Pierwszy dźwięk w Safari</strong> może przepaść, gdy
+                  moduł doładował się dopiero przy tym powiadomieniu. Safari
+                  pozwala uruchomić dźwięk tylko w trakcie kliknięcia. Wczytaj
+                  moduł od startu: wystarczy przełącznik
+                  <code>[data-sound-toggle]</code> na stronie albo
+                  <code>&lt;script src="js/modules/molique-sound.js"
+                  defer&gt;</code> (autoloader nie wczyta go drugi raz).
+                </li>
+              </ul>
+              <p class="text-4 text-muted m-0">
+                Dźwięk jest dodatkiem, nigdy jedynym sygnałem: treść zawsze
+                jest w samym toaście. Obiekt <code>MoliqueSound</code> istnieje
+                dopiero po załadowaniu modułu, więc <code>register()</code> przy
+                starcie strony wymaga modułu wczytanego od początku.
+              </p>
             </div>
 
             <div class="p-4 bg-surface border rounded-2 mb-4">
@@ -936,6 +1099,24 @@ okno.showModal();  // DOBRZE</code></pre>
                     <code>.grid-expand</code> do środka sprawia, że klik
                     gdziekolwiek w odsłoniętej treści (np. w polu formularza)
                     dodatkowo przełącza switch.
+                  </p>
+                </div>
+              </details>
+
+              <details class="accordion-item" name="int-pulapki">
+                <summary class="accordion-header">
+                  <span class="badge badge-danger">7</span>
+                  <span>Toast z <code>sound: true</code> jest cichy</span>
+                </summary>
+                <div class="accordion-body">
+                  <p class="text-muted mb-3">
+                    Najczęściej to nie błąd: odwiedzający nie kliknął jeszcze
+                    niczego na stronie, wyciszył powiadomienia przełącznikiem
+                    (stan zostaje w <code>localStorage</code>, także po
+                    odświeżeniu) albo ma iPhone'a z włączonym przełącznikiem
+                    wyciszenia. Sprawdź <code>MoliqueSound.isMuted()</code>
+                    w konsoli. Kilka toastów wywołanych naraz daje jeden dźwięk,
+                    a nie akord - to celowe.
                   </p>
                 </div>
               </details>

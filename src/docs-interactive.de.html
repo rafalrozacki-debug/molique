@@ -537,7 +537,9 @@
   position: 'top-right',  // top-left | top-center | top-right
                           // bottom-left | bottom-center | bottom-right
   duration: 4000,         // ms
-  html: false             // true = Meldung als HTML (siehe Tabelle)
+  html: false,            // true = Meldung als HTML (siehe Tabelle)
+  sound: false,           // true = Ton des Typs | Name | Datei-URL
+  vibrate: false          // true = Vibration des Typs | [ms, ms, ...]
 });</code></pre>
             </div>
 
@@ -587,8 +589,175 @@
                     <td data-label="Standard"><code>false</code></td>
                     <td data-label="Hinweise">Nur <code>true</code> schaltet HTML in der Meldung ein. Nur mit Text verwenden, den vollständig der Code der Seite schreibt - nie mit etwas, das von Nutzern oder vom Server kommt.</td>
                   </tr>
+                  <tr>
+                    <td data-label="Parameter"><code>sound</code></td>
+                    <td data-label="Standard"><code>false</code></td>
+                    <td data-label="Hinweise">
+                      Seit v1.7.58. <code>true</code> spielt den Ton des
+                      <code>type</code>. Ein Text ist ein Tonname aus
+                      <code>MoliqueSound.register()</code> oder eine Datei-URL
+                      (<code>'/sounds/ding.mp3'</code>). Details weiter unten.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td data-label="Parameter"><code>vibrate</code></td>
+                    <td data-label="Standard"><code>false</code></td>
+                    <td data-label="Hinweise">
+                      Seit v1.7.58. <code>true</code> ist ein kurzes Muster je
+                      nach <code>type</code>, ein Array ist ein eigenes Muster
+                      in Millisekunden. Nur unter Android - das iPhone hat
+                      keine Vibrations-API.
+                    </td>
+                  </tr>
                 </tbody>
               </table>
+            </div>
+
+            <h3 class="text-6 fw-bold mb-2 mt-4">Ton und Vibration</h3>
+            <p class="text-muted mb-3">
+              Seit v1.7.58. Eine Benachrichtigung ist standardmäßig stumm: Sie
+              spielt nur dann einen Ton, wenn der Aufruf ihn verlangt. Das
+              Modul <code>molique-sound.js</code> lädt sich beim ersten
+              solchen Aufruf selbst nach. Die vier eingebauten Töne, einer pro
+              Typ, entstehen im Browser (Web Audio API), es gibt also keine
+              Dateien zum Herunterladen. Der Schalter neben den Buttons stellt
+              sie in diesem Browser dauerhaft stumm.
+            </p>
+
+            <div class="component-showcase mb-4">
+              <div class="component-preview w-100 flex-wrap gap-2">
+                <button class="btn-success" onclick="MoliqueToast.show({ message: 'Änderungen gespeichert', type: 'success', sound: true, vibrate: true })">Erfolg</button>
+                <button class="btn-info" onclick="MoliqueToast.show({ message: 'Neue Nachricht', type: 'info', sound: true, vibrate: true })">Info</button>
+                <button class="btn-warning" onclick="MoliqueToast.show({ message: 'Die Sitzung endet in 5 Minuten', type: 'warning', sound: true, vibrate: true })">Warnung</button>
+                <button class="btn-danger" onclick="MoliqueToast.show({ message: 'Speichern fehlgeschlagen', type: 'danger', sound: true, vibrate: true })">Fehler</button>
+                <label class="form-switch">
+                  <input type="checkbox" class="form-switch-input" data-sound-toggle />
+                  <span class="form-switch-label">Benachrichtigungstöne</span>
+                </label>
+              </div>
+              <div class="component-code">
+                <button class="btn-copy">Kopieren</button>
+                <pre><code>MoliqueToast.show({ message: 'Änderungen gespeichert', type: 'success', sound: true });
+
+&lt;!-- Stummschalter (aktiviert = Ton an) --&gt;
+&lt;label class="form-switch"&gt;
+  &lt;input type="checkbox" class="form-switch-input" data-sound-toggle&gt;
+  &lt;span class="form-switch-label"&gt;Benachrichtigungstöne&lt;/span&gt;
+&lt;/label&gt;</code></pre>
+              </div>
+            </div>
+
+            <div class="table-wrapper mb-4">
+              <table class="table table-sm table-hover table-cards">
+                <thead class="thead-light">
+                  <tr>
+                    <th>API</th>
+                    <th>Was es tut</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td data-label="API"><code>[data-sound-toggle]</code></td>
+                    <td data-label="Was es tut">
+                      Ein Stummschalter: eine Checkbox (aktiviert = Ton an)
+                      oder ein Button (<code>aria-pressed</code>). Alle
+                      Schalter auf der Seite und in anderen Tabs teilen einen
+                      Zustand. Stummschalten gilt auch für die Vibration und
+                      bleibt in <code>localStorage</code> unter
+                      <code>molique-sound</code>. Das Einschalten spielt eine
+                      kurze Bestätigung.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td data-label="API"><code>MoliqueSound.play(name)</code></td>
+                    <td data-label="Was es tut">
+                      Ein Ton ohne Toast: <code>success</code>,
+                      <code>info</code>, <code>warning</code>,
+                      <code>danger</code>, ein Name aus
+                      <code>register()</code> oder eine Datei-URL. Gibt ein
+                      Promise mit <code>true</code> zurück, wenn der Ton
+                      tatsächlich gestartet ist.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td data-label="API"><code>MoliqueSound.register(name, definition)</code></td>
+                    <td data-label="Was es tut">
+                      Ein eigener Ton: <code>{ wave: 'sine', notes: [[1046,
+                      80], [1318, 120]] }</code> (Frequenz in Hz und Länge in
+                      ms, bis zu 8 Noten; <code>wave</code>:
+                      <code>sine</code>, <code>triangle</code>,
+                      <code>square</code>, <code>sawtooth</code>) oder eine
+                      Datei-URL. Wer <code>success</code> oder
+                      <code>danger</code> überschreibt, ändert den Ton aller
+                      Toasts dieses Typs.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td data-label="API"><code>MoliqueSound.vibrate(typ | muster)</code></td>
+                    <td data-label="Was es tut">Vibration ohne Toast.</td>
+                  </tr>
+                  <tr>
+                    <td data-label="API"><code>MoliqueSound.setVolume(0-1)</code></td>
+                    <td data-label="Was es tut">Lautstärke, standardmäßig <code>0.3</code>.</td>
+                  </tr>
+                  <tr>
+                    <td data-label="API">
+                      <code>mute()</code>, <code>unmute()</code>,
+                      <code>toggle()</code>, <code>isMuted()</code>
+                    </td>
+                    <td data-label="Was es tut">
+                      Stummschalten per Code, z. B. aus Ihrem eigenen
+                      Einstellungsmenü. Jede Änderung löst das Ereignis
+                      <code>sound:change</code> auf <code>document</code> aus
+                      (<code>detail.muted</code>).
+                    </td>
+                  </tr>
+                  <tr>
+                    <td data-label="API"><code>MoliqueSound.refresh()</code></td>
+                    <td data-label="Was es tut">
+                      Setzt den Zustand eines Schalters, der nach dem Start der
+                      Seite hinzukam (z. B. per AJAX). Klicken funktioniert
+                      auch ohne, die Behandlung ist delegiert.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="p-4 bg-surface border rounded-2 mb-4">
+              <h3 class="fw-bold text-5 mb-2">Wann der Browser stumm bleibt</h3>
+              <ul class="text-4 text-muted mb-3">
+                <li>
+                  <strong>Vor dem ersten Klick, Tippen oder Tastendruck auf
+                  der Seite.</strong> Das ist eine Regel der Browser und lässt
+                  sich nicht umgehen. Eine Benachrichtigung vom Server auf
+                  einer Seite, die noch niemand berührt hat, bleibt stumm. Das
+                  Modul hebt einen solchen Ton nicht für später auf, denn er
+                  käme beim nächsten Klick, wenn die Benachrichtigung schon
+                  weg ist.
+                </li>
+                <li>
+                  <strong>Ein iPhone mit eingeschaltetem
+                  Stummschalter.</strong> Safari bleibt dann still, daran
+                  lässt sich nichts ändern.
+                </li>
+                <li>
+                  <strong>Der erste Ton in Safari</strong> kann verloren
+                  gehen, wenn das Modul erst für diese Benachrichtigung
+                  nachgeladen wurde. Safari lässt Ton nur während eines Klicks
+                  starten. Laden Sie das Modul von Anfang an: Ein
+                  <code>[data-sound-toggle]</code> auf der Seite genügt,
+                  ebenso <code>&lt;script src="js/modules/molique-sound.js"
+                  defer&gt;</code> (der Autoloader lädt es nicht doppelt).
+                </li>
+              </ul>
+              <p class="text-4 text-muted m-0">
+                Ton ist eine Ergänzung, nie das einzige Signal: Die Meldung
+                steht immer im Toast selbst. Das Objekt
+                <code>MoliqueSound</code> existiert erst nach dem Laden des
+                Moduls, daher braucht <code>register()</code> beim Seitenstart
+                ein von Anfang an geladenes Modul.
+              </p>
             </div>
 
             <div class="p-4 bg-surface border rounded-2 mb-4">
@@ -966,6 +1135,25 @@ meinDialog.showModal();  // RICHTIG</code></pre>
                     <code>.grid-expand</code> hineingesetzt, schaltet ein
                     Klick irgendwo im freigelegten Inhalt (z. B. in einem
                     Formularfeld) zusätzlich den Switch um.
+                  </p>
+                </div>
+              </details>
+
+              <details class="accordion-item" name="int-pulapki">
+                <summary class="accordion-header">
+                  <span class="badge badge-danger">7</span>
+                  <span>Ein Toast mit <code>sound: true</code> bleibt stumm</span>
+                </summary>
+                <div class="accordion-body">
+                  <p class="text-muted mb-3">
+                    Meist ist das kein Fehler: Die Person hat auf der Seite
+                    noch nichts angeklickt, Benachrichtigungen mit dem
+                    Schalter stummgeschaltet (die Wahl bleibt in
+                    <code>localStorage</code>, auch nach dem Neuladen) oder
+                    nutzt ein iPhone mit eingeschaltetem Stummschalter. Prüfen
+                    Sie <code>MoliqueSound.isMuted()</code> in der Konsole.
+                    Mehrere gleichzeitig ausgelöste Toasts ergeben einen Ton,
+                    keinen Akkord - das ist Absicht.
                   </p>
                 </div>
               </details>

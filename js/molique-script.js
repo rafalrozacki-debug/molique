@@ -114,6 +114,35 @@ document.addEventListener('DOMContentLoaded', () => {
     'bottom-right': 'toast-bottom-right'
   };
 
+  // SOUND AND VIBRATION (since 1.7.58) live in modules/molique-sound.js. A
+  // toast has no element on the page the autoloader could spot, so the first
+  // call that asks for them loads the module itself. Requests made while it is
+  // on its way wait here, and a request older than 1.5 s is dropped: a beep
+  // that arrives after its toast is gone is worse than none.
+  const toastFeedbackQueue = [];
+  const playToastFeedback = (request) => {
+    if (request.sound) window.MoliqueSound.play(request.sound);
+    if (request.vibrate) window.MoliqueSound.vibrate(request.vibrate);
+  };
+  const flushToastFeedback = () => {
+    const fresh = toastFeedbackQueue.splice(0).filter((r) => Date.now() - r.at < 1500);
+    if (window.MoliqueSound) fresh.forEach(playToastFeedback);
+  };
+  const requestToastFeedback = (sound, vibrate, type) => {
+    const request = {
+      sound: sound === true ? type : typeof sound === 'string' && sound ? sound : null,
+      vibrate: vibrate === true ? type : Array.isArray(vibrate) ? vibrate : null,
+      at: Date.now(),
+    };
+    if (!request.sound && !request.vibrate) return;
+    if (window.MoliqueSound) {
+      playToastFeedback(request);
+      return;
+    }
+    if (toastFeedbackQueue.push(request) > 10) toastFeedbackQueue.shift();
+    if (!soundModule.loaded) loadModule(soundModule);
+  };
+
   // TREŚĆ KOMUNIKATU TO TEKST, NIE HTML (od 1.7.37). Do 1.7.36 `message`
   // wklejał się przez `innerHTML` w środek szablonu, więc każdy tekst
   // pochodzący spoza kodu - z adresu strony, z odpowiedzi serwera, z nazwy
@@ -126,10 +155,11 @@ document.addEventListener('DOMContentLoaded', () => {
   // pisze kod strony.
   window.MoliqueToast = {
     show(options = {}) {
-      const { message = moliqueText().toast, type = 'info', position = 'top-right', duration = 4000, html = false } = options;
+      const { message = moliqueText().toast, type = 'info', position = 'top-right', duration = 4000, html = false, sound = false, vibrate = false } = options;
       const ms = Number(duration) > 0 ? Number(duration) : 4000;
 
       const typeClass = TOAST_TYPE[type] || TOAST_TYPE.info;
+      requestToastFeedback(sound, vibrate, TOAST_TYPE[type] ? type : 'info');
       const positionClass = TOAST_POSITION[position] || TOAST_POSITION['top-right'];
 
       let container = document.querySelector('.toast-container.' + positionClass);
@@ -384,13 +414,16 @@ document.addEventListener('DOMContentLoaded', () => {
     { selectors: '.navbar-menu', file: 'modules/molique-navbar-active.js', init: 'initNavbarActive' },
     { selectors: '.language-switch-menu', file: 'modules/molique-lang-suggest.js', init: 'initLangSuggest' },
     { selectors: '[data-obfuscate-mail]', file: 'modules/molique-mail-obfuscate.js', init: 'initMailObfuscate' },
-    { selectors: '.icon-anim', file: 'modules/molique-icon-anim.js', init: 'initIconAnim' }
+    { selectors: '.icon-anim', file: 'modules/molique-icon-anim.js', init: 'initIconAnim' },
+    { selectors: '[data-sound-toggle]', file: 'modules/molique-sound.js', init: 'initSound', onReady: flushToastFeedback }
   ];
+  const soundModule = dynamicModules.find((m) => m.file === 'modules/molique-sound.js');
 
   const initModule = (module) => {
     if (module.init && typeof window[module.init] === 'function') {
       window[module.init]();
     }
+    if (module.onReady) module.onReady();
   };
 
   // A module the page already carries (enqueued by hand, just in case). A

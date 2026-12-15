@@ -1,0 +1,403 @@
+/**
+ * molique - Notification sounds (MoliqueSound)
+ *
+ *   MoliqueToast.show({ message: 'Saved', type: 'success', sound: true });
+ *   MoliqueToast.show({ message: 'New order', sound: '/sounds/ding.mp3', vibrate: true });
+ *   <label class="form-switch">
+ *     <input type="checkbox" class="form-switch-input" data-sound-toggle>
+ *     <span class="form-switch-label">Notification sounds</span>
+ *   </label>
+ *
+ * OPT-IN, PER CALL. A toast is silent unless the call asks for sound. A
+ * framework update must never make every existing page start beeping.
+ *
+ * NO AUDIO FILES. The four presets (one per toast type) are synthesised with
+ * the Web Audio API: a couple of short notes with a soft envelope, a few hundred
+ * bytes of code instead of four downloads. A file of your own still works: pass
+ * a URL, or register it under a name.
+ *
+ * THE BROWSER DECIDES WHEN SOUND IS ALLOWED, and nothing here can change that.
+ * Until the visitor has clicked, tapped or pressed a key on the page, an
+ * AudioContext stays suspended. So this module does not even try: before the
+ * first interaction a request is dropped quietly (Chrome would otherwise print
+ * "The AudioContext was not allowed to start" on every toast). A sound must
+ * also never arrive LATE - a suspended context resumes on the next click and
+ * would then play a beep that belongs to a toast long gone - so a request that
+ * could not start within STALE_MS is dropped instead of queued.
+ *
+ * Safari is stricter than Chromium and Firefox: there the context may need to
+ * be started INSIDE a gesture, not merely after one. The module therefore
+ * starts it on the first pointerup / keydown / touchend it sees (plus a
+ * one-sample silent buffer, the documented iOS unlock). When this file is
+ * fetched lazily by the first sound toast, that first gesture has already
+ * happened, so on Safari the very first sound can be lost. Load the module
+ * up front where that matters: a [data-sound-toggle] on the page does it, and
+ * so does a plain <script src=".../molique-sound.js" defer>.
+ *
+ * MUTE IS THE VISITOR'S, and it covers vibration too. It is stored in
+ * localStorage under "molique-sound" ("off" = muted; absent = sound allowed)
+ * and synchronised across tabs. Every [data-sound-toggle] mirrors it: a
+ * checkbox through `checked` (checked = sound on), any other element through
+ * aria-pressed (pressed = sound on). Changes are announced on document as
+ * CustomEvent('sound:change', { detail: { muted } }).
+ *
+ * Sound is an addition, never the only signal: the toast itself carries the
+ * message for people who cannot hear it or have the sound off.
+ *
+ * Autoloaded by molique-script.js on [data-sound-toggle] (initSound), and by
+ * MoliqueToast.show() the first time a call asks for sound or vibration.
+ */
+
+/* SCOPE. Modules are classic scripts sharing one global scope, so generic
+   top-level names collide across modules and the second file dies on a
+   SyntaxError. Everything lives in a closure; only the documented globals
+   are published at the end. */
+(function () {
+const STORAGE_KEY = 'molique-sound';
+const TOGGLE_SELECTOR = '[data-sound-toggle]';
+const UNLOCK_EVENTS = ['pointerup', 'keydown', 'touchend'];
+// Several toasts raised in one go (a form with five errors) make one sound,
+// not a chord of five.
+const MIN_GAP_MS = 100;
+// A sound that could not start within this window is dropped, not delayed.
+const STALE_MS = 1500;
+const NOTE_GAP_S = 0.03;
+const MAX_NOTES = 8;
+const MAX_NOTE_MS = 2000;
+
+// [frequency in Hz, length in ms], played one after another.
+const presets = {
+  success: { wave: 'sine', notes: [[660, 90], [880, 160]] },
+  info: { wave: 'sine', notes: [[740, 150]] },
+  warning: { wave: 'triangle', notes: [[587, 110], [587, 140]] },
+  danger: { wave: 'triangle', notes: [[330, 140], [247, 220]] },
+};
+const WAVES = ['sine', 'triangle', 'square', 'sawtooth'];
+
+const VIBRATION = {
+  success: [40],
+  info: [40],
+  warning: [60, 80, 60],
+  danger: [120, 60, 120],
+};
+
+let ctx = null;
+let master = null;
+let volume = 0.3;
+let lastSound = -Infinity;
+let lastVibration = -Infinity;
+let bound = false;
+const files = new Map();
+
+/* ---------- 1. Mute state (the visitor's choice) ---------- */
+
+// localStorage can throw (sandboxed iframe, blocked storage). Sound then
+// simply stays allowed for this page view.
+function readStored() {
+  try {
+    return localStorage.getItem(STORAGE_KEY);
+  } catch {
+    return null;
+  }
+}
+
+function isMuted() {
+  return readStored() === 'off';
+}
+
+function setMuted(muted) {
+  try {
+    if (muted) localStorage.setItem(STORAGE_KEY, 'off');
+    else localStorage.removeItem(STORAGE_KEY);
+  } catch {
+    /* storage unavailable: nothing to persist */
+  }
+  announce(muted);
+}
+
+function announce(muted) {
+  syncToggles();
+  document.dispatchEvent(new CustomEvent('sound:change', { detail: { muted } }));
+}
+
+function mute() {
+  setMuted(true);
+}
+
+function unmute() {
+  setMuted(false);
+}
+
+function toggle() {
+  const muted = !isMuted();
+  setMuted(muted);
+  return !muted;
+}
+
+function syncToggles(root = document) {
+  const on = !isMuted();
+  root.querySelectorAll(TOGGLE_SELECTOR).forEach((el) => {
+    if (el instanceof HTMLInputElement && el.type === 'checkbox') el.checked = on;
+    else el.setAttribute('aria-pressed', String(on));
+  });
+}
+
+/* ---------- 2. The audio context ---------- */
+
+// navigator.userActivation is missing in older engines; there we try and let
+// the context report its own state.
+function hasInteracted() {
+  const activation = navigator.userActivation;
+  return !activation || activation.hasBeenActive;
+}
+
+function getContext() {
+  if (ctx) return ctx;
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  if (!AudioCtx || !hasInteracted()) return null;
+  ctx = new AudioCtx();
+  master = ctx.createGain();
+  master.gain.value = volume;
+  master.connect(ctx.destination);
+  return ctx;
+}
+
+// Resolves true once the context runs, false if it cannot start in time.
+// resume() without permission does not reject in Chromium, it waits for the
+// next gesture - hence the race against STALE_MS.
+function whenRunning() {
+  const context = getContext();
+  if (!context) return Promise.resolve(false);
+  if (context.state === 'running') return Promise.resolve(true);
+  const resumed = context.resume().then(() => context.state === 'running', () => false);
+  const timeout = new Promise((resolve) => setTimeout(() => resolve(false), STALE_MS));
+  return Promise.race([resumed, timeout]);
+}
+
+function unlock() {
+  if (isMuted()) return;
+  const context = getContext();
+  if (!context) return;
+  if (context.state !== 'running') context.resume().catch(() => {});
+  // iOS starts the context only once something plays inside the gesture.
+  const silent = context.createBufferSource();
+  silent.buffer = context.createBuffer(1, 1, 22050);
+  silent.connect(context.destination);
+  silent.start(0);
+  if (context.state === 'running') removeUnlock();
+}
+
+function removeUnlock() {
+  UNLOCK_EVENTS.forEach((type) => window.removeEventListener(type, unlock, true));
+}
+
+/* ---------- 3. Playing ---------- */
+
+function playNotes(def) {
+  let at = ctx.currentTime + 0.01;
+  for (const [frequency, ms] of def.notes) {
+    const length = ms / 1000;
+    const oscillator = ctx.createOscillator();
+    const envelope = ctx.createGain();
+    oscillator.type = def.wave;
+    oscillator.frequency.value = frequency;
+    // Exponential ramps cannot start from 0, hence 0.0001. The short attack
+    // avoids the click a hard start makes.
+    envelope.gain.setValueAtTime(0.0001, at);
+    envelope.gain.exponentialRampToValueAtTime(1, at + 0.012);
+    envelope.gain.exponentialRampToValueAtTime(0.0001, at + length);
+    oscillator.connect(envelope).connect(master);
+    oscillator.start(at);
+    oscillator.stop(at + length + 0.02);
+    at += length + NOTE_GAP_S;
+  }
+}
+
+// The bytes are fetched as soon as a file is known (register() or the first
+// play), the decoding waits for a context: decodeAudioData needs one.
+function fetchFile(url) {
+  let file = files.get(url);
+  if (!file) {
+    file = {
+      bytes: fetch(url)
+        .then((response) => {
+          if (!response.ok) throw new Error('HTTP ' + response.status);
+          return response.arrayBuffer();
+        })
+        .catch((error) => {
+          console.warn('[molique] sound file could not be loaded: ' + url, error);
+          return null;
+        }),
+      buffer: null,
+    };
+    files.set(url, file);
+  }
+  return file;
+}
+
+function decodeFile(url) {
+  const file = fetchFile(url);
+  if (!file.buffer) {
+    file.buffer = file.bytes
+      .then((bytes) => (bytes ? ctx.decodeAudioData(bytes) : null))
+      .catch((error) => {
+        console.warn('[molique] sound file could not be decoded: ' + url, error);
+        return null;
+      });
+  }
+  return file.buffer;
+}
+
+function playBuffer(buffer) {
+  const source = ctx.createBufferSource();
+  source.buffer = buffer;
+  source.connect(master);
+  source.start(0);
+}
+
+const isUrl = (value) => /[./]/.test(value);
+
+function resolve(name) {
+  if (Object.prototype.hasOwnProperty.call(presets, name)) return presets[name];
+  if (isUrl(name)) return name;
+  return null;
+}
+
+// Resolves to true when the sound actually started.
+function play(name = 'info') {
+  if (isMuted() || typeof name !== 'string') return Promise.resolve(false);
+  const def = resolve(name);
+  if (!def) {
+    console.warn('[molique] unknown sound "' + name + '" - use success, info, warning, danger, a registered name or a URL.');
+    return Promise.resolve(false);
+  }
+  const requested = performance.now();
+  if (requested - lastSound < MIN_GAP_MS) return Promise.resolve(false);
+  lastSound = requested;
+
+  return whenRunning().then((running) => {
+    if (!running) return false;
+    if (typeof def !== 'string') {
+      playNotes(def);
+      return true;
+    }
+    return decodeFile(def).then((buffer) => {
+      if (!buffer || performance.now() - requested > STALE_MS) return false;
+      playBuffer(buffer);
+      return true;
+    });
+  });
+}
+
+/* ---------- 4. Vibration ---------- */
+
+// Android only: iOS has no Vibration API. Chrome refuses (with a console
+// warning) before the first interaction, so that case is skipped here.
+function vibrate(pattern = 'info') {
+  if (isMuted() || typeof navigator.vibrate !== 'function' || !hasInteracted()) return false;
+  const now = performance.now();
+  if (now - lastVibration < MIN_GAP_MS) return false;
+  const steps = Array.isArray(pattern) ? pattern : VIBRATION[pattern] || VIBRATION.info;
+  lastVibration = now;
+  return navigator.vibrate(steps);
+}
+
+/* ---------- 5. Configuration ---------- */
+
+function validNotes(def) {
+  return (
+    def &&
+    Array.isArray(def.notes) &&
+    def.notes.length > 0 &&
+    def.notes.length <= MAX_NOTES &&
+    def.notes.every(
+      (note) =>
+        Array.isArray(note) &&
+        Number.isFinite(note[0]) && note[0] > 0 && note[0] < 20000 &&
+        Number.isFinite(note[1]) && note[1] > 0 && note[1] <= MAX_NOTE_MS
+    ) &&
+    (def.wave === undefined || WAVES.includes(def.wave))
+  );
+}
+
+// register('ping', { wave: 'sine', notes: [[1046, 80]] }) or
+// register('order', '/sounds/order.mp3'). Overriding a preset is allowed:
+// register('danger', ...) changes the sound of every danger toast.
+function register(name, def) {
+  if (typeof name !== 'string' || !name || isUrl(name)) {
+    console.warn('[molique] a sound name cannot be empty or contain "." or "/".');
+    return false;
+  }
+  if (typeof def === 'string' && def) {
+    presets[name] = def;
+    fetchFile(def);
+    return true;
+  }
+  if (!validNotes(def)) {
+    console.warn('[molique] sound "' + name + '" needs { notes: [[Hz, ms], ...] } (1-' + MAX_NOTES + ' notes, up to ' + MAX_NOTE_MS + ' ms each), optionally wave: ' + WAVES.join(' | ') + '.');
+    return false;
+  }
+  presets[name] = { wave: def.wave || 'sine', notes: def.notes.map((note) => [note[0], note[1]]) };
+  return true;
+}
+
+function setVolume(value) {
+  const number = Number(value);
+  if (!Number.isFinite(number)) return volume;
+  volume = Math.min(1, Math.max(0, number));
+  if (master) master.gain.value = volume;
+  return volume;
+}
+
+/* ---------- 6. Toggles and wiring ---------- */
+
+function onToggleClick(event) {
+  const el = event.target.closest && event.target.closest(TOGGLE_SELECTOR);
+  // A checkbox reports through `change`; a click on it would count twice.
+  if (!el || (el instanceof HTMLInputElement && el.type === 'checkbox')) return;
+  if (toggle()) confirmOn();
+}
+
+function onToggleChange(event) {
+  const el = event.target;
+  if (!(el instanceof HTMLInputElement) || el.type !== 'checkbox' || !el.matches(TOGGLE_SELECTOR)) return;
+  setMuted(!el.checked);
+  if (el.checked) confirmOn();
+}
+
+// Switching sound on is itself a gesture, so it plays at once: the visitor
+// hears what they just enabled, at the level it will have.
+function confirmOn() {
+  unlock();
+  lastSound = -Infinity;
+  play('info');
+}
+
+function onStorage(event) {
+  if (event.key === STORAGE_KEY || event.key === null) announce(isMuted());
+}
+
+function initSound() {
+  syncToggles();
+  if (bound) return;
+  bound = true;
+  UNLOCK_EVENTS.forEach((type) => window.addEventListener(type, unlock, { capture: true, passive: true }));
+  document.addEventListener('click', onToggleClick);
+  document.addEventListener('change', onToggleChange);
+  window.addEventListener('storage', onStorage);
+}
+
+window.initSound = initSound;
+
+window.MoliqueSound = {
+  play,
+  vibrate,
+  register,
+  setVolume,
+  mute,
+  unmute,
+  toggle,
+  isMuted,
+  refresh: syncToggles,
+};
+})();

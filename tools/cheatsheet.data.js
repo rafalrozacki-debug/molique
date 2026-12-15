@@ -219,6 +219,13 @@ export const TAGS = {
     pl: 'animacj',
     en: 'animat',
     de: 'animation'
+  },
+  /* "ton" is short on purpose: it is a prefix of "Töne" (stripped: "tone"),
+     which a longer stem would miss. */
+  sound: {
+    pl: 'dzwiek wycisz',
+    en: 'sound mute audio',
+    de: 'ton stumm'
   }
 };
 
@@ -4065,6 +4072,20 @@ export const CATEGORIES = [
         },
         demo: '-',
         tags: ['feedback', 'state'],
+      },
+      {
+        id: 'data-sound-toggle',
+        // Attribute-driven, no CSS of its own (the switch is a plain
+        // .form-switch). The row makes notification sounds findable by
+        // problem ("dźwięk", "mute", "Ton").
+        classes: [['[data-sound-toggle]']],
+        desc: {
+          pl: 'Dźwięk przy powiadomieniu (od 1.7.58): <code>MoliqueToast.show({ message, type, sound: true })</code> gra jeden z czterech dźwięków generowanych w przeglądarce, bez plików; <code>vibrate: true</code> dokłada wibrację na Androidzie. Atrybut <code>data-sound-toggle</code> na checkboxie albo przycisku robi z niego przełącznik wyciszenia, zapamiętany w przeglądarce. Przed pierwszym kliknięciem na stronie przeglądarka nie pozwala grać.',
+          en: 'A sound with a notification (since 1.7.58): <code>MoliqueToast.show({ message, type, sound: true })</code> plays one of four sounds made in the browser, no files; <code>vibrate: true</code> adds vibration on Android. The <code>data-sound-toggle</code> attribute on a checkbox or button turns it into a mute switch, remembered by the browser. Before the first click on the page the browser allows no sound.',
+          de: 'Ein Ton zur Benachrichtigung (seit 1.7.58): <code>MoliqueToast.show({ message, type, sound: true })</code> spielt einen von vier im Browser erzeugten Tönen, ohne Dateien; <code>vibrate: true</code> ergänzt Vibration unter Android. Das Attribut <code>data-sound-toggle</code> auf einer Checkbox oder einem Button macht daraus einen Stummschalter, den sich der Browser merkt. Vor dem ersten Klick auf der Seite lässt der Browser keinen Ton zu.',
+        },
+        demo: '-',
+        tags: ['feedback', 'sound', 'a11y'],
       },
       {
         id: 'status-dot',

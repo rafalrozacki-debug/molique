@@ -48,6 +48,40 @@
           style="--timeline-label-width: 110px"
         >
           <!-- ============================================================ -->
+          <!-- v1.7.58 -->
+          <!-- ============================================================ -->
+          <li class="timeline-item">
+            <div class="timeline-label">
+              <div class="fw-black text-5">v1.7.58</div>
+              <div class="text-muted text-4">Dezember 2026</div>
+            </div>
+            <div class="timeline-separator">
+              <div class="timeline-node node-primary"></div>
+              <div class="timeline-line"></div>
+            </div>
+            <div class="timeline-content">
+              <div class="card p-4">
+                <h2 class="text-3 text-primary fw-bold d-flex align-items-center mb-2">
+                  <span class="badge badge-primary mx-2 text-3">Neu</span>
+                  Ton und Vibration zur Benachrichtigung
+                </h2>
+                <p class="text-2 text-muted mb-3">
+                  <code>MoliqueToast.show()</code> nimmt <code>sound</code> und <code>vibrate</code> an. Bestehende Toasts bleiben stumm: Ton gibt es nur dort, wo der Aufruf ihn verlangt.
+                </p>
+                <ul class="text-secondary mb-4">
+                  <li><strong><code>sound: true</code></strong> spielt den Ton des Typs: zwei steigende Töne für <code>success</code>, einen für <code>info</code>, zweimal denselben für <code>warning</code> und zwei tiefe fallende für <code>danger</code>. Die Töne entstehen im Browser (Web Audio API), es gibt also keine Dateien zum Herunterladen. Statt <code>true</code> lässt sich eine Datei-URL oder der Name eines mit <code>MoliqueSound.register()</code> gespeicherten Tons übergeben.</li>
+                  <li><strong><code>vibrate: true</code></strong> ergänzt eine kurze Vibration je nach Typ, ein Array ist ein eigenes Muster in Millisekunden. Nur unter Android.</li>
+                  <li><strong>Stummschalter:</strong> das Attribut <code>data-sound-toggle</code> auf einer Checkbox <code>.form-switch-input</code> (aktiviert = Ton an) oder auf einem Button. Die Wahl bleibt im Browser, gilt auch für die Vibration und wirkt in allen offenen Tabs zugleich.</li>
+                  <li><strong>Neues Modul <code>molique-sound.js</code></strong>: Es lädt sich mit dem ersten Toast, der Ton verlangt, selbst nach, oder schon beim Seitenstart, wenn ein Schalter auf der Seite steht. API: <code>MoliqueSound.play()</code>, <code>vibrate()</code>, <code>register()</code>, <code>setVolume()</code>, <code>mute()</code>, <code>unmute()</code>, <code>toggle()</code>, <code>isMuted()</code>, das Ereignis <code>sound:change</code>.</li>
+                  <li><strong>Was der Browser nicht erlaubt:</strong> irgendetwas vor dem ersten Klick, Tippen oder Tastendruck auf der Seite abzuspielen. Ein Toast vom Server auf einer Seite, die niemand berührt hat, bleibt stumm, und das Modul hebt einen solchen Ton nicht für später auf. Ein iPhone mit eingeschaltetem Stummschalter bleibt still. In Safari kann der erste Ton verloren gehen, wenn das Modul erst mit diesem Toast kam. Laden Sie es deshalb in einem Panel mit Tönen von Anfang an (ein Schalter oder ein schlichtes <code>&lt;script defer&gt;</code>).</li>
+                  <li><strong>Mehrere Toasts zugleich ergeben einen Ton</strong>, keinen Akkord (etwa ein Formular mit fünf Fehlern).</li>
+                  <li><strong>Test:</strong> <code>npm run test:sound</code>, 37 Prüfungen in Chromium unter der echten Autoplay-Richtlinie. Jede von neun absichtlich kaputt gemachten Stellen im Code lässt mindestens eine Prüfung scheitern.</li>
+                </ul>
+              </div>
+            </div>
+          </li>
+
+          <!-- ============================================================ -->
           <!-- v1.7.57 -->
           <!-- ============================================================ -->
           <li class="timeline-item">
