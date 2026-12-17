@@ -1,0 +1,146 @@
+// molique - Skeleton placeholders (.skeleton): the shape of the content that
+// is about to arrive, shown instead of an empty panel on the FIRST load.
+//
+// Independent module: can be omitted from a bundle with no compile errors.
+//
+// A spinner says "something is happening"; a skeleton also says how much
+// will come and what it will look like - on entering a new screen, the
+// difference between waiting and being lost. It is not a progress indicator
+// either: for an action the user started (saving, sending) .spinner and
+// .is-loading stay right.
+//
+// ONE CLASS, A VARIABLE FOR THE LENGTH. `.skeleton` draws lines of text and
+// --skeleton-lines says how many, the last one shorter, like a paragraph. One
+// element per placeholder, which is what a server template can print in a
+// loop without counting children. Two modifiers cover the other shapes -
+// .skeleton-block (a picture, a chart, a card body) and .skeleton-circle (an
+// avatar). A table row or a list row is composed from these in the existing
+// layout (.data-row-compact, a <td> per column) - see the docs, no class each.
+//
+// Decoration only: give every skeleton aria-hidden="true" and the container
+// aria-busy="true" with a .sr-only "Loading…" - a screen reader gets nothing
+// from grey boxes.
+//
+// NOTE: deliberately WITHOUT its own "@layer components { ... }" around the
+// file's content - molique-style.scss wraps the whole _components.scss
+// import already, and a nested layer would lose to unwrapped rules.
+
+@use '../variables' as *;
+@use '../mixins' as *;
+
+/* =========================================
+   1. LINES OF TEXT (.skeleton)
+   ========================================= */
+
+.skeleton {
+  --_skeleton-lines: var(--skeleton-lines, 1);
+  // One line of text: a bar of --_skeleton-bar inside a line box of
+  // --_skeleton-pitch. In em of the surrounding font, so a skeleton in a
+  // heading is a heading-sized bar without a size class.
+  --_skeleton-bar: 0.8em;
+  --_skeleton-pitch: var(--skeleton-line-height, 1.5em);
+  --_skeleton-bg: var(--skeleton-bg, color-mix(in srgb, var(--text-main) 10%, transparent));
+  // The last line is only shorter when there IS more than one: the clamp is 0
+  // for a single line and 1 from two lines up, so a one-line skeleton stays
+  // full width without a second class.
+  --_skeleton-last: calc(100% - clamp(0, var(--_skeleton-lines) - 1, 1) * (100% - var(--skeleton-last-line, 60%)));
+
+  position: relative;
+  // Block, so it fills the line - and NO width of its own: the .w-* utilities
+  // live in the layout layer, which loses to this one, so any width set here
+  // would silently beat .w-50 on a shorter line. Inside a flex ROW give it
+  // flex: 1 or a width; a flex column stretches it anyway.
+  display: block;
+  // N bars and the N-1 gaps between them. The half-gap of margin above and
+  // below makes the whole element take the room of N lines of real text, so
+  // swapping the placeholder for content does not move the page.
+  block-size: calc(var(--_skeleton-lines) * var(--_skeleton-pitch) - (var(--_skeleton-pitch) - var(--_skeleton-bar)));
+  margin-block: calc((var(--_skeleton-pitch) - var(--_skeleton-bar)) / 2);
+  overflow: hidden;
+  border-radius: 0.2em;
+
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--_skeleton-bg) 0 var(--_skeleton-bar),
+    transparent var(--_skeleton-bar) var(--_skeleton-pitch)
+  );
+  // Two mask layers: every line but the last at full width, the last one at
+  // --_skeleton-last. The mask also clips the shine below to the bars.
+  mask-image: linear-gradient(#000 0 0), linear-gradient(#000 0 0);
+  mask-size: 100% calc(100% - var(--_skeleton-bar)), var(--_skeleton-last) var(--_skeleton-bar);
+  mask-position: top left, bottom left;
+  mask-repeat: no-repeat;
+
+  // The shine: a soft band crossing the element. transform only (GPU rule) -
+  // moving background-position instead would repaint every frame.
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      var(--skeleton-shine, color-mix(in srgb, var(--bg-surface) 70%, transparent)),
+      transparent
+    );
+    transform: translateX(-100%);
+    animation: skeletonShine var(--skeleton-speed, 1.6s) ease-in-out infinite;
+  }
+}
+
+/* =========================================
+   2. SHAPES
+   ========================================= */
+
+/* A solid area: a picture, a chart, a card body. Height from --skeleton-height
+   (or set it yourself - aspect-ratio works too). */
+.skeleton-block {
+  block-size: var(--skeleton-height, 8rem);
+  margin-block: 0;
+  background: var(--_skeleton-bg);
+  mask-image: none;
+  border-radius: var(--border-radius);
+  corner-shape: var(--corner-shape);
+}
+
+/* An avatar. flex-shrink: 0 so a long skeleton line next to it in a row does
+   not squeeze it into an oval. */
+.skeleton-circle {
+  inline-size: var(--skeleton-size, 2.5rem);
+  block-size: var(--skeleton-size, 2.5rem);
+  flex-shrink: 0;
+  margin-block: 0;
+  background: var(--_skeleton-bg);
+  mask-image: none;
+  border-radius: 50%;
+  corner-shape: round;
+}
+
+/* =========================================
+   3. REDUCED MOTION
+   ========================================= */
+
+// Not simply stopped: a still grey box reads as broken content, not as
+// "loading". The travelling band goes (it is the motion with a direction)
+// and the whole placeholder breathes on opacity instead - the same choice as
+// the spinner under prefers-reduced-motion.
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: skeletonBreathe 1.6s ease-in-out infinite;
+
+    &::after {
+      display: none;
+    }
+  }
+}
+
+/* Named after the component and defined in THIS file - chunks are built per
+   file. Guarded by npm run test:css. */
+@keyframes skeletonShine {
+  to { transform: translateX(100%); }
+}
+
+@keyframes skeletonBreathe {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}

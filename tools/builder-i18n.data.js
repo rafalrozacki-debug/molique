@@ -301,6 +301,10 @@ export const DESCRIPTIONS = {
     en: 'Scroll to top: back-to-top button.',
     de: 'Scroll to Top: Nach-oben-Button.',
   },
+  skeleton: {
+    en: 'Skeleton placeholders: lines of text, a block or an avatar shown before the first load. Zero JS.',
+    de: 'Skeleton-Platzhalter: Textzeilen, Block oder Avatar vor dem ersten Laden. Kein JS.',
+  },
   spinner: {
     en: 'Loading spinner + a busy-container overlay driven by aria-busy. Zero JS, zero images.',
     de: 'Lade-Spinner + Overlay fuer beschaeftigte Container, gesteuert per aria-busy. Kein JS, keine Bilder.',

@@ -9561,6 +9561,86 @@
     }
   }
   /* =========================================
+     1. LINES OF TEXT (.skeleton)
+     ========================================= */
+  .skeleton {
+    --_skeleton-lines: var(--skeleton-lines, 1);
+    --_skeleton-bar: 0.8em;
+    --_skeleton-pitch: var(--skeleton-line-height, 1.5em);
+    --_skeleton-bg: var(--skeleton-bg, color-mix(in srgb, var(--text-main) 10%, transparent));
+    --_skeleton-last: calc(100% - clamp(0, var(--_skeleton-lines) - 1, 1) * (100% - var(--skeleton-last-line, 60%)));
+    position: relative;
+    display: block;
+    block-size: calc(var(--_skeleton-lines) * var(--_skeleton-pitch) - (var(--_skeleton-pitch) - var(--_skeleton-bar)));
+    margin-block: calc((var(--_skeleton-pitch) - var(--_skeleton-bar)) / 2);
+    overflow: hidden;
+    border-radius: 0.2em;
+    background: repeating-linear-gradient(to bottom, var(--_skeleton-bg) 0 var(--_skeleton-bar), transparent var(--_skeleton-bar) var(--_skeleton-pitch));
+    mask-image: linear-gradient(#000 0 0), linear-gradient(#000 0 0);
+    mask-size: 100% calc(100% - var(--_skeleton-bar)), var(--_skeleton-last) var(--_skeleton-bar);
+    mask-position: top left, bottom left;
+    mask-repeat: no-repeat;
+  }
+  .skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, var(--skeleton-shine, color-mix(in srgb, var(--bg-surface) 70%, transparent)), transparent);
+    transform: translateX(-100%);
+    animation: skeletonShine var(--skeleton-speed, 1.6s) ease-in-out infinite;
+  }
+  /* =========================================
+     2. SHAPES
+     ========================================= */
+  /* A solid area: a picture, a chart, a card body. Height from --skeleton-height
+     (or set it yourself - aspect-ratio works too). */
+  .skeleton-block {
+    block-size: var(--skeleton-height, 8rem);
+    margin-block: 0;
+    background: var(--_skeleton-bg);
+    mask-image: none;
+    border-radius: var(--border-radius);
+    corner-shape: var(--corner-shape);
+  }
+  /* An avatar. flex-shrink: 0 so a long skeleton line next to it in a row does
+     not squeeze it into an oval. */
+  .skeleton-circle {
+    inline-size: var(--skeleton-size, 2.5rem);
+    block-size: var(--skeleton-size, 2.5rem);
+    flex-shrink: 0;
+    margin-block: 0;
+    background: var(--_skeleton-bg);
+    mask-image: none;
+    border-radius: 50%;
+    corner-shape: round;
+  }
+  /* =========================================
+     3. REDUCED MOTION
+     ========================================= */
+  @media (prefers-reduced-motion: reduce) {
+    .skeleton {
+      animation: skeletonBreathe 1.6s ease-in-out infinite;
+    }
+    .skeleton::after {
+      display: none;
+    }
+  }
+  /* Named after the component and defined in THIS file - chunks are built per
+     file. Guarded by npm run test:css. */
+  @keyframes skeletonShine {
+    to {
+      transform: translateX(100%);
+    }
+  }
+  @keyframes skeletonBreathe {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.5;
+    }
+  }
+  /* =========================================
      1. PRICING TABLES
      ========================================= */
   .pricing-table {

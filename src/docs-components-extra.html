@@ -84,6 +84,11 @@
                     <td data-label="Kiedy">Cały panel przeładowuje treść - karta, tabela, sekcja dashboardu.</td>
                     <td data-label="Na czym stoi">Czysty CSS, przełączany przez <code>aria-busy</code></td>
                   </tr>
+                  <tr>
+                    <td data-label="Komponent"><code>.skeleton</code></td>
+                    <td data-label="Kiedy">PIERWSZE wczytanie listy albo karty - pokazuje, ile treści przyjdzie i jak będzie wyglądać.</td>
+                    <td data-label="Na czym stoi">Czysty CSS, liczba linii przez <code>--skeleton-lines</code></td>
+                  </tr>
                 </tbody>
               </table>
             </div>
@@ -712,10 +717,136 @@
           </section>
 
           <!-- ===================================================== -->
-          <!-- 8. PASEK CZYTANIA                                     -->
+          <!-- 8. SZKIELETY TREŚCI                                   -->
+          <!-- ===================================================== -->
+          <section id="szkielety">
+            <h2 class="text-8 fw-bold mb-3">8. Szkielety treści</h2>
+            <p class="text-muted mb-4">
+              <code>.skeleton</code> (od 1.7.64) to szare linie i plamy
+              w kształcie treści, która zaraz przyjdzie. Pokazuj je przy
+              <strong>pierwszym</strong> wczytaniu listy albo karty: spinner
+              mówi tylko „coś trwa”, szkielet mówi też, ile tego będzie i jak
+              będzie wyglądać. Szkielet zajmuje tyle miejsca co prawdziwy
+              tekst, więc podmiana nie przesuwa strony. Zero JS.
+            </p>
+
+            <div class="component-showcase mb-4">
+              <div class="component-preview bg-body">
+                <div class="grid grid-md-cols-2 gap-4 w-100" aria-busy="true">
+                  <span class="sr-only" role="status">Wczytuję…</span>
+                  <div class="card p-4" aria-hidden="true">
+                    <span class="skeleton skeleton-block" style="--skeleton-height: 120px"></span>
+                    <span class="skeleton text-5 w-75 mt-3"></span>
+                    <span class="skeleton" style="--skeleton-lines: 3"></span>
+                  </div>
+                  <div class="card p-4" aria-hidden="true">
+                    <div class="data-row-compact">
+                      <span class="skeleton skeleton-circle"></span>
+                      <div class="row-content w-100">
+                        <span class="skeleton w-50"></span>
+                        <span class="skeleton text-1 w-75"></span>
+                      </div>
+                    </div>
+                    <div class="data-row-compact">
+                      <span class="skeleton skeleton-circle"></span>
+                      <div class="row-content w-100">
+                        <span class="skeleton w-50"></span>
+                        <span class="skeleton text-1 w-75"></span>
+                      </div>
+                    </div>
+                    <div class="data-row-compact">
+                      <span class="skeleton skeleton-circle"></span>
+                      <div class="row-content w-100">
+                        <span class="skeleton w-50"></span>
+                        <span class="skeleton text-1 w-75"></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="component-code">
+                <button class="btn-copy">Kopiuj</button>
+                <pre><code>&lt;div class="card p-4" aria-busy="true"&gt;
+  &lt;span class="sr-only" role="status"&gt;Wczytuję…&lt;/span&gt;
+  &lt;span class="skeleton skeleton-block" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;span class="skeleton text-5 w-75" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;span class="skeleton" style="--skeleton-lines: 3" aria-hidden="true"&gt;&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;!-- wiersz listy: kółko + dwie linie w istniejącym .data-row-compact --&gt;
+&lt;div class="data-row-compact"&gt;
+  &lt;span class="skeleton skeleton-circle"&gt;&lt;/span&gt;
+  &lt;div class="row-content w-100"&gt;
+    &lt;span class="skeleton w-50"&gt;&lt;/span&gt;
+    &lt;span class="skeleton text-1 w-75"&gt;&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+              </div>
+            </div>
+
+            <div class="table-wrapper mb-4">
+              <table class="table table-sm table-hover table-cards">
+                <thead class="thead-light">
+                  <tr>
+                    <th>Klasa / token</th>
+                    <th>Co robi</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td data-label="Klasa"><code class="fw-bold">.skeleton</code></td>
+                    <td data-label="Co robi">Linie tekstu. Domyślnie jedna, na całą szerokość; wysokość paska liczona od wielkości tekstu wokół, więc w nagłówku jest grubsza (albo dołóż <code>.text-5</code>). Węższa linia: <code>.w-50</code>, <code>.w-75</code>.</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Klasa"><code class="fw-bold">--skeleton-lines</code></td>
+                    <td data-label="Co robi">Ile linii w jednym elemencie (akapit). Ostatnia jest krótsza - <code>--skeleton-last-line</code>, domyślnie 60% - ale tylko wtedy, gdy linii jest więcej niż jedna.</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Klasa"><code class="fw-bold">.skeleton-block</code></td>
+                    <td data-label="Co robi">Pełna plama: zdjęcie, wykres, treść karty. Wysokość <code>--skeleton-height</code> (domyślnie 8rem) albo <code>aspect-ratio</code>.</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Klasa"><code class="fw-bold">.skeleton-circle</code></td>
+                    <td data-label="Co robi">Awatar. Średnica <code>--skeleton-size</code> (domyślnie 2.5rem); nie zgniata się w wierszu flex.</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Klasa">
+                      <code class="fw-bold">--skeleton-bg</code>
+                      <code class="fw-bold">--skeleton-shine</code>
+                      <code class="fw-bold">--skeleton-speed</code>
+                      <code class="fw-bold">--skeleton-line-height</code>
+                    </td>
+                    <td data-label="Co robi">Kolor plam (domyślnie 10% koloru tekstu, więc działa w obu motywach), kolor przesuwającego się połysku, czas jednego przejścia (<code>1.6s</code>) i odstęp linii (<code>1.5em</code> - ustaw na <code>line-height</code> projektu, jeśli jest inny).</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="p-4 bg-surface border rounded-2">
+              <h3 class="fw-bold text-5 mb-2">Szkielet czy spinner</h3>
+              <ul class="text-4 text-muted m-0">
+                <li><strong>Szkielet</strong> - pierwsze wczytanie ekranu albo
+                  panelu, gdy kształt treści jest znany (lista, karta, tabela).</li>
+                <li><strong>Spinner</strong> - akcja, którą uruchomił użytkownik
+                  (zapis, wysyłka), albo odświeżenie treści, która już jest na
+                  ekranie: wtedy <code>.spinner-overlay</code>, a nie znikanie
+                  listy i szkielet od nowa.</li>
+                <li><strong>Dla czytnika ekranu szare plamy nie istnieją.</strong>
+                  Daj szkieletom <code>aria-hidden="true"</code>, kontenerowi
+                  <code>aria-busy="true"</code>, a obok
+                  <code>&lt;span class="sr-only" role="status"&gt;Wczytuję…&lt;/span&gt;</code>.</li>
+                <li>Przy <code>prefers-reduced-motion</code> połysk znika,
+                  a szkielet powoli pulsuje - zatrzymana szara plama wyglądałaby
+                  jak treść, która się nie wczytała.</li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- ===================================================== -->
+          <!-- 9. PASEK CZYTANIA                                     -->
           <!-- ===================================================== -->
           <section>
-            <h2 class="text-8 fw-bold mb-3">8. Pasek czytania</h2>
+            <h2 class="text-8 fw-bold mb-3">9. Pasek czytania</h2>
             <p class="text-muted mb-4">
               Cienki pasek przyklejony do góry ekranu, rosnący wraz z
               przewijaniem. Ten na samej górze tej strony jest prawdziwy -
@@ -754,10 +885,10 @@
           </section>
 
           <!-- ===================================================== -->
-          <!-- 9. PUŁAPKI                                            -->
+          <!-- 10. PUŁAPKI                                           -->
           <!-- ===================================================== -->
           <section>
-            <h2 class="text-8 fw-bold mb-3">9. Pułapki</h2>
+            <h2 class="text-8 fw-bold mb-3">10. Pułapki</h2>
 
             <div class="accordion mb-4">
               <details class="accordion-item" name="extra-pulapki" open>
@@ -878,10 +1009,10 @@
           </section>
 
           <!-- ===================================================== -->
-          <!-- 10. POWIĄZANE                                          -->
+          <!-- 11. POWIĄZANE                                          -->
           <!-- ===================================================== -->
           <section class="mb-0">
-            <h2 class="text-8 fw-bold mb-3">10. Powiązane strony</h2>
+            <h2 class="text-8 fw-bold mb-3">11. Powiązane strony</h2>
             <div class="grid-md-cols-3 gap-3">
               <a href="examples-carousel" class="card hover-shadow">
                 <div class="card-body">

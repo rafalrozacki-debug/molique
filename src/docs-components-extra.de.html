@@ -84,6 +84,11 @@
                     <td data-label="Wann">Ein ganzes Panel lädt seinen Inhalt neu - Karte, Tabelle, Dashboard-Abschnitt.</td>
                     <td data-label="Worauf basiert es">Reines CSS, geschaltet über <code>aria-busy</code></td>
                   </tr>
+                  <tr>
+                    <td data-label="Komponente"><code>.skeleton</code></td>
+                    <td data-label="Wann">Das ERSTE Laden einer Liste oder Karte - zeigt, wie viel Inhalt kommt und wie er aussehen wird.</td>
+                    <td data-label="Worauf basiert es">Reines CSS, Zeilenzahl über <code>--skeleton-lines</code></td>
+                  </tr>
                 </tbody>
               </table>
             </div>
@@ -723,10 +728,138 @@
           </section>
 
           <!-- ===================================================== -->
-          <!-- 8. LESELEISTE                                         -->
+          <!-- 8. SKELETON-PLATZHALTER                               -->
+          <!-- ===================================================== -->
+          <section id="skeletons">
+            <h2 class="text-8 fw-bold mb-3">8. Skeleton-Platzhalter</h2>
+            <p class="text-muted mb-4">
+              <code>.skeleton</code> (seit 1.7.64) sind graue Linien und Flächen
+              in der Form des Inhalts, der gleich kommt. Zeige sie beim
+              <strong>ersten</strong> Laden einer Liste oder Karte: Ein Spinner
+              sagt nur „es passiert etwas“, ein Skeleton sagt auch, wie viel
+              kommt und wie es aussehen wird. Es nimmt den Platz echten Textes
+              ein, also verschiebt der Austausch gegen den Inhalt die Seite
+              nicht. Kein JS.
+            </p>
+
+            <div class="component-showcase mb-4">
+              <div class="component-preview bg-body">
+                <div class="grid grid-md-cols-2 gap-4 w-100" aria-busy="true">
+                  <span class="sr-only" role="status">Wird geladen…</span>
+                  <div class="card p-4" aria-hidden="true">
+                    <span class="skeleton skeleton-block" style="--skeleton-height: 120px"></span>
+                    <span class="skeleton text-5 w-75 mt-3"></span>
+                    <span class="skeleton" style="--skeleton-lines: 3"></span>
+                  </div>
+                  <div class="card p-4" aria-hidden="true">
+                    <div class="data-row-compact">
+                      <span class="skeleton skeleton-circle"></span>
+                      <div class="row-content w-100">
+                        <span class="skeleton w-50"></span>
+                        <span class="skeleton text-1 w-75"></span>
+                      </div>
+                    </div>
+                    <div class="data-row-compact">
+                      <span class="skeleton skeleton-circle"></span>
+                      <div class="row-content w-100">
+                        <span class="skeleton w-50"></span>
+                        <span class="skeleton text-1 w-75"></span>
+                      </div>
+                    </div>
+                    <div class="data-row-compact">
+                      <span class="skeleton skeleton-circle"></span>
+                      <div class="row-content w-100">
+                        <span class="skeleton w-50"></span>
+                        <span class="skeleton text-1 w-75"></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="component-code">
+                <button class="btn-copy">Kopieren</button>
+                <pre><code>&lt;div class="card p-4" aria-busy="true"&gt;
+  &lt;span class="sr-only" role="status"&gt;Wird geladen…&lt;/span&gt;
+  &lt;span class="skeleton skeleton-block" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;span class="skeleton text-5 w-75" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;span class="skeleton" style="--skeleton-lines: 3" aria-hidden="true"&gt;&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;!-- Listenzeile: Kreis + zwei Linien im vorhandenen .data-row-compact --&gt;
+&lt;div class="data-row-compact"&gt;
+  &lt;span class="skeleton skeleton-circle"&gt;&lt;/span&gt;
+  &lt;div class="row-content w-100"&gt;
+    &lt;span class="skeleton w-50"&gt;&lt;/span&gt;
+    &lt;span class="skeleton text-1 w-75"&gt;&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+              </div>
+            </div>
+
+            <div class="table-wrapper mb-4">
+              <table class="table table-sm table-hover table-cards">
+                <thead class="thead-light">
+                  <tr>
+                    <th>Klasse / Token</th>
+                    <th>Was sie tut</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td data-label="Klasse"><code class="fw-bold">.skeleton</code></td>
+                    <td data-label="Was sie tut">Textzeilen. Standardmäßig eine, volle Breite; die Balkenhöhe folgt der umgebenden Schriftgröße, in einer Überschrift ist sie also dicker (oder <code>.text-5</code> ergänzen). Kürzere Zeile: <code>.w-50</code>, <code>.w-75</code>.</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Klasse"><code class="fw-bold">--skeleton-lines</code></td>
+                    <td data-label="Was sie tut">Wie viele Zeilen in einem Element (ein Absatz). Die letzte ist kürzer - <code>--skeleton-last-line</code>, standardmäßig 60% - aber nur, wenn es mehr als eine Zeile gibt.</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Klasse"><code class="fw-bold">.skeleton-block</code></td>
+                    <td data-label="Was sie tut">Eine volle Fläche: Bild, Diagramm, Karteninhalt. Höhe über <code>--skeleton-height</code> (standardmäßig 8rem) oder <code>aspect-ratio</code>.</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Klasse"><code class="fw-bold">.skeleton-circle</code></td>
+                    <td data-label="Was sie tut">Ein Avatar. Durchmesser <code>--skeleton-size</code> (standardmäßig 2.5rem); wird in einer Flex-Zeile nicht zusammengedrückt.</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Klasse">
+                      <code class="fw-bold">--skeleton-bg</code>
+                      <code class="fw-bold">--skeleton-shine</code>
+                      <code class="fw-bold">--skeleton-speed</code>
+                      <code class="fw-bold">--skeleton-line-height</code>
+                    </td>
+                    <td data-label="Was sie tut">Farbe der Flächen (standardmäßig 10% der Textfarbe, funktioniert also in beiden Themes), Farbe des wandernden Glanzes, Dauer eines Durchgangs (<code>1.6s</code>) und Zeilenabstand (<code>1.5em</code> - auf die <code>line-height</code> des Projekts setzen, wenn sie abweicht).</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="p-4 bg-surface border rounded-2">
+              <h3 class="fw-bold text-5 mb-2">Skeleton oder Spinner</h3>
+              <ul class="text-4 text-muted m-0">
+                <li><strong>Skeleton</strong> - das erste Laden eines Bildschirms
+                  oder Panels, wenn die Form des Inhalts bekannt ist (Liste, Karte,
+                  Tabelle).</li>
+                <li><strong>Spinner</strong> - eine Aktion, die der Nutzer
+                  gestartet hat (Speichern, Senden), oder das Aktualisieren von
+                  Inhalt, der schon sichtbar ist: dann <code>.spinner-overlay</code>,
+                  nicht eine verschwindende Liste und wieder ein Skeleton.</li>
+                <li><strong>Für einen Screenreader gibt es graue Flächen nicht.</strong>
+                  Gib den Skeletons <code>aria-hidden="true"</code>, dem Container
+                  <code>aria-busy="true"</code> und daneben
+                  <code>&lt;span class="sr-only" role="status"&gt;Wird geladen…&lt;/span&gt;</code>.</li>
+                <li>Bei <code>prefers-reduced-motion</code> verschwindet der Glanz
+                  und das Skeleton pulsiert langsam - eine stehende graue Fläche
+                  sähe aus wie Inhalt, der nicht geladen wurde.</li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- ===================================================== -->
+          <!-- 9. LESELEISTE                                         -->
           <!-- ===================================================== -->
           <section>
-            <h2 class="text-8 fw-bold mb-3">8. Leseleiste</h2>
+            <h2 class="text-8 fw-bold mb-3">9. Leseleiste</h2>
             <p class="text-muted mb-4">
               Eine dünne, am oberen Bildschirmrand fixierte Leiste, die mit
               dem Scrollen wächst. Diejenige ganz oben auf dieser Seite ist
@@ -767,10 +900,10 @@
           </section>
 
           <!-- ===================================================== -->
-          <!-- 9. FALLSTRICKE                                        -->
+          <!-- 10. FALLSTRICKE                                       -->
           <!-- ===================================================== -->
           <section>
-            <h2 class="text-8 fw-bold mb-3">9. Fallstricke</h2>
+            <h2 class="text-8 fw-bold mb-3">10. Fallstricke</h2>
 
             <div class="accordion mb-4">
               <details class="accordion-item" name="extra-pulapki" open>
@@ -900,10 +1033,10 @@
           </section>
 
           <!-- ===================================================== -->
-          <!-- 10. VERWANDTE SEITEN                                   -->
+          <!-- 11. VERWANDTE SEITEN                                   -->
           <!-- ===================================================== -->
           <section class="mb-0">
-            <h2 class="text-8 fw-bold mb-3">10. Verwandte Seiten</h2>
+            <h2 class="text-8 fw-bold mb-3">11. Verwandte Seiten</h2>
             <div class="grid-md-cols-3 gap-3">
               <a href="examples-carousel.de" class="card hover-shadow">
                 <div class="card-body">

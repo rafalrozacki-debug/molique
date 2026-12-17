@@ -84,6 +84,11 @@
                     <td data-label="When">A whole panel reloading its content - a card, a table, a dashboard section.</td>
                     <td data-label="What it's built on">Pure CSS, switched by <code>aria-busy</code></td>
                   </tr>
+                  <tr>
+                    <td data-label="Component"><code>.skeleton</code></td>
+                    <td data-label="When">The FIRST load of a list or a card - shows how much content will come and what it will look like.</td>
+                    <td data-label="What it's built on">Pure CSS, number of lines through <code>--skeleton-lines</code></td>
+                  </tr>
                 </tbody>
               </table>
             </div>
@@ -714,10 +719,137 @@
           </section>
 
           <!-- ===================================================== -->
-          <!-- 8. READING BAR                                        -->
+          <!-- 8. SKELETON PLACEHOLDERS                              -->
+          <!-- ===================================================== -->
+          <section id="skeletons">
+            <h2 class="text-8 fw-bold mb-3">8. Skeleton placeholders</h2>
+            <p class="text-muted mb-4">
+              <code>.skeleton</code> (since 1.7.64) is grey lines and areas in
+              the shape of the content that is about to arrive. Show it on the
+              <strong>first</strong> load of a list or a card: a spinner only
+              says "something is happening", a skeleton also says how much will
+              come and what it will look like. It takes the room of real text,
+              so swapping it for the content does not move the page. Zero JS.
+            </p>
+
+            <div class="component-showcase mb-4">
+              <div class="component-preview bg-body">
+                <div class="grid grid-md-cols-2 gap-4 w-100" aria-busy="true">
+                  <span class="sr-only" role="status">Loading…</span>
+                  <div class="card p-4" aria-hidden="true">
+                    <span class="skeleton skeleton-block" style="--skeleton-height: 120px"></span>
+                    <span class="skeleton text-5 w-75 mt-3"></span>
+                    <span class="skeleton" style="--skeleton-lines: 3"></span>
+                  </div>
+                  <div class="card p-4" aria-hidden="true">
+                    <div class="data-row-compact">
+                      <span class="skeleton skeleton-circle"></span>
+                      <div class="row-content w-100">
+                        <span class="skeleton w-50"></span>
+                        <span class="skeleton text-1 w-75"></span>
+                      </div>
+                    </div>
+                    <div class="data-row-compact">
+                      <span class="skeleton skeleton-circle"></span>
+                      <div class="row-content w-100">
+                        <span class="skeleton w-50"></span>
+                        <span class="skeleton text-1 w-75"></span>
+                      </div>
+                    </div>
+                    <div class="data-row-compact">
+                      <span class="skeleton skeleton-circle"></span>
+                      <div class="row-content w-100">
+                        <span class="skeleton w-50"></span>
+                        <span class="skeleton text-1 w-75"></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="component-code">
+                <button class="btn-copy">Copy</button>
+                <pre><code>&lt;div class="card p-4" aria-busy="true"&gt;
+  &lt;span class="sr-only" role="status"&gt;Loading…&lt;/span&gt;
+  &lt;span class="skeleton skeleton-block" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;span class="skeleton text-5 w-75" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;span class="skeleton" style="--skeleton-lines: 3" aria-hidden="true"&gt;&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;!-- a list row: a circle + two lines in the existing .data-row-compact --&gt;
+&lt;div class="data-row-compact"&gt;
+  &lt;span class="skeleton skeleton-circle"&gt;&lt;/span&gt;
+  &lt;div class="row-content w-100"&gt;
+    &lt;span class="skeleton w-50"&gt;&lt;/span&gt;
+    &lt;span class="skeleton text-1 w-75"&gt;&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+              </div>
+            </div>
+
+            <div class="table-wrapper mb-4">
+              <table class="table table-sm table-hover table-cards">
+                <thead class="thead-light">
+                  <tr>
+                    <th>Class / token</th>
+                    <th>What it does</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td data-label="Class"><code class="fw-bold">.skeleton</code></td>
+                    <td data-label="What it does">Lines of text. One by default, full width; the bar height follows the surrounding text size, so it is thicker in a heading (or add <code>.text-5</code>). A shorter line: <code>.w-50</code>, <code>.w-75</code>.</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Class"><code class="fw-bold">--skeleton-lines</code></td>
+                    <td data-label="What it does">How many lines in one element (a paragraph). The last one is shorter - <code>--skeleton-last-line</code>, 60% by default - but only when there is more than one line.</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Class"><code class="fw-bold">.skeleton-block</code></td>
+                    <td data-label="What it does">A solid area: a picture, a chart, a card body. Height from <code>--skeleton-height</code> (8rem by default) or <code>aspect-ratio</code>.</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Class"><code class="fw-bold">.skeleton-circle</code></td>
+                    <td data-label="What it does">An avatar. Diameter <code>--skeleton-size</code> (2.5rem by default); it is not squeezed in a flex row.</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Class">
+                      <code class="fw-bold">--skeleton-bg</code>
+                      <code class="fw-bold">--skeleton-shine</code>
+                      <code class="fw-bold">--skeleton-speed</code>
+                      <code class="fw-bold">--skeleton-line-height</code>
+                    </td>
+                    <td data-label="What it does">Colour of the areas (10% of the text colour by default, so it works in both themes), colour of the travelling shine, time of one pass (<code>1.6s</code>) and line spacing (<code>1.5em</code> - set it to the project's <code>line-height</code> if it differs).</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="p-4 bg-surface border rounded-2">
+              <h3 class="fw-bold text-5 mb-2">Skeleton or spinner</h3>
+              <ul class="text-4 text-muted m-0">
+                <li><strong>Skeleton</strong> - the first load of a screen or a
+                  panel, when the shape of the content is known (a list, a card,
+                  a table).</li>
+                <li><strong>Spinner</strong> - an action the user started
+                  (saving, sending), or refreshing content already on screen:
+                  then <code>.spinner-overlay</code>, not the list disappearing
+                  and a skeleton all over again.</li>
+                <li><strong>Grey areas do not exist for a screen reader.</strong>
+                  Give the skeletons <code>aria-hidden="true"</code>, the container
+                  <code>aria-busy="true"</code>, and next to it
+                  <code>&lt;span class="sr-only" role="status"&gt;Loading…&lt;/span&gt;</code>.</li>
+                <li>With <code>prefers-reduced-motion</code> the shine goes and the
+                  skeleton breathes slowly - a still grey area would look like
+                  content that failed to load.</li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- ===================================================== -->
+          <!-- 9. READING BAR                                        -->
           <!-- ===================================================== -->
           <section>
-            <h2 class="text-8 fw-bold mb-3">8. Reading bar</h2>
+            <h2 class="text-8 fw-bold mb-3">9. Reading bar</h2>
             <p class="text-muted mb-4">
               A thin bar pinned to the top of the screen, growing as you
               scroll. The one at the very top of this page is real -
@@ -757,10 +889,10 @@
           </section>
 
           <!-- ===================================================== -->
-          <!-- 9. PITFALLS                                           -->
+          <!-- 10. PITFALLS                                          -->
           <!-- ===================================================== -->
           <section>
-            <h2 class="text-8 fw-bold mb-3">9. Pitfalls</h2>
+            <h2 class="text-8 fw-bold mb-3">10. Pitfalls</h2>
 
             <div class="accordion mb-4">
               <details class="accordion-item" name="extra-pulapki" open>
@@ -884,10 +1016,10 @@
           </section>
 
           <!-- ===================================================== -->
-          <!-- 10. RELATED                                            -->
+          <!-- 11. RELATED                                            -->
           <!-- ===================================================== -->
           <section class="mb-0">
-            <h2 class="text-8 fw-bold mb-3">10. Related pages</h2>
+            <h2 class="text-8 fw-bold mb-3">11. Related pages</h2>
             <div class="grid-md-cols-3 gap-3">
               <a href="examples-carousel.en" class="card hover-shadow">
                 <div class="card-body">

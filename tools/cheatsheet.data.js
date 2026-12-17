@@ -4195,6 +4195,18 @@ export const CATEGORIES = [
         source: 'docs-components-extra',
       },
       {
+        id: 'skeleton',
+        classes: [['.skeleton'], ['.skeleton-block', '.skeleton-circle']],
+        desc: {
+          pl: 'Szkielet treści (od 1.7.64): szare linie w kształcie tekstu, pokazywane przy PIERWSZYM wczytaniu listy albo karty. Liczba linii przez <code>--skeleton-lines</code>, ostatnia krótsza. <code>.skeleton-block</code> to plama (zdjęcie, karta), <code>.skeleton-circle</code> awatar. Zajmuje tyle miejsca co prawdziwy tekst. Dla czytnika: <code>aria-hidden</code> na szkieletach, <code>aria-busy</code> na kontenerze.',
+          en: 'A skeleton placeholder (since 1.7.64): grey lines in the shape of text, shown on the FIRST load of a list or a card. Number of lines through <code>--skeleton-lines</code>, the last one shorter. <code>.skeleton-block</code> is an area (picture, card), <code>.skeleton-circle</code> an avatar. Takes the room of real text. For screen readers: <code>aria-hidden</code> on skeletons, <code>aria-busy</code> on the container.',
+          de: 'Ein Skeleton-Platzhalter (seit 1.7.64): graue Linien in Textform, angezeigt beim ERSTEN Laden einer Liste oder Karte. Zeilenzahl über <code>--skeleton-lines</code>, die letzte kürzer. <code>.skeleton-block</code> ist eine Fläche (Bild, Karte), <code>.skeleton-circle</code> ein Avatar. Nimmt den Platz echten Textes ein. Für Screenreader: <code>aria-hidden</code> auf den Skeletons, <code>aria-busy</code> am Container.',
+        },
+        demo: '<span class="skeleton" style="--skeleton-lines: 2; width: 8rem" aria-hidden="true"></span>',
+        tags: ['loading', 'feedback', 'zerojs'],
+        source: 'docs-components-extra',
+      },
+      {
         id: 'status-icon-toggle',
         classes: [['.status-icon-toggle', '.status-checkbox'], ['.status-icon', '.status-icon-add', '.status-icon-success']],
         desc: {
