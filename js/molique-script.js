@@ -40,9 +40,9 @@ const MOLIQUE_JS_VERSION_QS = document.currentScript && document.currentScript.s
 // module already does it this way; the eager constant in the carousel is the
 // older pattern.
 const MOLIQUE_TEXT = {
-  pl: { copied: 'Skopiowano!', copyError: 'Błąd!', toast: 'Powiadomienie' },
-  de: { copied: 'Kopiert!', copyError: 'Fehler!', toast: 'Benachrichtigung' },
-  en: { copied: 'Copied!', copyError: 'Error!', toast: 'Notification' },
+  pl: { copied: 'Skopiowano!', copyError: 'Błąd!', toast: 'Powiadomienie', close: 'Zamknij' },
+  de: { copied: 'Kopiert!', copyError: 'Fehler!', toast: 'Benachrichtigung', close: 'Schließen' },
+  en: { copied: 'Copied!', copyError: 'Error!', toast: 'Notification', close: 'Close' },
 };
 const moliqueText = () =>
   MOLIQUE_TEXT[String(document.documentElement.lang || '').split('-')[0]] || MOLIQUE_TEXT.en;
@@ -155,7 +155,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const runToast = (toast) => {
     const s = toastState.get(toast);
-    if (!s || s.timer || s.hovered || s.focused) return;
+    // A sticky toast never counts down - it waits for the close button or
+    // for close() on the handle that show() returned.
+    if (!s || s.sticky || s.timer || s.hovered || s.focused) return;
     s.startedAt = Date.now();
     s.timer = setTimeout(s.close, s.remaining);
     s.progress.style.animationPlayState = 'running';
@@ -168,7 +170,7 @@ document.addEventListener('DOMContentLoaded', () => {
       s.timer = null;
       s.remaining = Math.max(0, s.remaining - (Date.now() - s.startedAt));
     }
-    s.progress.style.animationPlayState = 'paused';
+    if (s.progress) s.progress.style.animationPlayState = 'paused';
   };
 
   // Newest first. A top container prepends new toasts, a bottom one appends.
@@ -217,8 +219,13 @@ document.addEventListener('DOMContentLoaded', () => {
   // pisze kod strony.
   window.MoliqueToast = {
     show(options = {}) {
-      const { message = moliqueText().toast, type = 'info', position = 'top-right', duration = 4000, html = false, sound = false, vibrate = false } = options;
+      const { message = moliqueText().toast, type = 'info', position = 'top-right', duration = 4000, html = false, sound = false, vibrate = false, sticky = false } = options;
       const ms = Number(duration) > 0 ? Number(duration) : 4000;
+      // STICKY (since 1.7.65): no countdown and no progress bar - the toast
+      // stays until the user closes it or the code calls close() on the
+      // returned handle. An explicit option and not duration: 0, because 0 has
+      // always meant "the default 4 s" and would silently change meaning.
+      const keep = sticky === true;
 
       const typeClass = TOAST_TYPE[type] || TOAST_TYPE.info;
       requestToastFeedback(sound, vibrate, TOAST_TYPE[type] ? type : 'info');
@@ -251,13 +258,20 @@ document.addEventListener('DOMContentLoaded', () => {
       closeBtn.className = 'toast-close';
       closeBtn.style.cssText = 'background: none; border: none; font-size: 1.2rem; cursor: pointer; opacity: 0.5; padding: 0; color: inherit;';
       closeBtn.textContent = '×';
+      // "×" alone is read out as "times" or "multiplication sign" - and on a
+      // sticky toast this button is the only way out.
+      closeBtn.setAttribute('aria-label', moliqueText().close);
 
-      const progress = document.createElement('div');
-      progress.className = 'toast-progress';
-      progress.style.animation = 'toastProgressAnim ' + ms + 'ms linear forwards';
+      let progress = null;
+      if (!keep) {
+        progress = document.createElement('div');
+        progress.className = 'toast-progress';
+        progress.style.animation = 'toastProgressAnim ' + ms + 'ms linear forwards';
+      }
 
       row.append(text, closeBtn);
-      toast.append(row, progress);
+      toast.append(row);
+      if (progress) toast.append(progress);
       positionClass.includes('bottom') ? container.appendChild(toast) : container.prepend(toast);
 
       const stacked = container.classList.contains('toast-stack');
@@ -275,15 +289,23 @@ document.addEventListener('DOMContentLoaded', () => {
         });
       };
 
+      // What show() returns: the element and a way to close it from code (a
+      // sticky "Offline" toast that should go when the connection is back).
+      // Closing twice is harmless - removeToast() ignores a closing toast.
+      const handle = { element: toast, close: null };
+
       if (stacked) {
-        toastState.set(toast, { remaining: ms, timer: null, progress, close: removeToast });
+        toastState.set(toast, { remaining: ms, timer: null, progress, close: removeToast, sticky: keep });
         watchToastFocus(toast);
-        closeBtn.addEventListener('click', () => { holdToast(toast); removeToast(); });
+        handle.close = () => { holdToast(toast); removeToast(); };
+        closeBtn.addEventListener('click', handle.close);
         restackToasts(container);
-        return;
+        return handle;
       }
-      closeBtn.addEventListener('click', () => { clearTimeout(timeout); removeToast(); });
-      timeout = setTimeout(removeToast, ms);
+      handle.close = () => { clearTimeout(timeout); removeToast(); };
+      closeBtn.addEventListener('click', handle.close);
+      if (!keep) timeout = setTimeout(removeToast, ms);
+      return handle;
     }
   };
 

@@ -48,6 +48,38 @@
           style="--timeline-label-width: 110px"
         >
           <!-- ============================================================ -->
+          <!-- v1.7.65 -->
+          <!-- ============================================================ -->
+          <li class="timeline-item">
+            <div class="timeline-label">
+              <div class="fw-black text-5">v1.7.65</div>
+              <div class="text-muted text-4">Dezember 2026</div>
+            </div>
+            <div class="timeline-separator">
+              <div class="timeline-node node-primary"></div>
+              <div class="timeline-line"></div>
+            </div>
+            <div class="timeline-content">
+              <div class="card p-4">
+                <h2 class="text-3 text-primary fw-bold d-flex align-items-center mb-2">
+                  <span class="badge badge-primary mx-2 text-3">Neu</span>
+                  Ein Toast, der bleibt: <code>sticky: true</code>
+                </h2>
+                <p class="text-2 text-muted mb-3">
+                  Ein Toast, der auf dem Bildschirm bleibt, bis der Nutzer ihn schließt: für fehlgeschlagenes Speichern, eine verlorene Verbindung, eine ablaufende Sitzung. Schließt den Roadmap-Punkt „Verschiedene Toast-Arten“.
+                </p>
+                <ul class="text-secondary mb-4">
+                  <li><strong>Aufruf:</strong> <code>MoliqueToast.show({ message, type: 'danger', sticky: true })</code>. Ohne Countdown und ohne Zeitbalken; <code>duration</code> wird dann ignoriert. Bewusst eine eigene Option und nicht <code>duration: 0</code>, denn null bedeutete schon immer „die Standard-4 s“, und eine Änderung würde bestehende Aufrufe stillschweigend verändern.</li>
+                  <li><strong>Schließen per Code:</strong> <code>show()</code> gibt jetzt <code>{ element, close() }</code> zurück - für jeden Toast, nicht nur den bleibenden. Das Muster: <code>const t = MoliqueToast.show({…, sticky: true}); window.addEventListener('online', () =&gt; t.close())</code>. Zweimal <code>close()</code> schadet nicht.</li>
+                  <li><strong>Stapel:</strong> ein bleibender Toast blockiert die Warteschlange nicht. Eine neue Meldung steht vorn und zählt ihre eigene Zeit herunter, danach liegt der bleibende Toast wieder oben. Ältere Toasts dahinter warten, bis er geschlossen wird, also verschwindet nichts ungesehen. Im Spaltenmodus (<code>data-toast-stack="off"</code>) bleibt er, die anderen verschwinden wie bisher.</li>
+                  <li><strong>Nebenbei, Barrierefreiheit:</strong> der „×“-Button auf jedem Toast hat ein <code>aria-label</code> in der Sprache der Seite („Zamknij“, „Close“, „Schließen“). Vorher las ein Screenreader das bloße Zeichen vor, etwa als „mal“, und bei einem bleibenden Toast ist er der einzige Ausweg.</li>
+                  <li><strong>Test:</strong> <code>npm run test:toast-stack</code> hat jetzt 39 Prüfungen, darunter ein bleibender Toast im Stapel und in der Spalte, Hover ohne Start des Countdowns, ein älterer Toast, der dahinter wartet, und die Beschriftungen in drei Sprachen. Jeder der 9 absichtlich eingebauten Fehler im JS lässt mindestens eine Prüfung fehlschlagen.</li>
+                </ul>
+              </div>
+            </div>
+          </li>
+
+          <!-- ============================================================ -->
           <!-- v1.7.64 -->
           <!-- ============================================================ -->
           <li class="timeline-item">

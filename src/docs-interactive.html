@@ -525,8 +525,10 @@
   duration: 4000,         // ms
   html: false,            // true = message jako HTML (patrz tabela)
   sound: false,           // true = dźwięk typu | nazwa | adres pliku
-  vibrate: false          // true = wibracja typu | [ms, ms, ...]
-});</code></pre>
+  vibrate: false,         // true = wibracja typu | [ms, ms, ...]
+  sticky: false           // true = zostaje do zamknięcia, bez odliczania
+});
+// zwraca { element, close() } - toast można zamknąć z kodu</code></pre>
             </div>
 
             <div class="table-wrapper mb-4">
@@ -595,6 +597,16 @@
                       ma tej funkcji.
                     </td>
                   </tr>
+                  <tr>
+                    <td data-label="Parametr"><code>sticky</code></td>
+                    <td data-label="Domyślnie"><code>false</code></td>
+                    <td data-label="Uwagi">
+                      Od v1.7.65. <code>true</code> = toast nie odlicza i nie
+                      ma paska czasu; zostaje, aż ktoś go zamknie albo kod
+                      wywoła <code>close()</code>. <code>duration</code> jest
+                      wtedy pomijane. Opis niżej.
+                    </td>
+                  </tr>
                 </tbody>
               </table>
             </div>
@@ -628,6 +640,44 @@
 }</code></pre>
               </div>
             </div>
+
+            <h3 class="text-6 fw-bold mb-2 mt-4">Toast bez znikania</h3>
+            <p class="text-muted mb-3">
+              Od v1.7.65 <code>sticky: true</code> zostawia toast na ekranie,
+              aż użytkownik go zamknie. Do komunikatów, które trzeba
+              przeczytać albo na które trzeba zareagować: błąd zapisu,
+              utracone połączenie, sesja za chwilę wygaśnie. Nie do „Zapisano”
+              - potwierdzenie, które trzeba zamykać ręcznie, szybko męczy.
+              <code>show()</code> zwraca <code>{ element, close() }</code>, więc
+              kod zamknie toast sam, gdy sprawa się rozwiąże (połączenie
+              wróciło).
+            </p>
+
+            <div class="component-showcase mb-4">
+              <div class="component-preview w-100 flex-wrap gap-2">
+                <button class="btn-danger" onclick="window.moliqueStickyDemo = MoliqueToast.show({ message: 'Brak połączenia z serwerem. Zmiany zapiszą się po powrocie sieci.', type: 'danger', sticky: true })">Pokaż toast bez znikania</button>
+                <button class="btn-outline-secondary" onclick="window.moliqueStickyDemo && window.moliqueStickyDemo.close()">Połączenie wróciło (zamknij z kodu)</button>
+              </div>
+              <div class="component-code">
+                <button class="btn-copy">Kopiuj</button>
+                <pre><code>const offline = MoliqueToast.show({
+  message: 'Brak połączenia z serwerem.',
+  type: 'danger',
+  sticky: true
+});
+
+window.addEventListener('online', () => offline.close());</code></pre>
+              </div>
+            </div>
+
+            <p class="text-muted mb-4">
+              <strong>W stosie toast bez znikania nie blokuje kolejki.</strong>
+              Nowy komunikat i tak staje z przodu i odlicza swoje, a gdy
+              zniknie, toast bez znikania wraca na wierzch. Starsze toasty za
+              nim czekają, aż ktoś go zamknie - nic nie przepada niezauważone.
+              Przycisk „×” ma od tej wersji etykietę dla czytnika ekranu
+              („Zamknij”, w języku strony) we wszystkich toastach.
+            </p>
 
             <h3 class="text-6 fw-bold mb-2 mt-4">Dźwięk i wibracja</h3>
             <p class="text-muted mb-3">

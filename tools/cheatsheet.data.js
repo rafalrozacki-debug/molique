@@ -4270,9 +4270,9 @@ export const CATEGORIES = [
         id: 'toast-progress',
         classes: [['.toast-progress']],
         desc: {
-          pl: 'Pasek odliczający do zniknięcia. Animacja <code>toastProgressAnim</code> też musi być na safeliście.',
-          en: 'A bar counting down to dismissal. The <code>toastProgressAnim</code> animation also needs to be on the safelist.',
-          de: 'Ein Balken, der bis zum Verschwinden herunterzählt. Die Animation <code>toastProgressAnim</code> muss ebenfalls auf der Safelist stehen.',
+          pl: 'Pasek odliczający do zniknięcia. Animacja <code>toastProgressAnim</code> też musi być na safeliście. Toast z <code>sticky: true</code> (od 1.7.65) nie ma paska - zostaje do zamknięcia, a <code>show()</code> zwraca <code>{ element, close() }</code>.',
+          en: 'A bar counting down to dismissal. The <code>toastProgressAnim</code> animation also needs to be on the safelist. A toast with <code>sticky: true</code> (since 1.7.65) has no bar - it stays until closed, and <code>show()</code> returns <code>{ element, close() }</code>.',
+          de: 'Ein Balken, der bis zum Verschwinden herunterzählt. Die Animation <code>toastProgressAnim</code> muss ebenfalls auf der Safelist stehen. Ein Toast mit <code>sticky: true</code> (seit 1.7.65) hat keinen Balken - er bleibt bis zum Schließen, und <code>show()</code> gibt <code>{ element, close() }</code> zurück.',
         },
         demo: '-',
         tags: ['feedback'],

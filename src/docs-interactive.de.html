@@ -539,8 +539,10 @@
   duration: 4000,         // ms
   html: false,            // true = Meldung als HTML (siehe Tabelle)
   sound: false,           // true = Ton des Typs | Name | Datei-URL
-  vibrate: false          // true = Vibration des Typs | [ms, ms, ...]
-});</code></pre>
+  vibrate: false,         // true = Vibration des Typs | [ms, ms, ...]
+  sticky: false           // true = bleibt bis zum Schließen, ohne Countdown
+});
+// gibt { element, close() } zurück - Code kann den Toast schließen</code></pre>
             </div>
 
             <div class="table-wrapper mb-4">
@@ -609,6 +611,16 @@
                       keine Vibrations-API.
                     </td>
                   </tr>
+                  <tr>
+                    <td data-label="Parameter"><code>sticky</code></td>
+                    <td data-label="Standard"><code>false</code></td>
+                    <td data-label="Hinweise">
+                      Seit v1.7.65. <code>true</code> = der Toast zählt nicht
+                      herunter und hat keinen Zeitbalken; er bleibt, bis ihn
+                      jemand schließt oder Code <code>close()</code> aufruft.
+                      <code>duration</code> wird dann ignoriert. Siehe unten.
+                    </td>
+                  </tr>
                 </tbody>
               </table>
             </div>
@@ -643,6 +655,46 @@
 }</code></pre>
               </div>
             </div>
+
+            <h3 class="text-6 fw-bold mb-2 mt-4">Ein Toast, der bleibt</h3>
+            <p class="text-muted mb-3">
+              Seit v1.7.65 hält <code>sticky: true</code> einen Toast auf dem
+              Bildschirm, bis der Nutzer ihn schließt. Für Meldungen, die man
+              lesen oder auf die man reagieren muss: fehlgeschlagenes
+              Speichern, verlorene Verbindung, Sitzung läuft gleich ab. Nicht
+              für „Gespeichert“ - eine Bestätigung, die man von Hand schließen
+              muss, nervt schnell. <code>show()</code> gibt
+              <code>{ element, close() }</code> zurück, Code kann den Toast also
+              selbst schließen, sobald sich die Sache erledigt hat (die
+              Verbindung ist zurück).
+            </p>
+
+            <div class="component-showcase mb-4">
+              <div class="component-preview w-100 flex-wrap gap-2">
+                <button class="btn-danger" onclick="window.moliqueStickyDemo = MoliqueToast.show({ message: 'Keine Verbindung zum Server. Änderungen werden gespeichert, sobald das Netz zurück ist.', type: 'danger', sticky: true })">Toast zeigen, der bleibt</button>
+                <button class="btn-outline-secondary" onclick="window.moliqueStickyDemo && window.moliqueStickyDemo.close()">Verbindung zurück (per Code schließen)</button>
+              </div>
+              <div class="component-code">
+                <button class="btn-copy">Kopieren</button>
+                <pre><code>const offline = MoliqueToast.show({
+  message: 'Keine Verbindung zum Server.',
+  type: 'danger',
+  sticky: true
+});
+
+window.addEventListener('online', () => offline.close());</code></pre>
+              </div>
+            </div>
+
+            <p class="text-muted mb-4">
+              <strong>Im Stapel blockiert ein bleibender Toast die Warteschlange nicht.</strong>
+              Eine neue Meldung steht trotzdem vorn und zählt ihre eigene Zeit
+              herunter, und sobald sie weg ist, liegt der bleibende Toast wieder
+              oben. Ältere Toasts dahinter warten, bis ihn jemand schließt -
+              nichts verschwindet ungesehen. Ab dieser Version hat der
+              „×“-Button auf jedem Toast eine Screenreader-Beschriftung
+              („Schließen“, in der Sprache der Seite).
+            </p>
 
             <h3 class="text-6 fw-bold mb-2 mt-4">Ton und Vibration</h3>
             <p class="text-muted mb-3">

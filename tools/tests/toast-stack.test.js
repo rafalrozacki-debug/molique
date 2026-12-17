@@ -84,7 +84,8 @@ const cards = (page, corner) =>
           top: r.top, bottom: r.bottom, height: t.offsetHeight, width: t.offsetWidth,
           opacity: Number(cs.opacity),
           textOpacity: Number(getComputedStyle(t.firstElementChild).opacity),
-          progress: getComputedStyle(t.querySelector('.toast-progress')).animationPlayState,
+          // a sticky toast (1.7.65) has no progress bar at all
+          progress: t.querySelector('.toast-progress') ? getComputedStyle(t.querySelector('.toast-progress')).animationPlayState : 'none',
         };
       }),
     };
@@ -190,6 +191,81 @@ try {
   check('... nothing is inert or marked front', s.items.every((c) => !c.inert && !c.front));
   await page.waitForTimeout(900);
   check('... every toast counts down at once, as before', (await cards(page, 'top-right')) === null);
+
+  /* ---------- 8. sticky (1.7.65): stays until closed ---------- */
+  page = await openPage('/stack.html');
+  await page.evaluate(() => { window.__h = window.MoliqueToast.show({ message: 'Sticky', duration: 300, sticky: true }); });
+  await page.waitForTimeout(900);
+  s = await cards(page, 'top-right');
+  check('sticky: still there long after its duration', s && s.items.length === 1 && s.items[0].text === 'Sticky');
+  check('sticky: no progress bar', s.items[0].progress === 'none');
+  const handle = await page.evaluate(() => ({
+    isToast: window.__h.element === document.querySelector('.toast.is-front'),
+    hasClose: typeof window.__h.close === 'function',
+  }));
+  check('show() returns { element, close }', handle.isToast && handle.hasClose, JSON.stringify(handle));
+  // Pointing at it and leaving must not start a countdown (runToast guard)
+  await settle(page, 300);
+  await page.hover('.toast.is-front');
+  await page.mouse.move(5, 700);
+  await page.waitForTimeout(700);
+  check('sticky: hover and leave do not start a countdown', (await cards(page, 'top-right'))?.items.length === 1);
+  // A new, ordinary toast goes in front, counts down, and the sticky one comes back
+  await show(page, { message: 'Passing', duration: 700 });
+  s = await cards(page, 'top-right');
+  check('a newer toast goes in front of the sticky one and counts down', s.items[0].text === 'Passing' && s.items[0].progress === 'running' && s.items[1].text === 'Sticky');
+  await page.waitForTimeout(1300);
+  s = await cards(page, 'top-right');
+  check('... after it goes, the sticky one is in front again and still not counting', s && s.items.length === 1 && s.items[0].front && s.items[0].text === 'Sticky');
+  await page.evaluate(() => { window.__h.close(); window.__h.close(); });
+  await settle(page);
+  check('close() on the handle removes it (twice is harmless)', (await cards(page, 'top-right')) === null);
+
+  // An older toast waiting behind a sticky one waits, it does not expire unseen
+  await show(page, { message: 'Older', duration: 500 });
+  await page.evaluate(() => { window.__h2 = window.MoliqueToast.show({ message: 'Sticky 2', sticky: true }); });
+  await page.waitForTimeout(1000);
+  s = await cards(page, 'top-right');
+  check('an older toast behind a sticky one waits paused', s.items.length === 2 && s.items[1].text === 'Older' && s.items[1].progress === 'paused');
+  await page.click('.toast.is-front .toast-close');
+  // Move away: the older card slides in under the pointer, and pointing at a
+  // toast pauses it - correct behaviour, not what this check is about.
+  await page.mouse.move(5, 700);
+  await page.waitForTimeout(1300);
+  check('... and closing the sticky one lets it run out', (await cards(page, 'top-right')) === null);
+
+  // The close button has a name in the page's language (read when the toast is made)
+  const labels = await page.evaluate(() => {
+    const out = {};
+    for (const lang of ['en', 'pl', 'de']) {
+      document.documentElement.lang = lang;
+      const h = window.MoliqueToast.show({ message: lang, sticky: true });
+      out[lang] = h.element.querySelector('.toast-close').getAttribute('aria-label');
+      h.close();
+    }
+    document.documentElement.lang = 'en';
+    return out;
+  });
+  check('close button aria-label follows <html lang>', labels.en === 'Close' && labels.pl === 'Zamknij' && labels.de === 'Schließen', JSON.stringify(labels));
+  const plainLabel = await page.evaluate(() => {
+    const h = window.MoliqueToast.show({ message: 'plain', duration: 60000 });
+    const l = h.element.querySelector('.toast-close').getAttribute('aria-label');
+    h.close();
+    return l;
+  });
+  check('... on an ordinary toast too', plainLabel === 'Close');
+
+  // Column mode: the sticky one stays while the others run out
+  page = await openPage('/off.html');
+  // a short duration on purpose: the sticky one must outlive it
+  await page.evaluate(() => { window.__c = window.MoliqueToast.show({ message: 'Col sticky', sticky: true, duration: 300 }); });
+  await show(page, { message: 'Col short', duration: 500 });
+  await page.waitForTimeout(1200);
+  s = await cards(page, 'top-right');
+  check('column mode: the sticky toast stays, the ordinary one went', s && s.items.length === 1 && s.items[0].text === 'Col sticky' && s.items[0].progress === 'none');
+  await page.evaluate(() => window.__c.close());
+  await settle(page);
+  check('column mode: close() on the handle removes it', (await cards(page, 'top-right')) === null);
 
   check('no page errors', errors.length === 0, errors.join(' | '));
 } catch (err) {
