@@ -226,6 +226,74 @@
                 Abschnitte „Admin-Panel" und „Sidebar des Admin-Panels".
               </p>
             </div>
+
+            <h3 class="text-6 fw-bold mb-2 mt-5">Eine Leiste über dem ganzen Panel: <code>.admin-topbar</code></h3>
+            <p class="text-muted mb-3">Seit v1.8.5. Das erste Kind von <code>.admin-layout</code>, über alle Spalten: Logo, Suche und Schnellaktionen (Benachrichtigungen, Konto). Sie klebt oben am Fenster, und Sidebar und Rail kleben <strong>darunter</strong>. Sie ist der Rahmen des ganzen Panels, auf jeder Seite gleich. Der Titel einer Seite und ihre Buttons bleiben in <code>.dashboard-header</code> im Inhalt.</p>
+            <div class="component-code mb-4">
+              <button class="btn-copy">Kopieren</button>
+              <pre><code>&lt;div class="admin-layout"&gt;
+  &lt;header class="admin-topbar"&gt;
+    &lt;button type="button" id="molique-sidebar-toggle" class="admin-nav-link" aria-label="Menü einklappen"&gt;
+      &lt;span class="sidebar-toggle-icon"&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;a class="admin-topbar-brand" href="/"&gt;Acme&lt;/a&gt;
+    &lt;form class="admin-topbar-search" role="search"&gt;
+      &lt;input class="input input-sm" type="search" placeholder="Kunden, Rechnungen suchen…" aria-label="Suchen"&gt;
+    &lt;/form&gt;
+    &lt;div class="admin-topbar-actions"&gt;
+      &lt;button class="btn-icon btn-outline-soft" aria-label="Benachrichtigungen: 3 ungelesen"&gt;
+        &lt;svg class="icon"&gt;...&lt;/svg&gt;
+        &lt;span class="indicator indicator-danger" aria-hidden="true"&gt;3&lt;/span&gt;
+      &lt;/button&gt;
+      &lt;button class="btn-icon rounded-circle" popovertarget="userMenu" aria-label="Konto"&gt;AN&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/header&gt;
+  &lt;aside class="admin-sidebar"&gt;...&lt;/aside&gt;
+  &lt;main class="admin-main"&gt;...&lt;/main&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+            <div class="table-wrapper mb-4">
+              <table class="table table-sm table-hover table-cards">
+                <thead class="thead-light">
+                  <tr>
+                    <th>Klasse</th>
+                    <th>Was sie tut</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td data-label="Klasse"><code class="fw-bold">.admin-topbar</code></td>
+                    <td data-label="Was sie tut">Die Leiste: Höhe <code>--admin-topbar-height</code> (3.5rem), Hintergrund <code>--admin-topbar-bg</code> (<code>--bg-surface</code>), eine Linie darunter. In <code>.admin-layout-floating</code> eine Karte wie Sidebar und Inhalt.</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Klasse"><code class="fw-bold">.admin-topbar-brand</code></td>
+                    <td data-label="Was sie tut">Logo oder Name; ein Bild passt sich der Leistenhöhe an, Text bricht nicht um.</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Klasse"><code class="fw-bold">.admin-topbar-search</code></td>
+                    <td data-label="Was sie tut">Wächst in den freien Platz bis 28rem und weicht auf einem schmalen Bildschirm als Erste.</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Klasse"><code class="fw-bold">.admin-topbar-actions</code></td>
+                    <td data-label="Was sie tut">Ans Ende der Leiste geschoben. Das Abzeichen an der Glocke ist <a href="docs-buttons">.indicator</a>.</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Klasse"><code>#molique-sidebar-toggle</code></td>
+                    <td data-label="Was sie tut">Kann in der Leiste stehen: Dann ist er ein 44-px-Quadrat in den Farben der Leiste und verschwindet auf dem Telefon (dort ist die Sidebar die untere Leiste).</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="grid-md-cols-2 gap-3">
+              <div class="p-4 bg-surface border rounded-2">
+                <h4 class="fw-bold text-5 mb-2">Die Höhe ist ein Token, nicht der Inhalt</h4>
+                <p class="text-4 text-muted m-0">Die Sidebar muss wissen, wo die Leiste endet, und CSS kann ein Element nicht für ein anderes messen. Deshalb hat die Leiste eine feste Höhe aus <code>--admin-topbar-height</code>. Größeres Logo oder zwei Reihen in der Leiste: Token auf <code>:root</code> erhöhen, sonst wird der Inhalt abgeschnitten.</p>
+              </div>
+              <div class="p-4 bg-surface border rounded-2">
+                <h4 class="fw-bold text-5 mb-2">Auf dem Telefon</h4>
+                <p class="text-4 text-muted m-0">Die Leiste bleibt oben, von Rand zu Rand, und die Sidebar ist wie immer die untere Leiste. Mit einer Seiten-Navbar über dem ganzen Layout rücken Leiste und Sidebar um <code>--navbar-h</code> nach unten.</p>
+              </div>
+            </div>
           </section>
 
           <!-- ===================================================== -->

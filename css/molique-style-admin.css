@@ -188,8 +188,9 @@
        not scroll itself (the page does), so a long rail would otherwise
        scroll away and leave its column empty. */
     position: sticky;
-    top: var(--layout-padding);
-    height: calc(100dvh - var(--layout-padding) * 2);
+    /* Below .admin-topbar when the layout has one (0 otherwise). */
+    top: calc(var(--layout-padding) + var(--_admin-topbar-offset, 0px));
+    height: calc(100dvh - var(--layout-padding) * 2 - var(--_admin-topbar-offset, 0px));
     overflow-y: auto;
     overflow-x: hidden;
     /* min-width: 0 so a long label inside cannot push the fixed track. */
@@ -283,8 +284,9 @@
     display: flex;
     flex-direction: column;
     position: sticky;
-    top: var(--layout-padding);
-    height: calc(100dvh - var(--layout-padding) * 2);
+    /* Below .admin-topbar when the layout has one (0 otherwise). */
+    top: calc(var(--layout-padding) + var(--_admin-topbar-offset, 0px));
+    height: calc(100dvh - var(--layout-padding) * 2 - var(--_admin-topbar-offset, 0px));
     border-radius: var(--sidebar-radius);
     corner-shape: var(--corner-shape);
     z-index: var(--z-index-sticky);
@@ -346,8 +348,8 @@
      only - on mobile the sidebar is the bottom Bottom Nav (position: fixed; bottom). */
   @media (min-width: 768px) {
     body:has(> .navbar) .admin-sidebar {
-      top: calc(var(--navbar-h) + var(--layout-padding));
-      height: calc(100dvh - var(--navbar-h) - var(--layout-padding) * 2);
+      top: calc(var(--navbar-h) + var(--layout-padding) + var(--_admin-topbar-offset, 0px));
+      height: calc(100dvh - var(--navbar-h) - var(--layout-padding) * 2 - var(--_admin-topbar-offset, 0px));
     }
   }
   /* On pages with the admin layout, the navbar stays pinned (doesn't hide
@@ -629,6 +631,159 @@
   /**
    * molique - Zmienne SCSS
    */
+  /* =========================================
+     ADMIN TOP BAR (.admin-topbar, since 1.8.5)
+     =========================================
+     The first child of .admin-layout, across all its columns:
+
+       <div class="admin-layout">
+         <header class="admin-topbar">
+           <a class="admin-topbar-brand" href="/">Logo</a>
+           <form class="admin-topbar-search" role="search">...</form>
+           <div class="admin-topbar-actions">...</div>
+         </header>
+         <aside class="admin-sidebar">...</aside>
+         <main class="admin-main">...</main>
+       </div>
+
+     It sticks to the top, and the sidebar and the rail stick BELOW it. That
+     is why the height is a token and not "whatever the content needs": a
+     sticky sidebar has to know where the bar ends, and CSS cannot measure an
+     element for another one. The layout publishes the offset once
+     (--_admin-topbar-offset) and every sticky column reads it.
+
+     .dashboard-header stays what it was - the title row INSIDE the content.
+     The top bar is the frame of the whole panel: what is the same on every
+     page (search, notifications, the user). */
+  .admin-layout:has(> .admin-topbar) {
+    /* The bar plus the gap under it (0 outside floating mode). */
+    --_admin-topbar-offset: calc(var(--admin-topbar-height, 3.5rem) + var(--layout-gap));
+    /* The bar takes its height, the row under it takes the rest. On a desktop
+       the sidebar's own height fills the window anyway; on a phone the sidebar
+       is fixed, out of the grid, and two automatic rows would share the free
+       space of a short page - a hole between the bar and the content. */
+    grid-template-rows: auto 1fr;
+  }
+  .admin-topbar {
+    grid-column: 1/-1;
+    position: sticky;
+    top: var(--layout-padding);
+    /* Above the sidebar (same sticky level), so a sidebar that scrolls under
+       the bar in floating mode cannot paint over it. */
+    z-index: calc(var(--z-index-sticky) + 1);
+    display: flex;
+    align-items: center;
+    gap: calc(var(--spacing-unit) * 2);
+    block-size: var(--admin-topbar-height, 3.5rem);
+    padding-inline: calc(var(--spacing-unit) * 2);
+    min-width: 0;
+    color: var(--text-main);
+    background-color: var(--admin-topbar-bg, var(--bg-surface));
+    border-bottom: 1px solid var(--border-color);
+    /* .admin-nav-link (for example the sidebar toggle placed here) reads its
+       colours from --sidebar-*, which are tuned for the dark sidebar. The
+       same re-pointing as in .admin-rail: one set of variables, no copied
+       nav rules. */
+    --sidebar-text: var(--text-main);
+    --sidebar-text-active: var(--text-main);
+    --sidebar-highlight-rgb: var(--dark-rgb);
+    --sidebar-active-accent: var(--primary);
+    /* Floating mode: a card like the sidebar and the content. It sticks
+       --layout-padding below the window's edge, and the content scrolling up
+       would show in that strip above it - ::before fills it with the page
+       ground. */
+  }
+  .admin-layout-floating .admin-topbar {
+    border-bottom: 0;
+    border-radius: var(--main-radius);
+    corner-shape: var(--corner-shape);
+    box-shadow: var(--shadow-sm);
+  }
+  .admin-layout-floating .admin-topbar::before {
+    content: "";
+    position: absolute;
+    inset-inline: calc(var(--layout-padding) * -1);
+    bottom: 100%;
+    block-size: var(--layout-padding);
+    background-color: var(--bg-body);
+  }
+  .admin-layout-floating .admin-topbar {
+    /* The same for the gap UNDER the bar: the content card scrolling up
+       would show in it on its way under the bar. At rest the gap is empty
+       page ground anyway, so the cover changes nothing there. */
+  }
+  .admin-layout-floating .admin-topbar::after {
+    content: "";
+    position: absolute;
+    inset-inline: calc(var(--layout-padding) * -1);
+    top: 100%;
+    block-size: var(--layout-gap);
+    background-color: var(--bg-body);
+  }
+  .admin-topbar {
+    /* On a phone the layout drops its padding and gap (floating resets them),
+       so the bar runs edge to edge; it stays at the top while the sidebar
+       becomes the bottom bar. */
+  }
+  @media (max-width: 768px) {
+    .admin-topbar {
+      gap: calc(var(--spacing-unit) * 1);
+      padding-inline: calc(var(--spacing-unit) * 1.5);
+    }
+  }
+  /* A global .navbar above the whole layout: the bar sticks under it. */
+  body:has(> .navbar) .admin-topbar {
+    top: calc(var(--navbar-h) + var(--layout-padding));
+  }
+  .admin-topbar-brand {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    max-block-size: 100%;
+    color: inherit;
+    font-family: var(--font-family-heading);
+    font-weight: var(--fw-black);
+    font-size: var(--h5-size);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .admin-topbar-brand img, .admin-topbar-brand svg {
+    max-block-size: calc(var(--admin-topbar-height, 3.5rem) - var(--spacing-unit) * 2);
+    inline-size: auto;
+  }
+  /* The search grows into the free middle, up to a readable width, and is the
+     first thing to give way on a narrow screen. */
+  .admin-topbar-search {
+    flex: 0 1 28rem;
+    min-width: 0;
+    margin: 0;
+  }
+  /* Notifications, help, the user menu: pushed to the end. */
+  .admin-topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--spacing-unit) * 1);
+    margin-inline-start: auto;
+    flex-shrink: 0;
+  }
+  /* The sidebar toggle in the bar is a square icon button, not a full-width
+     sidebar row. */
+  .admin-topbar #molique-sidebar-toggle {
+    inline-size: var(--target-size-min, 44px);
+    flex-shrink: 0;
+    justify-content: center;
+    padding: 0 !important;
+  }
+  /* The toggle has nothing to resize on a phone: there the sidebar is the
+     bottom bar. */
+  @media (max-width: 768px) {
+    .admin-topbar #molique-sidebar-toggle {
+      display: none;
+    }
+  }
+  /**
+   * molique - Zmienne SCSS
+   */
   /* Height of the logo block (.admin-brand: target-size-min + margin-bottom)
      - the submenu drill-down in -sm/-md starts BELOW this height, so the
      logo stays visible instead of disappearing under the "Back" panel. */
@@ -657,6 +812,18 @@
       width: 100%;
       gap: 0;
     }
+  }
+  /* A <button class="admin-nav-link"> (the sidebar toggle, a "log out" form
+     button) kept the browser's button look: grey ButtonFace background and a
+     2px outset border on the dark sidebar - measured in 1.8.5, there since the
+     toggle exists. Zero specificity via :where(), so :hover and .is-active
+     below still win. */
+  :where(button).admin-nav-link {
+    appearance: none;
+    background-color: transparent;
+    border: 0;
+    font: inherit;
+    cursor: pointer;
   }
   .admin-nav-link {
     display: flex;

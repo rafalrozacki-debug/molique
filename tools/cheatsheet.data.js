@@ -3777,6 +3777,17 @@ export const CATEGORIES = [
         tags: ['admin', 'nav', 'dashboard', 'responsive'],
       },
       {
+        id: 'admin-topbar',
+        classes: [['.admin-topbar', '.admin-topbar-brand'], ['.admin-topbar-search', '.admin-topbar-actions']],
+        desc: {
+          pl: 'Pasek nad całym panelem (od 1.8.5): pierwsze dziecko <code>.admin-layout</code>, na wszystkie kolumny. Logo (<code>.admin-topbar-brand</code>), wyszukiwarka (<code>.admin-topbar-search</code>, rośnie do 28rem i pierwsza ustępuje miejsca) i szybkie akcje (<code>.admin-topbar-actions</code>, dosunięte do końca: powiadomienia z <code>.indicator</code>, menu użytkownika). Przykleja się u góry, a sidebar i rail przyklejają się POD nim. Wysokość to token <code>--admin-topbar-height</code> (3.5rem), bo od niej zależy, gdzie staje sidebar. <code>.dashboard-header</code> zostaje nagłówkiem treści strony.',
+          en: 'A bar above the whole panel (since 1.8.5): the first child of <code>.admin-layout</code>, across all columns. Logo (<code>.admin-topbar-brand</code>), search (<code>.admin-topbar-search</code>, grows to 28rem and gives way first) and quick actions (<code>.admin-topbar-actions</code>, pushed to the end: notifications with <code>.indicator</code>, the user menu). It sticks to the top, and the sidebar and the rail stick BELOW it. The height is a token, <code>--admin-topbar-height</code> (3.5rem), because the sidebar position depends on it. <code>.dashboard-header</code> stays the header of the page content.',
+          de: 'Eine Leiste über dem ganzen Panel (seit 1.8.5): das erste Kind von <code>.admin-layout</code>, über alle Spalten. Logo (<code>.admin-topbar-brand</code>), Suche (<code>.admin-topbar-search</code>, wächst bis 28rem und weicht als Erste) und Schnellaktionen (<code>.admin-topbar-actions</code>, ans Ende geschoben: Benachrichtigungen mit <code>.indicator</code>, das Benutzermenü). Sie klebt oben, Sidebar und Rail kleben DARUNTER. Die Höhe ist ein Token, <code>--admin-topbar-height</code> (3.5rem), weil die Position der Sidebar davon abhängt. <code>.dashboard-header</code> bleibt die Kopfzeile des Seiteninhalts.',
+        },
+        demo: '-',
+        tags: ['admin', 'nav', 'dashboard'],
+      },
+      {
         id: 'sidebar-md',
         classes: [['.sidebar-md', '.sidebar-sm']],
         desc: {

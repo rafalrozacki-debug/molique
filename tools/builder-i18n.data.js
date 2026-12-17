@@ -117,6 +117,10 @@ export const DESCRIPTIONS = {
     en: 'Admin panel sidebar: width variants, compact logo.',
     de: 'Sidebar des Admin-Panels: Breitenvarianten, kompaktes Logo.',
   },
+  'admin-topbar': {
+    en: 'Admin top bar above the sidebar and content: logo, search, quick actions.',
+    de: 'Obere Leiste des Admin-Panels über Sidebar und Inhalt: Logo, Suche, Schnellaktionen.',
+  },
   alerts: {
     en: 'Alerts (inline messages).',
     de: 'Alerts (Inline-Hinweise).',

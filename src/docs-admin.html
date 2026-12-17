@@ -221,6 +221,74 @@
                 „Panel admina" i „Sidebar panelu admina".
               </p>
             </div>
+
+            <h3 class="text-6 fw-bold mb-2 mt-5">Pasek nad całym panelem: <code>.admin-topbar</code></h3>
+            <p class="text-muted mb-3">Od v1.8.5. Pierwsze dziecko <code>.admin-layout</code>, na wszystkie kolumny: logo, wyszukiwarka i szybkie akcje (powiadomienia, konto). Przykleja się u góry okna, a sidebar i rail przyklejają się <strong>pod nim</strong>. To rama całego panelu, taka sama na każdej stronie. Tytuł konkretnej strony i jej przyciski zostają w <code>.dashboard-header</code> wewnątrz treści.</p>
+            <div class="component-code mb-4">
+              <button class="btn-copy">Kopiuj</button>
+              <pre><code>&lt;div class="admin-layout"&gt;
+  &lt;header class="admin-topbar"&gt;
+    &lt;button type="button" id="molique-sidebar-toggle" class="admin-nav-link" aria-label="Zwiń menu"&gt;
+      &lt;span class="sidebar-toggle-icon"&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;a class="admin-topbar-brand" href="/"&gt;Acme&lt;/a&gt;
+    &lt;form class="admin-topbar-search" role="search"&gt;
+      &lt;input class="input input-sm" type="search" placeholder="Szukaj klienta, faktury…" aria-label="Szukaj"&gt;
+    &lt;/form&gt;
+    &lt;div class="admin-topbar-actions"&gt;
+      &lt;button class="btn-icon btn-outline-soft" aria-label="Powiadomienia: 3 nieprzeczytane"&gt;
+        &lt;svg class="icon"&gt;...&lt;/svg&gt;
+        &lt;span class="indicator indicator-danger" aria-hidden="true"&gt;3&lt;/span&gt;
+      &lt;/button&gt;
+      &lt;button class="btn-icon rounded-circle" popovertarget="userMenu" aria-label="Konto"&gt;AN&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/header&gt;
+  &lt;aside class="admin-sidebar"&gt;...&lt;/aside&gt;
+  &lt;main class="admin-main"&gt;...&lt;/main&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+            <div class="table-wrapper mb-4">
+              <table class="table table-sm table-hover table-cards">
+                <thead class="thead-light">
+                  <tr>
+                    <th>Klasa</th>
+                    <th>Co robi</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td data-label="Klasa"><code class="fw-bold">.admin-topbar</code></td>
+                    <td data-label="Co robi">Pasek: wysokość <code>--admin-topbar-height</code> (3.5rem), tło <code>--admin-topbar-bg</code> (<code>--bg-surface</code>), kreska pod spodem. W <code>.admin-layout-floating</code> karta jak sidebar i treść.</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Klasa"><code class="fw-bold">.admin-topbar-brand</code></td>
+                    <td data-label="Co robi">Logo albo nazwa; obrazek dopasowuje się do wysokości paska, napis się nie łamie.</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Klasa"><code class="fw-bold">.admin-topbar-search</code></td>
+                    <td data-label="Co robi">Rośnie w wolne miejsce do 28rem, a na wąskim ekranie pierwsza oddaje miejsce.</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Klasa"><code class="fw-bold">.admin-topbar-actions</code></td>
+                    <td data-label="Co robi">Dosunięte do końca paska. Plakietka na dzwonku to <a href="docs-buttons">.indicator</a>.</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Klasa"><code>#molique-sidebar-toggle</code></td>
+                    <td data-label="Co robi">Może stać w pasku: jest wtedy kwadratem 44 px w kolorach paska, a na telefonie znika (sidebar jest tam dolnym paskiem).</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="grid-md-cols-2 gap-3">
+              <div class="p-4 bg-surface border rounded-2">
+                <h4 class="fw-bold text-5 mb-2">Wysokość to token, nie treść</h4>
+                <p class="text-4 text-muted m-0">Sidebar musi wiedzieć, gdzie pasek się kończy, a CSS nie zmierzy jednego elementu dla drugiego. Dlatego pasek ma stałą wysokość z <code>--admin-topbar-height</code>. Większe logo albo dwa rzędy w pasku: podnieś token na <code>:root</code>, inaczej treść zostanie przycięta.</p>
+              </div>
+              <div class="p-4 bg-surface border rounded-2">
+                <h4 class="fw-bold text-5 mb-2">Na telefonie</h4>
+                <p class="text-4 text-muted m-0">Pasek zostaje na górze od krawędzi do krawędzi, a sidebar jak zawsze jest dolnym paskiem. Przy navbarze strony nad całym layoutem pasek i sidebar przesuwają się o <code>--navbar-h</code>.</p>
+              </div>
+            </div>
           </section>
 
           <!-- ===================================================== -->
