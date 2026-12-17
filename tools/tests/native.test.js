@@ -1,5 +1,5 @@
 /**
- * molique - native tags without classes (since 1.7.68), in a real browser.
+ * molique - native tags without classes (since 1.8.1), in a real browser.
  *
  * fieldset, legend, progress, meter, blockquote and dl get a decent look as
  * bare tags; dialog and [popover] only when they have NO class attribute.

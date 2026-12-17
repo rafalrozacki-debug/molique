@@ -1,5 +1,5 @@
 /**
- * molique - one-time code field .otp (since 1.7.69), in a real browser.
+ * molique - one-time code field .otp (since 1.8.2), in a real browser.
  *
  * One native <input autocomplete="one-time-code"> drawn as separate cells by
  * js/modules/molique-otp.js. What must hold: the field stays the one real,

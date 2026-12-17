@@ -193,7 +193,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
-  // WHERE A TOAST LIVES (since 1.7.67). An open modal <dialog> makes the rest
+  // WHERE A TOAST LIVES (since 1.8.0). An open modal <dialog> makes the rest
   // of the page inert - and that includes a popover shown ON TOP of it. A
   // toast container in <body> was drawn above the modal but could not be
   // clicked (the click went to the dialog) and did not exist for a screen
@@ -206,7 +206,7 @@ document.addEventListener('DOMContentLoaded', () => {
   };
   const findChild = (host, test) => [...host.children].find(test);
 
-  // ANNOUNCEMENT (since 1.7.67). A toast was silent for a screen reader. Not
+  // ANNOUNCEMENT (since 1.8.0). A toast was silent for a screen reader. Not
   // the toast itself as a live region: its "Close" button would be read with
   // every message, and a region created together with its text is often read
   // by nobody. A live region only reports CHANGES, so the region exists first

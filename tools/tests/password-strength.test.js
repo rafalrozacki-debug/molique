@@ -1,5 +1,5 @@
 /**
- * molique - password strength hint (since 1.7.70), in a real browser.
+ * molique - password strength hint (since 1.8.3), in a real browser.
  *
  * data-password-strength on a password field: a native <meter> and a word
  * under it. What must hold: length first, common passwords and keyboard runs

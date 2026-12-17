@@ -354,7 +354,7 @@ export const INPUT = {
   '--skeleton-speed':        ['Szkielety', 'Czas jednego przejścia połysku, domyślnie <code>1.6s</code>.'],
   '--skeleton-height':       ['Szkielety', 'Wysokość <code>.skeleton-block</code>, domyślnie <code>8rem</code>. Zamiast niej można dać <code>aspect-ratio</code>.'],
   '--skeleton-size':         ['Szkielety', 'Średnica <code>.skeleton-circle</code>, domyślnie <code>2.5rem</code> - dopasuj do awatara, który przyjdzie.'],
-  '--otp-size':              ['Kod jednorazowy', 'Bok kratki pola <code>.otp</code>, domyślnie <code>3rem</code> (od 1.7.69). Na wąskim telefonie kratki i tak się zwężają, żeby sześć zmieściło się w 320 px.'],
+  '--otp-size':              ['Kod jednorazowy', 'Bok kratki pola <code>.otp</code>, domyślnie <code>3rem</code> (od 1.8.2). Na wąskim telefonie kratki i tak się zwężają, żeby sześć zmieściło się w 320 px.'],
   '--otp-gap':               ['Kod jednorazowy', 'Odstęp między kratkami <code>.otp</code>, domyślnie jedna jednostka odstępu (8px).'],
   '--indicator-bg':          ['Wskaźnik', 'Tło wskaźnika BEZ klasy koloru, domyślnie <code>--primary</code> (od 1.7.63). Własny kolor projektu (np. „czerwień powiadomień” marki) ustaw na <code>:root</code> albo kontenerze. Klasa <code>.indicator-danger</code> itd. na elemencie wygrywa z tokenem - to wybór zapisany w markupie.'],
   '--indicator-color':       ['Wskaźnik', 'Kolor liczby albo ikony we wskaźniku bez klasy koloru, domyślnie <code>--btn-text-light</code>. Ustaw razem z <code>--indicator-bg</code>, żeby para miała kontrast.'],

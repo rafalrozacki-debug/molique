@@ -1,5 +1,5 @@
 /**
- * molique - toasts for a screen reader and inside a modal (since 1.7.67),
+ * molique - toasts for a screen reader and inside a modal (since 1.8.0),
  * in a real browser.
  *
  * Two faults, found together:
