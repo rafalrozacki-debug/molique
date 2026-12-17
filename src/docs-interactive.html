@@ -526,7 +526,8 @@
   html: false,            // true = message jako HTML (patrz tabela)
   sound: false,           // true = dźwięk typu | nazwa | adres pliku
   vibrate: false,         // true = wibracja typu | [ms, ms, ...]
-  sticky: false           // true = zostaje do zamknięcia, bez odliczania
+  sticky: false,          // true = zostaje do zamknięcia, bez odliczania
+  announce: undefined     // 'polite' | 'assertive' | false (czytnik ekranu)
 });
 // zwraca { element, close() } - toast można zamknąć z kodu</code></pre>
             </div>
@@ -607,6 +608,17 @@
                       wtedy pomijane. Opis niżej.
                     </td>
                   </tr>
+                  <tr>
+                    <td data-label="Parametr"><code>announce</code></td>
+                    <td data-label="Domyślnie">wg <code>type</code></td>
+                    <td data-label="Uwagi">
+                      Od v1.7.67. Jak czytnik ekranu ogłasza komunikat:
+                      <code>danger</code> od razu (<code>'assertive'</code>,
+                      przerywa), reszta po skończonym zdaniu
+                      (<code>'polite'</code>). <code>false</code> = bez
+                      ogłoszenia, gdy strona mówi to już inaczej.
+                    </td>
+                  </tr>
                 </tbody>
               </table>
             </div>
@@ -678,6 +690,49 @@ window.addEventListener('online', () => offline.close());</code></pre>
               Przycisk „×” ma od tej wersji etykietę dla czytnika ekranu
               („Zamknij”, w języku strony) we wszystkich toastach.
             </p>
+
+            <h3 class="text-6 fw-bold mb-2 mt-4">Czytnik ekranu i otwarty modal</h3>
+            <p class="text-muted mb-3">
+              Od v1.7.67 toast <strong>słychać</strong>: treść trafia do
+              niewidocznego regionu, który czytnik ekranu ogłasza. Ogłaszany
+              jest sam komunikat, bez przycisku „Zamknij”. Błąd przerywa
+              czytnik, potwierdzenie czeka, aż skończy zdanie. Wcześniej toast
+              był dla osoby niewidomej niemy.
+            </p>
+            <p class="text-muted mb-3">
+              Toast pokazany przy <strong>otwartym modalu</strong> trafia do
+              środka okna. Modal wyłącza resztę strony, także popover narysowany
+              nad nim, więc do v1.7.66 taki toast był widoczny, ale klik w „×”
+              szedł do okna pod spodem, a czytnik go nie widział - toastu bez
+              znikania nie dało się zamknąć. Po zamknięciu okna toasty, które
+              jeszcze są na ekranie, przechodzą piętro niżej i odliczają dalej
+              od miejsca, w którym były.
+            </p>
+
+            <div class="component-showcase mb-4">
+              <div class="component-preview w-100 flex-wrap gap-2">
+                <button class="btn-primary" onclick="document.getElementById('toastModalDemo').showModal()">Otwórz modal</button>
+              </div>
+              <div class="component-code">
+                <button class="btn-copy">Kopiuj</button>
+                <pre><code>// Nic do zrobienia po stronie projektu - toast sam znajdzie
+// otwarte okno. Własne ogłoszenie zamiast domyślnego:
+MoliqueToast.show({ message: 'Zapisano', announce: false });</code></pre>
+              </div>
+            </div>
+
+            <dialog class="modal-dialog" id="toastModalDemo">
+              <div class="card">
+                <div class="card-header">Edycja klienta</div>
+                <div class="card-body">
+                  <p class="m-0">Toast pokazany teraz pojawi się w rogu ekranu i da się go zamknąć.</p>
+                </div>
+                <div class="card-footer d-flex gap-2 justify-content-end">
+                  <button class="btn-outline-secondary" onclick="document.getElementById('toastModalDemo').close()">Zamknij okno</button>
+                  <button class="btn-danger" onclick="MoliqueToast.show({ message: 'Nie zapisano: brak numeru NIP.', type: 'danger', sticky: true })">Zapisz</button>
+                </div>
+              </div>
+            </dialog>
 
             <h3 class="text-6 fw-bold mb-2 mt-4">Dźwięk i wibracja</h3>
             <p class="text-muted mb-3">

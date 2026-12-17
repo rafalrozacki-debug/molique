@@ -193,6 +193,88 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
+  // WHERE A TOAST LIVES (since 1.7.67). An open modal <dialog> makes the rest
+  // of the page inert - and that includes a popover shown ON TOP of it. A
+  // toast container in <body> was drawn above the modal but could not be
+  // clicked (the click went to the dialog) and did not exist for a screen
+  // reader: a sticky toast in a modal could not be closed at all. So a toast
+  // goes into the topmost open modal; a popover inside it is still in the top
+  // layer, so its position is still the viewport's, not the dialog's.
+  const toastHost = () => {
+    const modals = [...document.querySelectorAll('dialog[open]')].filter((d) => d.matches(':modal'));
+    return modals.length ? modals[modals.length - 1] : document.body;
+  };
+  const findChild = (host, test) => [...host.children].find(test);
+
+  // ANNOUNCEMENT (since 1.7.67). A toast was silent for a screen reader. Not
+  // the toast itself as a live region: its "Close" button would be read with
+  // every message, and a region created together with its text is often read
+  // by nobody. A live region only reports CHANGES, so the region exists first
+  // and the message is added a moment later - also the same message twice in
+  // a row is then a change. One region per politeness and per host, because a
+  // region in <body> is inert while a modal is open.
+  const SR_ONLY = 'position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0;';
+  const announceToast = (host, text, politeness) => {
+    let region = findChild(host, (el) => el.dataset.moliqueAnnounce === politeness);
+    if (!region) {
+      region = document.createElement('div');
+      region.dataset.moliqueAnnounce = politeness;
+      region.setAttribute('role', politeness === 'assertive' ? 'alert' : 'status');
+      region.setAttribute('aria-live', politeness);
+      region.style.cssText = SR_ONLY;
+      host.appendChild(region);
+    }
+    setTimeout(() => {
+      const line = document.createElement('div');
+      line.textContent = text;
+      region.appendChild(line);
+      setTimeout(() => line.remove(), 7000);
+    }, 150);
+  };
+
+  // Moving a node restarts its CSS animations: the toast would jump in again
+  // and its progress bar would start full while the timer runs on. Each
+  // animation goes back to where it was, and one that had finished is
+  // finished again.
+  const snapshotAnimations = (toast) =>
+    toast.getAnimations({ subtree: true }).map((a) => ({ target: a.effect && a.effect.target, name: a.animationName, time: a.currentTime }));
+  const restoreAnimations = (toast, saved) => {
+    toast.getAnimations({ subtree: true }).forEach((a) => {
+      const before = saved.find((s) => s.target === (a.effect && a.effect.target) && s.name === a.animationName);
+      if (!before) a.finish();
+      else if (before.time !== null) a.currentTime = before.time;
+    });
+  };
+
+  // When the modal holding toasts closes, the toasts still on screen move one
+  // floor down: into the modal below, or into <body>.
+  const moveToastContainer = (container, host) => {
+    const position = Object.values(TOAST_POSITION).find((c) => container.classList.contains(c));
+    const toasts = [...container.children];
+    const saved = toasts.map(snapshotAnimations);
+    const target = findChild(host, (el) => el.classList.contains('toast-container') && el.classList.contains(position));
+    let live = container;
+    if (target) {
+      // These toasts are newer than the ones already there.
+      position.includes('bottom') ? target.append(...toasts) : target.prepend(...toasts);
+      container.remove();
+      live = target;
+    } else {
+      host.appendChild(container);
+      if (!container.matches(':popover-open')) container.showPopover();
+    }
+    toasts.forEach((toast, i) => restoreAnimations(toast, saved[i]));
+    if (live.classList.contains('toast-stack')) restackToasts(live);
+  };
+  document.addEventListener('close', (e) => {
+    const dialog = e.target;
+    if (!(dialog instanceof HTMLDialogElement)) return;
+    const containers = [...dialog.children].filter((el) => el.classList.contains('toast-container'));
+    if (!containers.length) return;
+    const host = toastHost();
+    containers.forEach((container) => moveToastContainer(container, host));
+  }, true);
+
   const watchToastFocus = (toast) => {
     const s = toastState.get(toast);
     const update = () => {
@@ -219,7 +301,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // pisze kod strony.
   window.MoliqueToast = {
     show(options = {}) {
-      const { message = moliqueText().toast, type = 'info', position = 'top-right', duration = 4000, html = false, sound = false, vibrate = false, sticky = false } = options;
+      const { message = moliqueText().toast, type = 'info', position = 'top-right', duration = 4000, html = false, sound = false, vibrate = false, sticky = false, announce } = options;
       const ms = Number(duration) > 0 ? Number(duration) : 4000;
       // STICKY (since 1.7.65): no countdown and no progress bar - the toast
       // stays until the user closes it or the code calls close() on the
@@ -231,13 +313,14 @@ document.addEventListener('DOMContentLoaded', () => {
       requestToastFeedback(sound, vibrate, TOAST_TYPE[type] ? type : 'info');
       const positionClass = TOAST_POSITION[position] || TOAST_POSITION['top-right'];
 
-      let container = document.querySelector('.toast-container.' + positionClass);
+      const host = toastHost();
+      let container = findChild(host, (el) => el.classList.contains('toast-container') && el.classList.contains(positionClass));
       if (!container) {
         container = document.createElement('div');
         container.className = 'toast-container ' + positionClass;
         if (!toastStackOff()) container.classList.add('toast-stack');
         container.setAttribute('popover', 'manual');
-        document.body.appendChild(container);
+        host.appendChild(container);
         container.showPopover();
       }
       
@@ -274,17 +357,28 @@ document.addEventListener('DOMContentLoaded', () => {
       if (progress) toast.append(progress);
       positionClass.includes('bottom') ? container.appendChild(toast) : container.prepend(toast);
 
+      // 'assertive' interrupts the screen reader - only for an error by
+      // default. announce: false when the page already says it another way.
+      const politeness = announce === false ? null
+        : announce === 'assertive' || announce === 'polite' ? announce
+        : type === 'danger' ? 'assertive' : 'polite';
+      const spoken = text.textContent.trim();
+      if (politeness && spoken) announceToast(host, spoken, politeness);
+
       const stacked = container.classList.contains('toast-stack');
       let timeout;
+      // The container is looked up when the toast goes, not remembered: when
+      // a modal closes, its toasts move to another container (see above).
       const removeToast = () => {
         if (toast.classList.contains('is-closing')) return;
         toast.classList.add('is-closing');
         // The next toast comes forward while this one fades on top of it.
-        if (stacked) restackToasts(container);
+        if (stacked && toast.parentElement) restackToasts(toast.parentElement);
         toast.addEventListener('animationend', (e) => {
           if (e.animationName === 'toastExit') {
+            const box = toast.parentElement;
             toast.remove();
-            if (container.childNodes.length === 0) container.remove();
+            if (box && box.children.length === 0) box.remove();
           }
         });
       };

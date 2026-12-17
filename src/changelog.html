@@ -47,6 +47,40 @@
           style="--timeline-label-width: 110px"
         >
           <!-- ============================================================ -->
+          <!-- v1.7.67 -->
+          <!-- ============================================================ -->
+          <li class="timeline-item">
+            <div class="timeline-label">
+              <div class="fw-black text-5">v1.7.67</div>
+              <div class="text-muted text-4">Grudzień 2026</div>
+            </div>
+            <div class="timeline-separator">
+              <div class="timeline-node node-danger"></div>
+              <div class="timeline-line"></div>
+            </div>
+            <div class="timeline-content">
+              <div class="card p-4">
+                <h2 class="text-3 text-primary fw-bold d-flex align-items-center mb-2">
+                  <span class="badge badge-danger mx-2 text-3">Poprawka</span>
+                  Toast słychać, a przy otwartym modalu da się go zamknąć
+                </h2>
+                <p class="text-2 text-muted mb-3">
+                  Dwa błędy znalezione przy jednym przeglądzie: toast był niemy dla czytnika ekranu, a pokazany przy otwartym modalu był martwy.
+                </p>
+                <ul class="text-secondary mb-4">
+                  <li><strong>Toast przy otwartym modalu nie działał.</strong> Okno otwarte przez <code>showModal()</code> wyłącza resztę strony, także popover narysowany nad nim. Toast był widoczny w rogu, ale klik w „×” szedł do okna pod spodem, a czytnik ekranu go nie widział. Toastu z <code>sticky: true</code> nie dało się zamknąć wcale. Teraz toast trafia do środka najwyższego otwartego okna, a jego pozycja zostaje ta sama, w rogu ekranu.</li>
+                  <li><strong>Po zamknięciu okna</strong> toasty, które są jeszcze na ekranie, schodzą piętro niżej: do okna pod spodem albo do <code>&lt;body&gt;</code>. Pasek czasu leci dalej od miejsca, w którym był, a toast nie wskakuje drugi raz. Toasty sprzed otwarcia okna łączą się z nimi w jeden stos, z nowszym na wierzchu.</li>
+                  <li><strong>Czytnik ekranu ogłasza komunikat.</strong> Treść trafia do niewidocznego regionu na żywo, który istnieje, zanim pojawi się tekst - region utworzony razem z tekstem bywa przez czytnik pomijany. Ogłaszany jest sam komunikat, bez „Zamknij”. <code>danger</code> przerywa czytnik, pozostałe typy czekają, aż skończy zdanie. Ten sam komunikat dwa razy z rzędu jest ogłaszany dwa razy.</li>
+                  <li><strong>Nowa opcja <code>announce</code>:</strong> <code>'polite'</code>, <code>'assertive'</code> albo <code>false</code>, gdy strona ogłasza to już inaczej. Bez niej decyduje <code>type</code>.</li>
+                  <li><strong>Czego to nie zmienia:</strong> toast pokazany <em>przed</em> otwarciem okna zostaje pod jego tłem, aż okno się zamknie. Wygląd toastów i API bez zmian.</li>
+                  <li><strong>Test:</strong> <code>npm run test:toast-a11y</code>, 45 sprawdzeń w przeglądarce, w tym drzewo dostępności czytane przez DevTools i trafienie kliknięciem w „×” przy otwartym modalu. Na kodzie sprzed zmiany 22 sprawdzenia padają; każde z 16 celowo zepsutych miejsc wywala co najmniej jedno.</li>
+                  <li><strong>Do zdjęcia:</strong> własny region <code>role="status"</code> dublujący treść toastu (czytnik przeczytałby komunikat dwa razy) i obejścia, które przy otwartym modalu zamieniały toast na komunikat w oknie.</li>
+                </ul>
+              </div>
+            </div>
+          </li>
+
+          <!-- ============================================================ -->
           <!-- v1.7.66 -->
           <!-- ============================================================ -->
           <li class="timeline-item">

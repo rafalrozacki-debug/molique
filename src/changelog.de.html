@@ -48,6 +48,40 @@
           style="--timeline-label-width: 110px"
         >
           <!-- ============================================================ -->
+          <!-- v1.7.67 -->
+          <!-- ============================================================ -->
+          <li class="timeline-item">
+            <div class="timeline-label">
+              <div class="fw-black text-5">v1.7.67</div>
+              <div class="text-muted text-4">Dezember 2026</div>
+            </div>
+            <div class="timeline-separator">
+              <div class="timeline-node node-danger"></div>
+              <div class="timeline-line"></div>
+            </div>
+            <div class="timeline-content">
+              <div class="card p-4">
+                <h2 class="text-3 text-primary fw-bold d-flex align-items-center mb-2">
+                  <span class="badge badge-danger mx-2 text-3">Fehlerbehebung</span>
+                  Ein Toast ist zu hören und lässt sich bei offenem Modal schließen
+                </h2>
+                <p class="text-2 text-muted mb-3">
+                  Zwei Fehler aus einer Durchsicht: Ein Toast war für Screenreader stumm, und einer, der bei offenem Modal erschien, war tot.
+                </p>
+                <ul class="text-secondary mb-4">
+                  <li><strong>Bei offenem Modal funktionierte ein Toast nicht.</strong> Ein mit <code>showModal()</code> geöffnetes Fenster schaltet den Rest der Seite ab, auch ein darüber gezeichnetes Popover. Der Toast war in der Ecke zu sehen, aber ein Klick auf „×“ ging an das Fenster darunter, und ein Screenreader sah ihn nicht. Ein Toast mit <code>sticky: true</code> ließ sich gar nicht schließen. Jetzt landet der Toast im obersten offenen Fenster und bleibt, wo er war, in der Ecke des Bildschirms.</li>
+                  <li><strong>Schließt sich das Fenster</strong>, ziehen die Toasts, die noch zu sehen sind, eine Etage tiefer: ins Fenster darunter oder in <code>&lt;body&gt;</code>. Der Zeitbalken läuft dort weiter, wo er war, und der Toast springt nicht ein zweites Mal herein. Toasts von vor dem Öffnen des Fensters bilden mit ihnen einen Stapel, der neuere oben.</li>
+                  <li><strong>Ein Screenreader sagt die Meldung an.</strong> Der Text landet in einem unsichtbaren Live-Bereich, der existiert, bevor der Text kommt - einen zusammen mit seinem Text erzeugten Bereich überspringen Screenreader oft. Angesagt wird nur die Meldung, ohne „Schließen“. <code>danger</code> unterbricht den Screenreader, die übrigen Typen warten, bis er den Satz beendet hat. Dieselbe Meldung zweimal hintereinander wird zweimal angesagt.</li>
+                  <li><strong>Neue Option <code>announce</code>:</strong> <code>'polite'</code>, <code>'assertive'</code> oder <code>false</code>, wenn die Seite es schon anders ansagt. Ohne sie entscheidet <code>type</code>.</li>
+                  <li><strong>Was sich nicht ändert:</strong> Ein Toast, der <em>vor</em> dem Öffnen des Fensters erschien, bleibt unter dessen Hintergrund, bis sich das Fenster schließt. Aussehen und API der Toasts bleiben gleich.</li>
+                  <li><strong>Test:</strong> <code>npm run test:toast-a11y</code>, 45 Prüfungen im Browser, darunter der Barrierefreiheitsbaum über die DevTools und ein Klick, der bei offenem Modal auf „×“ treffen muss. Auf dem Code vor der Änderung schlagen 22 Prüfungen fehl; jede der 16 absichtlich kaputt gemachten Stellen lässt mindestens eine fehlschlagen.</li>
+                  <li><strong>Kann weg:</strong> ein eigener <code>role="status"</code>-Bereich, der den Text des Toasts wiederholt (der Screenreader würde die Meldung zweimal lesen), und Umgehungen, die bei offenem Modal einen Toast durch eine Meldung im Fenster ersetzten.</li>
+                </ul>
+              </div>
+            </div>
+          </li>
+
+          <!-- ============================================================ -->
           <!-- v1.7.66 -->
           <!-- ============================================================ -->
           <li class="timeline-item">

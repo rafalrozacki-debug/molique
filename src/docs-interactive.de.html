@@ -540,7 +540,8 @@
   html: false,            // true = Meldung als HTML (siehe Tabelle)
   sound: false,           // true = Ton des Typs | Name | Datei-URL
   vibrate: false,         // true = Vibration des Typs | [ms, ms, ...]
-  sticky: false           // true = bleibt bis zum Schließen, ohne Countdown
+  sticky: false,          // true = bleibt bis zum Schließen, ohne Countdown
+  announce: undefined     // 'polite' | 'assertive' | false (Screenreader)
 });
 // gibt { element, close() } zurück - Code kann den Toast schließen</code></pre>
             </div>
@@ -621,6 +622,17 @@
                       <code>duration</code> wird dann ignoriert. Siehe unten.
                     </td>
                   </tr>
+                  <tr>
+                    <td data-label="Parameter"><code>announce</code></td>
+                    <td data-label="Standard">nach <code>type</code></td>
+                    <td data-label="Hinweise">
+                      Seit v1.7.67. Wie ein Screenreader die Meldung ansagt:
+                      <code>danger</code> sofort (<code>'assertive'</code>,
+                      unterbricht), der Rest nach dem laufenden Satz
+                      (<code>'polite'</code>). <code>false</code> = keine
+                      Ansage, wenn die Seite es schon anders sagt.
+                    </td>
+                  </tr>
                 </tbody>
               </table>
             </div>
@@ -695,6 +707,51 @@ window.addEventListener('online', () => offline.close());</code></pre>
               „×“-Button auf jedem Toast eine Screenreader-Beschriftung
               („Schließen“, in der Sprache der Seite).
             </p>
+
+            <h3 class="text-6 fw-bold mb-2 mt-4">Screenreader und ein offenes Modal</h3>
+            <p class="text-muted mb-3">
+              Seit v1.7.67 ist ein Toast <strong>zu hören</strong>: Sein Text
+              landet in einem unsichtbaren Bereich, den ein Screenreader
+              ansagt. Angesagt wird nur die Meldung, ohne den
+              „Schließen“-Button. Ein Fehler unterbricht den Screenreader, eine
+              Bestätigung wartet, bis er den Satz beendet hat. Vorher war ein
+              Toast für blinde Nutzer stumm.
+            </p>
+            <p class="text-muted mb-3">
+              Ein Toast, der bei <strong>offenem Modal</strong> erscheint,
+              landet im Fenster. Ein Modal schaltet den Rest der Seite ab, auch
+              ein darüber gezeichnetes Popover, deshalb war ein solcher Toast
+              bis v1.7.66 zu sehen, aber ein Klick auf „×“ ging an das Fenster
+              darunter, und ein Screenreader sah ihn nicht - ein bleibender
+              Toast ließ sich gar nicht schließen. Schließt sich das Fenster,
+              ziehen die Toasts, die noch zu sehen sind, eine Etage tiefer und
+              zählen dort weiter, wo sie waren.
+            </p>
+
+            <div class="component-showcase mb-4">
+              <div class="component-preview w-100 flex-wrap gap-2">
+                <button class="btn-primary" onclick="document.getElementById('toastModalDemo').showModal()">Modal öffnen</button>
+              </div>
+              <div class="component-code">
+                <button class="btn-copy">Kopieren</button>
+                <pre><code>// Im Projekt ist nichts zu tun - der Toast findet
+// das offene Fenster selbst. Eigene Ansage statt der Standardansage:
+MoliqueToast.show({ message: 'Gespeichert', announce: false });</code></pre>
+              </div>
+            </div>
+
+            <dialog class="modal-dialog" id="toastModalDemo">
+              <div class="card">
+                <div class="card-header">Kunde bearbeiten</div>
+                <div class="card-body">
+                  <p class="m-0">Ein jetzt gezeigter Toast erscheint in der Ecke des Bildschirms und lässt sich schließen.</p>
+                </div>
+                <div class="card-footer d-flex gap-2 justify-content-end">
+                  <button class="btn-outline-secondary" onclick="document.getElementById('toastModalDemo').close()">Fenster schließen</button>
+                  <button class="btn-danger" onclick="MoliqueToast.show({ message: 'Nicht gespeichert: Die USt-IdNr. fehlt.', type: 'danger', sticky: true })">Speichern</button>
+                </div>
+              </div>
+            </dialog>
 
             <h3 class="text-6 fw-bold mb-2 mt-4">Ton und Vibration</h3>
             <p class="text-muted mb-3">
