@@ -801,10 +801,127 @@
           </section>
 
           <!-- ===================================================== -->
-          <!-- 8. ZMIENNE                                            -->
+          <!-- 8. KOD JEDNORAZOWY                                    -->
           <!-- ===================================================== -->
           <section>
-            <h2 class="text-8 fw-bold mb-3">8. Zmienne</h2>
+            <h2 class="text-8 fw-bold mb-3">8. Kod jednorazowy (SMS, 2FA)</h2>
+            <p class="text-muted mb-4">
+              Od v1.7.69. Kod wygląda jak osobne kratki, ale w kodzie strony to
+              <strong>jedno prawdziwe pole</strong>. Dlatego telefon sam wpisze
+              kod z SMS-a, wklejenie całego kodu działa od razu, czytnik ekranu
+              widzi jedno pole z etykietą, a formularz wysyła jedną wartość.
+              Sześć osobnych pól psuje każdą z tych rzeczy - iPhone wpisuje kod
+              z SMS-a tylko w pole, które ma fokus.
+            </p>
+
+            <p class="text-4 text-muted mb-2">
+              Pole poniżej jest prawdziwe - wpisz cyfry, wklej „Twój kod: 482 913”
+              albo kliknij w środek.
+            </p>
+            <div class="card mb-4">
+              <div class="card-body">
+                <form id="otpDemoForm" onsubmit="event.preventDefault(); MoliqueToast.show({ message: 'Kod ' + this.code.value + ' przyjęty', type: 'success' })">
+                  <label for="otpDemo" class="d-block mb-2 fw-semibold">Kod z SMS-a</label>
+                  <div class="otp mb-3" data-otp-autosubmit>
+                    <input id="otpDemo" class="input otp-input" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required>
+                  </div>
+                  <p class="text-4 text-muted m-0">Po szóstej cyfrze formularz wysyła się sam (<code>data-otp-autosubmit</code>).</p>
+                </form>
+              </div>
+            </div>
+
+            <div class="component-code mb-4">
+              <button class="btn-copy">Kopiuj</button>
+              <pre><code>&lt;label for="code"&gt;Kod z SMS-a&lt;/label&gt;
+&lt;div class="otp"&gt;
+  &lt;input id="code" class="input otp-input" name="code" type="text"
+         inputmode="numeric" autocomplete="one-time-code"
+         maxlength="6" pattern="[0-9]{6}" required&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+  document.addEventListener('otp:complete', (e) =&gt; {
+    console.log(e.detail.value); // np. sprawdź kod od razu
+  });
+&lt;/script&gt;</code></pre>
+            </div>
+
+            <div class="table-wrapper mb-4">
+              <table class="table table-sm table-hover table-cards">
+                <thead class="thead-light">
+                  <tr>
+                    <th>Element</th>
+                    <th>Rola</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td data-label="Element"><code class="fw-bold">.otp</code> &gt; <code class="fw-bold">input.otp-input</code></td>
+                    <td data-label="Rola">Pole musi być bezpośrednim dzieckiem <code>.otp</code>. Kratki dorysowuje moduł <code>molique-otp.js</code>, który ładuje się sam. Bez JS zostaje zwykłe pole z rozsuniętymi cyframi, które też działa.</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Element"><code class="fw-bold">maxlength</code></td>
+                    <td data-label="Rola">Liczba kratek (1-12). Bez niego moduł nie rysuje kratek i ostrzega w konsoli.</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Element"><code class="fw-bold">inputmode</code></td>
+                    <td data-label="Rola"><code>numeric</code> = same cyfry (litery i spacje znikają). Inna wartość albo brak = litery i cyfry, np. kody zapasowe.</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Element"><code class="fw-bold">autocomplete="one-time-code"</code></td>
+                    <td data-label="Rola">Podpowiedź kodu z SMS-a nad klawiaturą telefonu.</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Element"><code class="fw-bold">pattern</code>, <code class="fw-bold">required</code></td>
+                    <td data-label="Rola">Zwykła walidacja przeglądarki. Niepełny kod po próbie wysłania: kratki na czerwono (<code>:user-invalid</code>).</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Element"><code class="fw-bold">data-otp-autosubmit</code></td>
+                    <td data-label="Rola">Na <code>.otp</code>: po ostatnim znaku formularz wysyła się sam (<code>requestSubmit()</code>, więc walidacja i własne obsługi zdarzenia <code>submit</code> działają).</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Element"><code>otp:complete</code></td>
+                    <td data-label="Rola">Zdarzenie na <code>.otp</code> po wpisaniu ostatniego znaku, <code>e.detail.value</code> to kod. Raz na każde zapełnienie pola.</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Element"><code>MoliqueOtp.update(pole)</code></td>
+                    <td data-label="Rola">Po ustawieniu <code>.value</code> z kodu. Pole dodane później (AJAX) dostaje kratki samo.</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Element"><code>--otp-size</code>, <code>--otp-gap</code></td>
+                    <td data-label="Rola">Bok kratki (3rem) i odstęp (8 px). Na wąskim telefonie kratki i tak się zwężają, żeby się zmieściły.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="grid-md-cols-2 gap-3">
+              <div class="p-4 bg-surface border rounded-2">
+                <h3 class="fw-bold text-5 mb-2">Wklejony kod jest czyszczony przed przycięciem</h3>
+                <p class="text-4 text-muted m-0">
+                  „123-456” wklejone w pole z <code>maxlength="6"</code>
+                  przeglądarka przycięłaby do „123-45”, a po usunięciu kreski
+                  zostałoby pięć cyfr. Moduł przejmuje wklejanie, najpierw
+                  zostawia same cyfry, potem przycina - z całego SMS-a zostaje
+                  sam kod.
+                </p>
+              </div>
+              <div class="p-4 bg-surface border rounded-2">
+                <h3 class="fw-bold text-5 mb-2">Kod wpisuje się od początku do końca</h3>
+                <p class="text-4 text-muted m-0">
+                  Kliknięcie w środkową kratkę nie przenosi kursora w środek -
+                  zostaje na końcu, a poprawka to Backspace. Kursor w środku
+                  pisałby w kratkę, której rysunek nie pokazuje jako aktywnej.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===================================================== -->
+          <!-- 9. ZMIENNE                                            -->
+          <!-- ===================================================== -->
+          <section>
+            <h2 class="text-8 fw-bold mb-3">9. Zmienne</h2>
             <div class="table-wrapper mb-3">
               <table class="table table-sm table-hover table-cards">
                 <thead class="thead-light">
@@ -855,10 +972,10 @@
           </section>
 
           <!-- ===================================================== -->
-          <!-- 9. PUŁAPKI                                            -->
+          <!-- 10. PUŁAPKI                                           -->
           <!-- ===================================================== -->
           <section>
-            <h2 class="text-8 fw-bold mb-3">9. Pułapki</h2>
+            <h2 class="text-8 fw-bold mb-3">10. Pułapki</h2>
 
             <div class="accordion mb-4">
               <details class="accordion-item" name="form-pulapki" open>
@@ -945,10 +1062,10 @@
           </section>
 
           <!-- ===================================================== -->
-          <!-- 10. POWIĄZANE                                         -->
+          <!-- 11. POWIĄZANE                                         -->
           <!-- ===================================================== -->
           <section>
-            <h2 class="text-8 fw-bold mb-3">10. Powiązane strony</h2>
+            <h2 class="text-8 fw-bold mb-3">11. Powiązane strony</h2>
             <div class="grid-cols-1 grid-md-cols-3 gap-3">
               <a href="docs-select" class="card hover-shadow">
                 <div class="card-body">

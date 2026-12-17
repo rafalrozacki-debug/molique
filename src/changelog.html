@@ -47,6 +47,39 @@
           style="--timeline-label-width: 110px"
         >
           <!-- ============================================================ -->
+          <!-- v1.7.69 -->
+          <!-- ============================================================ -->
+          <li class="timeline-item">
+            <div class="timeline-label">
+              <div class="fw-black text-5">v1.7.69</div>
+              <div class="text-muted text-4">Grudzień 2026</div>
+            </div>
+            <div class="timeline-separator">
+              <div class="timeline-node node-primary"></div>
+              <div class="timeline-line"></div>
+            </div>
+            <div class="timeline-content">
+              <div class="card p-4">
+                <h2 class="text-3 text-primary fw-bold d-flex align-items-center mb-2">
+                  <span class="badge badge-primary mx-2 text-3">Nowość</span>
+                  Pole na kod jednorazowy: <code>.otp</code>
+                </h2>
+                <p class="text-2 text-muted mb-3">
+                  Kod z SMS-a albo z aplikacji 2FA w osobnych kratkach. Zamyka punkt roadmapy „Input na jednorazowy kod (OTP)”. Opis: <a href="docs-forms">Formularze</a>, sekcja 8.
+                </p>
+                <ul class="text-secondary mb-4">
+                  <li><strong>Jedno pole, nie sześć.</strong> Roadmapa mówiła o osobnych polach z przeskakiwaniem, ale wtedy telefon wpisuje kod z SMS-a tylko w pole, które ma fokus, wklejanie trzeba dzielić ręcznie, czytnik ekranu słyszy sześć pól bez etykiet, a formularz wysyła sześć wartości. Tu kod jest w jednym <code>&lt;input autocomplete="one-time-code"&gt;</code>, a kratki to tylko rysunek nad nim. Wszystkie cztery rzeczy działają natywnie.</li>
+                  <li><strong>Markup:</strong> <code>&lt;div class="otp"&gt;&lt;input class="input otp-input" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required&gt;&lt;/div&gt;</code>. Liczba kratek to <code>maxlength</code>, a <code>inputmode="numeric"</code> zostawia same cyfry. Kratki rysuje moduł <code>molique-otp.js</code>, który ładuje się sam, także dla pola z AJAX-a. Bez JS zostaje zwykłe pole z rozsuniętymi cyframi, które też działa.</li>
+                  <li><strong>Wklejanie:</strong> moduł czyści tekst <em>przed</em> przycięciem do <code>maxlength</code>. „123-456” przeglądarka przycięłaby do „123-45”, a po usunięciu kreski zostałoby pięć cyfr. Z wklejonego całego SMS-a zostaje sam kod.</li>
+                  <li><strong>Po ostatnim znaku</strong> przychodzi zdarzenie <code>otp:complete</code> z kodem, raz na każde zapełnienie pola. Z <code>data-otp-autosubmit</code> formularz wysyła się sam, przez <code>requestSubmit()</code>, więc walidacja działa. Niepełny kod po próbie wysłania podświetla kratki na czerwono.</li>
+                  <li><strong>Na telefonie:</strong> sześć kratek mieści się w 320 px, bo zwężają się do równej szerokości. Pole ma czcionkę co najmniej 16 px, więc iPhone nie powiększa strony przy wejściu w pole.</li>
+                  <li><strong>Test:</strong> <code>npm run test:otp</code>, 42 sprawdzenia w przeglądarce. Dwa błędy złapał jeszcze przed wydaniem: przy 320 px kratki miały 2 px szerokości (rozmiar jako <code>flex-basis</code> nie liczy się do szerokości kontenera), a pole z AJAX-a dostawało kratki dopiero przy pierwszym dotknięciu. 21 celowo zepsutych miejsc, każde wywala co najmniej jedno sprawdzenie.</li>
+                </ul>
+              </div>
+            </div>
+          </li>
+
+          <!-- ============================================================ -->
           <!-- v1.7.68 -->
           <!-- ============================================================ -->
           <li class="timeline-item">

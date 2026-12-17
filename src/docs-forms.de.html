@@ -811,10 +811,129 @@
           </section>
 
           <!-- ===================================================== -->
-          <!-- 8. VARIABLEN                                          -->
+          <!-- 8. EINMALCODE                                         -->
           <!-- ===================================================== -->
           <section>
-            <h2 class="text-8 fw-bold mb-3">8. Variablen</h2>
+            <h2 class="text-8 fw-bold mb-3">8. Einmalcode (SMS, 2FA)</h2>
+            <p class="text-muted mb-4">
+              Seit v1.7.69. Der Code sieht aus wie einzelne Zellen, im Code der
+              Seite ist es aber <strong>ein echtes Feld</strong>. Deshalb füllt
+              das Telefon den Code aus der SMS selbst aus, das Einfügen des
+              ganzen Codes funktioniert sofort, ein Screenreader sieht ein
+              beschriftetes Feld, und das Formular sendet einen Wert. Sechs
+              einzelne Felder machen jedes davon kaputt - ein iPhone trägt einen
+              SMS-Code nur in das Feld mit dem Fokus ein.
+            </p>
+
+            <p class="text-4 text-muted mb-2">
+              Das Feld unten ist echt - tippen Sie Ziffern, fügen Sie „Ihr Code:
+              482 913“ ein oder klicken Sie in die Mitte.
+            </p>
+            <div class="card mb-4">
+              <div class="card-body">
+                <form id="otpDemoForm" onsubmit="event.preventDefault(); MoliqueToast.show({ message: 'Code ' + this.code.value + ' angenommen', type: 'success' })">
+                  <label for="otpDemo" class="d-block mb-2 fw-semibold">Code aus der SMS</label>
+                  <div class="otp mb-3" data-otp-autosubmit>
+                    <input id="otpDemo" class="input otp-input" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required>
+                  </div>
+                  <p class="text-4 text-muted m-0">Nach der sechsten Ziffer sendet sich das Formular selbst (<code>data-otp-autosubmit</code>).</p>
+                </form>
+              </div>
+            </div>
+
+            <div class="component-code mb-4">
+              <button class="btn-copy">Kopieren</button>
+              <pre><code>&lt;label for="code"&gt;Code aus der SMS&lt;/label&gt;
+&lt;div class="otp"&gt;
+  &lt;input id="code" class="input otp-input" name="code" type="text"
+         inputmode="numeric" autocomplete="one-time-code"
+         maxlength="6" pattern="[0-9]{6}" required&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+  document.addEventListener('otp:complete', (e) =&gt; {
+    console.log(e.detail.value); // z. B. den Code sofort prüfen
+  });
+&lt;/script&gt;</code></pre>
+            </div>
+
+            <div class="table-wrapper mb-4">
+              <table class="table table-sm table-hover table-cards">
+                <thead class="thead-light">
+                  <tr>
+                    <th>Element</th>
+                    <th>Rolle</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td data-label="Element"><code class="fw-bold">.otp</code> &gt; <code class="fw-bold">input.otp-input</code></td>
+                    <td data-label="Rolle">Das Feld muss ein direktes Kind von <code>.otp</code> sein. Die Zellen zeichnet das Modul <code>molique-otp.js</code>, das sich selbst lädt. Ohne JS bleibt ein normales Feld mit gespreizten Ziffern, das ebenfalls funktioniert.</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Element"><code class="fw-bold">maxlength</code></td>
+                    <td data-label="Rolle">Die Anzahl der Zellen (1-12). Ohne das zeichnet das Modul keine Zellen und warnt in der Konsole.</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Element"><code class="fw-bold">inputmode</code></td>
+                    <td data-label="Rolle"><code>numeric</code> = nur Ziffern (Buchstaben und Leerzeichen fallen weg). Ein anderer Wert oder keiner = Buchstaben und Ziffern, z. B. Backup-Codes.</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Element"><code class="fw-bold">autocomplete="one-time-code"</code></td>
+                    <td data-label="Rolle">Der Vorschlag des SMS-Codes über der Tastatur des Telefons.</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Element"><code class="fw-bold">pattern</code>, <code class="fw-bold">required</code></td>
+                    <td data-label="Rolle">Normale Validierung des Browsers. Ein unvollständiger Code nach einem Sendeversuch: rote Zellen (<code>:user-invalid</code>).</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Element"><code class="fw-bold">data-otp-autosubmit</code></td>
+                    <td data-label="Rolle">Auf <code>.otp</code>: Nach dem letzten Zeichen sendet sich das Formular selbst (<code>requestSubmit()</code>, Validierung und eigene <code>submit</code>-Handler laufen also).</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Element"><code>otp:complete</code></td>
+                    <td data-label="Rolle">Ein Ereignis auf <code>.otp</code> nach dem letzten Zeichen, <code>e.detail.value</code> ist der Code. Einmal bei jedem Vollwerden des Feldes.</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Element"><code>MoliqueOtp.update(feld)</code></td>
+                    <td data-label="Rolle">Nach dem Setzen von <code>.value</code> aus Code. Ein später hinzugefügtes Feld (AJAX) bekommt seine Zellen selbst.</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Element"><code>--otp-size</code>, <code>--otp-gap</code></td>
+                    <td data-label="Rolle">Zellengröße (3rem) und Abstand (8 px). Auf einem schmalen Telefon werden die Zellen ohnehin schmaler, damit sie passen.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="grid-md-cols-2 gap-3">
+              <div class="p-4 bg-surface border rounded-2">
+                <h3 class="fw-bold text-5 mb-2">Ein eingefügter Code wird vor dem Kürzen bereinigt</h3>
+                <p class="text-4 text-muted m-0">
+                  „123-456“ in ein Feld mit <code>maxlength="6"</code> eingefügt,
+                  würde der Browser auf „123-45“ kürzen, und ohne den Strich
+                  blieben fünf Ziffern. Das Modul übernimmt das Einfügen, behält
+                  zuerst die Ziffern und kürzt danach - von einer ganzen SMS
+                  bleibt nur der Code.
+                </p>
+              </div>
+              <div class="p-4 bg-surface border rounded-2">
+                <h3 class="fw-bold text-5 mb-2">Der Code wird von vorn nach hinten getippt</h3>
+                <p class="text-4 text-muted m-0">
+                  Ein Klick auf eine mittlere Zelle setzt den Cursor nicht in
+                  die Mitte - er bleibt am Ende, eine Korrektur geht mit der
+                  Rücktaste. Ein Cursor in der Mitte würde in eine Zelle tippen,
+                  die die Zeichnung nicht als aktiv zeigt.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===================================================== -->
+          <!-- 9. VARIABLEN                                          -->
+          <!-- ===================================================== -->
+          <section>
+            <h2 class="text-8 fw-bold mb-3">9. Variablen</h2>
             <div class="table-wrapper mb-3">
               <table class="table table-sm table-hover table-cards">
                 <thead class="thead-light">
@@ -865,10 +984,10 @@
           </section>
 
           <!-- ===================================================== -->
-          <!-- 9. FALLSTRICKE                                        -->
+          <!-- 10. FALLSTRICKE                                       -->
           <!-- ===================================================== -->
           <section>
-            <h2 class="text-8 fw-bold mb-3">9. Fallstricke</h2>
+            <h2 class="text-8 fw-bold mb-3">10. Fallstricke</h2>
 
             <div class="accordion mb-4">
               <details class="accordion-item" name="form-pulapki" open>
@@ -957,10 +1076,10 @@
           </section>
 
           <!-- ===================================================== -->
-          <!-- 10. VERWANDTE SEITEN                                  -->
+          <!-- 11. VERWANDTE SEITEN                                  -->
           <!-- ===================================================== -->
           <section>
-            <h2 class="text-8 fw-bold mb-3">10. Verwandte Seiten</h2>
+            <h2 class="text-8 fw-bold mb-3">11. Verwandte Seiten</h2>
             <div class="grid-cols-1 grid-md-cols-3 gap-3">
               <a href="docs-select.de" class="card hover-shadow">
                 <div class="card-body">

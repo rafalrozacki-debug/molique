@@ -1,0 +1,122 @@
+// molique - One-time code field: one native input drawn as separate cells.
+//
+// Independent module: can be omitted from a bundle with no compile errors.
+// A quiet (//) comment, so the file's documentation doesn't end up in the CSS.
+//
+// ONE FIELD, NOT SIX. The code lives in a single <input
+// autocomplete="one-time-code">: that is what the phone fills from an SMS,
+// what a paste lands in, what a screen reader reads as one field and what the
+// form submits. Six inputs break all four (iOS fills only the first one).
+// js/modules/molique-otp.js draws the cells over it and adds .is-ready; until
+// then - or without JS - the field stays a normal, readable input.
+
+/* =========================================
+   1.7. ONE-TIME CODE (.otp)
+   ========================================= */
+.otp {
+  --_otp-size: var(--otp-size, 3rem);
+  --_otp-gap: var(--otp-gap, calc(var(--spacing-unit) * 1));
+  position: relative;
+  /* As wide as its cells, at most as wide as its parent, on a line of its
+     own (a code field does not sit in a sentence next to its label). */
+  display: block;
+  inline-size: max-content;
+  max-inline-size: 100%;
+}
+
+/* Without JS (or before the module arrives): a plain field, with the digits
+   spread out and centred so a code is easy to check by eye. */
+.otp-input {
+  inline-size: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 1.25rem;
+  letter-spacing: 0.35em;
+  text-align: center;
+}
+
+/* With the cells: the real field lies over them, invisible but alive - it
+   takes the tap, the paste and the SMS autofill, and a screen reader reads it.
+   opacity, not visibility: a hidden field could not be focused. */
+.otp.is-ready > .otp-input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  cursor: text;
+  letter-spacing: normal;
+  /* iOS zooms into a focused field with text under 16px - an invisible one
+     too, and the zoom then cuts the cells off. */
+  font-size: max(16px, 1rem);
+}
+
+.otp-slots {
+  display: flex;
+  gap: var(--_otp-gap);
+}
+
+.otp-slot {
+  display: grid;
+  place-items: center;
+  /* Shrinks on a narrow phone instead of pushing the page sideways: six
+     cells of 3rem plus gaps are wider than a 320px screen. The size is a
+     width and not a flex-basis: the container's max-content counts widths,
+     and with a basis alone Chromium sized it from the empty cells - 2px. */
+  flex: 0 1 auto;
+  inline-size: var(--_otp-size);
+  min-inline-size: 0;
+  block-size: var(--_otp-size);
+  font-size: calc(var(--_otp-size) * 0.45);
+  font-weight: var(--fw-semibold);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: var(--text-main);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  corner-shape: var(--corner-shape);
+  transition: border-color var(--transition-speed), box-shadow var(--transition-speed);
+}
+
+/* The cell the next character goes to - only while the field has focus. */
+.otp-slot.is-active {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 var(--focus-ring-width) var(--focus-ring-color);
+}
+
+/* The real caret is invisible with the field, so the empty active cell
+   draws one. */
+.otp-slot.is-active:empty::after {
+  content: "";
+  inline-size: 2px;
+  block-size: 45%;
+  background-color: currentColor;
+  animation: otpCaretBlink 1s steps(1) infinite;
+}
+
+/* The field's own validity drives the cells: pattern + required, checked by
+   the browser after the user has touched the field or tried to submit. */
+.otp:has(> .otp-input:user-invalid) .otp-slot {
+  border-color: var(--danger);
+}
+
+.otp:has(> .otp-input:disabled) {
+  opacity: 0.6;
+}
+.otp:has(> .otp-input:disabled) > .otp-input {
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .otp-slot.is-active:empty::after {
+    animation: none;
+  }
+}
+
+@keyframes otpCaretBlink {
+  50% { opacity: 0; }
+}

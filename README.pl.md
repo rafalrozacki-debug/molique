@@ -9,7 +9,7 @@
 
 Lekki, rygorystycznie zoptymalizowany framework CSS B2B. Zbudowany na
 natywnych warstwach kaskadowych (`@layer`), bez wojen na specyficzność i bez
-zależności (zero jQuery). Wersja: **1.7.68**.
+zależności (zero jQuery). Wersja: **1.7.69**.
 
 ## Struktura repozytorium
 

@@ -48,6 +48,39 @@
           style="--timeline-label-width: 110px"
         >
           <!-- ============================================================ -->
+          <!-- v1.7.69 -->
+          <!-- ============================================================ -->
+          <li class="timeline-item">
+            <div class="timeline-label">
+              <div class="fw-black text-5">v1.7.69</div>
+              <div class="text-muted text-4">December 2026</div>
+            </div>
+            <div class="timeline-separator">
+              <div class="timeline-node node-primary"></div>
+              <div class="timeline-line"></div>
+            </div>
+            <div class="timeline-content">
+              <div class="card p-4">
+                <h2 class="text-3 text-primary fw-bold d-flex align-items-center mb-2">
+                  <span class="badge badge-primary mx-2 text-3">New</span>
+                  A one-time code field: <code>.otp</code>
+                </h2>
+                <p class="text-2 text-muted mb-3">
+                  A code from an SMS or a 2FA app in separate cells. Closes the roadmap item "One-time code (OTP) input". Details: <a href="docs-forms">Forms</a>, section 8.
+                </p>
+                <ul class="text-secondary mb-4">
+                  <li><strong>One field, not six.</strong> The roadmap spoke of separate fields with auto-advance, but then the phone fills an SMS code only into the field that has focus, a paste has to be split by hand, a screen reader hears six unlabelled fields and the form submits six values. Here the code lives in one <code>&lt;input autocomplete="one-time-code"&gt;</code>, and the cells are only a drawing over it. All four things work natively.</li>
+                  <li><strong>Markup:</strong> <code>&lt;div class="otp"&gt;&lt;input class="input otp-input" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required&gt;&lt;/div&gt;</code>. The number of cells is <code>maxlength</code>, and <code>inputmode="numeric"</code> keeps digits only. The cells are drawn by the <code>molique-otp.js</code> module, which loads itself, also for a field from AJAX. Without JS a normal field with spaced digits remains, and it works too.</li>
+                  <li><strong>Paste:</strong> the module cleans the text <em>before</em> it is cut to <code>maxlength</code>. The browser would cut "123-456" to "123-45", and after the dash is removed five digits would be left. From a whole pasted SMS only the code is left.</li>
+                  <li><strong>After the last character</strong> an <code>otp:complete</code> event arrives with the code, once each time the field fills up. With <code>data-otp-autosubmit</code> the form submits itself, through <code>requestSubmit()</code>, so validation runs. An incomplete code after a submit attempt turns the cells red.</li>
+                  <li><strong>On a phone:</strong> six cells fit 320 px, because they narrow to an equal width. The field's font is at least 16 px, so an iPhone does not zoom the page when the field gets focus.</li>
+                  <li><strong>Test:</strong> <code>npm run test:otp</code>, 42 checks in a browser. It caught two bugs before release: at 320 px the cells were 2 px wide (a size given as <code>flex-basis</code> does not count towards the container's width), and a field from AJAX got its cells only on the first tap. 21 deliberately broken spots, each fails at least one check.</li>
+                </ul>
+              </div>
+            </div>
+          </li>
+
+          <!-- ============================================================ -->
           <!-- v1.7.68 -->
           <!-- ============================================================ -->
           <li class="timeline-item">

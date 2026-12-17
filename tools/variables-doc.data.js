@@ -297,6 +297,9 @@ export const COMPONENT = {
   '--_skeleton-bg':         ['Szkielety', 'internal', 'Kolor plam: <code>--skeleton-bg</code> albo 10% koloru tekstu (działa w obu motywach). Czytają go też <code>.skeleton-block</code> i <code>.skeleton-circle</code>.'],
   '--_skeleton-last':       ['Szkielety', 'internal', 'Szerokość ostatniej linii: <code>--skeleton-last-line</code> przy co najmniej dwóch liniach, 100% przy jednej (wylicza to <code>clamp()</code>, bez drugiej klasy).'],
 
+  '--_otp-size':            ['Kod jednorazowy', 'internal', 'Bok jednej kratki <code>.otp-slot</code>: <code>--otp-size</code> albo <code>3rem</code>. Z niego liczy się też wielkość cyfry (45%).'],
+  '--_otp-gap':             ['Kod jednorazowy', 'internal', 'Odstęp między kratkami: <code>--otp-gap</code> albo jedna jednostka odstępu.'],
+
   '--_indicator-bg':        ['Wskaźnik', 'internal', 'Tło <code>.indicator</code> (i jego pierścienia <code>-ping</code>): klasa koloru albo <code>--indicator-bg</code>, domyślnie <code>--primary</code>.'],
   '--_indicator-fg':        ['Wskaźnik', 'internal', 'Kolor liczby albo ikony we wskaźniku, w parze z tłem - te same pary co w <code>.badge-*</code>; bez klasy koloru <code>--indicator-color</code>.'],
   '--_indicator-size':      ['Wskaźnik', 'internal', 'Rozstrzygnięta wysokość (i minimalna szerokość): <code>--indicator-size</code> dla liczby, <code>--indicator-dot-size</code> dla kropki.'],
@@ -351,6 +354,8 @@ export const INPUT = {
   '--skeleton-speed':        ['Szkielety', 'Czas jednego przejścia połysku, domyślnie <code>1.6s</code>.'],
   '--skeleton-height':       ['Szkielety', 'Wysokość <code>.skeleton-block</code>, domyślnie <code>8rem</code>. Zamiast niej można dać <code>aspect-ratio</code>.'],
   '--skeleton-size':         ['Szkielety', 'Średnica <code>.skeleton-circle</code>, domyślnie <code>2.5rem</code> - dopasuj do awatara, który przyjdzie.'],
+  '--otp-size':              ['Kod jednorazowy', 'Bok kratki pola <code>.otp</code>, domyślnie <code>3rem</code> (od 1.7.69). Na wąskim telefonie kratki i tak się zwężają, żeby sześć zmieściło się w 320 px.'],
+  '--otp-gap':               ['Kod jednorazowy', 'Odstęp między kratkami <code>.otp</code>, domyślnie jedna jednostka odstępu (8px).'],
   '--indicator-bg':          ['Wskaźnik', 'Tło wskaźnika BEZ klasy koloru, domyślnie <code>--primary</code> (od 1.7.63). Własny kolor projektu (np. „czerwień powiadomień” marki) ustaw na <code>:root</code> albo kontenerze. Klasa <code>.indicator-danger</code> itd. na elemencie wygrywa z tokenem - to wybór zapisany w markupie.'],
   '--indicator-color':       ['Wskaźnik', 'Kolor liczby albo ikony we wskaźniku bez klasy koloru, domyślnie <code>--btn-text-light</code>. Ustaw razem z <code>--indicator-bg</code>, żeby para miała kontrast.'],
   '--indicator-dot-size':    ['Wskaźnik', 'Średnica <code>.indicator-dot</code>, domyślnie <code>0.625rem</code> = 10px.'],

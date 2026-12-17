@@ -1715,6 +1715,17 @@ export const CATEGORIES = [
         tags: ['form'],
       },
       {
+        id: 'otp',
+        classes: [['.otp', '.otp-input'], ['.otp-slots', '.otp-slot', '.is-ready']],
+        desc: {
+          pl: 'Pole na kod jednorazowy (SMS, 2FA) narysowane jako osobne kratki: <code>.otp</code> &gt; <code>input.input.otp-input</code> z <code>maxlength</code> i <code>autocomplete="one-time-code"</code>. To JEDNO prawdziwe pole, więc działa autouzupełnianie kodu z SMS-a, wklejanie i czytnik ekranu; kratki (<code>.otp-slots</code>, <code>.otp-slot</code>, stan <code>.is-ready</code>) rysuje moduł JS. Zdarzenie <code>otp:complete</code>, opcja <code>data-otp-autosubmit</code>.',
+          en: 'A one-time code field (SMS, 2FA) drawn as separate cells: <code>.otp</code> &gt; <code>input.input.otp-input</code> with <code>maxlength</code> and <code>autocomplete="one-time-code"</code>. It is ONE real field, so SMS code autofill, paste and screen readers work; the cells (<code>.otp-slots</code>, <code>.otp-slot</code>, the <code>.is-ready</code> state) are drawn by a JS module. Event <code>otp:complete</code>, option <code>data-otp-autosubmit</code>.',
+          de: 'Ein Feld für Einmalcodes (SMS, 2FA), gezeichnet als einzelne Zellen: <code>.otp</code> &gt; <code>input.input.otp-input</code> mit <code>maxlength</code> und <code>autocomplete="one-time-code"</code>. Es ist EIN echtes Feld, daher funktionieren das Ausfüllen aus der SMS, Einfügen und Screenreader; die Zellen (<code>.otp-slots</code>, <code>.otp-slot</code>, Zustand <code>.is-ready</code>) zeichnet ein JS-Modul. Ereignis <code>otp:complete</code>, Option <code>data-otp-autosubmit</code>.',
+        },
+        demo: '-',
+        tags: ['form'],
+      },
+      {
         id: 'input-range',
         classes: [['.input-range', '.input-color']],
         desc: {

@@ -48,6 +48,39 @@
           style="--timeline-label-width: 110px"
         >
           <!-- ============================================================ -->
+          <!-- v1.7.69 -->
+          <!-- ============================================================ -->
+          <li class="timeline-item">
+            <div class="timeline-label">
+              <div class="fw-black text-5">v1.7.69</div>
+              <div class="text-muted text-4">Dezember 2026</div>
+            </div>
+            <div class="timeline-separator">
+              <div class="timeline-node node-primary"></div>
+              <div class="timeline-line"></div>
+            </div>
+            <div class="timeline-content">
+              <div class="card p-4">
+                <h2 class="text-3 text-primary fw-bold d-flex align-items-center mb-2">
+                  <span class="badge badge-primary mx-2 text-3">Neu</span>
+                  Ein Feld für Einmalcodes: <code>.otp</code>
+                </h2>
+                <p class="text-2 text-muted mb-3">
+                  Ein Code aus einer SMS oder einer 2FA-App in einzelnen Zellen. Schließt den Roadmap-Punkt „Eingabe für Einmalcode (OTP)“. Beschreibung: <a href="docs-forms">Formulare</a>, Abschnitt 8.
+                </p>
+                <ul class="text-secondary mb-4">
+                  <li><strong>Ein Feld, nicht sechs.</strong> Die Roadmap sprach von einzelnen Feldern mit automatischem Weiterspringen, aber dann trägt das Telefon einen SMS-Code nur in das Feld mit dem Fokus ein, Einfügen muss man von Hand aufteilen, ein Screenreader hört sechs unbeschriftete Felder, und das Formular sendet sechs Werte. Hier steckt der Code in einem <code>&lt;input autocomplete="one-time-code"&gt;</code>, und die Zellen sind nur eine Zeichnung darüber. Alle vier Dinge funktionieren nativ.</li>
+                  <li><strong>Markup:</strong> <code>&lt;div class="otp"&gt;&lt;input class="input otp-input" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required&gt;&lt;/div&gt;</code>. Die Anzahl der Zellen ist <code>maxlength</code>, und <code>inputmode="numeric"</code> lässt nur Ziffern zu. Die Zellen zeichnet das Modul <code>molique-otp.js</code>, das sich selbst lädt, auch für ein Feld aus AJAX. Ohne JS bleibt ein normales Feld mit gespreizten Ziffern, das ebenfalls funktioniert.</li>
+                  <li><strong>Einfügen:</strong> Das Modul bereinigt den Text <em>vor</em> dem Kürzen auf <code>maxlength</code>. Der Browser würde „123-456“ auf „123-45“ kürzen, und ohne den Strich blieben fünf Ziffern. Von einer ganzen eingefügten SMS bleibt nur der Code.</li>
+                  <li><strong>Nach dem letzten Zeichen</strong> kommt ein Ereignis <code>otp:complete</code> mit dem Code, einmal bei jedem Vollwerden des Feldes. Mit <code>data-otp-autosubmit</code> sendet sich das Formular selbst, über <code>requestSubmit()</code>, die Validierung läuft also. Ein unvollständiger Code nach einem Sendeversuch färbt die Zellen rot.</li>
+                  <li><strong>Auf dem Telefon:</strong> Sechs Zellen passen in 320 px, weil sie sich auf eine gleiche Breite verschmälern. Die Schrift des Feldes hat mindestens 16 px, daher zoomt ein iPhone die Seite beim Fokus nicht.</li>
+                  <li><strong>Test:</strong> <code>npm run test:otp</code>, 42 Prüfungen im Browser. Er fand vor dem Release zwei Fehler: Bei 320 px waren die Zellen 2 px breit (eine Größe als <code>flex-basis</code> zählt nicht zur Breite des Containers), und ein Feld aus AJAX bekam seine Zellen erst beim ersten Tippen. 21 absichtlich kaputt gemachte Stellen, jede lässt mindestens eine Prüfung fehlschlagen.</li>
+                </ul>
+              </div>
+            </div>
+          </li>
+
+          <!-- ============================================================ -->
           <!-- v1.7.68 -->
           <!-- ============================================================ -->
           <li class="timeline-item">
