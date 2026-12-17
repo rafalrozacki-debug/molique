@@ -286,6 +286,11 @@ export const COMPONENT = {
   '--_btn-spinner-size':    ['Spinner', 'internal', 'Średnica pierścienia w przycisku w stanie <code>.is-loading</code>, domyślnie <code>1.15em</code>. Wejście publiczne to <code>--btn-spinner-size</code>.'],
   '--_cp-spinner-size':     ['Spinner', 'internal', 'Średnica pierścienia w wierszu wyszukiwania palety poleceń podczas pobierania wyników.'],
 
+  '--_stat-tile-gap':       ['Stat Tile', 'internal', 'Odstęp między ikoną a tekstem kafelka KPI; w <code>.stat-tile-sm</code> mniejszy.'],
+  '--_stat-tile-padding':   ['Stat Tile', 'internal', 'Padding kafelka KPI; w <code>.stat-tile-sm</code> mniejszy.'],
+  '--_stat-tile-icon':      ['Stat Tile', 'internal', 'Bok ikony kafelka: 30px, w <code>.stat-tile-sm</code> 22px.'],
+  '--_stat-tile-value':     ['Stat Tile', 'internal', 'Wielkość liczby: <code>--h2-size</code>, w <code>.stat-tile-sm</code> <code>--h4-size</code>. Jedna na cały wariant - nie zmieniaj jej per kafelek, to sedno komponentu.'],
+
   '--_skeleton-lines':      ['Szkielety', 'internal', 'Rozstrzygnięta liczba linii <code>.skeleton</code>: <code>--skeleton-lines</code> albo 1.'],
   '--_skeleton-bar':        ['Szkielety', 'internal', 'Wysokość jednego paska, <code>0.8em</code> otaczającego tekstu - mniej więcej wysokość liter.'],
   '--_skeleton-pitch':      ['Szkielety', 'internal', 'Odstęp kolejnych linii: <code>--skeleton-line-height</code> albo <code>1.5em</code>. Z niego i z paska liczy się wysokość elementu, żeby zajmował tyle co prawdziwy tekst.'],

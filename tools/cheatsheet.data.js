@@ -2712,6 +2712,18 @@ export const CATEGORIES = [
         tags: ['card', 'dashboard'],
       },
       {
+        id: 'stat-tile-sm',
+        classes: [['.stat-tile-sm']],
+        desc: {
+          pl: 'Kompaktowy kafelek KPI (od 1.7.66) do rzędu 8+ kafelków: mniejsza ikona i odstępy, liczba w rozmiarze h4, ikona nad tekstem, liczba się nie łamie. Daj klasę KONTENEROWI rzędu (działa też na pojedynczym <code>.stat-tile</code>), żeby cały rząd miał jedną wielkość liczby.',
+          en: 'A compact KPI tile (since 1.7.66) for a row of 8+ tiles: a smaller icon and spacing, the number at h4 size, the icon above the text, the number never wraps. Put the class on the row\'s CONTAINER (it also works on a single <code>.stat-tile</code>), so the whole row has one number size.',
+          de: 'Eine kompakte KPI-Kachel (seit 1.7.66) für eine Reihe mit 8+ Kacheln: kleineres Symbol und Abstände, die Zahl in h4-Größe, das Symbol über dem Text, die Zahl bricht nie um. Die Klasse an den CONTAINER der Reihe (funktioniert auch an einer einzelnen <code>.stat-tile</code>), damit die ganze Reihe eine Zahlengröße hat.',
+        },
+        demo: '-',
+        tags: ['card', 'dashboard', 'responsive'],
+        source: 'docs-cards',
+      },
+      {
         id: 'stat-card',
         classes: [['.stat-card', '.stat-value', '.stat-trend'], ['.is-positive', '.is-negative']],
         desc: {

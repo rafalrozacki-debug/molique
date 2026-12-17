@@ -40,11 +40,41 @@
 @use '../variables' as *;
 @use '../mixins' as *;
 
+// The four sizes live in variables, so the compact variant below switches
+// them in one place instead of re-declaring every rule.
 .stat-tile {
+  --_stat-tile-gap: calc(var(--spacing-unit) * 2);
+  --_stat-tile-padding: calc(var(--spacing-unit) * 2.5);
+  --_stat-tile-icon: 30px;
+  --_stat-tile-value: var(--h2-size);
+
   flex-direction: row;
   align-items: center;
-  gap: calc(var(--spacing-unit) * 2);
-  padding: calc(var(--spacing-unit) * 2.5);
+  gap: var(--_stat-tile-gap);
+  padding: var(--_stat-tile-padding);
+}
+
+// COMPACT (since 1.7.66): for a dense dashboard row (8+ tiles). The number
+// still has ONE size - that is the point of the component - so the class is
+// meant for the whole row: on the row's container it switches every tile at
+// once, on a single tile it is the integrator's call. Never mix the two
+// sizes in one row; the hierarchy drift the fixed size prevents comes back.
+//
+// The icon goes ABOVE the text: at eight tiles per row (~130px each) an icon
+// beside the number left so little width that "18 420" broke into two lines
+// and every label was cut. Measured, not guessed - see the docs screenshot.
+// A number never wraps here for the same reason.
+:is(.stat-tile.stat-tile-sm, .stat-tile-sm .stat-tile) {
+  --_stat-tile-gap: calc(var(--spacing-unit) * 1);
+  --_stat-tile-padding: calc(var(--spacing-unit) * 1.5);
+  --_stat-tile-icon: 22px;
+  --_stat-tile-value: var(--h4-size);
+
+  flex-direction: column;
+  align-items: flex-start;
+
+  .stat-tile-body { inline-size: 100%; }
+  .stat-tile-value { white-space: nowrap; }
 }
 
 .stat-tile-icon {
@@ -54,7 +84,7 @@
   flex-shrink: 0;
   color: var(--primary);
 
-  .icon { width: 30px; height: 30px; }
+  .icon { width: var(--_stat-tile-icon); height: var(--_stat-tile-icon); }
 }
 .stat-tile-icon-success { color: var(--success-text); }
 .stat-tile-icon-warning { color: var(--warning-text); }
@@ -76,7 +106,7 @@
   text-overflow: ellipsis;
 }
 .stat-tile-value {
-  font-size: var(--h2-size);
+  font-size: var(--_stat-tile-value);
   font-weight: var(--fw-black);
   color: var(--text-main);
   line-height: 1.1;

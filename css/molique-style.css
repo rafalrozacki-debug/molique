@@ -8022,10 +8022,28 @@
    * _tabs.scss) - no own @layer.
    */
   .stat-tile {
+    --_stat-tile-gap: calc(var(--spacing-unit) * 2);
+    --_stat-tile-padding: calc(var(--spacing-unit) * 2.5);
+    --_stat-tile-icon: 30px;
+    --_stat-tile-value: var(--h2-size);
     flex-direction: row;
     align-items: center;
-    gap: calc(var(--spacing-unit) * 2);
-    padding: calc(var(--spacing-unit) * 2.5);
+    gap: var(--_stat-tile-gap);
+    padding: var(--_stat-tile-padding);
+  }
+  :is(.stat-tile.stat-tile-sm, .stat-tile-sm .stat-tile) {
+    --_stat-tile-gap: calc(var(--spacing-unit) * 1);
+    --_stat-tile-padding: calc(var(--spacing-unit) * 1.5);
+    --_stat-tile-icon: 22px;
+    --_stat-tile-value: var(--h4-size);
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  :is(.stat-tile.stat-tile-sm, .stat-tile-sm .stat-tile) .stat-tile-body {
+    inline-size: 100%;
+  }
+  :is(.stat-tile.stat-tile-sm, .stat-tile-sm .stat-tile) .stat-tile-value {
+    white-space: nowrap;
   }
   .stat-tile-icon {
     display: flex;
@@ -8035,8 +8053,8 @@
     color: var(--primary);
   }
   .stat-tile-icon .icon {
-    width: 30px;
-    height: 30px;
+    width: var(--_stat-tile-icon);
+    height: var(--_stat-tile-icon);
   }
   .stat-tile-icon-success {
     color: var(--success-text);
@@ -8065,7 +8083,7 @@
     text-overflow: ellipsis;
   }
   .stat-tile-value {
-    font-size: var(--h2-size);
+    font-size: var(--_stat-tile-value);
     font-weight: var(--fw-black);
     color: var(--text-main);
     line-height: 1.1;
