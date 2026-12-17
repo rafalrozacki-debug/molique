@@ -1726,6 +1726,17 @@ export const CATEGORIES = [
         tags: ['form'],
       },
       {
+        id: 'password-strength',
+        classes: [['.password-strength', '.password-strength-label']],
+        desc: {
+          pl: 'Wskaźnik siły hasła pod polem: <code>data-password-strength</code> na <code>input type="password"</code>. Pasek to natywny <code>&lt;meter&gt;</code> (kolor z <code>low</code>/<code>high</code>/<code>optimum</code>), obok słowo: Słabe, Średnie, Dobre, Bardzo dobre (język z <code>&lt;html lang&gt;</code>). Podpowiedź, nie walidacja - wymóg stawia <code>minlength</code> i serwer. Hasło nie opuszcza pola.',
+          en: 'A password strength hint under the field: <code>data-password-strength</code> on <code>input type="password"</code>. The bar is a native <code>&lt;meter&gt;</code> (colour from <code>low</code>/<code>high</code>/<code>optimum</code>), next to it a word: Weak, Fair, Good, Strong (language from <code>&lt;html lang&gt;</code>). A hint, not validation - the rule is <code>minlength</code> and the server. The password never leaves the field.',
+          de: 'Ein Hinweis zur Passwortstärke unter dem Feld: <code>data-password-strength</code> auf <code>input type="password"</code>. Der Balken ist ein natives <code>&lt;meter&gt;</code> (Farbe aus <code>low</code>/<code>high</code>/<code>optimum</code>), daneben ein Wort: Schwach, Mittel, Gut, Sehr gut (Sprache aus <code>&lt;html lang&gt;</code>). Ein Hinweis, keine Validierung - die Regel sind <code>minlength</code> und der Server. Das Passwort verlässt das Feld nicht.',
+        },
+        demo: '-',
+        tags: ['form'],
+      },
+      {
         id: 'input-range',
         classes: [['.input-range', '.input-color']],
         desc: {

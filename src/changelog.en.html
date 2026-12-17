@@ -48,6 +48,38 @@
           style="--timeline-label-width: 110px"
         >
           <!-- ============================================================ -->
+          <!-- v1.7.70 -->
+          <!-- ============================================================ -->
+          <li class="timeline-item">
+            <div class="timeline-label">
+              <div class="fw-black text-5">v1.7.70</div>
+              <div class="text-muted text-4">December 2026</div>
+            </div>
+            <div class="timeline-separator">
+              <div class="timeline-node node-primary"></div>
+              <div class="timeline-line"></div>
+            </div>
+            <div class="timeline-content">
+              <div class="card p-4">
+                <h2 class="text-3 text-primary fw-bold d-flex align-items-center mb-2">
+                  <span class="badge badge-primary mx-2 text-3">New</span>
+                  Password strength: <code>data-password-strength</code>
+                </h2>
+                <p class="text-2 text-muted mb-3">
+                  A bar and a word under a password field: Weak, Fair, Good, Strong. Closes the roadmap item "Password strength indicator". Details: <a href="docs-forms">Forms</a>, section 9.
+                </p>
+                <ul class="text-secondary mb-4">
+                  <li><strong>One attribute:</strong> <code>&lt;input type="password" class="input" minlength="10" data-password-strength&gt;</code>, also inside <code>.form-floating</code>. The bar goes under the whole <code>.form-floating</code>, so the field and its label stay together. The words follow <code>&lt;html lang&gt;</code>; your own go in the attribute: <code>data-password-strength="A|B|C|D"</code>.</li>
+                  <li><strong>The bar is a native <code>&lt;meter&gt;</code></strong> from 1.7.68. The browser picks its colour from <code>low</code>, <code>high</code> and <code>optimum</code>, and the native-tags layer paints it in <code>--danger</code>, <code>--warning</code> or <code>--success</code>. The word next to it carries the meaning (a colour alone is not enough), and it is what is linked to the field for a screen reader.</li>
+                  <li><strong>Length before special characters,</strong> as in current NIST guidance: "correct horse battery" is Strong, "Kitten123!" only Good. A password from the list of the most common ones, a keyboard run (also backwards) and a repeated character are weak whatever their length. A heuristic on purpose: a full estimator with a dictionary weighs hundreds of kilobytes.</li>
+                  <li><strong>A hint, not validation.</strong> Nothing blocks the submit. The rule is <code>minlength</code> and the server, and below <code>minlength</code> the bar never turns green and shows "Too short (min. 10)". The password never leaves the field: no request, nothing stored or logged.</li>
+                  <li><strong>Test:</strong> <code>npm run test:password-strength</code>, 48 checks in a browser: 21 passwords with their expected rating, bar colours from pixels, words in four languages (also <code>pl-PL</code> and no <code>lang</code>), no request while typing. Each of 19 deliberately broken spots fails at least one check. The first version of the test let five of them through, because each case was caught by a rule other than the one under test; the added passwords are caught by that one rule only.</li>
+                </ul>
+              </div>
+            </div>
+          </li>
+
+          <!-- ============================================================ -->
           <!-- v1.7.69 -->
           <!-- ============================================================ -->
           <li class="timeline-item">

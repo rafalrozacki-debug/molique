@@ -918,10 +918,109 @@
           </section>
 
           <!-- ===================================================== -->
-          <!-- 9. ZMIENNE                                            -->
+          <!-- 9. SIŁA HASŁA                                         -->
           <!-- ===================================================== -->
           <section>
-            <h2 class="text-8 fw-bold mb-3">9. Zmienne</h2>
+            <h2 class="text-8 fw-bold mb-3">9. Siła hasła</h2>
+            <p class="text-muted mb-4">
+              Od v1.7.70. Atrybut <code>data-password-strength</code> na polu
+              hasła dokłada pod nim pasek i słowo: Słabe, Średnie, Dobre, Bardzo
+              dobre. To <strong>podpowiedź, nie walidacja</strong> - niczego nie
+              blokuje. Wymóg stawia <code>minlength</code> (pilnuje go
+              przeglądarka) i serwer.
+            </p>
+
+            <p class="text-4 text-muted mb-2">
+              Pole poniżej jest prawdziwe. Porównaj „Mruczek12!” i „korekta pociąg
+              ławka”.
+            </p>
+            <div class="card mb-4">
+              <div class="card-body">
+                <div class="form-floating">
+                  <input type="password" class="input" id="pwDemo" placeholder=" " autocomplete="new-password" minlength="10" data-password-strength>
+                  <label for="pwDemo">Nowe hasło (min. 10 znaków)</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="component-code mb-4">
+              <button class="btn-copy">Kopiuj</button>
+              <pre><code>&lt;div class="form-floating"&gt;
+  &lt;input type="password" class="input" id="pw" placeholder=" "
+         autocomplete="new-password" minlength="10" data-password-strength&gt;
+  &lt;label for="pw"&gt;Nowe hasło&lt;/label&gt;
+&lt;/div&gt;
+
+&lt;!-- własne słowa, np. w innym języku --&gt;
+&lt;input type="password" class="input" data-password-strength="Słabe|Tak sobie|Dobre|Świetne"&gt;</code></pre>
+            </div>
+
+            <div class="table-wrapper mb-4">
+              <table class="table table-sm table-hover table-cards">
+                <thead class="thead-light">
+                  <tr>
+                    <th>Element</th>
+                    <th>Rola</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td data-label="Element"><code class="fw-bold">data-password-strength</code></td>
+                    <td data-label="Rola">Puste = słowa w języku <code>&lt;html lang&gt;</code> (pl, de, en). Z treścią = cztery własne słowa rozdzielone <code>|</code>.</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Element"><code class="fw-bold">.password-strength</code></td>
+                    <td data-label="Rola">Element pod polem (pod całym <code>.form-floating</code>, żeby nie rozdzielić pola i etykiety). Moduł tworzy go sam; własny, postawiony zaraz za polem, zostaje użyty. Atrybut <code>data-score</code> (0-4) nadaje moduł.</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Element"><code>&lt;meter&gt;</code></td>
+                    <td data-label="Rola">Pasek to natywny miernik: kolor z <code>low</code>/<code>high</code>/<code>optimum</code>, pomalowany przez <a href="docs-typography">natywne znaczniki</a> (<code>--danger</code>, <code>--warning</code>, <code>--success</code>).</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Element"><code class="fw-bold">.password-strength-label</code></td>
+                    <td data-label="Rola">Słowo. To ono niesie znaczenie (sam kolor nie wystarcza) i to ono jest podpięte do pola przez <code>aria-describedby</code>.</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Element"><code>password:strength</code></td>
+                    <td data-label="Rola">Zdarzenie na polu przy zmianie poziomu, <code>e.detail.score</code> od 0 do 4.</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Element"><code>MoliquePasswordStrength</code></td>
+                    <td data-label="Rola"><code>.update(pole)</code> po <code>.value</code> z kodu, <code>.score(tekst)</code> - sama ocena.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="grid-md-cols-2 gap-3">
+              <div class="p-4 bg-surface border rounded-2">
+                <h3 class="fw-bold text-5 mb-2">Długość przed znakami specjalnymi</h3>
+                <p class="text-4 text-muted m-0">
+                  „korekta pociąg ławka” to Bardzo dobre, „Mruczek12!” tylko Dobre.
+                  Tak ocenia też aktualne zalecenie NIST: długie hasło z samych
+                  słów jest trudniejsze do złamania niż krótkie z mieszanką
+                  znaków. Hasło z listy najpopularniejszych, ciąg z klawiatury
+                  („qwerty”, „12345678”) albo powtórzony znak jest słabe bez
+                  względu na długość.
+                </p>
+              </div>
+              <div class="p-4 bg-surface border rounded-2">
+                <h3 class="fw-bold text-5 mb-2">Poniżej minlength nigdy na zielono</h3>
+                <p class="text-4 text-muted m-0">
+                  Hasło krótsze niż <code>minlength</code> dostaje najwyżej
+                  „Słabe” i słowa „Za krótkie (min. 10)”, bo przeglądarka i tak
+                  go nie wyśle. Hasło nie opuszcza pola: moduł nie wysyła
+                  żądań, niczego nie zapisuje ani nie loguje.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===================================================== -->
+          <!-- 10. ZMIENNE                                           -->
+          <!-- ===================================================== -->
+          <section>
+            <h2 class="text-8 fw-bold mb-3">10. Zmienne</h2>
             <div class="table-wrapper mb-3">
               <table class="table table-sm table-hover table-cards">
                 <thead class="thead-light">
@@ -972,10 +1071,10 @@
           </section>
 
           <!-- ===================================================== -->
-          <!-- 10. PUŁAPKI                                           -->
+          <!-- 11. PUŁAPKI                                           -->
           <!-- ===================================================== -->
           <section>
-            <h2 class="text-8 fw-bold mb-3">10. Pułapki</h2>
+            <h2 class="text-8 fw-bold mb-3">11. Pułapki</h2>
 
             <div class="accordion mb-4">
               <details class="accordion-item" name="form-pulapki" open>
@@ -1062,10 +1161,10 @@
           </section>
 
           <!-- ===================================================== -->
-          <!-- 11. POWIĄZANE                                         -->
+          <!-- 12. POWIĄZANE                                         -->
           <!-- ===================================================== -->
           <section>
-            <h2 class="text-8 fw-bold mb-3">11. Powiązane strony</h2>
+            <h2 class="text-8 fw-bold mb-3">12. Powiązane strony</h2>
             <div class="grid-cols-1 grid-md-cols-3 gap-3">
               <a href="docs-select" class="card hover-shadow">
                 <div class="card-body">

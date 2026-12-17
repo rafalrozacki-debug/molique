@@ -217,6 +217,10 @@ export const DESCRIPTIONS = {
     en: 'One-time code field: one native input drawn as separate cells.',
     de: 'Feld für Einmalcodes: ein natives Input, als einzelne Zellen gezeichnet.',
   },
+  'form-password-strength': {
+    en: 'Password strength: a native meter and a word under a password field.',
+    de: 'Passwortstärke: ein natives Meter und ein Wort unter einem Passwortfeld.',
+  },
   'form-select-search': {
     en: 'Searchable Select (combobox on the Popover API).',
     de: 'Durchsuchbares Select (Combobox auf Basis der Popover API).',

@@ -930,10 +930,111 @@
           </section>
 
           <!-- ===================================================== -->
-          <!-- 9. VARIABLEN                                          -->
+          <!-- 9. PASSWORTSTÄRKE                                     -->
           <!-- ===================================================== -->
           <section>
-            <h2 class="text-8 fw-bold mb-3">9. Variablen</h2>
+            <h2 class="text-8 fw-bold mb-3">9. Passwortstärke</h2>
+            <p class="text-muted mb-4">
+              Seit v1.7.70. Das Attribut <code>data-password-strength</code> auf
+              einem Passwortfeld fügt darunter einen Balken und ein Wort hinzu:
+              Schwach, Mittel, Gut, Sehr gut. Es ist <strong>ein Hinweis, keine
+              Validierung</strong> - es blockiert nichts. Die Regel sind
+              <code>minlength</code> (der Browser setzt sie durch) und der
+              Server.
+            </p>
+
+            <p class="text-4 text-muted mb-2">
+              Das Feld unten ist echt. Vergleichen Sie „Kätzchen12!“ und
+              „korrekt pferd batterie“.
+            </p>
+            <div class="card mb-4">
+              <div class="card-body">
+                <div class="form-floating">
+                  <input type="password" class="input" id="pwDemo" placeholder=" " autocomplete="new-password" minlength="10" data-password-strength>
+                  <label for="pwDemo">Neues Passwort (mind. 10 Zeichen)</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="component-code mb-4">
+              <button class="btn-copy">Kopieren</button>
+              <pre><code>&lt;div class="form-floating"&gt;
+  &lt;input type="password" class="input" id="pw" placeholder=" "
+         autocomplete="new-password" minlength="10" data-password-strength&gt;
+  &lt;label for="pw"&gt;Neues Passwort&lt;/label&gt;
+&lt;/div&gt;
+
+&lt;!-- eigene Wörter, z. B. in einer anderen Sprache --&gt;
+&lt;input type="password" class="input" data-password-strength="Schwach|Na ja|Gut|Prima"&gt;</code></pre>
+            </div>
+
+            <div class="table-wrapper mb-4">
+              <table class="table table-sm table-hover table-cards">
+                <thead class="thead-light">
+                  <tr>
+                    <th>Element</th>
+                    <th>Rolle</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td data-label="Element"><code class="fw-bold">data-password-strength</code></td>
+                    <td data-label="Rolle">Leer = Wörter in der Sprache von <code>&lt;html lang&gt;</code> (pl, de, en). Mit Inhalt = vier eigene Wörter, getrennt durch <code>|</code>.</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Element"><code class="fw-bold">.password-strength</code></td>
+                    <td data-label="Rolle">Das Element unter dem Feld (unter dem ganzen <code>.form-floating</code>, damit Feld und Beschriftung zusammenbleiben). Das Modul erzeugt es; ein eigenes direkt nach dem Feld wird verwendet. Das Attribut <code>data-score</code> (0-4) setzt das Modul.</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Element"><code>&lt;meter&gt;</code></td>
+                    <td data-label="Rolle">Der Balken ist ein natives Meter: Die Farbe kommt aus <code>low</code>/<code>high</code>/<code>optimum</code>, gemalt von den <a href="docs-typography">nativen Tags</a> (<code>--danger</code>, <code>--warning</code>, <code>--success</code>).</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Element"><code class="fw-bold">.password-strength-label</code></td>
+                    <td data-label="Rolle">Das Wort. Es trägt die Bedeutung (eine Farbe allein reicht nicht), und es ist über <code>aria-describedby</code> mit dem Feld verbunden.</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Element"><code>password:strength</code></td>
+                    <td data-label="Rolle">Ein Ereignis auf dem Feld, wenn sich die Stufe ändert, <code>e.detail.score</code> von 0 bis 4.</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Element"><code>MoliquePasswordStrength</code></td>
+                    <td data-label="Rolle"><code>.update(feld)</code> nach <code>.value</code> aus Code, <code>.score(text)</code> - nur die Bewertung.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="grid-md-cols-2 gap-3">
+              <div class="p-4 bg-surface border rounded-2">
+                <h3 class="fw-bold text-5 mb-2">Länge vor Sonderzeichen</h3>
+                <p class="text-4 text-muted m-0">
+                  „korrekt pferd batterie“ ist Sehr gut, „Kätzchen12!“ nur Gut.
+                  So sieht es auch die aktuelle NIST-Empfehlung: Ein langes
+                  Passwort aus einfachen Wörtern ist schwerer zu knacken als ein
+                  kurzer Zeichenmix. Ein Passwort aus der Liste der häufigsten,
+                  eine Tastaturfolge („qwertz“, „12345678“) oder ein
+                  wiederholtes Zeichen ist schwach, egal wie lang.
+                </p>
+              </div>
+              <div class="p-4 bg-surface border rounded-2">
+                <h3 class="fw-bold text-5 mb-2">Unter minlength nie grün</h3>
+                <p class="text-4 text-muted m-0">
+                  Ein Passwort kürzer als <code>minlength</code> bekommt höchstens
+                  „Schwach“ und die Wörter „Zu kurz (mind. 10)“, weil der Browser
+                  es ohnehin nicht sendet. Das Passwort verlässt das Feld nicht:
+                  Das Modul sendet keine Anfrage, speichert und protokolliert
+                  nichts.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===================================================== -->
+          <!-- 10. VARIABLEN                                         -->
+          <!-- ===================================================== -->
+          <section>
+            <h2 class="text-8 fw-bold mb-3">10. Variablen</h2>
             <div class="table-wrapper mb-3">
               <table class="table table-sm table-hover table-cards">
                 <thead class="thead-light">
@@ -984,10 +1085,10 @@
           </section>
 
           <!-- ===================================================== -->
-          <!-- 10. FALLSTRICKE                                       -->
+          <!-- 11. FALLSTRICKE                                       -->
           <!-- ===================================================== -->
           <section>
-            <h2 class="text-8 fw-bold mb-3">10. Fallstricke</h2>
+            <h2 class="text-8 fw-bold mb-3">11. Fallstricke</h2>
 
             <div class="accordion mb-4">
               <details class="accordion-item" name="form-pulapki" open>
@@ -1076,10 +1177,10 @@
           </section>
 
           <!-- ===================================================== -->
-          <!-- 11. VERWANDTE SEITEN                                  -->
+          <!-- 12. VERWANDTE SEITEN                                  -->
           <!-- ===================================================== -->
           <section>
-            <h2 class="text-8 fw-bold mb-3">11. Verwandte Seiten</h2>
+            <h2 class="text-8 fw-bold mb-3">12. Verwandte Seiten</h2>
             <div class="grid-cols-1 grid-md-cols-3 gap-3">
               <a href="docs-select.de" class="card hover-shadow">
                 <div class="card-body">
