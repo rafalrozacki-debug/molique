@@ -499,10 +499,136 @@
           </section>
 
           <!-- ===================================================== -->
-          <!-- 5. PUŁAPKI                                            -->
+          <!-- 5. NATIVE TAGS                                        -->
           <!-- ===================================================== -->
           <section>
-            <h2 class="text-8 fw-bold mb-3">5. Pitfalls</h2>
+            <h2 class="text-8 fw-bold mb-3">5. Native tags without classes</h2>
+            <p class="text-muted mb-4">
+              Since v1.7.68, the same as a bare <code>&lt;hr&gt;</code> and
+              <code>&lt;code&gt;</code>: the tag alone looks decent, no class
+              needed. The styles sit in the lowest layer (<code>base</code>), so
+              every utility class and every component overrides them. In the
+              package configurator it is a separate module, <strong>Native tags
+              without classes</strong>.
+            </p>
+
+            <div class="component-showcase mb-4">
+              <div class="component-preview w-100 d-block">
+                <fieldset>
+                  <legend>Company details</legend>
+                  <div class="form-floating mb-0">
+                    <input class="input" id="nativeDemoName" placeholder=" " />
+                    <label for="nativeDemoName">Company name</label>
+                  </div>
+                </fieldset>
+                <p>Invoice import: <progress value="70" max="100">70%</progress> &nbsp; time unknown: <progress></progress></p>
+                <p>
+                  Disk: <meter value="0.3" low="0.5" high="0.8" optimum="0.1">30%</meter>
+                  <meter value="0.65" low="0.5" high="0.8" optimum="0.1">65%</meter>
+                  <meter value="0.92" low="0.5" high="0.8" optimum="0.1">92%</meter>
+                </p>
+                <blockquote>
+                  <p>The first version was ready in a week, and the rollout at the client took one afternoon.</p>
+                  <footer>Anna Nowak, project manager</footer>
+                </blockquote>
+                <dl>
+                  <dt>Dimensions</dt>
+                  <dd>120 × 80 × 45 cm</dd>
+                  <dt>Weight</dt>
+                  <dd>14 kg</dd>
+                </dl>
+                <div class="d-flex flex-wrap gap-2">
+                  <button class="btn-outline-secondary" onclick="document.getElementById('nativeDemoDialog').showModal()">Bare &lt;dialog&gt;</button>
+                  <button class="btn-outline-secondary" popovertarget="nativeDemoPop">Bare popover</button>
+                </div>
+                <dialog id="nativeDemoDialog">
+                  <h3 class="text-5">Delete the client?</h3>
+                  <p>No class at all: background, border, shadow and entry come from the framework.</p>
+                  <form method="dialog" class="d-flex gap-2 justify-content-end">
+                    <button class="btn-outline-secondary">Cancel</button>
+                    <button class="btn-danger">Delete</button>
+                  </form>
+                </dialog>
+                <div id="nativeDemoPop" popover>
+                  <strong>Bare popover</strong>
+                  <p class="m-0">Centred by the browser, styled by molique.</p>
+                </div>
+              </div>
+              <div class="component-code">
+                <button class="btn-copy">Copy</button>
+                <pre><code>&lt;fieldset&gt;
+  &lt;legend&gt;Company details&lt;/legend&gt;
+  ...
+&lt;/fieldset&gt;
+
+&lt;progress value="70" max="100"&gt;70%&lt;/progress&gt;
+&lt;meter value="0.65" low="0.5" high="0.8" optimum="0.1"&gt;65%&lt;/meter&gt;
+
+&lt;blockquote&gt;
+  &lt;p&gt;The quote.&lt;/p&gt;
+  &lt;footer&gt;Author&lt;/footer&gt;
+&lt;/blockquote&gt;
+
+&lt;dl&gt;
+  &lt;dt&gt;Dimensions&lt;/dt&gt;
+  &lt;dd&gt;120 × 80 × 45 cm&lt;/dd&gt;
+&lt;/dl&gt;
+
+&lt;dialog id="d"&gt;...&lt;/dialog&gt;     &lt;!-- no class --&gt;
+&lt;div id="p" popover&gt;...&lt;/div&gt;  &lt;!-- no class --&gt;</code></pre>
+              </div>
+            </div>
+
+            <div class="table-wrapper mb-4">
+              <table class="table table-sm table-cards">
+                <thead class="thead-light">
+                  <tr>
+                    <th>Tag</th>
+                    <th>What it gets</th>
+                    <th>Notes</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td data-label="Tag"><code>&lt;fieldset&gt;</code>, <code>&lt;legend&gt;</code></td>
+                    <td data-label="What it gets">A 1 px border in <code>--border-color</code>, rounded, a bold legend</td>
+                    <td data-label="Notes">Instead of the 2 px groove. Plus <code>min-inline-size: 0</code>: the browser would not let the field shrink below its widest child, so a long table inside pushed the grid column out. As an invisible group (e.g. <code>&lt;fieldset disabled&gt;</code> around a form): <code>class="border-0 p-0 m-0"</code>.</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Tag"><code>&lt;progress&gt;</code></td>
+                    <td data-label="What it gets">An 8 px bar filled with <code>--primary</code>, rounded</td>
+                    <td data-label="Notes">The width stays the browser's (about 10em), because a bar sits in text and table cells. Full width: <code>.w-100</code>. Without <code>value</code> the whole bar pulses in opacity; for waiting on an action <code>.spinner</code> is better.</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Tag"><code>&lt;meter&gt;</code></td>
+                    <td data-label="What it gets">An 8 px bar in the colour of the rating</td>
+                    <td data-label="Notes">The browser picks the colour from <code>low</code>, <code>high</code> and <code>optimum</code>: good <code>--success</code>, so-so <code>--warning</code>, bad <code>--danger</code>. It is a measurement in a known range (disk usage, a score), not task progress.</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Tag"><code>&lt;blockquote&gt;</code></td>
+                    <td data-label="What it gets">A 3 px <code>--primary</code> line instead of a 40 px indent</td>
+                    <td data-label="Notes">The author in <code>&lt;footer&gt;</code> (muted). A quote inside an article; a section of client reviews is <code>.testimonial</code>.</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Tag"><code>&lt;dl&gt;</code>, <code>&lt;dt&gt;</code>, <code>&lt;dd&gt;</code></td>
+                    <td data-label="What it gets">The term in bold, the value under it with no indent</td>
+                    <td data-label="Notes">Stacked on purpose: a two-column layout would break a list with two values for one term or with a <code>&lt;div&gt;</code> around pairs.</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Tag"><code>&lt;dialog&gt;</code>, <code>[popover]</code></td>
+                    <td data-label="What it gets">Theme background and text, a border, a shadow, rounding, a short entry</td>
+                    <td data-label="Notes"><strong>Only without a <code>class</code> attribute.</strong> <code>.modal-dialog</code>, <code>.dropdown-menu</code>, toasts and tooltips are built on these tags, and the bare-tag style would leak into them (a shadow around a transparent window). With any class, a utility included, the browser's look is back. The entry moves only, no opacity.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- ===================================================== -->
+          <!-- 6. PITFALLS                                           -->
+          <!-- ===================================================== -->
+          <section>
+            <h2 class="text-8 fw-bold mb-3">6. Pitfalls</h2>
 
             <div class="accordion mb-4">
               <details class="accordion-item" name="typo-pulapki" open>
@@ -606,10 +732,10 @@
           </section>
 
           <!-- ===================================================== -->
-          <!-- 6. POWIĄZANE                                          -->
+          <!-- 7. POWIĄZANE                                          -->
           <!-- ===================================================== -->
           <section>
-            <h2 class="text-8 fw-bold mb-3">6. Related pages</h2>
+            <h2 class="text-8 fw-bold mb-3">7. Related pages</h2>
             <div class="grid-md-cols-3 gap-3">
               <a href="examples-typography.en" class="card hover-shadow">
                 <div class="card-body">

@@ -50,6 +50,7 @@ const core = [
   { id: 'root',      file: 'root',      layer: 'reset',     cat: 'Podstawy', mandatory: true,  label: 'Zmienne motywu (:root)' },
   { id: 'fonts',     file: 'fonts',     layer: 'reset',     cat: 'Podstawy', mandatory: false, label: 'Fonty (@font-face)' },
   { id: 'base',      file: 'base',      layer: 'base',      cat: 'Podstawy', mandatory: true,  label: 'Reset i typografia bazowa' },
+  { id: 'native',    file: 'native',    layer: 'base',      cat: 'Podstawy', mandatory: false, label: 'Natywne znaczniki bez klas' },
   { id: 'a11y',      file: 'a11y',      layer: 'base',      cat: 'Podstawy', mandatory: false, label: 'Dostępność (focus, reduced-motion)' },
   { id: 'eink',      file: 'eink',      layer: 'base',      cat: 'Podstawy', mandatory: false, label: 'Tryb e-ink / druk' },
   { id: 'grid',      file: 'grid',      layer: 'layout',    cat: 'Layout',   mandatory: false, label: 'Grid i kontenery' },

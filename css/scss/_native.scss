@@ -1,0 +1,250 @@
+// molique - Native tags without classes: fieldset, progress, meter, blockquote, dl, a bare dialog and popover.
+/* =========================================
+   NATIVE TAGS WITHOUT CLASSES (since 1.7.68)
+   =========================================
+   The same idea as a bare <hr> or inline <code>: the tag alone looks decent,
+   no class needed. Everything here is in the `base` layer, so any utility
+   (.border-0, .p-0, .w-100, .mb-0) and any component overrides it.
+
+   Two scopes, on purpose:
+   - fieldset, legend, progress, meter, blockquote, dl: EVERY such tag. No
+     molique component is built on them, and a component that someday is
+     sets its own values anyway.
+   - dialog and [popover]: ONLY WITHOUT a class attribute. They are the base
+     of .modal-dialog, .dropdown-menu, the toast container, .tooltip-popover
+     and the command palette, and each of those leaves some properties alone
+     (a shadow, a radius, padding) that a base rule here would leak into: a
+     shadow around the transparent .modal-dialog box, padding inside the
+     toast container. A bare tag means no class at all - with any class,
+     even a utility, it is back to the browser's look. */
+
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// The empty part of a bar. A literal mix, not a token: the same 10% the
+// skeleton uses, so it follows --text-main into the dark theme.
+$native-track: color-mix(in srgb, var(--text-main) 10%, transparent);
+
+/* -----------------------------------------
+   FIELDSET / LEGEND
+   ----------------------------------------- */
+fieldset {
+  /* The UA gives a fieldset min-inline-size: min-content, so it never
+     shrinks below its widest child. In a grid track or a flex row that
+     pushes the whole column out - a long select or a table inside a
+     fieldset blew the layout, with no overflow to see. */
+  min-inline-size: 0;
+  margin: 0 0 calc(var(--spacing-unit) * 2);
+  padding: calc(var(--spacing-unit) * 1.5) calc(var(--spacing-unit) * 2) calc(var(--spacing-unit) * 2);
+  /* Instead of the UA's 2px groove. As an invisible group (the usual case
+     for <fieldset disabled> around a form): class="border-0 p-0 m-0". */
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  corner-shape: var(--corner-shape);
+}
+
+legend {
+  padding-inline: calc(var(--spacing-unit) * 0.75);
+  font-weight: var(--fw-semibold);
+  color: var(--text-main);
+}
+
+/* -----------------------------------------
+   PROGRESS
+   -----------------------------------------
+   The size stays the browser's (about 10em wide): a native bar sits in text
+   and table cells, so only its paint changes. Full width: .w-100.
+   Every engine needs its own pseudo-element, and each goes in its OWN rule:
+   a selector list with one unknown pseudo-element is dropped whole. */
+progress {
+  appearance: none;
+  vertical-align: middle;
+  block-size: 0.5rem;
+  border: 0;
+  border-radius: 999px;
+  overflow: hidden;
+  /* The empty part is painted on the element itself, in every engine.
+     Firefox has no other place for it; in Chromium and Safari the bar
+     pseudo-element sits ON TOP of the element, so it stays transparent -
+     painting the half-transparent track in both doubled it (about 19%
+     instead of 10%, a visibly darker bar). */
+  background-color: $native-track;
+  color: var(--primary);
+}
+progress::-webkit-progress-bar {
+  background-color: transparent;
+  border-radius: inherit;
+}
+progress::-webkit-progress-value {
+  background-color: var(--primary);
+  border-radius: inherit;
+}
+progress::-moz-progress-bar {
+  background-color: var(--primary);
+  border-radius: inherit;
+}
+
+/* No value = the time is not known. A whole bar that breathes, through
+   opacity only. For waiting on an action, .spinner says it better. */
+progress:indeterminate {
+  background-color: color-mix(in srgb, var(--primary) 35%, transparent);
+  animation: nativeProgressPulse 1.4s ease-in-out infinite;
+}
+progress:indeterminate::-webkit-progress-bar {
+  background-color: transparent;
+}
+progress:indeterminate::-moz-progress-bar {
+  background-color: transparent;
+}
+
+/* -----------------------------------------
+   METER
+   -----------------------------------------
+   A meter is a measurement in a known range (disk usage, a score), not a
+   task in progress. The browser picks the colour from low / high / optimum:
+   good = success, so-so = warning, bad = danger. */
+meter {
+  appearance: none;
+  vertical-align: middle;
+  block-size: 0.5rem;
+  border: 0;
+  border-radius: 999px;
+  overflow: hidden;
+  background: $native-track;
+}
+meter::-webkit-meter-bar {
+  block-size: 100%;
+  /* Transparent for the same reason as the progress bar above. */
+  background: transparent;
+  border: 0;
+  border-radius: inherit;
+}
+meter::-webkit-meter-optimum-value {
+  background: var(--success);
+}
+meter::-webkit-meter-suboptimum-value {
+  background: var(--warning);
+}
+meter::-webkit-meter-even-less-good-value {
+  background: var(--danger);
+}
+meter::-moz-meter-bar {
+  background: var(--success);
+  border-radius: inherit;
+}
+meter:-moz-meter-sub-optimum::-moz-meter-bar {
+  background: var(--warning);
+}
+meter:-moz-meter-sub-sub-optimum::-moz-meter-bar {
+  background: var(--danger);
+}
+
+/* -----------------------------------------
+   BLOCKQUOTE
+   -----------------------------------------
+   Instead of the UA's bare 40px indent: a line on the start edge. A quote in
+   an article, not the marketing .testimonial. */
+blockquote {
+  margin: 0 0 calc(var(--spacing-unit) * 2);
+  padding: calc(var(--spacing-unit) * 0.5) 0 calc(var(--spacing-unit) * 0.5) calc(var(--spacing-unit) * 2);
+  border-inline-start: 3px solid var(--primary);
+  font-size: 1.0625em;
+}
+blockquote > :last-child {
+  margin-bottom: 0;
+}
+/* Who said it: <footer> (or <figcaption> when the quote sits in <figure>). */
+blockquote > footer {
+  margin-top: calc(var(--spacing-unit) * 1);
+  font-size: 0.875em;
+  color: var(--text-muted);
+}
+
+/* -----------------------------------------
+   DL / DT / DD
+   -----------------------------------------
+   Specifications and metadata. The term in bold, the value under it - no
+   40px indent. Stacked on purpose: a two-column grid would break a list
+   with two values for one term or with <div> wrappers. */
+dl {
+  margin: 0 0 calc(var(--spacing-unit) * 2);
+}
+dt {
+  font-weight: var(--fw-semibold);
+  color: var(--text-main);
+}
+dd {
+  margin: 0 0 calc(var(--spacing-unit) * 1);
+}
+dd:last-child {
+  margin-bottom: 0;
+}
+
+/* -----------------------------------------
+   DIALOG AND POPOVER WITHOUT A CLASS
+   ----------------------------------------- */
+dialog:not([class]) {
+  max-inline-size: min(600px, calc(100% - 2rem));
+  max-block-size: calc(100dvh - 2rem);
+  padding: calc(var(--spacing-unit) * 3);
+  /* The UA gives <dialog> CanvasText on Canvas: black on white also in the
+     dark theme. */
+  color: var(--text-main);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-lg);
+  corner-shape: var(--corner-shape);
+  box-shadow: var(--shadow-lg);
+}
+dialog:not([class])::backdrop {
+  /* The same dimming as .modal-dialog: a literal, so it darkens also in the
+     dark theme. */
+  background-color: rgba(30, 41, 59, 0.6);
+}
+/* The entry moves only - no opacity, for the reason .modal-dialog gave up
+   fading in (1.7.33): on iOS Safari a window that starts transparent could
+   stay that way behind a backdrop that was painted. */
+dialog:not([class])[open] {
+  animation: nativeDialogIn 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+[popover]:not([class]) {
+  max-inline-size: min(400px, calc(100% - 2rem));
+  padding: calc(var(--spacing-unit) * 2);
+  color: var(--text-main);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  corner-shape: var(--corner-shape);
+  box-shadow: var(--shadow-lg);
+}
+[popover]:not([class]):popover-open {
+  animation: nativePopoverIn 0.15s ease-out;
+}
+
+/* Three rules, not one list: a browser without :popover-open would drop the
+   whole list, the other two with it. */
+@media (prefers-reduced-motion: reduce) {
+  progress:indeterminate {
+    animation: none;
+  }
+  dialog:not([class])[open] {
+    animation: none;
+  }
+  [popover]:not([class]):popover-open {
+    animation: none;
+  }
+}
+
+@keyframes nativeProgressPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+@keyframes nativeDialogIn {
+  from { transform: translateY(-12px) scale(0.98); }
+  to { transform: none; }
+}
+@keyframes nativePopoverIn {
+  from { transform: scale(0.96); }
+  to { transform: none; }
+}

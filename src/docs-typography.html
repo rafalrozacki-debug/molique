@@ -497,10 +497,136 @@
           </section>
 
           <!-- ===================================================== -->
-          <!-- 5. PUŁAPKI                                            -->
+          <!-- 5. NATYWNE ZNACZNIKI                                  -->
           <!-- ===================================================== -->
           <section>
-            <h2 class="text-8 fw-bold mb-3">5. Pułapki</h2>
+            <h2 class="text-8 fw-bold mb-3">5. Natywne znaczniki bez klas</h2>
+            <p class="text-muted mb-4">
+              Od v1.7.68 tak samo jak goły <code>&lt;hr&gt;</code> i
+              <code>&lt;code&gt;</code>: sam znacznik wygląda przyzwoicie, bez
+              klasy. Style leżą w najniższej warstwie (<code>base</code>), więc
+              każda klasa narzędziowa i każdy komponent je nadpisuje. W
+              konfiguratorze paczki to osobny moduł <strong>Natywne znaczniki bez
+              klas</strong>.
+            </p>
+
+            <div class="component-showcase mb-4">
+              <div class="component-preview w-100 d-block">
+                <fieldset>
+                  <legend>Dane firmy</legend>
+                  <div class="form-floating mb-0">
+                    <input class="input" id="nativeDemoName" placeholder=" " />
+                    <label for="nativeDemoName">Nazwa firmy</label>
+                  </div>
+                </fieldset>
+                <p>Import faktur: <progress value="70" max="100">70%</progress> &nbsp; bez znanego czasu: <progress></progress></p>
+                <p>
+                  Dysk: <meter value="0.3" low="0.5" high="0.8" optimum="0.1">30%</meter>
+                  <meter value="0.65" low="0.5" high="0.8" optimum="0.1">65%</meter>
+                  <meter value="0.92" low="0.5" high="0.8" optimum="0.1">92%</meter>
+                </p>
+                <blockquote>
+                  <p>Pierwsza wersja była gotowa w tydzień, a wdrożenie u klienta zajęło jedno popołudnie.</p>
+                  <footer>Anna Nowak, kierownik projektu</footer>
+                </blockquote>
+                <dl>
+                  <dt>Wymiary</dt>
+                  <dd>120 × 80 × 45 cm</dd>
+                  <dt>Waga</dt>
+                  <dd>14 kg</dd>
+                </dl>
+                <div class="d-flex flex-wrap gap-2">
+                  <button class="btn-outline-secondary" onclick="document.getElementById('nativeDemoDialog').showModal()">Goły &lt;dialog&gt;</button>
+                  <button class="btn-outline-secondary" popovertarget="nativeDemoPop">Goły popover</button>
+                </div>
+                <dialog id="nativeDemoDialog">
+                  <h3 class="text-5">Usunąć klienta?</h3>
+                  <p>Bez żadnej klasy: tło, ramka, cień i wejście z frameworka.</p>
+                  <form method="dialog" class="d-flex gap-2 justify-content-end">
+                    <button class="btn-outline-secondary">Anuluj</button>
+                    <button class="btn-danger">Usuń</button>
+                  </form>
+                </dialog>
+                <div id="nativeDemoPop" popover>
+                  <strong>Goły popover</strong>
+                  <p class="m-0">Wyśrodkowany przez przeglądarkę, wygląd z molique.</p>
+                </div>
+              </div>
+              <div class="component-code">
+                <button class="btn-copy">Kopiuj</button>
+                <pre><code>&lt;fieldset&gt;
+  &lt;legend&gt;Dane firmy&lt;/legend&gt;
+  ...
+&lt;/fieldset&gt;
+
+&lt;progress value="70" max="100"&gt;70%&lt;/progress&gt;
+&lt;meter value="0.65" low="0.5" high="0.8" optimum="0.1"&gt;65%&lt;/meter&gt;
+
+&lt;blockquote&gt;
+  &lt;p&gt;Treść cytatu.&lt;/p&gt;
+  &lt;footer&gt;Autor&lt;/footer&gt;
+&lt;/blockquote&gt;
+
+&lt;dl&gt;
+  &lt;dt&gt;Wymiary&lt;/dt&gt;
+  &lt;dd&gt;120 × 80 × 45 cm&lt;/dd&gt;
+&lt;/dl&gt;
+
+&lt;dialog id="d"&gt;...&lt;/dialog&gt;     &lt;!-- bez class --&gt;
+&lt;div id="p" popover&gt;...&lt;/div&gt;  &lt;!-- bez class --&gt;</code></pre>
+              </div>
+            </div>
+
+            <div class="table-wrapper mb-4">
+              <table class="table table-sm table-cards">
+                <thead class="thead-light">
+                  <tr>
+                    <th>Znacznik</th>
+                    <th>Co dostaje</th>
+                    <th>Uwagi</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td data-label="Znacznik"><code>&lt;fieldset&gt;</code>, <code>&lt;legend&gt;</code></td>
+                    <td data-label="Co dostaje">Ramka 1 px w <code>--border-color</code>, zaokrąglenie, legenda pogrubiona</td>
+                    <td data-label="Uwagi">Zamiast wklęsłej ramki 2 px. Do tego <code>min-inline-size: 0</code>: przeglądarka nie pozwalała zwęzić pola poniżej najszerszego dziecka, więc długa tabela w środku rozpychała kolumnę siatki. Jako niewidoczna grupa (np. <code>&lt;fieldset disabled&gt;</code> wokół formularza): <code>class="border-0 p-0 m-0"</code>.</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Znacznik"><code>&lt;progress&gt;</code></td>
+                    <td data-label="Co dostaje">Pasek 8 px, wypełnienie w <code>--primary</code>, zaokrąglony</td>
+                    <td data-label="Uwagi">Szerokość zostaje przeglądarki (około 10em), bo pasek stoi w tekście i w komórkach. Na całą szerokość: <code>.w-100</code>. Bez <code>value</code> cały pasek pulsuje kryciem; przy czekaniu na akcję lepszy jest <code>.spinner</code>.</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Znacznik"><code>&lt;meter&gt;</code></td>
+                    <td data-label="Co dostaje">Pasek 8 px w kolorze oceny</td>
+                    <td data-label="Uwagi">Kolor wybiera przeglądarka z <code>low</code>, <code>high</code> i <code>optimum</code>: dobrze <code>--success</code>, średnio <code>--warning</code>, źle <code>--danger</code>. To pomiar w znanym zakresie (zajęty dysk, wynik), nie postęp zadania.</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Znacznik"><code>&lt;blockquote&gt;</code></td>
+                    <td data-label="Co dostaje">Kreska 3 px w <code>--primary</code> zamiast wcięcia 40 px</td>
+                    <td data-label="Uwagi">Autor w <code>&lt;footer&gt;</code> (przygaszony). Cytat w treści artykułu; sekcja z opiniami klientów to <code>.testimonial</code>.</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Znacznik"><code>&lt;dl&gt;</code>, <code>&lt;dt&gt;</code>, <code>&lt;dd&gt;</code></td>
+                    <td data-label="Co dostaje">Termin pogrubiony, wartość pod nim bez wcięcia</td>
+                    <td data-label="Uwagi">Celowo w kolumnie: układ w dwie kolumny psułby listę z dwiema wartościami dla jednego terminu albo z <code>&lt;div&gt;</code> wokół par.</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Znacznik"><code>&lt;dialog&gt;</code>, <code>[popover]</code></td>
+                    <td data-label="Co dostaje">Tło i tekst motywu, ramka, cień, zaokrąglenie, krótkie wejście</td>
+                    <td data-label="Uwagi"><strong>Tylko bez atrybutu <code>class</code>.</strong> Na tych znacznikach stoją <code>.modal-dialog</code>, <code>.dropdown-menu</code>, toasty i podpowiedzi, a styl gołego znacznika wyciekałby w nie (cień wokół przezroczystego okna). Z dowolną klasą, także narzędziową, wraca wygląd przeglądarki. Wejście rusza tylko położeniem, bez krycia.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- ===================================================== -->
+          <!-- 6. PUŁAPKI                                            -->
+          <!-- ===================================================== -->
+          <section>
+            <h2 class="text-8 fw-bold mb-3">6. Pułapki</h2>
 
             <div class="accordion mb-4">
               <details class="accordion-item" name="typo-pulapki" open>
@@ -601,10 +727,10 @@
           </section>
 
           <!-- ===================================================== -->
-          <!-- 6. POWIĄZANE                                          -->
+          <!-- 7. POWIĄZANE                                          -->
           <!-- ===================================================== -->
           <section>
-            <h2 class="text-8 fw-bold mb-3">6. Powiązane strony</h2>
+            <h2 class="text-8 fw-bold mb-3">7. Powiązane strony</h2>
             <div class="grid-md-cols-3 gap-3">
               <a href="examples-typography" class="card hover-shadow">
                 <div class="card-body">

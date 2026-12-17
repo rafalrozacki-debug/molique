@@ -25,6 +25,10 @@ export const CORE_LABELS = {
     en: 'Base reset and typography',
     de: 'Basis-Reset und Typografie',
   },
+  native: {
+    en: 'Native tags without classes',
+    de: 'Native Tags ohne Klassen',
+  },
   a11y: {
     en: 'Accessibility (focus, reduced-motion)',
     de: 'Barrierefreiheit (Fokus, Reduced-Motion)',
@@ -68,6 +72,10 @@ export const DESCRIPTIONS = {
   base: {
     en: 'Base styles and reset',
     de: 'Basis-Stile und Reset',
+  },
+  native: {
+    en: 'Native tags without classes: fieldset, progress, meter, blockquote, dl, a bare dialog and popover.',
+    de: 'Native Tags ohne Klassen: fieldset, progress, meter, blockquote, dl, ein nacktes dialog und popover.',
   },
   a11y: {
     en: 'Accessibility (A11y): focus-visible, skip link, prefers-reduced-motion.',

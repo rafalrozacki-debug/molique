@@ -48,6 +48,40 @@
           style="--timeline-label-width: 110px"
         >
           <!-- ============================================================ -->
+          <!-- v1.7.68 -->
+          <!-- ============================================================ -->
+          <li class="timeline-item">
+            <div class="timeline-label">
+              <div class="fw-black text-5">v1.7.68</div>
+              <div class="text-muted text-4">December 2026</div>
+            </div>
+            <div class="timeline-separator">
+              <div class="timeline-node node-primary"></div>
+              <div class="timeline-line"></div>
+            </div>
+            <div class="timeline-content">
+              <div class="card p-4">
+                <h2 class="text-3 text-primary fw-bold d-flex align-items-center mb-2">
+                  <span class="badge badge-primary mx-2 text-3">New</span>
+                  Native tags without classes
+                </h2>
+                <p class="text-2 text-muted mb-3">
+                  <code>&lt;fieldset&gt;</code>, <code>&lt;progress&gt;</code>, <code>&lt;meter&gt;</code>, <code>&lt;blockquote&gt;</code>, <code>&lt;dl&gt;</code> and a bare <code>&lt;dialog&gt;</code> and <code>[popover]</code> look decent with no class at all, as <code>&lt;hr&gt;</code> and <code>&lt;code&gt;</code> have for a long time. Closes the whole roadmap section "Native tags without classes" (5 items) and the item "A generic quote in article text". Details: <a href="docs-typography">Typography</a>, section 5.
+                </p>
+                <ul class="text-secondary mb-4">
+                  <li><strong><code>&lt;fieldset&gt;</code>:</strong> a 1 px border in <code>--border-color</code>, rounded, instead of the 2 px groove. Plus <code>min-inline-size: 0</code>: the browser does not let the field shrink below its widest child, so a long table or <code>&lt;pre&gt;</code> inside pushed the grid column out, with no scrollbar. <code>&lt;legend&gt;</code> is bold.</li>
+                  <li><strong><code>&lt;progress&gt;</code> and <code>&lt;meter&gt;</code>:</strong> an 8 px bar. Progress in <code>--primary</code>, a meter in the colour of the rating the browser derives from <code>low</code>, <code>high</code> and <code>optimum</code> (<code>--success</code>, <code>--warning</code>, <code>--danger</code>). The width stays the browser's, because a bar often sits in text or a table cell; full width with <code>.w-100</code>.</li>
+                  <li><strong><code>&lt;blockquote&gt;</code>:</strong> a 3 px <code>--primary</code> line instead of a 40 px indent, the author in <code>&lt;footer&gt;</code>. <strong><code>&lt;dl&gt;</code>:</strong> the term in bold, the value under it with no indent.</li>
+                  <li><strong><code>&lt;dialog&gt;</code> and <code>[popover]</code> only without a <code>class</code> attribute.</strong> <code>.modal-dialog</code>, menus, toasts and tooltips are built on these tags and do not set everything themselves - a bare window's shadow would show around the transparent <code>.modal-dialog</code>. The test checks it directly: it removes the new rules from the sheet and compares 13 properties of five components before and after. The window's entry moves only, no opacity, for the same reason as <code>.modal-dialog</code> since 1.7.33.</li>
+                  <li><strong>Everything in the lowest layer (<code>base</code>)</strong>, so every utility class and every component wins. In the package configurator it is a separate, optional module "Native tags without classes".</li>
+                  <li><strong>Test:</strong> <code>npm run test:native</code>, 55 checks in both themes, bar colours read from pixels. It caught a bug before release: in Chromium the bar's track was painted twice (on the element and in the pseudo-element), so it came out almost twice as dark. On the CSS from before the change 33 checks fail; 20 of 21 deliberately broken spots fail at least one. The one not caught, a missing <code>appearance: none</code> on <code>&lt;progress&gt;</code>, Chromium does not show; Safari needs that declaration.</li>
+                  <li><strong>After updating, check:</strong> a <code>&lt;fieldset&gt;</code> without classes that was meant to stay invisible gets a border - add <code>border-0 p-0 m-0</code>. Your own unlayered styles for these tags still win, nothing needs removing.</li>
+                </ul>
+              </div>
+            </div>
+          </li>
+
+          <!-- ============================================================ -->
           <!-- v1.7.67 -->
           <!-- ============================================================ -->
           <li class="timeline-item">
