@@ -225,6 +225,10 @@ export const DESCRIPTIONS = {
     en: 'Icons (Phosphor, selective SVG sprite)',
     de: 'Icons (Phosphor, selektives SVG-Sprite)',
   },
+  indicator: {
+    en: 'Indicator: a count, an icon or a dot on the corner of a button or avatar. Zero JS.',
+    de: 'Indikator: Zahl, Symbol oder Punkt an der Ecke eines Buttons oder Avatars. Kein JS.',
+  },
   'lang-suggest': {
     en: 'Lang Suggest (language-switch suggestion bar)',
     de: 'Lang Suggest (Hinweisleiste zum Sprachwechsel)',

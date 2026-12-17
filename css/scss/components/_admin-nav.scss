@@ -721,6 +721,90 @@ $admin-brand-block-height: calc(var(--target-size-min) + var(--spacing-unit) * 4
   }
 }
 
+/* =========================================
+   INDICATOR ON A NAV LINK (.indicator, since 1.7.63)
+   ========================================= */
+
+/* In a row of text a corner indicator would cover the label, so on a link
+   laid out as a row (wide sidebar, rail, submenu entries, the phone's "More"
+   drawer) it goes back into the flow, pushed to the end of the row.
+   position: relative, NOT static - .indicator-ping draws its ring on ::after
+   with inset: 0, and with a static indicator that ring would take the whole
+   link as its box. No ring here either: next to text there is nothing to cut
+   it out of, and a light ring on the dark sidebar reads as a border. */
+:is(.admin-nav-link, .admin-nav-submenu-link) > .indicator {
+  position: relative;
+  inset: auto;
+  translate: none;
+  margin-left: auto;
+  flex-shrink: 0;
+  box-shadow: var(--_indicator-edge, 0 0 #0000);
+}
+
+/* The nav's own "i, svg" rules (1.25rem, 1.5rem with a !important margin in
+   the drawer) would reach an icon INSIDE the indicator too. Same weight as
+   the drawer rule and later in the file, so this one wins. */
+:is(.admin-nav-link, .admin-nav-submenu-link) .indicator > :is(i, svg) {
+  font-size: 0.75rem;
+  margin: 0 !important;
+}
+
+/* A branch with an indicator: the summary's arrow also uses margin-left:
+   auto, and two auto margins split the free space - the indicator would land
+   in the middle of the row. The arrow takes a fixed gap instead. */
+.admin-nav-submenu > summary:has(> .indicator)::after {
+  margin-left: calc(var(--spacing-unit) * 1);
+}
+
+/* Icon above the label (collapsed sidebar, bottom bar on a phone): the
+   indicator sits on the icon's top-right, like on a button. The icon is
+   centred, so the anchor is the middle of the link plus a little - the
+   indicator overlaps the right half of the glyph. $top is the link's top
+   padding minus half a step, so it rises just above the glyph. */
+@mixin _indicator-on-icon($top) {
+  position: absolute;
+  inset: auto;
+  top: $top;
+  left: calc(50% + 0.25rem);
+  margin: 0;
+  translate: none;
+  box-shadow:
+    0 0 0 var(--indicator-ring-width, 2px) var(--_indicator-ring),
+    var(--_indicator-edge, 0 0 #0000);
+  --_indicator-ring: var(--sidebar-bg);
+}
+
+@include mq(md) {
+  /* Same scope as the link variants above - .admin-sidebar only. */
+  .sidebar-md .admin-sidebar .admin-nav-link > .indicator {
+    @include _indicator-on-icon(calc(var(--spacing-unit) * 0.5));
+  }
+
+  .sidebar-sm .admin-sidebar .admin-nav-link > .indicator {
+    @include _indicator-on-icon(calc(var(--spacing-unit) * 1));
+  }
+
+  /* An active collapsed link is a primary tile - a sidebar-coloured ring
+     would cut a dark notch out of it. */
+  :is(.sidebar-md, .sidebar-sm) .admin-sidebar .admin-nav-link.is-active > .indicator {
+    --_indicator-ring: var(--primary);
+  }
+}
+
+@media (max-width: 768px) {
+  .admin-sidebar .admin-nav-link > .indicator {
+    @include _indicator-on-icon(calc(var(--spacing-unit) * 0.5));
+  }
+
+  /* The "More" drawer lays its links out as rows again. */
+  .admin-sidebar .admin-nav-dropdown-menu .admin-nav-link > .indicator {
+    position: relative;
+    inset: auto;
+    margin-left: auto;
+    box-shadow: var(--_indicator-edge, 0 0 #0000);
+  }
+}
+
 /* A11y: no animation for users with prefers-reduced-motion
    (the admin-nav.js module also closes instantly, with no waiting). */
 @media (prefers-reduced-motion: reduce) {

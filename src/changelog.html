@@ -47,6 +47,40 @@
           style="--timeline-label-width: 110px"
         >
           <!-- ============================================================ -->
+          <!-- v1.7.63 -->
+          <!-- ============================================================ -->
+          <li class="timeline-item">
+            <div class="timeline-label">
+              <div class="fw-black text-5">v1.7.63</div>
+              <div class="text-muted text-4">Grudzień 2026</div>
+            </div>
+            <div class="timeline-separator">
+              <div class="timeline-node node-primary"></div>
+              <div class="timeline-line"></div>
+            </div>
+            <div class="timeline-content">
+              <div class="card p-4">
+                <h2 class="text-3 text-primary fw-bold d-flex align-items-center mb-2">
+                  <span class="badge badge-primary mx-2 text-3">Nowość</span>
+                  Wskaźnik w rogu: <code>.indicator</code>
+                </h2>
+                <p class="text-2 text-muted mb-3">
+                  Liczba („3 nieprzeczytane”), ikona albo sama kropka „coś nowego” w rogu przycisku, awatara albo pozycji menu. Dotąd składało się to z klas narzędziowych (<code>.badge</code> + <code>.position-absolute</code> + <code>.translate-middle</code>, a na przycisku <code>.position-relative</code>), a ta ostatnia ma <code>!important</code> i nie pozwalała potem przestawić przycisku, np. wyjąć dzwonka z przepływu na telefonie. Zamyka punkt roadmapy „Licznik, ikona lub kropka na przycisku”.
+                </p>
+                <ul class="text-secondary mb-4">
+                  <li><strong>Markup:</strong> <code>&lt;span class="indicator indicator-danger" aria-hidden="true"&gt;3&lt;/span&gt;</code> jako bezpośrednie dziecko przycisku. Punkt odniesienia rodzic dostaje sam, z zerową wagą, więc każda reguła, która go pozycjonuje, nadal wygrywa. Zero JS.</li>
+                  <li><strong>Kształt:</strong> jedna cyfra to koło, „12” albo „9+” pigułka. <code>.indicator-dot</code> to sama kropka, <code>.indicator-ping</code> dokłada pulsujący pierścień, który przy <code>prefers-reduced-motion</code> znika (kropka zostaje). Ikona w środku dostaje stały rozmiar.</li>
+                  <li><strong>Kolory i rogi:</strong> <code>.indicator-primary</code> (domyślny), <code>-secondary</code>, <code>-success</code>, <code>-danger</code>, <code>-warning</code>, <code>-info</code>, <code>-dark</code>, <code>-light</code> - te same pary co w <code>.badge-*</code>. Róg zmieniają <code>.indicator-bottom</code> i <code>.indicator-start</code>, które się łączą. Na <code>.rounded-circle</code> wskaźnik sam siada na obwodzie, a nie w pustym rogu.</li>
+                  <li><strong>Tokeny:</strong> <code>--indicator-bg</code> i <code>--indicator-color</code> (kolor projektu dla wskaźnika bez klasy koloru), <code>--indicator-size</code>, <code>--indicator-dot-size</code>, <code>--indicator-inset</code>, <code>--indicator-ring-color</code> i <code>--indicator-ring-width</code> (pierścień, który oddziela wskaźnik od tego, co przykrywa).</li>
+                  <li><strong>Nawigacja panelu:</strong> w <code>.admin-nav-link</code> wskaźnik stoi na końcu wiersza w szerokim sidebarze, a na ikonie w zwiniętym (<code>.sidebar-md</code>, <code>.sidebar-sm</code>) i w dolnym pasku na telefonie, z pierścieniem w kolorze sidebara. Ten sam markup, bez wariantów. Działa też w <code>.admin-nav-submenu-link</code> i na <code>&lt;summary&gt;</code> gałęzi.</li>
+                  <li><strong>Do zdjęcia:</strong> plakietka dzwonka złożona z <code>badge badge-danger position-absolute top-0 right-0 translate-middle</code> - zamień na <code>indicator indicator-danger</code> i usuń regułę, która dawała przyciskowi <code>position: relative</code>. Reguła przestawiająca dzwonek na telefonie zostaje i dalej działa. Własna plakietka w sidebarze (wygląd i osobne pozycje dla <code>.sidebar-md</code>/<code>-sm</code>) - zamień na <code>.indicator</code>, a jej kolor ustaw raz: <code>:root { --indicator-bg: …; --indicator-color: #fff }</code>.</li>
+                  <li><strong>Test:</strong> <code>npm run test:indicator</code>, 69 sprawdzeń w przeglądarce, z kontrolami ujemnymi: przycisk bez wskaźnika i element ze wskaźnikiem głębiej zostają <code>static</code>, komponent z <code>position: fixed</code> zachowuje swoją pozycję. Każde z 22 celowo zepsutych miejsc w CSS wywala co najmniej jedno sprawdzenie.</li>
+                </ul>
+              </div>
+            </div>
+          </li>
+
+          <!-- ============================================================ -->
           <!-- v1.7.62 -->
           <!-- ============================================================ -->
           <li class="timeline-item">

@@ -1,0 +1,196 @@
+// molique - Indicator: a count, an icon or a dot pinned to the corner of
+// a button, an avatar, an icon - anything that needs "3 new" or "something
+// changed" without taking up room in the row.
+//
+// Independent module: can be omitted from a bundle with no compile errors.
+//
+// Usage:
+//   <button class="btn-icon" aria-label="Notifications: 3 unread">
+//     <svg class="icon"><use href="img/icons-sprite.svg#ph-bell"></use></svg>
+//     <span class="indicator indicator-danger" aria-hidden="true">3</span>
+//   </button>
+//
+//   <span class="indicator indicator-dot indicator-primary indicator-ping"></span>
+//
+// The indicator is decoration over its parent, so the information it
+// carries has to reach a screen reader some other way: in the parent's
+// aria-label, or as .sr-only text next to it. The number is printed by the
+// server, including any "9+" cap - CSS cannot count. Zero means no element
+// at all: an empty count would still draw a blob.
+//
+// NOTE: deliberately WITHOUT its own "@layer components { ... }" around the
+// file's content - molique-style.scss wraps the whole _components.scss
+// import already, and a nested layer would lose to unwrapped rules.
+
+@use '../variables' as *;
+@use '../mixins' as *;
+
+/* =========================================
+   1. THE POSITIONING CONTEXT
+   ========================================= */
+
+// Created ONLY where an indicator actually exists, and with ZERO specificity
+// through :where(). A plain class like .position-relative on the button was
+// what integrators used before - it carries !important, so the button could
+// no longer be taken out of the flow on a phone (Briko's header bell). Here
+// any rule that sets position on the parent wins, which is the point: an
+// absolutely or fixed positioned parent is a context already.
+:where(:has(> .indicator)) {
+  position: relative;
+}
+
+/* =========================================
+   2. THE INDICATOR
+   ========================================= */
+
+.indicator {
+  // A project colour (a brand "notification red") goes through these two
+  // tokens, set on :root or a container. A colour class on the element is a
+  // choice made in the markup, so it wins over them.
+  --_indicator-bg: var(--indicator-bg, var(--primary));
+  --_indicator-fg: var(--indicator-color, var(--btn-text-light));
+  --_indicator-size: var(--indicator-size, 1.125rem);
+  --_indicator-inset: var(--indicator-inset, 0px);
+  --_indicator-ring: var(--indicator-ring-color, var(--bg-surface));
+  // Translation is split into two variables so a vertical and a horizontal
+  // variant can be combined (.indicator-bottom.indicator-start) - translate
+  // is one property and the second class would overwrite the first.
+  --_indicator-tx: 50%;
+  --_indicator-ty: -50%;
+
+  position: absolute;
+  top: var(--_indicator-inset);
+  right: var(--_indicator-inset);
+  translate: var(--_indicator-tx) var(--_indicator-ty);
+  z-index: 1;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: var(--_indicator-size);
+  // min-width = height: one digit gives a circle, "12" or "9+" a pill.
+  min-width: var(--_indicator-size);
+  padding: 0 0.3125rem;
+  border-radius: 50rem;
+  corner-shape: round;
+
+  background-color: var(--_indicator-bg);
+  color: var(--_indicator-fg);
+  // The ring cuts the indicator out of whatever it overlaps (a bell glyph,
+  // a photo), in the colour of the surface around it. The second shadow is
+  // the hairline edge of .indicator-light, transparent everywhere else.
+  box-shadow:
+    0 0 0 var(--indicator-ring-width, 2px) var(--_indicator-ring),
+    var(--_indicator-edge, 0 0 #0000);
+
+  // Fixed rem, not em: the indicator keeps one size on a 28px and a 48px
+  // button, and a header with text-5 does not blow it up.
+  font-size: 0.6875rem;
+  font-weight: var(--fw-bold);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
+
+  // An icon instead of a number (a plus, a check). Sized in rem for the same
+  // reason as the text, and with the child combinator so .btn-icon's own
+  // "i, svg { font-size: 1.1em }" (same weight, earlier in the file order)
+  // does not reach it.
+  > :is(svg, i) {
+    width: 0.75rem;
+    height: 0.75rem;
+    font-size: 0.75rem;
+    flex-shrink: 0;
+  }
+}
+
+/* A dot: no content, its own size. Also the shape for "new" on a nav link
+   or an avatar's online state (with .indicator-bottom). */
+.indicator-dot {
+  --_indicator-size: var(--indicator-dot-size, 0.625rem);
+  padding: 0;
+  font-size: 0;
+}
+
+/* =========================================
+   3. COLOURS - the same pairs as .badge-*
+   ========================================= */
+
+.indicator-primary { --_indicator-bg: var(--primary); --_indicator-fg: var(--btn-text-light); }
+.indicator-secondary { --_indicator-bg: var(--secondary); --_indicator-fg: var(--btn-text-light); }
+/* --semantic-fg: light text in light mode, dark text in dark mode - see its
+   definition in _root.scss. */
+.indicator-success { --_indicator-bg: var(--success); --_indicator-fg: var(--semantic-fg); }
+.indicator-danger { --_indicator-bg: var(--danger); --_indicator-fg: var(--semantic-fg); }
+.indicator-warning { --_indicator-bg: var(--warning); --_indicator-fg: var(--semantic-fg); }
+.indicator-info { --_indicator-bg: var(--info); --_indicator-fg: var(--semantic-fg); }
+.indicator-dark { --_indicator-bg: var(--dark); --_indicator-fg: var(--btn-text-light); }
+.indicator-light {
+  --_indicator-bg: var(--light);
+  --_indicator-fg: var(--dark);
+  --_indicator-edge: inset 0 0 0 1px var(--border-color);
+}
+
+/* =========================================
+   4. CORNERS
+   ========================================= */
+
+.indicator-bottom {
+  top: auto;
+  bottom: var(--_indicator-inset);
+  --_indicator-ty: 50%;
+}
+
+.indicator-start {
+  right: auto;
+  left: var(--_indicator-inset);
+  --_indicator-tx: -50%;
+}
+
+/* On a circle the corner of the box is empty space - the indicator would
+   float next to the button instead of sitting on it. 14.645% = 1 - 1/sqrt(2)
+   of the radius: the point of the circle at 45 degrees. Percentages of the
+   parent's height (top/bottom) and width (left/right), which on a circle are
+   the same. NOT for pills: there the corner sits half a HEIGHT in from the
+   side, and a percentage of the width misses it. */
+.rounded-circle > .indicator {
+  --_indicator-inset: var(--indicator-inset, 14.645%);
+}
+
+/* =========================================
+   5. PING - "something new", a ring that grows and fades
+   ========================================= */
+
+// The ring lives on ::after and animates ONLY transform and opacity (GPU
+// rule). z-index -1 inside the indicator's own stacking context: above its
+// background, under the number.
+.indicator-ping::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  corner-shape: round;
+  background-color: var(--_indicator-bg);
+  pointer-events: none;
+  animation: indicatorPing 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+// The dot itself still says "new"; only the travelling ring goes.
+@media (prefers-reduced-motion: reduce) {
+  .indicator-ping::after {
+    animation: none;
+    display: none;
+  }
+}
+
+/* Named after the component and defined in THIS file - chunks are built per
+   file, so a keyframe borrowed from elsewhere (pingDot of .status-ping)
+   belongs to no chunk here and the animation silently never runs. Guarded
+   by npm run test:css. */
+@keyframes indicatorPing {
+  0% { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(2.4); opacity: 0; }
+}

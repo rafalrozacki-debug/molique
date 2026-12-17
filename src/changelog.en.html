@@ -48,6 +48,40 @@
           style="--timeline-label-width: 110px"
         >
           <!-- ============================================================ -->
+          <!-- v1.7.63 -->
+          <!-- ============================================================ -->
+          <li class="timeline-item">
+            <div class="timeline-label">
+              <div class="fw-black text-5">v1.7.63</div>
+              <div class="text-muted text-4">December 2026</div>
+            </div>
+            <div class="timeline-separator">
+              <div class="timeline-node node-primary"></div>
+              <div class="timeline-line"></div>
+            </div>
+            <div class="timeline-content">
+              <div class="card p-4">
+                <h2 class="text-3 text-primary fw-bold d-flex align-items-center mb-2">
+                  <span class="badge badge-primary mx-2 text-3">New</span>
+                  Corner indicator: <code>.indicator</code>
+                </h2>
+                <p class="text-2 text-muted mb-3">
+                  A number ("3 unread"), an icon or just a "something new" dot on the corner of a button, an avatar or a menu item. Until now it was assembled from utilities (<code>.badge</code> + <code>.position-absolute</code> + <code>.translate-middle</code>, and <code>.position-relative</code> on the button), and the last one carries <code>!important</code>, so the button could not be repositioned afterwards - for instance a bell taken out of the flow on a phone. Closes the roadmap item "A counter, icon, or dot overlay on a button".
+                </p>
+                <ul class="text-secondary mb-4">
+                  <li><strong>Markup:</strong> <code>&lt;span class="indicator indicator-danger" aria-hidden="true"&gt;3&lt;/span&gt;</code> as a direct child of the button. The parent gets its positioning context by itself, at zero specificity, so any rule that positions it still wins. Zero JS.</li>
+                  <li><strong>Shape:</strong> one digit is a circle, "12" or "9+" a pill. <code>.indicator-dot</code> is just a dot, <code>.indicator-ping</code> adds a pulsing ring that goes away with <code>prefers-reduced-motion</code> (the dot stays). An icon inside gets a fixed size.</li>
+                  <li><strong>Colours and corners:</strong> <code>.indicator-primary</code> (default), <code>-secondary</code>, <code>-success</code>, <code>-danger</code>, <code>-warning</code>, <code>-info</code>, <code>-dark</code>, <code>-light</code> - the same pairs as <code>.badge-*</code>. <code>.indicator-bottom</code> and <code>.indicator-start</code> change the corner and combine. On <code>.rounded-circle</code> the indicator moves onto the rim by itself instead of the empty corner.</li>
+                  <li><strong>Tokens:</strong> <code>--indicator-bg</code> and <code>--indicator-color</code> (a project colour for an indicator without a colour class), <code>--indicator-size</code>, <code>--indicator-dot-size</code>, <code>--indicator-inset</code>, <code>--indicator-ring-color</code> and <code>--indicator-ring-width</code> (the ring that separates the indicator from what it covers).</li>
+                  <li><strong>Panel navigation:</strong> in an <code>.admin-nav-link</code> the indicator stands at the end of the row in the wide sidebar, and on the icon in the collapsed one (<code>.sidebar-md</code>, <code>.sidebar-sm</code>) and in the phone's bottom bar, with a ring in the sidebar's colour. The same markup, no variants. Also works in an <code>.admin-nav-submenu-link</code> and on a branch's <code>&lt;summary&gt;</code>.</li>
+                  <li><strong>To remove:</strong> a bell badge built from <code>badge badge-danger position-absolute top-0 right-0 translate-middle</code> - change it to <code>indicator indicator-danger</code> and delete the rule that gave the button <code>position: relative</code>. A rule that moves the bell on a phone stays and keeps working. Your own sidebar badge (its look and separate positions for <code>.sidebar-md</code>/<code>-sm</code>) - change it to <code>.indicator</code> and set its colour once: <code>:root { --indicator-bg: …; --indicator-color: #fff }</code>.</li>
+                  <li><strong>Test:</strong> <code>npm run test:indicator</code>, 69 checks in a browser, with negative controls: a button without an indicator and an element with one nested deeper stay <code>static</code>, a component with <code>position: fixed</code> keeps its position. Each of the 22 deliberately broken places in the CSS fails at least one check.</li>
+                </ul>
+              </div>
+            </div>
+          </li>
+
+          <!-- ============================================================ -->
           <!-- v1.7.62 -->
           <!-- ============================================================ -->
           <li class="timeline-item">

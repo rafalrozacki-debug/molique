@@ -286,6 +286,15 @@ export const COMPONENT = {
   '--_btn-spinner-size':    ['Spinner', 'internal', 'Średnica pierścienia w przycisku w stanie <code>.is-loading</code>, domyślnie <code>1.15em</code>. Wejście publiczne to <code>--btn-spinner-size</code>.'],
   '--_cp-spinner-size':     ['Spinner', 'internal', 'Średnica pierścienia w wierszu wyszukiwania palety poleceń podczas pobierania wyników.'],
 
+  '--_indicator-bg':        ['Wskaźnik', 'internal', 'Tło <code>.indicator</code> (i jego pierścienia <code>-ping</code>): klasa koloru albo <code>--indicator-bg</code>, domyślnie <code>--primary</code>.'],
+  '--_indicator-fg':        ['Wskaźnik', 'internal', 'Kolor liczby albo ikony we wskaźniku, w parze z tłem - te same pary co w <code>.badge-*</code>; bez klasy koloru <code>--indicator-color</code>.'],
+  '--_indicator-size':      ['Wskaźnik', 'internal', 'Rozstrzygnięta wysokość (i minimalna szerokość): <code>--indicator-size</code> dla liczby, <code>--indicator-dot-size</code> dla kropki.'],
+  '--_indicator-inset':     ['Wskaźnik', 'internal', 'Odsunięcie punktu zaczepienia od rogu rodzica: 0, a na <code>.rounded-circle</code> 14,645% (punkt okręgu pod 45°). Wejście publiczne to <code>--indicator-inset</code>.'],
+  '--_indicator-ring':      ['Wskaźnik', 'internal', 'Kolor pierścienia wokół wskaźnika: <code>--indicator-ring-color</code> albo powierzchnia karty; w sidebarze tło sidebara, na aktywnej pozycji primary.'],
+  '--_indicator-tx':        ['Wskaźnik', 'internal', 'Przesunięcie w poziomie (50% w prawy róg, -50% z <code>.indicator-start</code>). Osobno od pionu, żeby warianty rogów dało się łączyć.'],
+  '--_indicator-ty':        ['Wskaźnik', 'internal', 'Przesunięcie w pionie (-50% w górny róg, 50% z <code>.indicator-bottom</code>).'],
+  '--_indicator-edge':      ['Wskaźnik', 'internal', 'Cienka ramka <code>.indicator-light</code>, żeby jasny wskaźnik nie zginął na jasnej powierzchni. W pozostałych kolorach nieustawiona.'],
+
   '--_toast-dir':           ['Toasty', 'internal', 'Kierunek wysuwania starszych kart: <code>1</code> w dół (górne rogi), <code>-1</code> w górę (dolne rogi). Ustawiany przez klasę pozycji kontenera.'],
 };
 
@@ -322,6 +331,13 @@ export const INPUT = {
   '--btn-spinner-size':      ['Spinner', 'Średnica pierścienia w przycisku <code>.is-loading</code>, domyślnie <code>1.15em</code>. Większa wartość nie zmieni szerokości przycisku - pierścień leży poza przepływem - ale może wyjść poza jego wysokość.'],
   '--btn-spinner-thickness': ['Spinner', 'Grubość kreski pierścienia w przycisku, domyślnie <code>0.11em</code> - nieco cieńsza niż w samodzielnym spinnerze, bo pierścień stoi na kolorowym tle, gdzie kontrast jest wyższy.'],
   '--btn-disabled-opacity':  ['Przyciski', 'Krycie przycisku z <code>disabled</code> albo <code>aria-disabled="true"</code>, domyślnie <code>0.5</code> (od 1.7.54). Nie dotyczy przycisku w trakcie ładowania (<code>.is-loading</code>, <code>aria-busy</code>) - ten zostaje w pełnym kolorze, żeby pierścień był wyraźny.'],
+  '--indicator-size':        ['Wskaźnik', 'Wysokość wskaźnika z liczbą albo ikoną, domyślnie <code>1.125rem</code> = 18px (od 1.7.63). Jest też minimalną szerokością, więc jedna cyfra daje koło, a „12” pigułkę. W remach, nie w em: ten sam rozmiar na przycisku 28 i 48 px.'],
+  '--indicator-bg':          ['Wskaźnik', 'Tło wskaźnika BEZ klasy koloru, domyślnie <code>--primary</code> (od 1.7.63). Własny kolor projektu (np. „czerwień powiadomień” marki) ustaw na <code>:root</code> albo kontenerze. Klasa <code>.indicator-danger</code> itd. na elemencie wygrywa z tokenem - to wybór zapisany w markupie.'],
+  '--indicator-color':       ['Wskaźnik', 'Kolor liczby albo ikony we wskaźniku bez klasy koloru, domyślnie <code>--btn-text-light</code>. Ustaw razem z <code>--indicator-bg</code>, żeby para miała kontrast.'],
+  '--indicator-dot-size':    ['Wskaźnik', 'Średnica <code>.indicator-dot</code>, domyślnie <code>0.625rem</code> = 10px.'],
+  '--indicator-inset':       ['Wskaźnik', 'O ile punkt zaczepienia wskaźnika leży w głąb rodzica od jego rogu. Domyślnie 0, a na <code>.rounded-circle</code> 14,645%, czyli dokładnie na okręgu. Ustaw na rodzicu albo wskaźniku, gdy kształt jest inny (pigułka, mocno zaokrąglony kwadrat).'],
+  '--indicator-ring-color':  ['Wskaźnik', 'Kolor pierścienia, który oddziela wskaźnik od tego, co przykrywa. Domyślnie <code>--bg-surface</code> - ustaw na kolor tła wokół, jeśli przycisk stoi na innym (np. na zdjęciu albo kolorowym pasku).'],
+  '--indicator-ring-width':  ['Wskaźnik', 'Grubość pierścienia, domyślnie <code>2px</code>. <code>0</code> wyłącza pierścień.'],
   '--toast-stack-offset':    ['Toasty', 'O ile każda starsza karta wystaje spod poprzedniej w stosie toastów, domyślnie <code>10px</code> (od 1.7.61). Ustaw na <code>:root</code> - toasty buduje JS, więc nie ma markupu na <code>style=""</code>.'],
   '--toast-stack-scale':     ['Toasty', 'O ile każda starsza karta jest mniejsza od poprzedniej, domyślnie <code>0.05</code> (5% na krok). <code>0</code> daje karty równej szerokości.'],
   '--toast-stack-visible':   ['Toasty', 'Ile kart stosu widać naraz, łącznie z przednią, domyślnie <code>3</code>. Dalsze znikają z widoku, ale zostają w kolejce i wysuną się, gdy przyjdzie ich kolej.'],

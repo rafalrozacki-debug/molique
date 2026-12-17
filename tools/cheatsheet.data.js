@@ -234,6 +234,14 @@ export const TAGS = {
     pl: 'sort',
     en: 'sort',
     de: 'sortier'
+  },
+  /* Somebody looking for .indicator types the problem: "powiadomienia",
+     "licznik", "nieprzeczytane". German "Zähler" loses its umlaut in the
+     matcher, hence "zahler". */
+  notify: {
+    pl: 'powiadom licznik nieprzeczyt',
+    en: 'notif counter unread',
+    de: 'benachricht zahler ungelesen'
   }
 };
 
@@ -1273,6 +1281,38 @@ export const CATEGORIES = [
           de: '<span class="badge badge-success">Erfolg</span>',
         },
         tags: ['color', 'state'],
+      },
+      {
+        id: 'indicator',
+        classes: [['.indicator', '.indicator-danger'], ['.indicator-*'], ['.indicator-bottom', '.indicator-start']],
+        desc: {
+          pl: 'Liczba albo ikona w rogu przycisku, awatara lub pozycji menu (od 1.7.63). Kolory jak w <code>.badge-*</code> (domyślnie primary), róg <code>.indicator-bottom</code>/<code>-start</code> (łączą się). Rodzic dostaje punkt odniesienia sam; na <code>.rounded-circle</code> wskaźnik siada na obwodzie. W <code>.admin-nav-link</code> stoi na końcu wiersza, a w zwiniętym sidebarze na ikonie. Treść dla czytnika ekranu dawaj w <code>aria-label</code> rodzica.',
+          en: 'A number or an icon on the corner of a button, avatar or menu item (since 1.7.63). Colours as in <code>.badge-*</code> (primary by default), corner <code>.indicator-bottom</code>/<code>-start</code> (they combine). The parent gets its positioning context by itself; on <code>.rounded-circle</code> the indicator sits on the rim. In an <code>.admin-nav-link</code> it stands at the end of the row, in a collapsed sidebar on the icon. Give screen readers the meaning in the parent\'s <code>aria-label</code>.',
+          de: 'Eine Zahl oder ein Symbol an der Ecke eines Buttons, Avatars oder Menüpunkts (seit 1.7.63). Farben wie bei <code>.badge-*</code> (standardmäßig primary), Ecke <code>.indicator-bottom</code>/<code>-start</code> (kombinierbar). Das Elternelement erhält den Bezugspunkt selbst; auf <code>.rounded-circle</code> sitzt der Indikator auf dem Rand. In einem <code>.admin-nav-link</code> steht er am Zeilenende, in der eingeklappten Sidebar auf dem Symbol. Die Bedeutung für Screenreader gehört ins <code>aria-label</code> des Elternelements.',
+        },
+        demo: {
+          pl: '<button class="btn btn-outline-primary btn-icon" aria-label="Powiadomienia: 3 nieprzeczytane"> <svg class="icon" aria-hidden="true"><use href="img/icons-sprite.svg#ph-bell"></use></svg> <span class="indicator indicator-danger" aria-hidden="true">3</span> </button>',
+          en: '<button class="btn btn-outline-primary btn-icon" aria-label="Notifications: 3 unread"> <svg class="icon" aria-hidden="true"><use href="img/icons-sprite.svg#ph-bell"></use></svg> <span class="indicator indicator-danger" aria-hidden="true">3</span> </button>',
+          de: '<button class="btn btn-outline-primary btn-icon" aria-label="Benachrichtigungen: 3 ungelesen"> <svg class="icon" aria-hidden="true"><use href="img/icons-sprite.svg#ph-bell"></use></svg> <span class="indicator indicator-danger" aria-hidden="true">3</span> </button>',
+        },
+        tags: ['notify', 'icon', 'color', 'state', 'admin', 'zerojs'],
+        source: 'docs-buttons',
+      },
+      {
+        id: 'indicator-dot',
+        classes: [['.indicator', '.indicator-dot'], ['.indicator-ping']],
+        desc: {
+          pl: 'Sama kropka „nowość” w rogu, bez liczby (od 1.7.63); z <code>.indicator-bottom</code> to status przy awatarze. <code>.indicator-ping</code> dokłada pulsujący pierścień (tylko <code>transform</code> i <code>opacity</code>), który znika przy <code>prefers-reduced-motion</code>, a kropka zostaje.',
+          en: 'Just a "new" dot on the corner, no number (since 1.7.63); with <code>.indicator-bottom</code> it is the status next to an avatar. <code>.indicator-ping</code> adds a pulsing ring (<code>transform</code> and <code>opacity</code> only) that goes away with <code>prefers-reduced-motion</code>, while the dot stays.',
+          de: 'Nur ein „Neu“-Punkt an der Ecke, ohne Zahl (seit 1.7.63); mit <code>.indicator-bottom</code> der Status am Avatar. <code>.indicator-ping</code> ergänzt einen pulsierenden Ring (nur <code>transform</code> und <code>opacity</code>), der bei <code>prefers-reduced-motion</code> verschwindet, der Punkt bleibt.',
+        },
+        demo: {
+          pl: '<button class="btn btn-outline-primary btn-icon" aria-label="Czat, nowe wiadomości"> <svg class="icon" aria-hidden="true"><use href="img/icons-sprite.svg#ph-chat-circle"></use></svg> <span class="indicator indicator-dot indicator-danger indicator-ping" aria-hidden="true"></span> </button>',
+          en: '<button class="btn btn-outline-primary btn-icon" aria-label="Chat, new messages"> <svg class="icon" aria-hidden="true"><use href="img/icons-sprite.svg#ph-chat-circle"></use></svg> <span class="indicator indicator-dot indicator-danger indicator-ping" aria-hidden="true"></span> </button>',
+          de: '<button class="btn btn-outline-primary btn-icon" aria-label="Chat, neue Nachrichten"> <svg class="icon" aria-hidden="true"><use href="img/icons-sprite.svg#ph-chat-circle"></use></svg> <span class="indicator indicator-dot indicator-danger indicator-ping" aria-hidden="true"></span> </button>',
+        },
+        tags: ['notify', 'animation', 'state', 'zerojs'],
+        source: 'docs-buttons',
       },
       {
         id: 'btn-glow',
