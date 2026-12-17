@@ -194,3 +194,39 @@
   0% { transform: scale(1); opacity: 0.7; }
   100% { transform: scale(2.4); opacity: 0; }
 }
+
+/* =========================================
+   6. POP - an entrance, opt-in
+   ========================================= */
+
+// OPT-IN on purpose. An animation runs every time the element is rendered,
+// and in a panel that reloads the page on every click (most server-rendered
+// admin panels) a default pop would make the bell jump on every page, dozens
+// of times a day. The application adds the class when the indicator is
+// actually new - typically when it inserts one after an AJAX poll.
+//
+// It plays when the element appears. A changed NUMBER is not an appearance:
+// replace the element (a fresh one plays again) or restart the animation.
+//
+// The corner position lives in `translate`, so the keyframes must never touch
+// it - a `translate` in them would throw the indicator off its corner for the
+// length of the animation. `scale` is an independent property and composes
+// with it. The overshoot comes from the easing curve. Keyframes, NOT @starting-style: if a keyframe
+// animation does not run, the element simply shows in its final state,
+// whereas a starting style that never transitions leaves it at scale 0 - the
+// same failure as the invisible modal on iOS Safari (see CLAUDE.md, 1.7.33).
+// No fill-mode for the same reason.
+.indicator-pop {
+  animation: indicatorPop 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .indicator-pop {
+    animation: none;
+  }
+}
+
+@keyframes indicatorPop {
+  from { scale: 0; opacity: 0; }
+  to { scale: 1; opacity: 1; }
+}

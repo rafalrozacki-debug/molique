@@ -78,6 +78,7 @@ const BUTTONS = `<!doctype html><html lang="pl"><head>${HEAD}
   <!-- a project colour through the tokens; a colour class must still win -->
   <span class="sq" id="pBrand" style="--indicator-bg: rgb(1, 2, 3); --indicator-color: rgb(4, 5, 6)"><span class="indicator" id="iBrand">1</span><span class="indicator indicator-danger indicator-start" id="iBrandClass">1</span></span>
   <span class="sq" id="pPing"><span class="indicator indicator-dot indicator-ping" id="iPing"></span></span>
+  <span class="sq" id="pPop"></span>
   <span class="sq" id="pIcon"><span class="indicator indicator-success" id="iIcon">${I('ph-check')}</span></span>
   <span class="sq position-absolute" id="pUtil" style="top:400px;left:40px"><span class="indicator" id="iUtil">1</span></span>
 </div>
@@ -259,12 +260,71 @@ async function buttons(browser) {
   );
   check('ping: the keyframes exist (a running Animation object)', running);
   eq('control: a plain dot has no ::after', (await css(page, 'iDot', ['content'], '::after')).content, 'none');
+
+  // 8. Pop - inserted by the test itself: a 0.32s animation would already be
+  // over by the time a page-load measurement runs.
+  const pop = await page.evaluate(() => {
+    const host = document.getElementById('pPop');
+    const el = document.createElement('span');
+    el.className = 'indicator indicator-pop';
+    el.textContent = '1';
+    host.append(el);
+    const anim = el.getAnimations().find((a) => a.animationName === 'indicatorPop');
+    if (!anim) return { running: false };
+    anim.pause();
+    anim.currentTime = 80; // early: scale still well below 1
+    const mid = el.getBoundingClientRect();
+    const midScale = getComputedStyle(el).scale;
+    const p = host.getBoundingClientRect();
+    anim.finish();
+    return {
+      running: true,
+      midW: mid.width,
+      fullW: el.getBoundingClientRect().width,
+      midScale,
+      cx: mid.x + mid.width / 2,
+      cy: mid.y + mid.height / 2,
+      px: p.right,
+      py: p.y,
+    };
+  });
+  check('pop: the keyframes exist (a running Animation object)', pop.running);
+  check('pop: mid-animation the indicator is smaller', pop.midW < pop.fullW - 2, `${pop.midW} vs ${pop.fullW}`);
+  check('pop: animates the scale property', pop.midScale !== 'none', pop.midScale);
+  near('pop: mid-animation the centre stays on the corner (x)', pop.cx, pop.px);
+  near('pop: mid-animation the centre stays on the corner (y)', pop.cy, pop.py);
+  await page.waitForTimeout(50);
+  const after = await page.evaluate(() => {
+    const el = document.querySelector('#pPop .indicator');
+    const cs = getComputedStyle(el);
+    return { scale: cs.scale, opacity: cs.opacity, anims: el.getAnimations().length };
+  });
+  check('pop: after the end no fill - final state is the normal one', after.scale === 'none' && after.opacity === '1' && after.anims === 0, JSON.stringify(after));
+  eq('control: an indicator without .indicator-pop has no animation', (await css(page, 'iBell', ['animationName'])).animationName, 'none');
+  const replay = await page.evaluate(() => {
+    const old = document.querySelector('#pPop .indicator');
+    const fresh = old.cloneNode();
+    fresh.textContent = '2';
+    old.replaceWith(fresh);
+    return {
+      fresh: fresh.getAnimations().some((a) => a.animationName === 'indicatorPop'),
+    };
+  });
+  check('pop: a replaced element plays again (the documented way to show a new number)', replay.fresh);
   await page.close();
 
   const still = await open(browser, '/', undefined, { reducedMotion: 'reduce' });
   eq('reduced motion: the ping ring is gone', (await css(still, 'iPing', ['display'], '::after')).display, 'none');
   const dotStill = await box(still, 'iPing');
   check('reduced motion: the dot itself stays', dotStill.w > 0 && dotStill.h > 0);
+  const popStill = await still.evaluate(() => {
+    const el = document.createElement('span');
+    el.className = 'indicator indicator-pop';
+    el.textContent = '1';
+    document.getElementById('pPop').append(el);
+    return { name: getComputedStyle(el).animationName, anims: el.getAnimations().length };
+  });
+  check('reduced motion: no pop', popStill.name === 'none' && popStill.anims === 0, JSON.stringify(popStill));
   await still.close();
 }
 

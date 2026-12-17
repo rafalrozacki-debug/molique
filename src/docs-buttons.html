@@ -735,6 +735,10 @@
                     <td data-label="Klasa"><code class="fw-bold">.indicator-ping</code></td>
                     <td data-label="Co robi">Pulsujący pierścień wokół wskaźnika. Przy <code>prefers-reduced-motion</code> pierścień znika, kropka zostaje.</td>
                   </tr>
+                  <tr>
+                    <td data-label="Klasa"><code class="fw-bold">.indicator-pop</code></td>
+                    <td data-label="Co robi">Wskaźnik „wyskakuje” przy pojawieniu się. Na życzenie - niżej, dlaczego nie domyślnie.</td>
+                  </tr>
                 </tbody>
               </table>
             </div>
@@ -755,6 +759,38 @@
               <code>:root</code> - dotyczy wskaźników bez klasy koloru, bo klasa
               w markupie wygrywa.
             </p>
+
+            <h3 class="text-6 fw-bold mb-2 mt-5">Animowane pojawienie się</h3>
+            <p class="text-muted mb-4">
+              <code>.indicator-pop</code> sprawia, że wskaźnik „wyskakuje”
+              z przeskokiem, gdy pojawia się na stronie. <strong>Na życzenie,
+              nie domyślnie:</strong> animacja odpala się przy każdym
+              wyrenderowaniu elementu, a w panelu, który przeładowuje stronę
+              po każdym kliknięciu, dzwonek podskakiwałby na każdej podstronie.
+              Klasę dokładaj wtedy, gdy wskaźnik jest naprawdę nowy - zwykle
+              przy wstawianiu go po odpytaniu serwera. Przy
+              <code>prefers-reduced-motion</code> wskaźnik pojawia się bez ruchu.
+            </p>
+
+            <div class="component-showcase mb-4">
+              <div class="component-preview bg-surface gap-4 align-items-center" style="flex-wrap: wrap; padding-top: 2rem">
+                <button class="btn btn-outline-primary btn-icon" id="popDemoBell" aria-label="Powiadomienia: 2 nieprzeczytane">
+                  <svg class="icon" aria-hidden="true"><use href="img/icons-sprite.svg#ph-bell"></use></svg>
+                  <span class="indicator indicator-danger indicator-pop" aria-hidden="true">2</span>
+                </button>
+                <button class="btn-primary btn-sm" type="button" id="popDemoAdd">Nowe powiadomienie</button>
+                <button class="btn-outline-secondary btn-sm" type="button" id="popDemoClear">Oznacz jako przeczytane</button>
+              </div>
+              <div class="component-code">
+                <button class="btn-copy">Kopiuj</button>
+                <pre><code>&lt;span class="indicator indicator-danger indicator-pop" aria-hidden="true"&gt;3&lt;/span&gt;
+
+// zmiana liczby to nie pojawienie się - podmień element, nowy zagra od początku
+const fresh = old.cloneNode();
+fresh.textContent = count;
+old.replaceWith(fresh);</code></pre>
+              </div>
+            </div>
 
             <h3 class="text-6 fw-bold mb-2 mt-5">W nawigacji panelu</h3>
             <p class="text-muted mb-4">
@@ -1047,6 +1083,39 @@ BADGE[status] || 'badge-secondary';</code></pre>
       </main>
     </div>
 
+    <script>
+      // Stands in for a server poll: each "new notification" REPLACES the
+      // indicator with a fresh element, which is what plays .indicator-pop
+      // again - changing the text of the old one would not.
+      (() => {
+        const bell = document.getElementById('popDemoBell');
+        const add = document.getElementById('popDemoAdd');
+        const clear = document.getElementById('popDemoClear');
+        if (!bell || !add || !clear) return;
+        const plural = new Intl.PluralRules('pl');
+        const label = (n) =>
+          n === 0
+            ? 'Powiadomienia: brak nieprzeczytanych'
+            : `Powiadomienia: ${n} ${plural.select(n) === 'many' ? 'nieprzeczytanych' : 'nieprzeczytane'}`;
+        let count = 2;
+        const render = () => {
+          const old = bell.querySelector('.indicator');
+          if (count === 0) {
+            if (old) old.remove();
+          } else {
+            const fresh = document.createElement('span');
+            fresh.className = 'indicator indicator-danger indicator-pop';
+            fresh.setAttribute('aria-hidden', 'true');
+            fresh.textContent = count > 9 ? '9+' : String(count);
+            if (old) old.replaceWith(fresh);
+            else bell.append(fresh);
+          }
+          bell.setAttribute('aria-label', label(count));
+        };
+        add.addEventListener('click', () => { count += 1; render(); });
+        clear.addEventListener('click', () => { count = 0; render(); });
+      })();
+    </script>
     <script src="js/molique-script.js?v={{ __version }}"></script>
   </body>
 </html>

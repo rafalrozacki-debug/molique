@@ -1315,6 +1315,18 @@ export const CATEGORIES = [
         source: 'docs-buttons',
       },
       {
+        id: 'indicator-pop',
+        classes: [['.indicator', '.indicator-pop']],
+        desc: {
+          pl: 'Wskaźnik „wyskakuje” przy pojawieniu się (od 1.7.63): skala z przeskokiem, 0.32 s. Na życzenie, nie domyślnie - w panelu przeładowywanym przy każdym kliknięciu odpalałby się na każdej stronie. Zmiana samej liczby to nie pojawienie się: podmień element albo zrestartuj animację. Przy <code>prefers-reduced-motion</code> bez ruchu.',
+          en: 'The indicator "pops" when it appears (since 1.7.63): a scale with an overshoot, 0.32 s. Opt-in, not default - in a panel that reloads on every click it would fire on every page. A changed number is not an appearance: replace the element or restart the animation. No motion with <code>prefers-reduced-motion</code>.',
+          de: 'Der Indikator „springt“ beim Erscheinen auf (seit 1.7.63): Skalierung mit Überschwingen, 0,32 s. Optional, nicht Standard - in einem Panel, das bei jedem Klick neu lädt, würde er auf jeder Seite auslösen. Eine geänderte Zahl ist kein Erscheinen: Element ersetzen oder die Animation neu starten. Bei <code>prefers-reduced-motion</code> ohne Bewegung.',
+        },
+        demo: '-',
+        tags: ['notify', 'animation'],
+        source: 'docs-buttons',
+      },
+      {
         id: 'btn-glow',
         classes: [['.btn-glow']],
         desc: {
