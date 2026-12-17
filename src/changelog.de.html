@@ -48,6 +48,38 @@
           style="--timeline-label-width: 110px"
         >
           <!-- ============================================================ -->
+          <!-- v1.8.4 -->
+          <!-- ============================================================ -->
+          <li class="timeline-item">
+            <div class="timeline-label">
+              <div class="fw-black text-5">v1.8.4</div>
+              <div class="text-muted text-4">Dezember 2026</div>
+            </div>
+            <div class="timeline-separator">
+              <div class="timeline-node node-primary"></div>
+              <div class="timeline-line"></div>
+            </div>
+            <div class="timeline-content">
+              <div class="card p-4">
+                <h2 class="text-3 text-primary fw-bold d-flex align-items-center mb-2">
+                  <span class="badge badge-success mx-2 text-3">Verbesserung</span>
+                  Häkchen und Radio-Punkt springen beim Ankreuzen herein
+                </h2>
+                <p class="text-2 text-muted mb-3">
+                  Schließt den Roadmap-Punkt „Ausdrucksstärkere Auswahl-Animation“. Keine neuen Klassen. Beschreibung: <a href="docs-forms">Formulare</a>, „Checkboxen und Radios“.
+                </p>
+                <ul class="text-secondary mb-4">
+                  <li><strong>Wie es aussieht:</strong> Beim Ankreuzen wächst das Zeichen aus dem Nichts mit leichtem Überschwingen, beim Abwählen schrumpft es einfach. In Ruhe sieht alles aus wie vorher: ein 14-px-Häkchen und ein 10-px-Punkt in einem 24-px-Feld, weiß auf <code>--primary</code>, skaliert mit <code>--form-check-size</code>.</li>
+                  <li><strong>Ein Übergang, keine Animation.</strong> Eine Animation auf <code>:checked</code> liefe bei jedem Laden der Seite auf allen angekreuzten Feldern, und in einem Panel, das bei jedem Klick neu lädt, hüpften ein Dutzend Felder grundlos. Ein Übergang braucht einen Zustandswechsel, daher bleiben im HTML angekreuzte Felder still. Jede Richtung hat eine eigene Kurve, denn die Überschwing-Kurve rückwärts würde unter null fallen und das Häkchen für ein Bild umdrehen.</li>
+                  <li><strong>Nur <code>transform</code></strong>, nach der GPU-Regel für Animationen. Bei <code>prefers-reduced-motion</code> erscheint das Zeichen ohne Bewegung.</li>
+                  <li><strong>Nach dem Update prüfen:</strong> Das Zeichen ist jetzt ein Pseudo-Element <code>::before</code>, kein Hintergrundbild des angekreuzten Feldes. Ein eigenes <code>background-image</code> auf <code>.form-check-input:checked</code> ändert das Zeichen nicht mehr und legt ein zweites darunter. Verschieben Sie es auf <code>.form-check-input::before</code>.</li>
+                  <li><strong>Test:</strong> <code>npm run test:form-check</code>, 22 Prüfungen, darunter der Kurvenverlauf an fünf Punkten des Übergangs und keine Bewegung beim Laden der Seite. Auf dem CSS vor der Änderung schlagen 13 fehl; jede der 10 absichtlich kaputt gemachten Stellen lässt mindestens eine fehlschlagen.</li>
+                </ul>
+              </div>
+            </div>
+          </li>
+
+          <!-- ============================================================ -->
           <!-- v1.8.3 -->
           <!-- ============================================================ -->
           <li class="timeline-item">

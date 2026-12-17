@@ -47,6 +47,38 @@
           style="--timeline-label-width: 110px"
         >
           <!-- ============================================================ -->
+          <!-- v1.8.4 -->
+          <!-- ============================================================ -->
+          <li class="timeline-item">
+            <div class="timeline-label">
+              <div class="fw-black text-5">v1.8.4</div>
+              <div class="text-muted text-4">Grudzień 2026</div>
+            </div>
+            <div class="timeline-separator">
+              <div class="timeline-node node-primary"></div>
+              <div class="timeline-line"></div>
+            </div>
+            <div class="timeline-content">
+              <div class="card p-4">
+                <h2 class="text-3 text-primary fw-bold d-flex align-items-center mb-2">
+                  <span class="badge badge-success mx-2 text-3">Ulepszenie</span>
+                  Ptaszek i kropka radia wyskakują przy zaznaczeniu
+                </h2>
+                <p class="text-2 text-muted mb-3">
+                  Zamyka punkt roadmapy „Bardziej wyrazista animacja zaznaczania”. Bez nowych klas. Opis: <a href="docs-forms">Formularze</a>, „Checkboxy i radio”.
+                </p>
+                <ul class="text-secondary mb-4">
+                  <li><strong>Jak to wygląda:</strong> przy zaznaczeniu znak rośnie od zera z lekkim przestrzeleniem, przy odznaczeniu po prostu się zwija. W spoczynku wszystko wygląda jak wcześniej: ptaszek 14 px i kropka 10 px w polu 24 px, białe na <code>--primary</code>, skalowane z <code>--form-check-size</code>.</li>
+                  <li><strong>Przejście, nie animacja.</strong> Animacja na <code>:checked</code> grałaby przy każdym wczytaniu strony na wszystkich zaznaczonych polach, a w panelu przeładowywanym przy każdym kliknięciu tuzin pól podskakiwałby bez powodu. Przejście potrzebuje zmiany stanu, więc pola zaznaczone w HTML stoją. Każdy kierunek ma osobną krzywą, bo krzywa z przestrzeleniem puszczona wstecz zeszłaby poniżej zera i na jedną klatkę odwróciła ptaszek.</li>
+                  <li><strong>Tylko <code>transform</code></strong>, zgodnie z zasadą animacji na GPU. Przy <code>prefers-reduced-motion</code> znak pojawia się bez ruchu.</li>
+                  <li><strong>Po aktualizacji sprawdź:</strong> znak jest teraz pseudo-elementem <code>::before</code>, a nie obrazem tła zaznaczonego pola. Własne nadpisanie <code>background-image</code> na <code>.form-check-input:checked</code> przestanie zmieniać znak, a doda drugi pod spodem. Przenieś je na <code>.form-check-input::before</code>.</li>
+                  <li><strong>Test:</strong> <code>npm run test:form-check</code>, 22 sprawdzenia, w tym przebieg krzywej odczytany w pięciu punktach przejścia i brak ruchu przy wczytaniu strony. Na CSS sprzed zmiany 13 pada; każde z 10 celowo zepsutych miejsc wywala co najmniej jedno.</li>
+                </ul>
+              </div>
+            </div>
+          </li>
+
+          <!-- ============================================================ -->
           <!-- v1.8.3 -->
           <!-- ============================================================ -->
           <li class="timeline-item">

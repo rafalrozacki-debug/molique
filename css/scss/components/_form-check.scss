@@ -32,6 +32,9 @@
   cursor: pointer;
   transition: background var(--transition-speed), border-color var(--transition-speed);
   position: relative;
+  /* Centres the mark drawn by ::before. */
+  display: inline-grid;
+  place-content: center;
 }
 
 .form-check-input[type="radio"] { border-radius: 50%; corner-shape: round; }
@@ -41,18 +44,53 @@
   border-color: var(--primary);
 }
 
-.form-check-input[type="checkbox"]:checked {
-  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%23fff' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='m6 10 3 3 6-6'/%3e%3c/svg%3e");
-  background-size: 70%;
-  background-position: center;
-  background-repeat: no-repeat;
+/* THE MARK POPS IN (since 1.8.4). The tick and the radio dot are a
+   pseudo-element that grows from nothing with a slight overshoot when the
+   box is checked, instead of a background that just appeared.
+
+   A TRANSITION, NOT AN ANIMATION, on purpose: a transition needs a change of
+   state to run, so boxes that are already checked when the page loads stay
+   still. An animation on :checked would replay on every checked box at every
+   page load - in a panel that reloads on each click, a dozen boxes bouncing
+   for nothing. Only transform moves (GPU rule).
+
+   Two timings: the destination state's transition is the one that runs, so
+   checking gets the overshoot and unchecking a plain shrink. The overshoot
+   curve run backwards would dip below zero and flip the tick for a frame. */
+.form-check-input::before {
+  content: "";
+  /* The mark is white on --primary, as it always was. */
+  background-color: #fff;
+  transform: scale(0);
+  transition: transform 0.12s ease-in;
 }
 
-.form-check-input[type="radio"]:checked {
-  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3ccircle cx='10' cy='10' r='5' fill='%23fff'/%3e%3c/svg%3e");
-  background-size: 100%;
-  background-position: center;
-  background-repeat: no-repeat;
+/* The sizes of the old background images, measured inside the 2px border:
+   the tick took 70% of that area, the radio dot half of it. */
+.form-check-input[type="checkbox"]::before {
+  inline-size: calc((var(--form-check-size, 1.5rem) - 4px) * 0.7);
+  block-size: calc((var(--form-check-size, 1.5rem) - 4px) * 0.7);
+  /* The tick as a mask, so its colour is a background-color. */
+  mask: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%23000' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='m6 10 3 3 6-6'/%3e%3c/svg%3e") center / contain no-repeat;
+}
+
+.form-check-input[type="radio"]::before {
+  inline-size: calc((var(--form-check-size, 1.5rem) - 4px) * 0.5);
+  block-size: calc((var(--form-check-size, 1.5rem) - 4px) * 0.5);
+  border-radius: 50%;
+  corner-shape: round;
+}
+
+.form-check-input:checked::before {
+  transform: scale(1);
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .form-check-input::before,
+  .form-check-input:checked::before {
+    transition: none;
+  }
 }
 
 .form-check-label {
