@@ -52,6 +52,16 @@ Nie każda zmiana dostaje własny bump wersji + osobny deploy. Rozróżnienie:
   realna zmiana, a poprawka jest publicznie widoczna (np. zła informacja
   w dokumentacji) - zapytaj, zamiast zgadywać.
 
+## Arkusz dla wtyczki WordPress rozacki-molique
+
+Wtyczka-biblioteka `rozacki-molique` (kopie w `C:\xampp\htdocs\*\wp-content\plugins\`)
+przyjmuje JEDEN plik CSS, a repo buduje rdzeń i moduły osobno. Kompletny plik
+(rdzeń + wszystkie `molique-style-*.scss` poza `docs`) składa
+`tools/build-rozacki-molique.mjs` prosto ze źródeł SCSS, w `postbuild`, do
+`build/rozacki-molique/` (w `.gitignore`). Do wgrania w panelu wtyczki
+(Ustawienia → Molique) idzie `molique-complete.min.css`. Nowy moduł trafia tam
+sam; moduł, który ma zostać poza wtyczką, dopisz do `EXCLUDED` w skrypcie.
+
 ## Pakiety npm - łatwo o dryf, bo publish jest ręczny
 
 Odkryte 2026-07-29, gdy `molique` na npm okazał się zamrożony na 1.7.7,
