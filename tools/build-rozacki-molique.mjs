@@ -18,11 +18,21 @@
  *   build/rozacki-molique/molique-complete.css      czytelny
  *   build/rozacki-molique/molique-complete.min.css  do wgrania we wtyczce
  *
+ * Z katalogiem wtyczki (--plugin=<katalog> albo zmienna środowiskowa
+ * ROZACKI_MOLIQUE_PLUGIN_DIR) skrypt odświeża w niej też pliki pochodzące
+ * z frameworka i pakuje ją do ZIP-a gotowego do wgrania na stronę:
+ *   assets/css/molique-bundled.css   kopia wbudowana (= molique-complete.min.css)
+ *   assets/fonts/*.woff2             Poppins, na które wskazuje "../fonts/"
+ *   assets/js/molique-char-count.js  moduł licznika znaków, 1:1 z js/modules/
+ *   build/rozacki-molique/rozacki-molique-<wersja wtyczki>.zip
+ *
  * Uruchom:  npm run build:rozacki-molique   (odpala się też w postbuild)
+ *           npm run build:rozacki-molique -- --plugin=C:/xampp/htdocs/<strona>/wp-content/plugins/rozacki-molique
  */
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import * as sass from 'sass';
 
@@ -118,3 +128,49 @@ for (const [fileName, css] of outputs) {
   console.log(`build-rozacki-molique: build/rozacki-molique/${fileName} (${kb} KB)`);
 }
 console.log(`build-rozacki-molique: molique ${version}, moduły: ${modules.map((m) => m.name).join(', ')}`);
+
+/* ---------- Opcjonalnie: odświeżenie wtyczki i ZIP ---------- */
+
+function pluginDirFromArgs() {
+  const arg = process.argv.slice(2).find((a) => a.startsWith('--plugin='));
+  const dir = arg ? arg.slice('--plugin='.length) : process.env.ROZACKI_MOLIQUE_PLUGIN_DIR;
+  return dir ? path.resolve(dir) : null;
+}
+
+function copyInto(pluginDir, rel, from) {
+  const target = path.join(pluginDir, rel);
+  fs.mkdirSync(path.dirname(target), { recursive: true });
+  fs.copyFileSync(from, target);
+}
+
+function syncPlugin(pluginDir) {
+  const mainFile = path.join(pluginDir, 'rozacki-molique.php');
+  if (!fs.existsSync(mainFile)) {
+    fail(`${pluginDir} nie wygląda na wtyczkę rozacki-molique (brak rozacki-molique.php).`);
+  }
+
+  copyInto(pluginDir, 'assets/css/molique-bundled.css', path.join(outDir, 'molique-complete.min.css'));
+  copyInto(pluginDir, 'assets/js/molique-char-count.js', path.join(root, 'js', 'modules', 'molique-char-count.js'));
+  const fonts = fs.readdirSync(path.join(root, 'fonts')).filter((name) => name.endsWith('.woff2'));
+  for (const name of fonts) {
+    copyInto(pluginDir, path.join('assets', 'fonts', name), path.join(root, 'fonts', name));
+  }
+
+  const pluginVersion = (/^\s*\*\s*Version:\s*(\S+)/m.exec(fs.readFileSync(mainFile, 'utf8')) || [])[1] || 'dev';
+  const zip = path.join(outDir, `rozacki-molique-${pluginVersion}.zip`);
+  fs.rmSync(zip, { force: true });
+  // tar.exe z Windows (bsdtar), NIE Compress-Archive: PowerShell 5.1 zapisuje
+  // ścieżki w ZIP-ie z backslashami, a WordPress na Linuksie rozpakowuje je
+  // jako pliki o nazwach "rozacki-molique\assets\..." zamiast folderów.
+  // -C rodzic + nazwa katalogu: w ZIP-ie leży folder rozacki-molique/,
+  // tak jak oczekuje "Wgraj wtyczkę".
+  const tarExe = path.join(process.env.SystemRoot || 'C:\\Windows', 'System32', 'tar.exe');
+  execFileSync(tarExe, ['-a', '-c', '-f', zip, '-C', path.dirname(pluginDir), path.basename(pluginDir)], { stdio: 'inherit' });
+
+  console.log(`build-rozacki-molique: wtyczka ${pluginVersion} odświeżona (${fonts.length} fontów), ZIP: build/rozacki-molique/${path.basename(zip)}`);
+}
+
+const pluginDir = pluginDirFromArgs();
+if (pluginDir) {
+  syncPlugin(pluginDir);
+}

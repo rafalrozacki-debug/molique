@@ -62,6 +62,15 @@ przyjmuje JEDEN plik CSS, a repo buduje rdzeń i moduły osobno. Kompletny plik
 (Ustawienia → Molique) idzie `molique-complete.min.css`. Nowy moduł trafia tam
 sam; moduł, który ma zostać poza wtyczką, dopisz do `EXCLUDED` w skrypcie.
 
+Źródłem wtyczki jest kopia w `C:\xampp\htdocs\rozacki-com\wp-content\plugins\rozacki-molique`
+(jedyna w gicie, repo rozacki-com). Pozostałe instalacje są jej kopiami.
+`npm run build:rozacki-molique -- --plugin=<ta ścieżka>` (albo zmienna
+`ROZACKI_MOLIQUE_PLUGIN_DIR`, wtedy także w `postbuild`) odświeża w niej pliki
+z frameworka (`molique-bundled.css`, `assets/fonts/`, `molique-char-count.js`)
+i pakuje `build/rozacki-molique/rozacki-molique-<wersja>.zip`. ZIP robi
+`tar.exe`, a nie `Compress-Archive`: PowerShell 5.1 zapisuje ścieżki
+z backslashami, które WordPress na Linuksie rozpakowuje jako nazwy plików.
+
 ## Pakiety npm - łatwo o dryf, bo publish jest ręczny
 
 Odkryte 2026-07-29, gdy `molique` na npm okazał się zamrożony na 1.7.7,
