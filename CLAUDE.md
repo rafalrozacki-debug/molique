@@ -163,6 +163,10 @@ Kafelki grup, kratki wagi, tarcze Lighthouse, próbki koloru i blok `:root` dok�
 - **Edytor motywu** to komponent frameworka, a wygląd strony dają reguły `.te-page` w arkuszu
   strony. Na telefonie `.theme-editor` i `.te-controls` muszą mieć `overflow: visible`, inaczej
   przyklejony pasek zjeżdża na tytuł.
+- **Podgląd linku** (`og:*`) dokłada `partials/head.html`: tytuł i opis strony, a do tego obrazek
+  w jej języku, `site/share-pl.png`, `-en`, `-de` (1200 × 630). Obrazek to przestawiona strona
+  główna. Gdy zmieni się jej wygląd albo nagłówek nad „kodem i wynikiem”, po buildzie uruchom
+  `node tools/make-share-images.mjs` (Playwright przez `NODE_PATH`) i zbuduj stronę jeszcze raz.
 - **Blog** to przykład w ramce `.site-sample`, zbudowany tylko z klas molique.
 - **404** ma `<base href="/">` i `noindex`, a stoi na samych klasach molique, bez `site-`.
 - **Długie niemieckie słowa w tytułach** potrzebują `&shy;` („Datenschutz&shy;erklärung”).

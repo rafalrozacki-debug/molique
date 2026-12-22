@@ -186,9 +186,9 @@ function copyRootFiles() {
 // (ReferenceError w strictMode), mimo ze <if> by ja i tak ukryl - dlatego
 // fallback do __altPl (bezpieczny, zawsze istnieje), nie do null.
 const LOCALE_META = {
-  pl: { label: 'PL', flag: 'pl' },
-  en: { label: 'EN', flag: 'gb' },
-  de: { label: 'DE', flag: 'de' },
+  pl: { label: 'PL', flag: 'pl', og: 'pl_PL', shareAlt: 'Logo molique, napis „Piszesz HTML, masz działający komponent” i panel z listą zleceń' },
+  en: { label: 'EN', flag: 'gb', og: 'en_GB', shareAlt: 'The molique logo, the words “Write HTML, get a working component” and a panel with a list of orders' },
+  de: { label: 'DE', flag: 'de', og: 'de_DE', shareAlt: 'Das molique-Logo, der Satz „HTML schreiben, fertige Komponente bekommen“ und ein Panel mit einer Auftragsliste' },
 };
 
 // Ladny URL z nazwy bazowej pliku - BEZ specjalnego przypadku dla "index"
@@ -255,6 +255,11 @@ function computeI18nLocals(filename) {
     // Adres TEJ strony, do <link rel="canonical"> - zawsze rowny jednemu
     // z hreflangow nizej, inaczej Google ignoruje caly zestaw.
     __canonical: toAbsoluteUrl(base, match[2] || null),
+    // Podglad linku (og:*). Wersja w adresie: serwisy trzymaja obrazek w pamieci
+    // pod jego adresem i bez zmiany adresu pokazywalyby stary.
+    __ogLocale: LOCALE_META[locale].og,
+    __shareImage: `${SITE_URL}/site/share-${locale}.png?v=${APP_VERSION}`,
+    __shareImageAlt: LOCALE_META[locale].shareAlt,
     __hreflangPl: toAbsoluteUrl(base, null),
     __hreflangEn: toAbsoluteUrl(base, 'en'),
     __hreflangDe: toAbsoluteUrl(base, 'de'),

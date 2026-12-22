@@ -48,7 +48,10 @@ const pages = files.filter(isContent).map((file) => {
   return {
     file,
     url: `${ORIGIN}/${file === 'index.html' ? '' : file.replace(/\.html$/, '')}`,
+    title: get(/<title>([^<]*)<\/title>/),
     description: get(/<meta\s+name="description"\s+content="([^"]*)"/),
+    // The tags Facebook, LinkedIn and messengers read: title, image, image:alt and so on.
+    og: Object.fromEntries([...html.matchAll(/<meta\s+property="og:([^"]+)"\s+content="([^"]*)"/g)].map((m) => [m[1], m[2]])),
     canonical: get(/<link\s+rel="canonical"\s+href="([^"]*)"/),
     alternates: [...html.matchAll(/hreflang="[^"]+"\s+href="([^"]*)"/g)].map((m) => m[1]),
     h1: (html.match(/<h1[\s>]/g) || []).length,
@@ -65,6 +68,24 @@ const seen = new Map();
 pages.forEach((p) => p.description && seen.set(p.description, [...(seen.get(p.description) || []), p.file]));
 check('no two pages share a description',
   [...seen.values()].filter((list) => list.length > 1).map((list) => list.join(', ')));
+/** Width and height of a PNG, or null when there is no such file. */
+const pngSize = (file) => {
+  if (!fs.existsSync(file)) return null;
+  const bytes = fs.readFileSync(file);
+  return `${bytes.readUInt32BE(16)} x ${bytes.readUInt32BE(20)}`;
+};
+check('a link to every page shows its title, description and a 1200 x 630 picture in its language', pages.flatMap((p) => {
+  const lang = (p.file.match(/\.(en|de)\.html$/) || [])[1] || 'pl';
+  const image = (p.og.image || '').split('?')[0];
+  const wrong = [];
+  if (!p.title || p.og.title !== p.title) wrong.push(`title "${p.og.title}"`);
+  if (p.og.description !== p.description) wrong.push(`description "${p.og.description}"`);
+  if (p.og.url !== p.url) wrong.push(`address "${p.og.url}"`);
+  if (image !== `${ORIGIN}/site/share-${lang}.png`) wrong.push(`picture "${p.og.image}"`);
+  else if (pngSize(path.join(SITE, image.slice(ORIGIN.length))) !== '1200 x 630') wrong.push(`no 1200 x 630 picture at ${image}`);
+  if (!p.og['image:alt'] || !p.og.locale?.startsWith(lang)) wrong.push('no text of the picture or a wrong language');
+  return wrong.map((what) => `${p.file}: ${what}`);
+}));
 check('every page has an h1', pages.filter((p) => !p.h1).map((p) => p.file));
 
 const errorPages = files.filter((f) => f.startsWith('404.'));
