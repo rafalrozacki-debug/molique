@@ -7,6 +7,8 @@
  *
  * Run by hand, after `npm run build`, before a release that touches the home page:
  *   node tools/measure-lighthouse.mjs
+ * With names it only reads those pages out and writes nothing:
+ *   node tools/measure-lighthouse.mjs components examples-tabs.en
  * Lighthouse is not a dependency of this repo. Install it anywhere and point
  * NODE_PATH at that node_modules. CHROME_PATH chooses the browser.
  *
@@ -59,13 +61,14 @@ const server = http.createServer((request, response) => {
 });
 await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
 
+const asked = process.argv.slice(2);
 const CATEGORIES = { performance: 'performance', accessibility: 'accessibility', bestPractices: 'best-practices', seo: 'seo' };
 const scores = Object.fromEntries(Object.keys(CATEGORIES).map((key) => [key, 100]));
 let version = '';
 
 const chrome = await launch({ chromeFlags: ['--headless=new'] });
 try {
-  for (const page of ['', 'index.en', 'index.de']) {
+  for (const page of asked.length ? asked : ['', 'index.en', 'index.de']) {
     for (const [device, config] of [['phone', undefined], ['computer', desktopConfig]]) {
       const url = `http://127.0.0.1:${server.address().port}/${page}`;
       const { lhr } = await lighthouse(url, { port: chrome.port, onlyCategories: Object.values(CATEGORIES), logLevel: 'silent' }, config);
@@ -89,6 +92,8 @@ try {
   chrome.kill();
   server.close();
 }
+
+if (asked.length) process.exit(0);
 
 const data = {
   lighthouse: version.split('.')[0],

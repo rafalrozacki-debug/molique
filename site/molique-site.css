@@ -1474,7 +1474,7 @@
   .site-change {
     grid-column: 2;
     + .site-change { margin-top: 44px; }
-    > h4 { margin: 0 0 14px; font-size: 1.25rem; font-weight: 600; line-height: 1.4; letter-spacing: -0.015em; }
+    > h4 { margin: 0 0 14px; font-size: 1.25rem; font-weight: 600; line-height: 1.4; letter-spacing: -0.015em; a { text-decoration: underline; text-underline-offset: 0.16em; } }
     > :is(p, ul) { max-width: none; }
     > :last-child { margin-bottom: 0; }
   }
@@ -1507,7 +1507,8 @@
     .site-title { font-size: clamp(2.25rem, 1.35rem + 4vw, 4.75rem); }
     .site-title ~ .site-lead { max-width: 640px; margin-top: 20px; }
     .site-lead code { white-space: nowrap; }
-    .site-build-presets { margin-top: 32px; }
+    /* 700 is preloaded, 600 is not: with it the row broke again when the font came. */
+    .site-build-presets { margin-top: 32px; .site-chip { font-weight: 700; } }
   }
   /* Texts next to each other, held together by the line above them. */
   .site-cols {
@@ -1556,6 +1557,10 @@
 
   /* --- Package builder --- */
   .site-build { display: grid; grid-template-columns: minmax(0, 1fr) 348px; gap: 56px clamp(32px, 5vw, 80px); align-items: start; padding-bottom: clamp(80px, 9vw, 128px); }
+  /* Room for the list that is still loading, or everything under it would jump. */
+  @media (scripting: enabled) {
+    #builder-loading { min-height: 100dvh; }
+  }
   .site-build-group {
     padding: 0;
     + .site-build-group { margin-top: 60px; }

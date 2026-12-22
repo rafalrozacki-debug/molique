@@ -127,6 +127,8 @@ Kafelki grup, kratki wagi, tarcze Lighthouse, próbki koloru i blok `:root` dok�
 - **Tarcze Lighthouse** (jedna kreska to jeden punkt) biorą wyniki z `tools/lighthouse.data.json`,
   a zapisuje go `node tools/measure-lighthouse.mjs`: najsłabszy wynik z trzech języków na
   telefonie i komputerze. Uruchom go po każdej zmianie tej strony i nie wpisuj liczb ręcznie.
+  Z nazwami stron (`node tools/measure-lighthouse.mjs builder examples-tabs.en`) tylko wypisuje
+  wyniki i niczego nie zapisuje.
   Nagłówek obiecuje cztery setki, więc przy niższym wyniku build się zatrzyma.
 - „Narzędzia” w pasku prowadzą do sekcji na tej stronie (`#narzedzia`, `#tools`).
 - `css/molique-style-icon-anim.css` build zostawia tylko na stronach, które mają
@@ -150,6 +152,14 @@ Kafelki grup, kratki wagi, tarcze Lighthouse, próbki koloru i blok `:root` dok�
 - **Pobieranie:** wybory to pola radio, adres ZIP-a i rozmiar ustawia `src/download.js`.
 - **Konfigurator:** listę rysuje `src/builder.js` z `dist/chunks/manifest.json`. Opisy trafiają
   do `innerHTML`, więc `<` jest tam zamieniane: `<details>` z opisu robił się kiedyś elementem.
+- **Zależności modułów** liczy `tools/gen-chunks.js` z klas w SCSS. Klasa wewnątrz `:not(...)`
+  się nie liczy, bo to klasa pominięta: `_base.scss` wymienia tak tabele i karuzelę, i kiedyś
+  każda paczka była przez to o 5 KB większa. Odznaczenie modułu, którego potrzebuje inny
+  zaznaczony, pokazuje `#sum-missing` i przycisk, który go przywraca.
+- Waga w podsumowaniu dochodzi do nowej wartości w 450 ms (`moveWeight()`). Czytając ją w teście,
+  poczekaj na koniec ruchu.
+- Lista modułów powstaje w skrypcie, więc `#builder-loading` trzyma wysokość ekranu. Bez tego
+  stopka skacze przy starcie, a Lighthouse na telefonie spada do 90.
 - **Edytor motywu** to komponent frameworka, a wygląd strony dają reguły `.te-page` w arkuszu
   strony. Na telefonie `.theme-editor` i `.te-controls` muszą mieć `overflow: visible`, inaczej
   przyklejony pasek zjeżdża na tytuł.
