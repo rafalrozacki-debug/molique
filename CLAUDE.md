@@ -110,7 +110,7 @@ kategorię), a listę kategorii dokłada w buildzie `tools/site-class-index.js`.
 
 ## Strona główna (`src/index.html`)
 
-Kafelki grup, kratki wagi, próbki koloru i blok `:root` dokłada w buildzie
+Kafelki grup, kratki wagi, tarcze Lighthouse, próbki koloru i blok `:root` dokłada w buildzie
 `tools/site-home.js`. Reszta to zwykły HTML w trzech językach.
 
 - **Wybór działa bez JavaScriptu.** Część panelu, przykład i kolor to `<input type="radio">`,
@@ -124,11 +124,16 @@ Kafelki grup, kratki wagi, próbki koloru i blok `:root` dokłada w buildzie
 - **Waga CSS** (`{{ __cssWeight.core }}` itd.) pochodzi z `tools/css-weight.data.json`. Gdy
   `test:site` powie, że się zestarzała, uruchom po buildzie `node tools/measure-css-weight.mjs`,
   a trzy README, `llms.txt` i `llms-content.en/de.html` popraw ręcznie: tam liczby są wpisane.
+- **Tarcze Lighthouse** (jedna kreska to jeden punkt) biorą wyniki z `tools/lighthouse.data.json`,
+  a zapisuje go `node tools/measure-lighthouse.mjs`: najsłabszy wynik z trzech języków na
+  telefonie i komputerze. Uruchom go po każdej zmianie tej strony i nie wpisuj liczb ręcznie.
+  Nagłówek obiecuje cztery setki, więc przy niższym wyniku build się zatrzyma.
 - „Narzędzia” w pasku prowadzą do sekcji na tej stronie (`#narzedzia`, `#tools`).
 - `css/molique-style-icon-anim.css` build zostawia tylko na stronach, które mają
   `.icon-anim*` w atrybucie `class` (`dropUnusedIconAnim` w `vite.config.js`).
-- Hero ma `overflow: hidden`, nie `clip`: Lighthouse nie zna `clip` i zgłasza zły kontrast
-  tekstu pod panelem.
+- Warstwy tła przycina `overflow: hidden` na `.site-layers`, nie na sekcji. `clip` Lighthouse
+  pomija i zgłasza zły kontrast tekstu pod spodem, a `hidden` na sekcji zatrzymuje animację
+  tarcz: `view()` liczy się wtedy od niej, a nie od strony.
 
 ## Kiedy wersjonować, a kiedy batchować
 

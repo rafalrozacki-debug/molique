@@ -230,6 +230,16 @@ check(
   })
 );
 
+const lighthouse = JSON.parse(fs.readFileSync(path.join(REPO, 'tools', 'lighthouse.data.json'), 'utf8'));
+const SCORED = ['performance', 'accessibility', 'bestPractices', 'seo'].map((key) => lighthouse[key]).join();
+check('the home page shows the measured Lighthouse scores, a line on the dial for each point',
+  homes.flatMap(({ file }) => {
+    const [, list = ''] = markup.get(file).match(/<ul class="site-dials"[^>]*>([\s\S]*?)<\/ul>/) || [];
+    const said = [...list.matchAll(/<strong>(\d+)<\/strong>/g)].map(([, n]) => n).join();
+    const drawn = [...list.matchAll(/class="site-dial-on"[^>]*pathLength="(\d+)"/gi)].map(([, n]) => n).join();
+    return said === SCORED && drawn === SCORED ? [] : [`${file}: says ${said || 'nothing'}, draws ${drawn || 'nothing'}, measured ${SCORED}`];
+  }));
+
 // Typed in once by measure-css-weight.mjs, so they grow old quietly: 277 KB stood
 // on the pages for a long time after the core had lost its icons.
 const weight = JSON.parse(fs.readFileSync(path.join(REPO, 'tools', 'css-weight.data.json'), 'utf8'));

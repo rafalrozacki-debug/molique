@@ -10,7 +10,7 @@ import { COMPONENTS, componentCount, sectionOf } from './tools/site-nav.data.js'
 import { addDocFrame } from './tools/site-doc-frame.js';
 import { addComponentIndex } from './tools/site-component-index.js';
 import { addClassIndex } from './tools/site-class-index.js';
-import { CSS_WEIGHT, addHomeParts } from './tools/site-home.js';
+import { CSS_WEIGHT, LIGHTHOUSE, addHomeParts } from './tools/site-home.js';
 
 // __dirname nie istnieje w ESM ("type": "module") - odtwarzamy z import.meta.url.
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -241,6 +241,9 @@ function computeI18nLocals(filename) {
     // "61 komponentow" - liczone z danych nawigacji, razem z odmiana.
     __componentCount: componentCount(locale),
     __groupCount: COMPONENTS.length,
+    // Wyniki strony glownej, patrz tools/measure-lighthouse.mjs.
+    __lighthouse: LIGHTHOUSE.version,
+    __lighthouseDate: LIGHTHOUSE.measuredOn(locale),
     __altPl: altPl,
     __altEn: hasEn ? altEnFile : altPl,
     __altDe: hasDe ? altDeFile : altPl,

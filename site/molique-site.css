@@ -935,8 +935,6 @@
   .site-hero {
     position: relative;
     padding: 0;
-    /* Not "clip": Lighthouse does not know it and measures the text below against the planes. */
-    overflow: hidden;
     background: color-mix(in srgb, var(--site-plane), var(--site-shade) 52%);
     color: #fff;
     --site-shade: #0B0C2A;
@@ -972,7 +970,16 @@
   /* Five planes in the shape of the framework's corners, from the darkest to the
      full color of the brand. molique-site.js moves them a little behind the
      mouse: --dx and --dy go from -0.5 to 0.5. */
-  .site-layers { position: absolute; inset: 0; pointer-events: none; }
+  .site-layers {
+    position: absolute;
+    inset: 0;
+    /* Not "clip": Lighthouse does not know it and measures the text below against the planes.
+       And not on the section: the dials would then follow its scrolling, not that of the page. */
+    overflow: hidden;
+    border-radius: inherit;
+    corner-shape: inherit;
+    pointer-events: none;
+  }
   .site-layers i {
     position: absolute;
     top: 74%;
@@ -1266,6 +1273,57 @@
   /* Hides the empty squares under the filled ones. */
   .site-weight-left { fill: var(--bg-surface); }
 
+  /* --- Lighthouse: the planes of the hero, and a dial of a hundred lines for each score --- */
+  .site-scores { padding-block: clamp(80px, 10vw, 144px) 0; }
+  .site-scores-plane {
+    position: relative;
+    padding: clamp(32px, 5.4vw, 72px) clamp(22px, 5vw, 64px) clamp(26px, 3.6vw, 44px);
+    border-radius: calc(20px * var(--corner-radius-scale));
+    corner-shape: var(--corner-shape);
+    background: color-mix(in srgb, var(--site-plane), var(--site-shade) 40%);
+    color: #fff;
+    --site-shade: #0B0C2A;
+
+    > :not(.site-layers) { position: relative; }
+    :is(.site-title, .site-lead) { color: inherit; }
+    .site-layers i { top: 100%; left: 50%; }
+    .site-layers i:nth-child(1) { --w: 110%; --min: 0px; --mix: 27%; --turn: -16deg; }
+    .site-layers i:nth-child(2) { --w: 84%; --min: 0px; --mix: 14%; --turn: -9deg; }
+    .site-layers i:nth-child(3) { --w: 58%; --min: 0px; --mix: 0%; --turn: -3deg; }
+  }
+  .site-scores-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 28px 48px; > div { flex: 1 1 420px; min-width: 0; } }
+  .site-scores-note { margin: clamp(36px, 4.4vw, 60px) 0 0; font-size: 0.9375rem; }
+  .site-dials {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 40px clamp(20px, 4.4vw, 60px);
+    margin: clamp(44px, 5.4vw, 76px) 0 0;
+    padding: 0;
+    list-style: none;
+
+    li { display: grid; justify-items: center; min-width: 0; margin: 0; container-type: inline-size; }
+    svg, strong { grid-area: 1 / 1; }
+    svg { width: 100%; height: auto; overflow: visible; }
+    path { fill: none; stroke: #fff; stroke-width: 20; stroke-dasharray: 0.42 0.58; stroke-dashoffset: 0.21; }
+    strong { align-self: center; font-size: 34cqi; font-weight: 700; line-height: 1; letter-spacing: -0.06em; translate: -0.03em 0; }
+    span { margin-top: 20px; font-size: 1.125rem; font-weight: 600; text-align: center; }
+  }
+  .site-dial-off { opacity: 0.26; }
+  .site-dial-on { transform-origin: 100px 100px; }
+
+  /* The dials wind up as they come into view. No script, and only what a graphics
+     card can do alone. Without scroll-driven animations they are simply full. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .site-dials { view-timeline: --site-dials; }
+      .site-dial-on { animation: siteDialWind linear both; animation-timeline: --site-dials; animation-range: entry 25% cover 34%; }
+      li:nth-child(2) > svg > .site-dial-on { animation-range: entry 35% cover 37%; }
+      li:nth-child(3) > svg > .site-dial-on { animation-range: entry 45% cover 40%; }
+      li:nth-child(4) > svg > .site-dial-on { animation-range: entry 55% cover 43%; }
+    }
+  }
+  @keyframes siteDialWind { from { opacity: 0; transform: rotate(-150deg); } }
+
   .site-swatches { gap: 14px; margin-top: 30px; }
   .site-swatch {
     width: 68px;
@@ -1355,6 +1413,12 @@
     .site-demo pre, .site-demo-result, .site-root-code { padding: 28px 22px; }
     .site-demo pre { font-size: 0.8125rem; }
     .site-root-code { font-size: 0.875rem; }
+  }
+  @media (max-width: 767px) {
+    .site-dials { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 26px; span { margin-top: 14px; font-size: 1rem; } }
+    .site-scores-plane .site-layers i:nth-child(1) { --w: 280%; }
+    .site-scores-plane .site-layers i:nth-child(2) { --w: 210%; }
+    .site-scores-plane .site-layers i:nth-child(3) { --w: 140%; }
   }
   @media (max-width: 480px) {
     .site-hero-actions { gap: 8px; }

@@ -6,6 +6,8 @@
  *   <div class="site-weight"></div>    a square per kilobyte of CSS, filled for
  *                                      what is left after PurgeCSS, from
  *                                      tools/css-weight.data.json
+ *   <ul class="site-dials"></ul>       a dial for every Lighthouse score, a line per
+ *                                      point, from tools/lighthouse.data.json
  *   <fieldset class="site-swatches">   the main colors to choose from
  *   <pre class="site-root-code"></pre> what to paste into a project for each of them
  *
@@ -150,12 +152,55 @@ function weightDrawing(lang) {
   );
 }
 
+const SCORES = JSON.parse(fs.readFileSync(new URL('./lighthouse.data.json', import.meta.url), 'utf8'));
+const SCORE_NAMES = {
+  performance: { pl: 'Wydajność', en: 'Performance', de: 'Leistung' },
+  accessibility: { pl: 'Dostępność', en: 'Accessibility', de: 'Barrierefreiheit' },
+  bestPractices: { pl: 'Dobre praktyki', en: 'Best practices', de: 'Best Practices' },
+  seo: { pl: 'SEO', en: 'SEO', de: 'SEO' },
+};
+if (Object.keys(SCORE_NAMES).some((key) => SCORES[key] !== 100)) {
+  throw new Error('[site-home] The heading on the home page promises 100 four times, but tools/lighthouse.data.json has less. Find the cause or change the heading in src/index*.html and this check.');
+}
+
+/** The arc over the first `points` of a hundred, from the top. Two halves, because one arc cannot be a whole circle. */
+function dialArc(points) {
+  const at = (share) => {
+    const angle = (points / 100) * share * 2 * Math.PI;
+    return `${(100 + 88 * Math.sin(angle)).toFixed(2)} ${(100 - 88 * Math.cos(angle)).toFixed(2)}`;
+  };
+  return `M${at(0)}A88 88 0 0 1 ${at(0.5)}A88 88 0 0 1 ${at(1)}`;
+}
+
+/** A dial of a hundred lines, one for each point. The dashes are the lines, pathLength counts them. */
+function scoreDial(key, lang) {
+  const score = SCORES[key];
+  return el(
+    'li',
+    {},
+    el(
+      'svg',
+      { viewBox: '0 0 200 200', 'aria-hidden': 'true' },
+      el('path', { class: 'site-dial-off', d: dialArc(100), pathLength: '100' }, ''),
+      el('path', { class: 'site-dial-on', d: dialArc(score), pathLength: score }, '')
+    ),
+    el('strong', {}, String(score)),
+    ' ',
+    el('span', {}, escapeText(SCORE_NAMES[key][lang]))
+  );
+}
+
+/** "22 grudnia 2026", as the reader writes it. */
+const measuredOn = (lang) => new Date(SCORES.measured).toLocaleDateString(lang === 'en' ? 'en-GB' : lang, { dateStyle: 'long', timeZone: 'UTC' });
+export const LIGHTHOUSE = { version: SCORES.lighthouse, measuredOn };
+
 export function addHomeParts({ __page: page, __lang: lang }) {
   return (tree) => {
     if (page !== 'index') return tree;
     for (const node of [...elements(tree)]) {
       if (hasClass(node, 'site-groups')) node.content = COMPONENTS.map((group) => groupTile(group, lang));
       if (hasClass(node, 'site-weight')) node.content = [weightDrawing(lang)];
+      if (hasClass(node, 'site-dials')) node.content = Object.keys(SCORE_NAMES).map((key) => scoreDial(key, lang));
       if (hasClass(node, 'site-swatches')) node.content = [...(node.content ?? []), ...COLORS.map((color) => swatch(color, lang))];
       if (hasClass(node, 'site-root-code')) node.content = [el('code', {}, ':root {\n', ...COLORS.map(colorCode), '}')];
     }
