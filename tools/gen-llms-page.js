@@ -72,7 +72,6 @@ const w = (s) => out.push(s);
 let listOpen = false;
 let pendingTopLi = false;
 let subListOpen = false;
-let firstH2 = true;
 
 function closePendingTopLi() {
   if (!pendingTopLi) return;
@@ -95,7 +94,7 @@ function closeList() {
 let i = 0;
 if (lines[0] && lines[0].startsWith('# ')) i = 1;
 if (lines[i] && lines[i].trim() && !lines[i].startsWith('#')) {
-  w(`<p class="text-muted mb-4">${inline(lines[i].trim())}</p>`);
+  w(`<p>${inline(lines[i].trim())}</p>`);
   i++;
 }
 
@@ -109,14 +108,13 @@ for (; i < lines.length; i++) {
 
   if (line.startsWith('## ')) {
     closeList();
-    w(`<h2 class="text-8 fw-bold mb-3${firstH2 ? '' : ' mt-5'}">${inline(line.slice(3).trim())}</h2>`);
-    firstH2 = false;
+    w(`<h2>${inline(line.slice(3).trim())}</h2>`);
     continue;
   }
 
   if (line.startsWith('### ')) {
     closeList();
-    w(`<h3 class="text-6 fw-bold mb-2 mt-4">${inline(line.slice(4).trim())}</h3>`);
+    w(`<h3>${inline(line.slice(4).trim())}</h3>`);
     continue;
   }
 
@@ -138,7 +136,7 @@ for (; i < lines.length; i++) {
   if (top) {
     closePendingTopLi();
     if (!listOpen) {
-      w('<ul class="text-secondary mb-4">');
+      w('<ul>');
       listOpen = true;
     }
     w(`  <li>${inline(top[1])}`);
@@ -150,7 +148,7 @@ for (; i < lines.length; i++) {
   // but without this fallback a silent source-format error would drop
   // content).
   closeList();
-  w(`<p class="text-secondary mb-3">${inline(line.trim())}</p>`);
+  w(`<p>${inline(line.trim())}</p>`);
 }
 closeList();
 

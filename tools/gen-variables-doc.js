@@ -223,31 +223,31 @@ for (const g of GROUPS) {
   const names = Object.keys(GLOBAL).filter((n) => GLOBAL[n][0] === g.id);
   const anyDark = names.some((n) => dark.has(n));
 
-  w(`<section class="mb-5" id="vars-${g.id}">`);
-  w(`  <h3 class="text-6 fw-bold mb-2">${g.title} <span class="badge badge-secondary">${names.length}</span></h3>`);
-  w(`  <p class="text-muted mb-3">${g.intro}</p>`);
-  w('  <div class="table-wrapper mb-3">');
-  w('    <table class="table table-sm table-hover table-cards">');
-  w('      <thead class="thead-light">');
+  w(`<section id="vars-${g.id}">`);
+  w(`  <h3>${g.title} <span class="badge badge-secondary">${names.length}</span></h3>`);
+  w(`  <p>${g.intro}</p>`);
+  w('  <div class="overflow-auto">');
+  w('    <table class="table site-doc-table">');
+  w('      <thead>');
   w('        <tr>');
-  w('          <th>Zmienna</th>');
-  w('          <th>Wartość</th>');
-  if (anyDark) w('          <th>Dark mode</th>');
-  w('          <th>Co steruje</th>');
-  w('          <th>Używana w</th>');
+  w('          <th scope="col">Zmienna</th>');
+  w('          <th scope="col">Wartość</th>');
+  if (anyDark) w('          <th scope="col">Dark mode</th>');
+  w('          <th scope="col">Co steruje</th>');
+  w('          <th scope="col">Używana w</th>');
   w('        </tr>');
   w('      </thead>');
   w('      <tbody>');
 
   for (const n of names) {
     w('        <tr>');
-    w(`          <td data-label="Zmienna"><code class="fw-bold">${esc(n)}</code></td>`);
+    w(`          <th scope="row"><code>${esc(n)}</code></th>`);
     w(`          <td data-label="Wartość">${val(light.get(n))}</td>`);
     if (anyDark) {
       w(`          <td data-label="Dark mode">${dark.has(n) ? val(dark.get(n)) : '<span class="text-muted">bez zmian</span>'}</td>`);
     }
     w(`          <td data-label="Co steruje">${GLOBAL[n][1]}</td>`);
-    w(`          <td data-label="Używana w" class="text-xs">${usage(n)}</td>`);
+    w(`          <td data-label="Używana w">${usage(n)}</td>`);
     w('        </tr>');
   }
 
@@ -267,15 +267,15 @@ for (const [n, [comp]] of Object.entries(COMPONENT)) {
   byComponent.get(comp).push(n);
 }
 
-w('<div class="table-wrapper mb-3">');
-w('  <table class="table table-sm table-hover table-cards">');
-w('    <thead class="thead-light">');
+w('<div class="overflow-auto">');
+w('  <table class="table site-doc-table">');
+w('    <thead>');
 w('      <tr>');
-w('        <th>Komponent</th>');
-w('        <th>Zmienna</th>');
-w('        <th>Domyślnie</th>');
-w('        <th>Rodzaj</th>');
-w('        <th>Co steruje</th>');
+w('        <th scope="col">Komponent</th>');
+w('        <th scope="col">Zmienna</th>');
+w('        <th scope="col">Domyślnie</th>');
+w('        <th scope="col">Rodzaj</th>');
+w('        <th scope="col">Co steruje</th>');
 w('      </tr>');
 w('    </thead>');
 w('    <tbody>');
@@ -288,7 +288,7 @@ for (const [comp, names] of [...byComponent].sort((a, b) => a[0].localeCompare(b
       : '<span class="badge badge-secondary">wewnętrzna</span>';
     w('      <tr>');
     w(`        <td data-label="Komponent">${i === 0 ? `<strong>${esc(comp)}</strong>` : ''}</td>`);
-    w(`        <td data-label="Zmienna"><code class="fw-bold">${esc(n)}</code></td>`);
+    w(`        <th scope="row"><code>${esc(n)}</code></th>`);
     w(`        <td data-label="Domyślnie">${val(component.get(n).value)}</td>`);
     w(`        <td data-label="Rodzaj">${badge}</td>`);
     w(`        <td data-label="Co steruje">${desc}</td>`);
@@ -304,14 +304,14 @@ flush('variables-component.html');
 
 /* --- 6c. Pure inputs --- */
 
-w('<div class="table-wrapper mb-3">');
-w('  <table class="table table-sm table-hover table-cards">');
-w('    <thead class="thead-primary">');
+w('<div class="overflow-auto">');
+w('  <table class="table site-doc-table">');
+w('    <thead>');
 w('      <tr>');
-w('        <th>Zmienna</th>');
-w('        <th>Obszar</th>');
-w('        <th>Gdy nie ustawisz</th>');
-w('        <th>Co ustawia</th>');
+w('        <th scope="col">Zmienna</th>');
+w('        <th scope="col">Obszar</th>');
+w('        <th scope="col">Gdy nie ustawisz</th>');
+w('        <th scope="col">Co ustawia</th>');
 w('      </tr>');
 w('    </thead>');
 w('    <tbody>');
@@ -319,7 +319,7 @@ w('    <tbody>');
 for (const [n, [area, desc]] of Object.entries(INPUT)) {
   const fb = input.get(n).fallback;
   w('      <tr>');
-  w(`        <td data-label="Zmienna"><code class="fw-bold">${esc(n)}</code></td>`);
+  w(`        <th scope="row"><code>${esc(n)}</code></th>`);
   w(`        <td data-label="Obszar">${esc(area)}</td>`);
   w(`        <td data-label="Gdy nie ustawisz">${fb ? val(fb) : '<span class="badge badge-warning">wymagana</span>'}</td>`);
   w(`        <td data-label="Co ustawia">${desc}</td>`);

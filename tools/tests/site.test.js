@@ -91,7 +91,7 @@ const count = (html, re) => (html.match(re) || []).length;
 check('every page has one top bar, one command palette and one footer',
   pages.flatMap(({ file }) => {
     const html = markup.get(file);
-    const found = [/<nav class="navbar site-navbar"/g, /<dialog[^>]* id="site-palette"/g, /<footer class="site-footer(-slim)?"/g]
+    const found = [/<nav class="navbar site-navbar navbar-sticky"/g, /<dialog[^>]* id="site-palette"/g, /<footer class="site-footer(-slim)?"/g]
       .map((re) => count(html, re));
     return found.every((n) => n === 1) ? [] : [`${file}: ${found.join(', ')}`];
   }));
@@ -99,14 +99,16 @@ check('every page has one top bar, one command palette and one footer',
 const SECTION = /^(docs|examples-|builder|theme-editor|download|changelog|components)/;
 check('the top bar marks the current section',
   pages.filter(({ file }) => {
-    const [bar] = markup.get(file).match(/<nav class="navbar site-navbar"[\s\S]*?<\/nav>/) || [''];
+    const [bar] = markup.get(file).match(/<nav class="navbar site-navbar navbar-sticky"[\s\S]*?<\/nav>/) || [''];
     return count(bar, / aria-current="/g) !== (SECTION.test(file) ? 1 : 0);
   }).map(({ file }) => file));
 
 const framed = pages.filter(({ file }) => markup.get(file).includes('class="site-doc-layout'));
-check(`${framed.length} pages in the documentation frame: one h1, one open group with this page in it, neighbours, code bars`,
+check(`${framed.length} pages in the documentation frame: one h1, one open group with this page in it, neighbours, code bars, a table of classes`,
   framed.flatMap(({ file, h1 }) => {
     const html = markup.get(file);
+    // The live examples may show a copy button or a panel of their own.
+    const outside = html.replace(/<div\s+class="component-preview[\s\S]*?<div\s+class="component-code/g, '');
     const [tree] = html.match(/<nav class="site-doc-tree"[\s\S]*?<\/nav>/) || [''];
     const [open] = tree.match(/<details open[\s\S]*?<\/details>/) || [''];
     const [next] = html.match(/<nav class="site-doc-next"[\s\S]*?<\/nav>/) || [''];
@@ -115,8 +117,10 @@ check(`${framed.length} pages in the documentation frame: one h1, one open group
       (count(tree, /<details open/g) !== 1 || count(tree, / aria-current="page"/g) !== 1 || !open.includes(' aria-current="page"')) && 'current page in the tree',
       !next.includes(' rel="') && 'no neighbours',
       // A button left outside the bar would sit on the first line of the code.
-      count(html, /class="btn-copy"/g) !== count(html, /class="site-code-bar"/g) && 'copy button without a bar',
-      /class="admin-(layout|main)"/.test(html.replace(/<div class="component-preview[\s\S]*?<div class="component-code/g, '')) && 'the old frame is still there',
+      count(outside, /<button[^>]* class="btn-copy"/g) !== count(outside, /class="site-code-bar"/g) && 'copy button without a bar',
+      /<main class="admin-main"/.test(outside) && 'the old frame is still there',
+      file.startsWith('examples-') && !html.includes('site-doc-table') && 'no table of classes',
+      / data-components="|class="component-code"[^>]* data-lang="/.test(outside) && 'a build mark left in the page',
     ].filter(Boolean);
     return problems.map((problem) => `${file}: ${problem}`);
   }));
@@ -213,7 +217,7 @@ const worker = async () => {
     await context.close();
   }
 };
-await Promise.all(Array.from({ length: 6 }, worker));
+await Promise.all(Array.from({ length: 12 }, worker));
 check(`${total} views at 360 and 390 px: nothing sticks out of the screen`, wide.sort());
 
 console.log(failed ? `\n${failed} check(s) failed` : '\nall checks passed');

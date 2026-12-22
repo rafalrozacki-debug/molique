@@ -12,6 +12,8 @@
  *   - "On this page", from the page's own h2 headings
  *   - the previous and the next page
  *   - the bar above every code block that has a copy button
+ *   - under the examples of a component: its classes and its pitfalls, see
+ *     tools/site-doc-reference.js
  *
  * WHAT A PAGE WRITES
  *   <main class="site-doc">
@@ -23,57 +25,37 @@
  * A heading without an id gets one from its text. Write the id by hand where a
  * changed heading must keep its old address. Headings inside .component-preview
  * belong to the demo, so they are left alone.
+ *
+ * The language in the bar above a code block is recognised from the code. Where
+ * that goes wrong, write it: <div class="component-code" data-lang="CSS">.
  */
 
 import { COMPONENTS, DOCS, SECTION_HOME, pageHref, sectionOf } from './site-nav.data.js';
+import { classesSection, pitfallsSection } from './site-doc-reference.js';
+import { el, elements, escapeText, hasClass, textOf } from './site-doc-tree.js';
 
 const TEXT = {
   pl: {
     change: 'Zmień', close: 'Zamknij',
     filter: 'Filtruj listę', filterComponents: 'Filtruj komponenty', filterDocs: 'Filtruj strony dokumentacji',
     components: 'Komponenty', docs: 'Dokumentacja', breadcrumb: 'Okruszki',
-    toc: 'Na tej stronie', next: 'Dalej', prev: 'Wstecz', neighbours: 'Sąsiednie strony', code: 'Kod',
+    toc: 'Na tej stronie', next: 'Dalej', prev: 'Wstecz', neighbours: 'Sąsiednie strony', code: 'Kod', shell: 'Terminal',
   },
   en: {
     change: 'Change', close: 'Close',
     filter: 'Filter the list', filterComponents: 'Filter components', filterDocs: 'Filter documentation pages',
     components: 'Components', docs: 'Documentation', breadcrumb: 'Breadcrumb',
-    toc: 'On this page', next: 'Next', prev: 'Back', neighbours: 'Neighbouring pages', code: 'Code',
+    toc: 'On this page', next: 'Next', prev: 'Back', neighbours: 'Neighbouring pages', code: 'Code', shell: 'Terminal',
   },
   de: {
     change: 'Ändern', close: 'Schließen',
     filter: 'Liste filtern', filterComponents: 'Komponenten filtern', filterDocs: 'Dokumentationsseiten filtern',
     components: 'Komponenten', docs: 'Dokumentation', breadcrumb: 'Brotkrumen',
-    toc: 'Auf dieser Seite', next: 'Weiter', prev: 'Zurück', neighbours: 'Benachbarte Seiten', code: 'Code',
+    toc: 'Auf dieser Seite', next: 'Weiter', prev: 'Zurück', neighbours: 'Benachbarte Seiten', code: 'Code', shell: 'Terminal',
   },
 };
 
-/* ---------- 1. Small helpers for the posthtml tree ---------- */
-
-const el = (tag, attrs, ...content) => ({ tag, attrs, content });
-const escapeText = (text) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-const hasClass = (node, name) => (node?.attrs?.class ?? '').split(/\s+/).includes(name);
-const isElement = (node) => typeof node === 'object' && node !== null && !Array.isArray(node);
-
-/** Every element below `content`, in order. `stop` keeps the walk out of a branch. */
-function* elements(content, stop = () => false) {
-  for (const node of [content].flat(Infinity)) {
-    if (!isElement(node)) continue;
-    yield node;
-    if (!stop(node)) yield* elements(node.content ?? [], stop);
-  }
-}
-
-/** Text as written in the source, entities included. Icons have none. */
-function textOf(content) {
-  return [content]
-    .flat(Infinity)
-    .map((node) => (typeof node === 'string' ? node : isElement(node) && node.tag !== 'svg' ? textOf(node.content ?? []) : ''))
-    .join('')
-    .replace(/<!--[\s\S]*?-->/g, '')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
+/* ---------- 1. Addresses of the headings ---------- */
 
 /** "7. Sortowalna lista" -> "7-sortowalna-lista". The same rule for all three languages. */
 export function slugify(text) {
@@ -213,6 +195,20 @@ function collectHeadings(main, tree) {
   return headings;
 }
 
+/** What the reader is about to copy. Comments at the top say nothing about it, so they go first. */
+function languageOf(code, t) {
+  const text = code.replace(/^\s*((\/\*[\s\S]*?\*\/|\/\/[^\n]*|#[^\n{]*)\s+)+/, '').trimStart();
+  if (text.startsWith('&lt;?php')) return 'PHP';
+  if (text.startsWith('&lt;')) return 'HTML';
+  if (/^(npm|npx|git|node|cd) /.test(text)) return t.shell;
+  if (/^(import|export|const|let|var|function|async|await|if|new|module\.|Molique\w+)\b/.test(text) || /^\w+(\.\w+)+\(/.test(text)) return 'JavaScript';
+  if (/^(@[a-z-]+|[.:#[*a-z][^;(=]*)[^;=]*\{/.test(text) || /^--[\w-]+:/.test(text)) return 'CSS';
+  return t.code;
+}
+
+/** Source text of a code block with its line breaks: textOf() joins the lines. */
+const rawText = (content) => [content].flat(Infinity).map((node) => (typeof node === 'string' ? node : rawText(node.content ?? []))).join('');
+
 /** The copy button moves from the corner of the code to a bar above it. */
 function addCodeBars(main, t) {
   for (const box of elements(main.content)) {
@@ -220,10 +216,27 @@ function addCodeBars(main, t) {
     const button = box.content.find((node) => hasClass(node, 'btn-copy'));
     const pre = box.content.find((node) => node.tag === 'pre');
     if (!button || !pre) continue;
-    const language = box.attrs['data-lang'] ?? (textOf(pre.content).startsWith('&lt;') ? 'HTML' : t.code);
+    const language = box.attrs['data-lang'] ?? languageOf(rawText(pre.content), t);
+    delete box.attrs['data-lang'];
     button.attrs = { type: 'button', ...button.attrs };
     box.content = [el('div', { class: 'site-code-bar' }, el('span', {}, language), button), ...box.content.filter((node) => node !== button)];
   }
+}
+
+/** Classes and pitfalls close a component page. What the page wrote itself has priority. */
+function addReference(main, page, lang) {
+  const own = [...elements(main.content, (node) => hasClass(node, 'component-preview'))];
+  const classes = classesSection(page, lang);
+  if (!classes && !own.some((node) => hasClass(node, 'site-doc-table'))) {
+    throw new Error(`[site-doc-frame] "${page}" has no table of classes: list them in tools/component-classes.data.js`);
+  }
+  const traps = own.some((node) => hasClass(node, 'site-doc-traps')) ? null : pitfallsSection(page, lang);
+  main.content.push(...[classes, traps].filter(Boolean));
+}
+
+/** The attribute did its job in tools/site-doc-reference.js, readers do not need it. */
+function dropMarks(main) {
+  for (const node of elements(main.content)) delete node.attrs?.['data-components'];
 }
 
 /** The breadcrumb goes above the h1, the class of the component into it. */
@@ -243,6 +256,8 @@ export function addDocFrame({ __page: page, __lang: lang }) {
 
     const t = TEXT[lang];
     const place = locate(page);
+    if (place.isComponent) addReference(main, page, lang);
+    dropMarks(main);
     const headings = collectHeadings(main, tree);
     addCodeBars(main, t);
     addHead(main, place, lang, t);

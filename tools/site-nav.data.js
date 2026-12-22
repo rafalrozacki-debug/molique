@@ -277,7 +277,7 @@ export const COMPONENTS = [
       {
         page: 'examples-mega-menu',
         selector: '.mega-menu',
-        title: same('Mega menu'),
+        title: { pl: 'Mega menu', en: 'Mega menu', de: 'Mega Menu' },
         tags: same('menu'),
       },
       {
@@ -390,7 +390,7 @@ export const COMPONENTS = [
       },
       {
         page: 'examples-stats-cards',
-        selector: '.stat-tile',
+        selector: '.stat-card',
         title: { pl: 'Karty statystyk', en: 'Stat cards', de: 'Statistikkarten' },
         tags: { pl: 'kpi licznik', en: 'kpi counter', de: 'kpi zahler' },
       },
@@ -445,7 +445,7 @@ export const COMPONENTS = [
       {
         page: 'examples-input-groups',
         selector: '.input-group',
-        title: same('Input groups'),
+        title: { pl: 'Input groups', en: 'Input groups', de: 'Input Groups' },
         tags: { pl: 'pole przycisk', en: 'field button', de: 'feld button' },
       },
       {
@@ -480,7 +480,7 @@ export const COMPONENTS = [
       },
       {
         page: 'examples-toasts',
-        selector: '.toast-stack',
+        selector: '.toast',
         title: { pl: 'Powiadomienia', en: 'Toasts', de: 'Toasts' },
         tags: { pl: 'toast komunikat', en: 'notification message', de: 'benachrichtigung meldung' },
       },
@@ -498,7 +498,7 @@ export const COMPONENTS = [
       },
       {
         page: 'examples-lightbox',
-        selector: '.lightbox-overlay',
+        selector: 'data-lightbox',
         title: same('Lightbox'),
         tags: { pl: 'galeri zdjeci', en: 'gallery photos', de: 'galerie bilder' },
       },
@@ -565,7 +565,7 @@ export const COMPONENTS = [
       {
         page: 'examples-speed-dial',
         selector: '.speed-dial',
-        title: same('Speed dial'),
+        title: { pl: 'Speed dial', en: 'Speed dial', de: 'Speed Dial' },
         tags: { pl: 'plywajac', en: 'floating', de: 'schweben' },
       },
       {

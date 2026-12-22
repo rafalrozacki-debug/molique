@@ -24,6 +24,7 @@ sugestia - przed uznaniem zmiany za skończoną, przejdź ją całą.
 | 2 | `tools/builder-i18n.data.js` - wpis EN/DE dla nowego pliku komponentu | zawsze (nowy plik `.scss` w `components/`) - **build się nie zbuduje bez tego**, to pierwsza z TRZECH bramek na liście (pozostałe: punkty 4 i 4a) |
 | 3 | `src/docs-*.html` (PL/EN/DE) - żywy przykład + tabela klas na właściwej stronie referencyjnej | zawsze (nowa klasa publiczna) |
 | 4 | `tools/cheatsheet.data.js` - wpis w spisie klas (PL/EN/DE naraz) | zawsze (nowa klasa publiczna) - **drugi punkt-bramka na liście**: `tools/gen-cheatsheet.js` przerywa build, gdy w skompilowanym CSS jest klasa bez wpisu ALBO gdy wpis wskazuje klasę, której już nie ma. `src/docs-classes.*.html` NIE edytujesz - to `<include>` partiala generowanego do `.gitignore`. Klasa będąca wyłącznie hakiem dla JS (bez reguły CSS, jak `.btn-magnetic`) dostaje `cssless: true`. `tags` to NIE dowolne słowa, tylko klucze ze słownika `TAGS` na górze tego pliku - nieznany klucz wywala build; nowy problem do wyszukania = najpierw nowy klucz z rdzeniami PL/EN/DE |
+| 4b | `tools/component-classes.data.js` - do której strony `examples-*` należy wiersz ze spisu klas | gdy klasa ma swoją stronę komponentu: z tych `id` build składa tabelę „Klasy” pod przykładami w trzech językach. **Bramka:** nieznane `id` albo strona komponentu bez wpisu i bez własnej tabeli przerywa build |
 | 4a | `tools/variables-doc.data.js` - opis każdej nowej zmiennej CSS | zawsze (nowa `--zmienna` w SCSS) - **trzecia bramka**, odkryta 2026-11-25 przy spinnerach (lista mówiła wtedy o dwóch): `tools/gen-variables-doc.js` przerywa build, gdy w SCSS jest zmienna bez opisu. Dwie mapy: `COMPONENT` dla prywatnych `--_nazwa` (format `['Grupa', 'internal', 'opis']`), `INPUT` dla tokenów, które ustawia integrator (`['Grupa', 'opis']`). Grupa to dowolna etykieta tekstowa - `GROUPS` na górze pliku dotyczy wyłącznie zmiennych globalnych z `:root` |
 | 5 | `llms.txt` (jeden plik, PL) | zawsze (nowa klasa publiczna) - `docs-llms.html` regeneruje się z niego automatycznie, nic więcej nie trzeba ręcznie edytować |
 | 6 | `~/.claude/molique.md` (globalny słownik użytkownika, poza tym repo) | zawsze (nowa klasa publiczna) - inaczej Claude pracujący nad projektem klienckim nie wie, że klasa istnieje |
@@ -46,8 +47,29 @@ Wstecz/Dalej i pasek nad kodem z `.btn-copy`. Wygląd siedzi w `site/molique-sit
 - Styl tekstu strony kończy się na `.component-preview`
   (`@scope (.site-doc) to (.component-preview)`), więc demo pokazuje czysty
   framework. Nie dopisuj reguł, które wchodzą do środka podglądu.
-- Etykieta paska nad kodem to „HTML”, gdy kod zaczyna się od znacznika. Inny język
-  podaj w `data-lang` na `.component-code`.
+- Etykietę paska nad kodem zgaduje `languageOf()` (HTML, PHP, CSS, JavaScript,
+  Terminal, w ostateczności „Kod”). Gdy się myli, wpisz `data-lang="CSS"` na
+  `.component-code`.
+- **Tabela „Klasy” i „Pułapki” na stronie komponentu są generowane**
+  (`tools/site-doc-reference.js`). Opisy klas żyją tylko w `cheatsheet.data.js`.
+  Pułapka żyje tylko na stronie `docs-*`: `<li data-components="examples-buttons">`
+  w `ol.site-doc-traps` pokazuje ją też na stronie przycisków, w tym samym języku.
+  Taka pułapka musi być zrozumiała poza swoją stroną: bez „sekcja 5”, bez
+  `href="#..."` (to przerywa build), z linkiem `docs-...#kotwica`.
+- Klocki treści: `div.site-doc-note` (ramka z uwagą), `div.overflow-auto >
+  table.table.site-doc-table` (nazwa w `<th scope="row">`, od trzech kolumn
+  `data-label` na komórkach, bo na telefonie wiersz układa się w stos),
+  `ul.site-doc-links` (odsyłacze). Bez klas ozdobnych: utilities mają
+  `!important` i wygrają ze stylem strony.
+- **Pasek strony ma `.navbar-sticky`, choć się nie chowa.** `molique-script.js`
+  steruje PIERWSZYM paskiem `.navbar-sticky/-transparent/-pill` na stronie. Bez tej
+  klasy było nim demo na `examples-navbar` i po przewinięciu wyrywało się z ramki.
+- Demo potrzebujące całego okna (panel admina) stoi w `iframe srcdoc`:
+  `src/partials/demo-admin-layout.html`. Drugi `h1` w demie zamień na `h2`
+  z tym samym wyglądem, `test:site` liczy je na stronie.
+- Starą ramę mają już tylko `docs-classes`, `docs-roadmap` i strony spoza
+  dokumentacji. Partiale sidebarów i skrypt sidebara w `head.html` usuń dopiero,
+  gdy ostatnia z nich przejdzie na nową.
 
 ## Kiedy wersjonować, a kiedy batchować
 
