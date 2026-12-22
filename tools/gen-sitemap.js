@@ -24,6 +24,7 @@
 
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const SITE_URL = 'https://molique.dev';
@@ -56,6 +57,30 @@ function priorityFor(base) {
 
 const today = new Date().toISOString().slice(0, 10);
 
+// <lastmod> = the day the page's own file last changed, from git. It used to
+// be the build date for every page, and Google ignores lastmod altogether on
+// sites where it turns out not to be true. A file with uncommitted changes
+// counts as changed today. No git (a ZIP of the repo) = no lastmod.
+function readChangeDates() {
+  const git = (...args) =>
+    execFileSync('git', args, { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] });
+  const dates = new Map();
+  try {
+    let date = '';
+    for (const line of git('log', '--format=@%cs', '--name-only', '--', 'src/*.html').split('\n')) {
+      if (line.startsWith('@')) date = line.slice(1);
+      else if (line && !dates.has(line)) dates.set(line, date);
+    }
+    for (const line of git('status', '--porcelain', '--', 'src/*.html').split('\n')) {
+      if (line) dates.set(line.slice(3), today);
+    }
+  } catch {
+    console.warn('sitemap.xml: git is not available, leaving out <lastmod>');
+  }
+  return dates;
+}
+const changeDates = readChangeDates();
+
 const pages = readdirSync(srcDir)
   .filter((f) => f.endsWith('.html'))
   .map((f) => {
@@ -67,6 +92,7 @@ const pages = readdirSync(srcDir)
 const urls = pages.map(({ base, locale }) => ({
   loc: `${SITE_URL}/${toPrettyUrl(base, locale)}`,
   priority: priorityFor(base),
+  lastmod: changeDates.get(`src/${base}${locale ? `.${locale}` : ''}.html`),
 }));
 
 const xml = [
@@ -74,7 +100,7 @@ const xml = [
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
   ...urls.map(
     (u) =>
-      `   <url>\n      <loc>${u.loc}</loc>\n      <lastmod>${today}</lastmod>\n      <priority>${u.priority}</priority>\n   </url>`
+      `   <url>\n      <loc>${u.loc}</loc>${u.lastmod ? `\n      <lastmod>${u.lastmod}</lastmod>` : ''}\n      <priority>${u.priority}</priority>\n   </url>`
   ),
   '</urlset>',
   '',

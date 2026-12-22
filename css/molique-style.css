@@ -735,6 +735,10 @@
     corner-shape: var(--corner-shape);
     word-break: break-word;
   }
+  /* A long line of code scrolls inside its block, not off the screen. */
+  pre {
+    overflow-x: auto;
+  }
   pre code {
     font-size: inherit;
     color: inherit;
@@ -10359,13 +10363,15 @@
   .timeline-labeled .timeline-item {
     /* Grid layout */
     display: grid;
-    grid-template-columns: var(--timeline-label-width) 24px 1fr;
+    /* minmax(0, ...): a bare 1fr never gets narrower than its longest word
+       or code snippet, and pushed the card off a phone screen. */
+    grid-template-columns: var(--timeline-label-width) 24px minmax(0, 1fr);
     gap: calc(var(--spacing-unit) * 2);
     /* Mobile: date above the content */
   }
   @media (max-width: 991px) {
     .timeline-labeled .timeline-item {
-      grid-template-columns: 24px 1fr;
+      grid-template-columns: 24px minmax(0, 1fr);
     }
     .timeline-labeled .timeline-item .timeline-label {
       grid-column: 2;

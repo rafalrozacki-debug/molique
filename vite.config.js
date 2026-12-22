@@ -236,6 +236,9 @@ function computeI18nLocals(filename) {
     __hasDe: hasDe,
     // Bezwzgledne adresy WYLACZNIE do <link rel="alternate" hreflang="...">
     // w head.html - nigdzie indziej (nawigacja zostaje wzgledna).
+    // Adres TEJ strony, do <link rel="canonical"> - zawsze rowny jednemu
+    // z hreflangow nizej, inaczej Google ignoruje caly zestaw.
+    __canonical: toAbsoluteUrl(base, match[2] || null),
     __hreflangPl: toAbsoluteUrl(base, null),
     __hreflangEn: toAbsoluteUrl(base, 'en'),
     __hreflangDe: toAbsoluteUrl(base, 'de'),

@@ -140,12 +140,14 @@
 
     /* Grid layout */
     display: grid;
-    grid-template-columns: var(--timeline-label-width) 24px 1fr;
+    /* minmax(0, ...): a bare 1fr never gets narrower than its longest word
+       or code snippet, and pushed the card off a phone screen. */
+    grid-template-columns: var(--timeline-label-width) 24px minmax(0, 1fr);
     gap: calc(var(--spacing-unit) * 2);
 
     /* Mobile: date above the content */
     @include mq(md, max) {
-      grid-template-columns: 24px 1fr;
+      grid-template-columns: 24px minmax(0, 1fr);
       
       .timeline-label {
         grid-column: 2;
