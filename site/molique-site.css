@@ -14,7 +14,10 @@
  *  2. Shared
  *  3. Top bar (on top of .navbar)
  *  4. Command palette
- *  5. Footer
+ *  5. Documentation frame
+ *  6. Tree and table of contents
+ *  7. Component page and code
+ *  8. Footer
  */
 
 @layer reset, base, layout, components, modules, utilities;
@@ -28,6 +31,7 @@
        the dark theme and white text on it stops being readable. */
     --site-plane: #4F46E5;
     --site-soft: color-mix(in srgb, var(--primary) 13%, var(--bg-surface));
+    --site-line: color-mix(in srgb, var(--text-main) 38%, var(--bg-surface));
     --site-gutter: clamp(24px, 5vw, 72px);
     --site-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   }
@@ -245,7 +249,349 @@
   }
 
   /* =========================================
-     5. FOOTER
+     5. DOCUMENTATION FRAME
+     Markup from tools/site-doc-frame.js, around <main class="site-doc">.
+     ========================================= */
+  .site-doc-layout {
+    display: grid;
+    grid-template-columns: 272px minmax(0, 1fr);
+    max-width: 1480px;
+    margin-inline: auto;
+  }
+  .site-doc-layout-toc { grid-template-columns: 272px minmax(0, 1fr) 216px; }
+
+  .site-doc-side {
+    position: sticky;
+    top: var(--navbar-h);
+    align-self: start;
+    box-sizing: border-box;
+    max-height: calc(100dvh - var(--navbar-h));
+    padding: 20px 12px 32px 24px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-color) transparent;
+  }
+
+  .site-doc {
+    box-sizing: border-box;
+    min-width: 0;
+    padding: 34px 48px 96px;
+  }
+
+  /* The look of the text stops at the edge of every demo: a heading or a
+     paragraph inside .component-preview shows what the framework does. */
+  @scope (.site-doc) to (.component-preview) {
+    h1 {
+      margin: 0;
+      font-size: clamp(2.5rem, 1.6rem + 3vw, 3.75rem);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.04em;
+    }
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.75rem;
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+    }
+    h3 { margin: 36px 0 10px; font-size: 1.25rem; font-weight: 600; line-height: 1.3; }
+
+    /* All four sides: the framework gives a bare <section> its own padding. */
+    section { padding: 52px 0 0; }
+    section > p {
+      max-width: 660px;
+      margin: 0 0 18px;
+      color: var(--text-muted);
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+    .site-lead { max-width: 640px; margin-top: 14px; }
+
+    /* A piece of code moves to the next line whole and breaks only when it is
+       longer than the line: "--tab-count" used to be cut at its first hyphen. */
+    :is(p, li, dd, td) > code { display: inline-block; max-width: 100%; overflow-wrap: anywhere; line-height: 1.4; }
+  }
+
+  .site-lead {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+
+  .site-doc-breadcrumb .breadcrumb {
+    margin-bottom: 14px;
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    a { color: inherit; }
+  }
+
+  /* A name written like a selector, the same way as the logo: .tabs{}. What is
+     drawn around it is decoration, so readers and search engines skip it. */
+  .site-selector, .site-selector-attr {
+    display: inline-block;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    &::before { color: var(--primary); }
+    &::after { color: color-mix(in srgb, var(--text-main) 40%, transparent); font-weight: 400; }
+  }
+  .site-selector {
+    &::before { content: "." / ""; }
+    &::after { content: "{}" / ""; }
+  }
+  .site-selector-attr {
+    &::before { content: "[" / ""; }
+    &::after { content: "]" / ""; }
+  }
+
+  .site-doc-next {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 48px;
+    padding-top: 22px;
+    border-top: 1px solid var(--border-color);
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 44px;
+      color: var(--text-main);
+      font-size: 1.0625rem;
+      font-weight: 600;
+      text-decoration: none;
+      &:hover { color: var(--primary); }
+    }
+    a[rel="next"] { margin-left: auto; }
+    span { color: var(--text-muted); font-weight: 400; }
+  }
+
+  /* On a phone this bar says where the reader is and opens the whole tree. */
+  .site-doc-where { display: none; }
+
+  @media (max-width: 1180px) {
+    .site-doc-layout-toc { grid-template-columns: 272px minmax(0, 1fr); }
+    .site-doc-toc { display: none; }
+  }
+  @media (max-width: 899px) {
+    .site-doc-layout { grid-template-columns: minmax(0, 1fr); }
+    .site-doc { padding: 24px 16px 72px; }
+    .site-doc-breadcrumb { display: none; }
+
+    .site-doc-where {
+      position: sticky;
+      top: var(--navbar-h);
+      z-index: var(--z-index-sticky);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-sizing: border-box;
+      width: 100%;
+      height: 48px;
+      padding-inline: 16px;
+      border: 0;
+      border-bottom: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font: 500 0.9375rem var(--font-family-base);
+      text-align: start;
+      cursor: pointer;
+
+      span { color: var(--text-muted); }
+      b { margin-left: auto; color: var(--primary); font-weight: 600; }
+      &[aria-expanded="false"] .site-doc-where-close,
+      &[aria-expanded="true"] .site-doc-where-open { display: none; }
+      &:focus-visible { outline-offset: -3px; }
+    }
+
+    /* Over the page, not above its content: closing the list leaves the reader
+       in the same place. */
+    .site-doc-nav {
+      position: fixed;
+      inset: calc(var(--navbar-h) + 48px) 0 0;
+      z-index: var(--z-index-sticky);
+      display: none;
+      align-self: stretch;
+      max-height: none;
+      padding: 16px 16px 40px;
+      background: var(--bg-body);
+      &.is-open { display: block; }
+    }
+    :root:has(.site-doc-nav.is-open) { overflow: hidden; }
+    :root:has(.site-doc-where) { scroll-padding-top: 137px; }
+  }
+
+  /* =========================================
+     6. TREE AND TABLE OF CONTENTS
+     ========================================= */
+  .site-doc-tree {
+    details { padding-bottom: 2px; }
+    summary {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 36px;
+      padding: 0 12px 0 6px;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      list-style: none;
+      cursor: pointer;
+
+      &::-webkit-details-marker { display: none; }
+      &:hover { color: var(--primary); }
+      &::before {
+        content: "";
+        flex: none;
+        width: 6px;
+        height: 6px;
+        margin: 0 4px 0 2px;
+        border: solid var(--text-muted);
+        border-width: 0 2px 2px 0;
+        rotate: -45deg;
+        transition: rotate var(--transition-speed);
+      }
+      span {
+        margin-left: auto;
+        color: var(--text-muted);
+        font-size: 0.8125rem;
+        font-weight: 400;
+        font-variant-numeric: tabular-nums;
+      }
+    }
+    details[open] > summary::before { rotate: 45deg; }
+    div { padding: 2px 0 12px 17px; }
+
+    a {
+      display: flex;
+      align-items: center;
+      min-height: 36px;
+      padding-inline: 12px;
+      border-radius: calc(7px * var(--corner-radius-scale));
+      corner-shape: var(--corner-shape);
+      color: var(--text-muted);
+      font-size: 0.9375rem;
+      text-decoration: none;
+
+      &:hover { color: var(--primary); }
+      &[aria-current] { background: var(--site-soft); color: var(--primary); font-weight: 600; }
+    }
+
+    /* While filtering, a group without a hit goes away. The links themselves
+       are hidden by molique-table-search.js. */
+    details:not(:has(a:not([hidden]))) { display: none; }
+  }
+  @media (pointer: coarse), (max-width: 899px) {
+    .site-doc-tree { summary, a { min-height: var(--target-size-min); } }
+  }
+  .site-doc-filter { margin-bottom: 14px; }
+
+  .site-doc-toc {
+    padding: 40px 24px 40px 0;
+    p { margin: 0 0 8px 16px; font-size: 0.875rem; font-weight: 600; }
+    a {
+      display: block;
+      padding: 7px 0 7px 14px;
+      border-left: 2px solid var(--border-color);
+      color: var(--text-muted);
+      font-size: 0.875rem;
+      text-decoration: none;
+
+      &:hover { color: var(--primary); }
+      &[aria-current] { border-color: var(--primary); color: var(--primary); font-weight: 600; }
+    }
+  }
+
+  /* =========================================
+     7. COMPONENT PAGE AND CODE
+     ========================================= */
+  /* Code on the framework's always-dark plane. Its own --code-bg is a slate
+     that sits next to the navy of the rest of the site. */
+  :root:not([data-theme="dark"]) .site-doc { --code-bg: var(--bg-dark-fixed); }
+
+  .site-doc {
+    .component-showcase { margin: 20px 0 0; background: var(--bg-surface); }
+    .component-preview { padding: 34px 32px 38px; background-image: none; }
+    .component-code pre { font-family: var(--site-mono); line-height: 1.65; }
+    .site-code-bar + pre { padding: 8px 24px 26px; }
+  }
+
+  .site-code-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 48px;
+    padding: 4px 10px 0 24px;
+    color: color-mix(in srgb, var(--code-text) 75%, var(--code-bg));
+    font-size: 0.875rem;
+
+    .btn-copy {
+      position: static;
+      min-height: 44px;
+      padding-inline: 14px;
+      border: 0;
+      color: #fff;
+      font: 500 0.875rem var(--font-family-base);
+      backdrop-filter: none;
+      &:not(.is-copied, :hover) { background: transparent; }
+    }
+  }
+
+  /* A table without a frame and capitals: it reads like the text around it. */
+  .site-doc-table {
+    --table-padding-x: 0px;
+    --table-padding-y: 13px;
+    --table-font-size: 0.9375rem;
+    --table-header-font-size: 0.875rem;
+
+    th, td { padding-right: 20px; vertical-align: top; }
+    th {
+      position: static;
+      background: transparent;
+      box-shadow: none;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    thead th { border-bottom: 1px solid var(--site-line); color: var(--text-muted); font-weight: 500; }
+    tbody th {
+      border-bottom: 1px solid var(--border-color);
+      color: var(--text-main);
+      font-weight: 400;
+      line-height: 1.6;
+      code { display: block; padding: 0; background: none; color: inherit; font: inherit; font-family: var(--site-mono); }
+    }
+    tbody tr:last-child > * { border-bottom: 0; }
+  }
+
+  .site-doc-traps {
+    max-width: 680px;
+    margin: 0;
+    dt { margin: 0; color: var(--text-main); font-size: 1rem; font-weight: 600; }
+    dd { margin: 4px 0 20px; color: var(--text-muted); font-size: 1rem; line-height: 1.6; }
+  }
+
+  @media (max-width: 767px) {
+    .site-doc {
+      .component-preview { padding: 24px 16px 28px; }
+      .site-code-bar { padding-left: 16px; }
+      .site-code-bar + pre { padding: 8px 16px 22px; }
+    }
+    /* The name above its description: side by side, the names would be cut at
+       every hyphen. */
+    .site-doc-table {
+      thead { display: none; }
+      &, tbody, tr, th, td { display: block; }
+      tbody th { padding-block: 13px 0; border-bottom: 0; }
+      tbody td { padding-block: 4px 13px; }
+      tr:last-child td { padding-bottom: 0; }
+    }
+  }
+
+  /* =========================================
+     8. FOOTER
      ========================================= */
   .site-footer {
     background: var(--site-plane);
@@ -280,10 +626,13 @@
   .site-footer-slim {
     border-top: 1px solid var(--border-color);
     color: var(--text-muted);
+    /* Under the documentation frame the footer keeps the edges of the frame. */
+    .site-doc-layout ~ & .site-wrap { max-width: 1480px; padding-inline: 24px; }
     .site-footer-links { padding-block: 20px; border: 0; a { color: inherit; &:hover { color: var(--primary); } } }
   }
   @media (max-width: 767px) {
     .site-footer-main { padding-block: 72px 64px; }
+    .site-doc-layout ~ .site-footer-slim .site-wrap { padding-inline: 16px; }
     /* The old page frame (.admin-layout) turns its sidebar into a bar fixed to
        the bottom of a phone screen. It would cover the last links. */
     .admin-layout ~ .site-footer-slim { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }

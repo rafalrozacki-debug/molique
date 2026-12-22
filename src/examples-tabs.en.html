@@ -2,72 +2,34 @@
 <html lang="en">
   <head>
     <include src="partials/head.html" locals='{"title":"Tabs - molique Examples","description":"Tabs in pure CSS, based on hidden radio inputs, plus a segmented control with a sliding pill. HTML code to copy."}'></include>
-    <link rel="stylesheet" href="css/molique-style-admin.css?v={{ __version }}" />
-    <link rel="stylesheet" href="css/molique-style-docs.css?v={{ __version }}" />
   </head>
   <body>
 <include src="partials/navbar.en.html"></include>
-    <div class="admin-layout">
-      <!-- SIDEBAR -->
-      <include src="partials/examples-sidebar.en.html"></include>
+    <main class="site-doc">
+      <h1>Tabs</h1>
+      <p class="site-lead">Hidden radio inputs control which panel is visible. It works in pure CSS, answers to the arrow keys and holds up to 16 tabs.</p>
 
-      <!-- MAIN CONTENT -->
-      <main class="admin-main">
-        <div class="docs-content-wrapper">
-          <div class="mb-5 pb-4 border-bottom">
-            <h1 class="text-11 fw-black mb-3">Tabs</h1>
-            <p class="text-6 text-muted">
-              Tabs built on the Radio Hack - hidden radio inputs control
-              panel visibility with pure CSS, plus a Segmented Control
-              variant.
-            </p>
-          </div>
-
-          <!-- Tabs -->
-          <section>
-            <h2 class="text-7 fw-bold mb-3">Tabs</h2>
-            <p class="text-muted mb-4">
-              We use the so-called Radio Hack. Hidden radio inputs control
-              panel visibility with pure CSS.
-            </p>
-
-            <div class="component-showcase">
-              <div class="component-preview w-100">
-                <div class="tabs w-100">
-                  <input
-                    type="radio"
-                    name="demo-tabs"
-                    id="tab-1"
-                    class="tab-input"
-                    checked
-                  />
-                  <input
-                    type="radio"
-                    name="demo-tabs"
-                    id="tab-2"
-                    class="tab-input"
-                  />
-
-                  <div class="tabs-header">
-                    <label for="tab-1" class="tab-label">Description</label>
-                    <label for="tab-2" class="tab-label">Specification</label>
-                  </div>
-                  <div
-                    class="tabs-content p-4 border border-top-0 bg-surface rounded-bottom"
-                  >
-                    <div class="tab-pane">
-                      This is the content of the first tab. It's instant.
-                    </div>
-                    <div class="tab-pane">
-                      And this is the technical specification in the second
-                      tab.
-                    </div>
-                  </div>
-                </div>
+      <section>
+        <h2>Basic</h2>
+        <p>This is the so-called Radio Hack: the checked input points to the visible panel, and the label switches the input.</p>
+        <div class="component-showcase">
+          <div class="component-preview">
+            <div class="tabs">
+              <input type="radio" name="demo-tabs" id="tab-1" class="tab-input" checked />
+              <input type="radio" name="demo-tabs" id="tab-2" class="tab-input" />
+              <div class="tabs-header">
+                <label for="tab-1" class="tab-label">Description</label>
+                <label for="tab-2" class="tab-label">Specification</label>
               </div>
-              <div class="component-code">
-                <button class="btn-copy">Copy</button>
-                <pre><code>&lt;div class="tabs"&gt;
+              <div class="tabs-content">
+                <div class="tab-pane">This is the content of the first tab. It's instant.</div>
+                <div class="tab-pane">And this is the technical specification in the second tab.</div>
+              </div>
+            </div>
+          </div>
+          <div class="component-code">
+            <button class="btn-copy">Copy</button>
+            <pre><code>&lt;div class="tabs"&gt;
   &lt;!-- Hidden controlling inputs --&gt;
   &lt;input type="radio" name="my-tabs" id="tab-1" class="tab-input" checked&gt;
   &lt;input type="radio" name="my-tabs" id="tab-2" class="tab-input"&gt;
@@ -84,73 +46,40 @@
     &lt;div class="tab-pane"&gt;Content 2&lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Segmented control</h2>
+        <p>
+          A variant with a sliding pill. Add the <code>.tabs-pill</code> class alongside <code>.tabs</code>
+          plus <code>style="--tab-count: N;"</code> (number of tabs). Inside <code>.tabs-header</code> add an empty
+          <code>&lt;div class="tabs-pill-indicator"&gt;&lt;/div&gt;</code>. The indicator sliding and the active label's
+          color happen on their own, in pure CSS (<code>:has()</code>, zero JS).
+        </p>
+        <div class="component-showcase">
+          <div class="component-preview">
+            <div class="tabs tabs-pill" style="--tab-count: 3">
+              <input type="radio" name="demo-tabs-pill" id="pill-tab-1" class="tab-input" checked />
+              <input type="radio" name="demo-tabs-pill" id="pill-tab-2" class="tab-input" />
+              <input type="radio" name="demo-tabs-pill" id="pill-tab-3" class="tab-input" />
+              <div class="tabs-header">
+                <div class="tabs-pill-indicator"></div>
+                <label for="pill-tab-1" class="tab-label">Day</label>
+                <label for="pill-tab-2" class="tab-label">Week</label>
+                <label for="pill-tab-3" class="tab-label">Month</label>
+              </div>
+              <div class="tabs-content">
+                <div class="tab-pane">Statistics for the last day.</div>
+                <div class="tab-pane">Statistics for the last week.</div>
+                <div class="tab-pane">Statistics for the last month.</div>
               </div>
             </div>
-
-            <div class="mt-5 pt-4 border-top">
-              <h3 class="fw-bold text-5 mb-3">
-                Variant: Segmented Control (sliding pill)
-              </h3>
-              <p class="text-4 text-muted mb-3">
-                Add the <code>.tabs-pill</code> class alongside
-                <code>.tabs</code> plus <code>style="--tab-count: N;"</code>
-                (number of tabs). Inside <code>.tabs-header</code> add an
-                empty
-                <code>&lt;div class="tabs-pill-indicator"&gt;&lt;/div&gt;</code>
-                - the indicator sliding and the active label's color happen
-                on their own, in pure CSS (<code>:has()</code>, zero JS).
-              </p>
-
-              <div class="component-showcase">
-                <div class="component-preview w-100">
-                  <div
-                    class="tabs tabs-pill w-100"
-                    style="--tab-count: 3; max-width: 420px"
-                  >
-                    <input
-                      type="radio"
-                      name="demo-tabs-pill"
-                      id="pill-tab-1"
-                      class="tab-input"
-                      checked
-                    />
-                    <input
-                      type="radio"
-                      name="demo-tabs-pill"
-                      id="pill-tab-2"
-                      class="tab-input"
-                    />
-                    <input
-                      type="radio"
-                      name="demo-tabs-pill"
-                      id="pill-tab-3"
-                      class="tab-input"
-                    />
-
-                    <div class="tabs-header">
-                      <div class="tabs-pill-indicator"></div>
-                      <label for="pill-tab-1" class="tab-label">Day</label>
-                      <label for="pill-tab-2" class="tab-label">Week</label>
-                      <label for="pill-tab-3" class="tab-label">Month</label>
-                    </div>
-                    <div
-                      class="tabs-content p-4 border rounded-2 mt-3 bg-surface"
-                    >
-                      <div class="tab-pane">
-                        Statistics for the last day.
-                      </div>
-                      <div class="tab-pane">
-                        Statistics for the last week.
-                      </div>
-                      <div class="tab-pane">
-                        Statistics for the last month.
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="component-code">
-                  <button class="btn-copy">Copy</button>
-                  <pre><code>&lt;div class="tabs tabs-pill" style="--tab-count: 3;"&gt;
+          </div>
+          <div class="component-code">
+            <button class="btn-copy">Copy</button>
+            <pre><code>&lt;div class="tabs tabs-pill" style="--tab-count: 3;"&gt;
   &lt;input type="radio" name="my-pill-tabs" id="pt-1" class="tab-input" checked&gt;
   &lt;input type="radio" name="my-pill-tabs" id="pt-2" class="tab-input"&gt;
   &lt;input type="radio" name="my-pill-tabs" id="pt-3" class="tab-input"&gt;
@@ -169,28 +98,38 @@
     &lt;div class="tab-pane"&gt;Content 3&lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <!-- Bottom navigation -->
-          <div
-            class="d-flex justify-content-between align-items-center mt-5 pt-4 border-top"
-          >
-            <a href="examples-accordions.en" class="btn btn-secondary"
-              ><svg class="icon" aria-hidden="true"><use href="img/icons-sprite.svg#ph-arrow-left"></use></svg> Back: Accordions</a
-            >
-            <a
-              href="examples-toasts.en"
-              class="btn btn-primary fw-bold hover-spring"
-              >Next step: Toasts <svg class="icon" aria-hidden="true"><use href="img/icons-sprite.svg#ph-arrow-right"></use></svg></a
-            >
           </div>
-
         </div>
-      </main>
-    </div>
+      </section>
+
+      <section>
+        <h2>Classes and variables</h2>
+        <div class="overflow-auto">
+          <table class="table site-doc-table">
+            <thead><tr><th scope="col">Name</th><th scope="col">What it does</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><code>.tabs</code></th><td>The container of the whole component.</td></tr>
+              <tr><th scope="row"><code>.tab-input</code></th><td>A hidden radio input. One shared <code>name</code> per group.</td></tr>
+              <tr><th scope="row"><code>.tabs-header</code></th><td>The row of labels.</td></tr>
+              <tr><th scope="row"><code>.tab-label</code></th><td>A label tied to its input by <code>for</code>.</td></tr>
+              <tr><th scope="row"><code>.tabs-content</code> <code>.tab-pane</code></th><td>The container of the panels and a single panel.</td></tr>
+              <tr><th scope="row"><code>.tabs-pill</code> <code>.tabs-pill-indicator</code></th><td>The segmented control variant and its sliding indicator.</td></tr>
+              <tr><th scope="row"><code>--tab-count</code></th><td>Number of tabs in <code>.tabs-pill</code>, the width of the indicator comes from it.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2>Pitfalls</h2>
+        <dl class="site-doc-traps">
+          <dt>Panels must follow the order of the inputs</dt>
+          <dd>CSS ties them by position, not by name.</dd>
+          <dt>Above 16 tabs a panel stays visible</dt>
+          <dd>A loud failure on purpose. A vanishing panel would be impossible to diagnose: the HTML is complete and the console is clean.</dd>
+        </dl>
+      </section>
+    </main>
 
 <include src="partials/footer-slim.en.html"></include>
 

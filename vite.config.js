@@ -7,6 +7,7 @@ import posthtmlInclude from 'posthtml-include';
 import posthtmlExpressions from 'posthtml-expressions';
 import { viteStaticCopy } from 'vite-plugin-static-copy';
 import { sectionOf } from './tools/site-nav.data.js';
+import { addDocFrame } from './tools/site-doc-frame.js';
 
 // __dirname nie istnieje w ESM ("type": "module") - odtwarzamy z import.meta.url.
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -329,6 +330,7 @@ function moliqueInclude() {
           // (np. footer.html), nie w index.html/download.html bezposrednio.
           posthtmlExpressions({ locals }),
           markActiveNav(locals),
+          addDocFrame(locals),
           addMainAnchor(),
         ]).process(html, {
           from: ctx.filename,

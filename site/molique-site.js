@@ -122,6 +122,100 @@
     for (const hint of document.querySelectorAll('.site-search kbd')) hint.textContent = '⌘ K';
   }
 
+  /* =========================================
+     DOCUMENTATION FRAME
+     Markup from tools/site-doc-frame.js.
+     ========================================= */
+
+  /** On a phone the bar with the name of the page opens the whole tree. */
+  function initWhere() {
+    const button = document.querySelector('.site-doc-where');
+    if (!button) return;
+    const tree = document.getElementById('site-doc-nav');
+    const isOpen = () => tree.classList.contains('is-open');
+    const toggle = (open) => {
+      tree.classList.toggle('is-open', open);
+      button.setAttribute('aria-expanded', String(open));
+      if (open) revealCurrent();
+    };
+    button.addEventListener('click', () => toggle(!isOpen()));
+    document.addEventListener('keydown', (event) => {
+      // Esc in the filter clears it first (molique-table-search.js).
+      if (event.key !== 'Escape' || !isOpen() || event.target.value) return;
+      toggle(false);
+      button.focus();
+    });
+    // Tab must not walk away into the page behind the list.
+    document.addEventListener('focusin', ({ target }) => {
+      if (isOpen() && target !== button && !tree.contains(target)) toggle(false);
+    });
+  }
+
+  /** The current page is on screen from the start, also in a long tree. */
+  function revealCurrent() {
+    const side = document.getElementById('site-doc-nav');
+    const current = side?.querySelector('[aria-current="page"]');
+    if (!current) return;
+    const overflow = current.getBoundingClientRect().bottom - side.getBoundingClientRect().bottom;
+    if (overflow > 0) side.scrollTop += overflow + side.clientHeight / 3;
+  }
+
+  /** Filtering opens every group, an empty field gives back the state from before. */
+  function initTreeFilter() {
+    const input = document.querySelector('.site-doc-filter');
+    if (!input) return;
+    const groups = [...document.querySelectorAll('.site-doc-tree details')];
+    let before = null;
+    const sync = () => {
+      const active = input.value.trim() !== '';
+      if (active && !before) before = groups.map((group) => group.open);
+      if (active) for (const group of groups) group.open = true;
+      if (!active && before) {
+        groups.forEach((group, i) => { group.open = before[i]; });
+        before = null;
+      }
+    };
+    input.addEventListener('input', sync);
+    // Esc clears the field from code, and that sends no input event.
+    input.addEventListener('keyup', sync);
+  }
+
+  /** Marks the part of the page being read in "On this page". */
+  function initSpy() {
+    const pairs = [...document.querySelectorAll('.site-doc-toc a')]
+      .map((link) => [link, document.getElementById(decodeURIComponent(link.hash.slice(1)))])
+      .filter(([, heading]) => heading);
+    if (!pairs.length) return;
+
+    const update = () => {
+      const line = innerHeight * 0.3;
+      const atEnd = scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+      const passed = pairs.filter(([, heading]) => heading.getBoundingClientRect().top <= line);
+      const active = (atEnd ? pairs : passed).at(-1) ?? pairs[0];
+      for (const pair of pairs) {
+        if (pair === active) pair[0].setAttribute('aria-current', 'true');
+        else pair[0].removeAttribute('aria-current');
+      }
+    };
+
+    let queued = false;
+    const schedule = () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => {
+        queued = false;
+        update();
+      });
+    };
+    addEventListener('scroll', schedule, { passive: true });
+    addEventListener('resize', schedule, { passive: true });
+    update();
+  }
+
   initPalette();
   initShortcutHint();
+  initWhere();
+  revealCurrent();
+  initTreeFilter();
+  initSpy();
 })();

@@ -2,8 +2,8 @@
  * molique.dev - the site's navigation, once, for all three languages.
  *
  * Everything that lists pages reads from here: the command palette, the active
- * item in the top bar and (from the next stages of the redesign) the sidebars,
- * the component index, the counters and the previous/next links. A page added
+ * item in the top bar, the sidebars with their counters, the breadcrumb and the
+ * previous/next links (tools/site-doc-frame.js). A page added
  * to src/ and forgotten here FAILS THE BUILD, see tools/gen-site-nav.js.
  *
  * ITEM SHAPE
@@ -677,6 +677,12 @@ export const PALETTE_LABELS = {
   components: { pl: 'Komponenty', en: 'Components', de: 'Komponenten' },
   classes: { pl: 'Klasy', en: 'Classes', de: 'Klassen' },
 };
+
+/**
+ * Where the first link of the breadcrumb leads. The component index does not
+ * exist yet: until it does, the same page as "Components" in the top bar.
+ */
+export const SECTION_HOME = { docs: 'docs', components: 'examples-layout' };
 
 /* =========================================
    TOP BAR

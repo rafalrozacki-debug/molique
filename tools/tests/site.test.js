@@ -103,6 +103,24 @@ check('the top bar marks the current section',
     return count(bar, / aria-current="/g) !== (SECTION.test(file) ? 1 : 0);
   }).map(({ file }) => file));
 
+const framed = pages.filter(({ file }) => markup.get(file).includes('class="site-doc-layout'));
+check(`${framed.length} pages in the documentation frame: one h1, one open group with this page in it, neighbours, code bars`,
+  framed.flatMap(({ file, h1 }) => {
+    const html = markup.get(file);
+    const [tree] = html.match(/<nav class="site-doc-tree"[\s\S]*?<\/nav>/) || [''];
+    const [open] = tree.match(/<details open[\s\S]*?<\/details>/) || [''];
+    const [next] = html.match(/<nav class="site-doc-next"[\s\S]*?<\/nav>/) || [''];
+    const problems = [
+      h1 !== 1 && `${h1} h1`,
+      (count(tree, /<details open/g) !== 1 || count(tree, / aria-current="page"/g) !== 1 || !open.includes(' aria-current="page"')) && 'current page in the tree',
+      !next.includes(' rel="') && 'no neighbours',
+      // A button left outside the bar would sit on the first line of the code.
+      count(html, /class="btn-copy"/g) !== count(html, /class="site-code-bar"/g) && 'copy button without a bar',
+      /class="admin-(layout|main)"/.test(html.replace(/<div class="component-preview[\s\S]*?<div class="component-code/g, '')) && 'the old frame is still there',
+    ].filter(Boolean);
+    return problems.map((problem) => `${file}: ${problem}`);
+  }));
+
 // dist/*.zip are built for a release only, so a missing one is not a dead link.
 const leadsNowhere = (href) => {
   const file = href.split(/[?#]/)[0].replace(/^\.?\//, '');

@@ -33,6 +33,22 @@ sugestia - przed uznaniem zmiany za skończoną, przejdź ją całą.
 | 10 | `src/index.html` (PL/EN/DE) | TYLKO dla zmian "na afiszu" (nowa strona, duży nowy moduł jak JIT/CLI). Pojedynczy komponent tego nie dostaje. |
 | 11 | `tools/site-nav.data.js` (PL/EN/DE naraz) i link w `partials/docs-sidebar.html` / `partials/examples-sidebar.html` | TYLKO przy nowej stronie (nie przy dopisce do istniejącej). **Bramka:** `tools/gen-site-nav.js` przerywa build, gdy strony z `src/` nie ma w nawigacji albo nawigacja wskazuje plik, którego brakuje w którymś języku. Z tych danych powstaje indeks palety `Ctrl K` |
 
+## Rama strony dokumentacji i komponentu (`<main class="site-doc">`)
+
+Strona zapisuje tylko treść: `<main class="site-doc">` z `<h1>` jako bezpośrednim
+dzieckiem, `<p class="site-lead">` i `<section>` z `<h2>`. Resztę dokłada
+w buildzie `tools/site-doc-frame.js` z danych `tools/site-nav.data.js`: sidebar,
+okruszki, klasę komponentu przy `h1`, `id` nagłówków, „Na tej stronie”,
+Wstecz/Dalej i pasek nad kodem z `.btn-copy`. Wygląd siedzi w `site/molique-site.css`.
+
+- Stary adres `#kotwica` ma działać dalej? Wpisz `id` na `<h2>` ręcznie, inaczej
+  powstaje z tekstu nagłówka i zmieni się razem z nim.
+- Styl tekstu strony kończy się na `.component-preview`
+  (`@scope (.site-doc) to (.component-preview)`), więc demo pokazuje czysty
+  framework. Nie dopisuj reguł, które wchodzą do środka podglądu.
+- Etykieta paska nad kodem to „HTML”, gdy kod zaczyna się od znacznika. Inny język
+  podaj w `data-lang` na `.component-code`.
+
 ## Kiedy wersjonować, a kiedy batchować
 
 Nie każda zmiana dostaje własny bump wersji + osobny deploy. Rozróżnienie:

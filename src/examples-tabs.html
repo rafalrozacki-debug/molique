@@ -2,71 +2,34 @@
 <html lang="pl">
   <head>
     <include src="partials/head.html" locals='{"title":"Zakładki - molique Przykłady","description":"Zakładki w samym CSS, oparte na ukrytych polach radio, oraz wariant z przesuwającą się pigułką. Kod HTML do skopiowania."}'></include>
-    <link rel="stylesheet" href="css/molique-style-admin.css?v={{ __version }}" />
-    <link rel="stylesheet" href="css/molique-style-docs.css?v={{ __version }}" />
   </head>
   <body>
 <include src="partials/navbar.html"></include>
-    <div class="admin-layout">
-      <!-- PASEK BOCZNY -->
-      <include src="partials/examples-sidebar.html"></include>
+    <main class="site-doc">
+      <h1>Zakładki</h1>
+      <p class="site-lead">Ukryte pola radio sterują widocznością paneli. Działa na samym CSS, obsługuje strzałki z klawiatury i mieści do 16 zakładek.</p>
 
-      <!-- GŁÓWNA TREŚĆ -->
-      <main class="admin-main">
-        <div class="docs-content-wrapper">
-          <div class="mb-5 pb-4 border-bottom">
-            <h1 class="text-11 fw-black mb-3">Zakładki</h1>
-            <p class="text-6 text-muted">
-              Zakładki oparte na Radio Hack - ukryte inputy radio sterują
-              widocznością paneli za pomocą czystego CSS, wraz z wariantem
-              Segmented Control.
-            </p>
-          </div>
-
-          <!-- Zakładki (Tabs) -->
-          <section>
-            <h2 class="text-7 fw-bold mb-3">Zakładki (Tabs)</h2>
-            <p class="text-muted mb-4">
-              Wykorzystujemy tzw. Radio Hack. Ukryte inputy typu radio sterują
-              widocznością paneli za pomocą czystego CSS.
-            </p>
-
-            <div class="component-showcase">
-              <div class="component-preview w-100">
-                <div class="tabs w-100">
-                  <input
-                    type="radio"
-                    name="demo-tabs"
-                    id="tab-1"
-                    class="tab-input"
-                    checked
-                  />
-                  <input
-                    type="radio"
-                    name="demo-tabs"
-                    id="tab-2"
-                    class="tab-input"
-                  />
-
-                  <div class="tabs-header">
-                    <label for="tab-1" class="tab-label">Opis</label>
-                    <label for="tab-2" class="tab-label">Specyfikacja</label>
-                  </div>
-                  <div
-                    class="tabs-content p-4 border border-top-0 bg-surface rounded-bottom"
-                  >
-                    <div class="tab-pane">
-                      To jest treść pierwszej zakładki. Działa błyskawicznie.
-                    </div>
-                    <div class="tab-pane">
-                      A to specyfikacja techniczna w drugiej zakładce.
-                    </div>
-                  </div>
-                </div>
+      <section>
+        <h2>Podstawowe</h2>
+        <p>To tak zwany Radio Hack: zaznaczone pole wskazuje panel, który widać, a etykieta przełącza pole.</p>
+        <div class="component-showcase">
+          <div class="component-preview">
+            <div class="tabs">
+              <input type="radio" name="demo-tabs" id="tab-1" class="tab-input" checked />
+              <input type="radio" name="demo-tabs" id="tab-2" class="tab-input" />
+              <div class="tabs-header">
+                <label for="tab-1" class="tab-label">Opis</label>
+                <label for="tab-2" class="tab-label">Specyfikacja</label>
               </div>
-              <div class="component-code">
-                <button class="btn-copy">Kopiuj</button>
-                <pre><code>&lt;div class="tabs"&gt;
+              <div class="tabs-content">
+                <div class="tab-pane">To jest treść pierwszej zakładki. Działa błyskawicznie.</div>
+                <div class="tab-pane">A to specyfikacja techniczna w drugiej zakładce.</div>
+              </div>
+            </div>
+          </div>
+          <div class="component-code">
+            <button class="btn-copy">Kopiuj</button>
+            <pre><code>&lt;div class="tabs"&gt;
   &lt;!-- Ukryte inputy sterujące --&gt;
   &lt;input type="radio" name="my-tabs" id="tab-1" class="tab-input" checked&gt;
   &lt;input type="radio" name="my-tabs" id="tab-2" class="tab-input"&gt;
@@ -83,72 +46,40 @@
     &lt;div class="tab-pane"&gt;Treść 2&lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Segmented control</h2>
+        <p>
+          Wariant z suwającą się pastylką. Dodaj klasę <code>.tabs-pill</code> obok <code>.tabs</code>
+          oraz <code>style="--tab-count: N;"</code> (liczba zakładek). W środku <code>.tabs-header</code> dodaj pusty
+          <code>&lt;div class="tabs-pill-indicator"&gt;&lt;/div&gt;</code>. Suwanie wskaźnika i kolor aktywnej etykiety
+          dzieją się same, czystym CSS (<code>:has()</code>, zero JS).
+        </p>
+        <div class="component-showcase">
+          <div class="component-preview">
+            <div class="tabs tabs-pill" style="--tab-count: 3">
+              <input type="radio" name="demo-tabs-pill" id="pill-tab-1" class="tab-input" checked />
+              <input type="radio" name="demo-tabs-pill" id="pill-tab-2" class="tab-input" />
+              <input type="radio" name="demo-tabs-pill" id="pill-tab-3" class="tab-input" />
+              <div class="tabs-header">
+                <div class="tabs-pill-indicator"></div>
+                <label for="pill-tab-1" class="tab-label">Dzień</label>
+                <label for="pill-tab-2" class="tab-label">Tydzień</label>
+                <label for="pill-tab-3" class="tab-label">Miesiąc</label>
+              </div>
+              <div class="tabs-content">
+                <div class="tab-pane">Statystyki z ostatniego dnia.</div>
+                <div class="tab-pane">Statystyki z ostatniego tygodnia.</div>
+                <div class="tab-pane">Statystyki z ostatniego miesiąca.</div>
               </div>
             </div>
-
-            <div class="mt-5 pt-4 border-top">
-              <h3 class="fw-bold text-5 mb-3">
-                Wariant: Segmented Control (suwający pill)
-              </h3>
-              <p class="text-4 text-muted mb-3">
-                Dodaj klasę <code>.tabs-pill</code> obok <code>.tabs</code>
-                oraz <code>style="--tab-count: N;"</code> (liczba zakładek).
-                W środku <code>.tabs-header</code> dodaj pusty
-                <code>&lt;div class="tabs-pill-indicator"&gt;&lt;/div&gt;</code>
-                - suwanie wskaźnika i kolor aktywnej etykiety dzieją się same,
-                czystym CSS (<code>:has()</code>, zero JS).
-              </p>
-
-              <div class="component-showcase">
-                <div class="component-preview w-100">
-                  <div
-                    class="tabs tabs-pill w-100"
-                    style="--tab-count: 3; max-width: 420px"
-                  >
-                    <input
-                      type="radio"
-                      name="demo-tabs-pill"
-                      id="pill-tab-1"
-                      class="tab-input"
-                      checked
-                    />
-                    <input
-                      type="radio"
-                      name="demo-tabs-pill"
-                      id="pill-tab-2"
-                      class="tab-input"
-                    />
-                    <input
-                      type="radio"
-                      name="demo-tabs-pill"
-                      id="pill-tab-3"
-                      class="tab-input"
-                    />
-
-                    <div class="tabs-header">
-                      <div class="tabs-pill-indicator"></div>
-                      <label for="pill-tab-1" class="tab-label">Dzień</label>
-                      <label for="pill-tab-2" class="tab-label">Tydzień</label>
-                      <label for="pill-tab-3" class="tab-label">Miesiąc</label>
-                    </div>
-                    <div
-                      class="tabs-content p-4 border rounded-2 mt-3 bg-surface"
-                    >
-                      <div class="tab-pane">
-                        Statystyki z ostatniego dnia.
-                      </div>
-                      <div class="tab-pane">
-                        Statystyki z ostatniego tygodnia.
-                      </div>
-                      <div class="tab-pane">
-                        Statystyki z ostatniego miesiąca.
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="component-code">
-                  <button class="btn-copy">Kopiuj</button>
-                  <pre><code>&lt;div class="tabs tabs-pill" style="--tab-count: 3;"&gt;
+          </div>
+          <div class="component-code">
+            <button class="btn-copy">Kopiuj</button>
+            <pre><code>&lt;div class="tabs tabs-pill" style="--tab-count: 3;"&gt;
   &lt;input type="radio" name="my-pill-tabs" id="pt-1" class="tab-input" checked&gt;
   &lt;input type="radio" name="my-pill-tabs" id="pt-2" class="tab-input"&gt;
   &lt;input type="radio" name="my-pill-tabs" id="pt-3" class="tab-input"&gt;
@@ -167,27 +98,38 @@
     &lt;div class="tab-pane"&gt;Treść 3&lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <!-- Nawigacja dół -->
-          <div
-            class="d-flex justify-content-between align-items-center mt-5 pt-4 border-top"
-          >
-            <a href="examples-accordions" class="btn btn-secondary"
-              ><svg class="icon" aria-hidden="true"><use href="img/icons-sprite.svg#ph-arrow-left"></use></svg> Wstecz: Akordeony</a
-            >
-            <a
-              href="examples-toasts"
-              class="btn btn-primary fw-bold hover-spring"
-              >Następny krok: Powiadomienia <svg class="icon" aria-hidden="true"><use href="img/icons-sprite.svg#ph-arrow-right"></use></svg></a
-            >
           </div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      <section>
+        <h2>Klasy i zmienne</h2>
+        <div class="overflow-auto">
+          <table class="table site-doc-table">
+            <thead><tr><th scope="col">Nazwa</th><th scope="col">Do czego</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><code>.tabs</code></th><td>Kontener całego komponentu.</td></tr>
+              <tr><th scope="row"><code>.tab-input</code></th><td>Ukryte pole radio. Wspólne <code>name</code> dla grupy.</td></tr>
+              <tr><th scope="row"><code>.tabs-header</code></th><td>Rząd etykiet.</td></tr>
+              <tr><th scope="row"><code>.tab-label</code></th><td>Etykieta powiązana z polem przez <code>for</code>.</td></tr>
+              <tr><th scope="row"><code>.tabs-content</code> <code>.tab-pane</code></th><td>Kontener paneli i pojedynczy panel.</td></tr>
+              <tr><th scope="row"><code>.tabs-pill</code> <code>.tabs-pill-indicator</code></th><td>Wariant segmented control i jego suwający się wskaźnik.</td></tr>
+              <tr><th scope="row"><code>--tab-count</code></th><td>Liczba zakładek w <code>.tabs-pill</code>, z niej liczy się szerokość wskaźnika.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2>Pułapki</h2>
+        <dl class="site-doc-traps">
+          <dt>Kolejność paneli musi odpowiadać kolejności pól</dt>
+          <dd>CSS łączy je po pozycji, nie po nazwie.</dd>
+          <dt>Powyżej 16 zakładek panel zostaje widoczny</dt>
+          <dd>To celowa, głośna awaria. Znikający panel byłby nie do zdiagnozowania, bo HTML jest kompletny, a konsola czysta.</dd>
+        </dl>
+      </section>
+    </main>
 
 <include src="partials/footer-slim.html"></include>
 
