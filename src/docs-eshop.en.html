@@ -2,95 +2,81 @@
 <html lang="en">
   <head>
     <include src="partials/head.html" locals='{"title":"E-commerce - molique Docs","description":"molique e-commerce component reference: product card, photo gallery with thumbnails, cart with a quantity controller, selection tiles, star ratings and color swatches. Classes, variants and pitfalls."}'></include>
-    <link rel="stylesheet" href="css/molique-style-admin.css?v={{ __version }}" />
-    <link rel="stylesheet" href="css/molique-style-docs.css?v={{ __version }}" />
     <link rel="stylesheet" href="css/molique-style-shop.css?v={{ __version }}" />
   </head>
   <body>
 <include src="partials/navbar.en.html"></include>
-    <div class="admin-layout admin-layout-floating">
-      <!-- SIDEBAR -->
-      <include src="partials/docs-sidebar.en.html"></include>
+    <main class="site-doc">
+      <h1>E-commerce</h1>
+      <p class="site-lead">
+        Components specific to online stores - the product card, photo
+        gallery, cart and checkout selection tiles. They require a
+        separate <code>molique-style-shop.css</code> file, since they
+        don't belong in the framework core. Ready-made layouts are in
+        the <a href="examples-product-cards.en">examples</a>.
+      </p>
 
-      <!-- MAIN CONTENT -->
-      <main class="admin-main">
-        <div class="docs-content-wrapper">
-          <div class="mb-5 pb-4 border-bottom">
-            <h1 class="text-11 fw-black mb-3">E-commerce</h1>
-            <p class="text-6 text-muted">
-              Components specific to online stores - the product card, photo
-              gallery, cart and checkout selection tiles. They require a
-              separate <code>molique-style-shop.css</code> file, since they
-              don't belong in the framework core. Ready-made layouts are in
-              the <a href="examples-product-cards.en">examples</a>.
-            </p>
-          </div>
+      <!-- 1. WHAT TO CHOOSE                                     -->
+      <section>
+        <h2>1. What to choose</h2>
+        <p>
+          Five independent components - use as many as you need, none of
+          them requires the others.
+        </p>
 
-          <!-- ===================================================== -->
-          <!-- 1. WHAT TO CHOOSE                                     -->
-          <!-- ===================================================== -->
-          <section>
-            <h2 class="text-8 fw-bold mb-3">1. What to choose</h2>
-            <p class="text-muted mb-4">
-              Five independent components - use as many as you need, none of
-              them requires the others.
-            </p>
+        <div class="overflow-auto">
+          <table class="table site-doc-table">
+            <thead>
+              <tr>
+                <th scope="col">Component</th>
+                <th scope="col">When</th>
+                <th scope="col">What it's built on</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>.product-card</code></th>
+                <td data-label="When">Product grid - category listings, search results.</td>
+                <td data-label="What it's built on">Flexbox</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.product-gallery</code></th>
+                <td data-label="When">Single product page - main photo + clickable thumbnails.</td>
+                <td data-label="What it's built on">Flexbox + JS (<code>src</code> swap)</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.cart-item</code></th>
+                <td data-label="When">A cart row or order summary row.</td>
+                <td data-label="What it's built on">Flexbox + JS (quantity controller)</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.selection-tile</code></th>
+                <td data-label="When">Picking a delivery or payment method at checkout.</td>
+                <td data-label="What it's built on">Native <code>input[radio/checkbox]</code>, zero JS</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.star-rating</code>  <code>.product-swatches</code></th>
+                <td data-label="When">Product rating and color-variant picker - usually inside a card.</td>
+                <td data-label="What it's built on">Pure CSS (SVG mask), zero JS</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-            <div class="table-wrapper mb-4">
-              <table class="table table-hover table-cards">
-                <thead class="thead-dark">
-                  <tr>
-                    <th>Component</th>
-                    <th>When</th>
-                    <th>What it's built on</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td data-label="Component"><code>.product-card</code></td>
-                    <td data-label="When">Product grid - category listings, search results.</td>
-                    <td data-label="What it's built on">Flexbox</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Component"><code>.product-gallery</code></td>
-                    <td data-label="When">Single product page - main photo + clickable thumbnails.</td>
-                    <td data-label="What it's built on">Flexbox + JS (<code>src</code> swap)</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Component"><code>.cart-item</code></td>
-                    <td data-label="When">A cart row or order summary row.</td>
-                    <td data-label="What it's built on">Flexbox + JS (quantity controller)</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Component"><code>.selection-tile</code></td>
-                    <td data-label="When">Picking a delivery or payment method at checkout.</td>
-                    <td data-label="What it's built on">Native <code>input[radio/checkbox]</code>, zero JS</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Component"><code>.star-rating</code> / <code>.product-swatches</code></td>
-                    <td data-label="When">Product rating and color-variant picker - usually inside a card.</td>
-                    <td data-label="What it's built on">Pure CSS (SVG mask), zero JS</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </section>
+      <!-- 2. PRODUCT CARD                                       -->
+      <section>
+        <h2>2. Product card</h2>
+        <p>
+          <code>.product-price-block</code> has <code>margin-top: auto</code>
+          - regardless of the title's length, the price and button always
+          land at the bottom edge of the card, so cards in the same grid
+          row end at the same height.
+        </p>
 
-          <!-- ===================================================== -->
-          <!-- 2. PRODUCT CARD                                       -->
-          <!-- ===================================================== -->
-          <section>
-            <h2 class="text-8 fw-bold mb-3">2. Product card</h2>
-            <p class="text-muted mb-4">
-              <code>.product-price-block</code> has <code>margin-top: auto</code>
-              - regardless of the title's length, the price and button always
-              land at the bottom edge of the card, so cards in the same grid
-              row end at the same height.
-            </p>
-
-            <div class="component-code mb-4">
-              <button class="btn-copy">Copy</button>
-              <pre><code>&lt;article class="product-card"&gt;
+        <div class="component-code">
+          <button class="btn-copy">Copy</button>
+          <pre><code>&lt;article class="product-card"&gt;
   &lt;a href="#" class="product-image-wrapper"&gt;
     &lt;div class="product-badges"&gt;
       &lt;span class="badge badge-danger"&gt;-30%&lt;/span&gt;
@@ -106,106 +92,104 @@
     &lt;button class="btn-primary w-100"&gt;Add to cart&lt;/button&gt;
   &lt;/div&gt;
 &lt;/article&gt;</code></pre>
-            </div>
+        </div>
 
-            <div class="table-wrapper mb-4">
-              <table class="table table-sm table-hover table-cards">
-                <thead class="thead-light">
-                  <tr>
-                    <th>Class</th>
-                    <th>What it does</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td data-label="Class"><code class="fw-bold">.product-card</code></td>
-                    <td data-label="What it does">Wrapper. <code>height: 100%</code> - in a grid it stretches to match the tallest card in the row.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Class"><code class="fw-bold">.product-image-wrapper</code></td>
-                    <td data-label="What it does">
-                      On an <code>&lt;a&gt;</code>. The image inside has no
-                      default height (<code>height: auto</code>) - without an
-                      inline <code>style="height:…"</code> or your own rule,
-                      cards in a grid will have images of different heights.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Class"><code class="fw-bold">.product-badges</code></td>
-                    <td data-label="What it does">Absolutely positioned in the top-left corner. Plain <code>.badge-*</code>s go inside.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Class"><code class="fw-bold">.product-content</code></td>
-                    <td data-label="What it does">The rest of the card below the image. <code>flex-grow: 1</code>.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Class"><code class="fw-bold">.product-title</code></td>
-                    <td data-label="What it does">Text color switches to <code>--primary</code> on hover.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Class"><code class="fw-bold">.product-price-block</code></td>
-                    <td data-label="What it does">
-                      <code>margin-top: auto</code> - pins the price block to
-                      the bottom of the card. <code>baseline</code>
-                      alignment, so the price and the old price sit on a
-                      shared text line despite the different font sizes.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Class"><code class="fw-bold">.price-current</code></td>
-                    <td data-label="What it does">Current price - large, <code>--primary</code>.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Class"><code class="fw-bold">.price-old</code></td>
-                    <td data-label="What it does">Pre-discount price - struck through, muted.</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+        <div class="overflow-auto">
+          <table class="table site-doc-table">
+            <thead>
+              <tr>
+                <th scope="col">Class</th>
+                <th scope="col">What it does</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>.product-card</code></th>
+                <td>Wrapper. <code>height: 100%</code> - in a grid it stretches to match the tallest card in the row.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.product-image-wrapper</code></th>
+                <td>
+                  On an <code>&lt;a&gt;</code>. The image inside has no
+                  default height (<code>height: auto</code>) - without an
+                  inline <code>style="height:…"</code> or your own rule,
+                  cards in a grid will have images of different heights.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.product-badges</code></th>
+                <td>Absolutely positioned in the top-left corner. Plain <code>.badge-*</code>s go inside.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.product-content</code></th>
+                <td>The rest of the card below the image. <code>flex-grow: 1</code>.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.product-title</code></th>
+                <td>Text color switches to <code>--primary</code> on hover.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.product-price-block</code></th>
+                <td>
+                  <code>margin-top: auto</code> - pins the price block to
+                  the bottom of the card. <code>baseline</code>
+                  alignment, so the price and the old price sit on a
+                  shared text line despite the different font sizes.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.price-current</code></th>
+                <td>Current price - large, <code>--primary</code>.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.price-old</code></th>
+                <td>Pre-discount price - struck through, muted.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
-            <div class="p-4 bg-surface border rounded-2">
-              <h3 class="fw-bold text-5 mb-2">List view instead of a grid</h3>
-              <p class="text-4 text-muted m-0">
-                Add the class <code>.product-list-view</code> to the
-                <strong>parent</strong> container (not to the card) - CSS
-                rebuilds every <code>.product-card</code> inside it into a
-                horizontal layout, with no changes to a single card's HTML.
-                Below the <code>sm</code> breakpoint the layout automatically
-                reverts to vertical.
-              </p>
-            </div>
-          </section>
+        <div class="site-doc-note">
+          <h3>List view instead of a grid</h3>
+          <p>
+            Add the class <code>.product-list-view</code> to the
+            <strong>parent</strong> container (not to the card) - CSS
+            rebuilds every <code>.product-card</code> inside it into a
+            horizontal layout, with no changes to a single card's HTML.
+            Below the <code>sm</code> breakpoint the layout automatically
+            reverts to vertical.
+          </p>
+        </div>
+      </section>
 
-          <!-- ===================================================== -->
-          <!-- 3. PRODUCT GALLERY                                    -->
-          <!-- ===================================================== -->
-          <section>
-            <h2 class="text-8 fw-bold mb-3">3. Product gallery</h2>
-            <p class="text-muted mb-4">
-              A large photo + a row of clickable thumbnails. Clicking a
-              thumbnail swaps the main photo's <code>src</code> - no reload,
-              no lightbox, no external carousel library.
-            </p>
+      <!-- 3. PRODUCT GALLERY                                    -->
+      <section>
+        <h2>3. Product gallery</h2>
+        <p>
+          A large photo + a row of clickable thumbnails. Clicking a
+          thumbnail swaps the main photo's <code>src</code> - no reload,
+          no lightbox, no external carousel library.
+        </p>
 
-            <div class="p-4 bg-surface border rounded-2 mb-4">
-              <h3 class="fw-bold text-5 mb-2">How it works</h3>
-              <p class="text-4 text-muted m-0">
-                The <code>molique-shop.js</code> module (auto-loaded whenever
-                <code>.product-gallery</code> is present) listens for clicks
-                on <code>.gallery-thumb</code>. Each one reads the
-                <code>data-large</code> attribute from its own
-                <code>&lt;img&gt;</code> and inserts that value as the main
-                photo's <code>src</code> - without that attribute, clicking
-                does nothing. The thumbnail is a <code>&lt;button&gt;</code>,
-                not an <code>&lt;a&gt;</code> or a <code>&lt;div&gt;</code>, so
-                keyboard support (<kbd>Tab</kbd>, <kbd>Enter</kbd>) works
-                without adding anything extra.
-              </p>
-            </div>
+        <div class="site-doc-note">
+          <h3>How it works</h3>
+          <p>
+            The <code>molique-shop.js</code> module (auto-loaded whenever
+            <code>.product-gallery</code> is present) listens for clicks
+            on <code>.gallery-thumb</code>. Each one reads the
+            <code>data-large</code> attribute from its own
+            <code>&lt;img&gt;</code> and inserts that value as the main
+            photo's <code>src</code> - without that attribute, clicking
+            does nothing. The thumbnail is a <code>&lt;button&gt;</code>,
+            not an <code>&lt;a&gt;</code> or a <code>&lt;div&gt;</code>, so
+            keyboard support (<kbd>Tab</kbd>, <kbd>Enter</kbd>) works
+            without adding anything extra.
+          </p>
+        </div>
 
-            <div class="component-code mb-4">
-              <button class="btn-copy">Copy</button>
-              <pre><code>&lt;div class="product-gallery"&gt;
+        <div class="component-code">
+          <button class="btn-copy">Copy</button>
+          <pre><code>&lt;div class="product-gallery"&gt;
   &lt;div class="product-gallery-main"&gt;
     &lt;img src="large-1.jpg" alt="Product"&gt;
   &lt;/div&gt;
@@ -218,126 +202,124 @@
     &lt;/button&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
-            </div>
+        </div>
 
-            <div class="table-wrapper mb-4">
-              <table class="table table-sm table-hover table-cards">
-                <thead class="thead-light">
-                  <tr>
-                    <th>Class</th>
-                    <th>What it does</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td data-label="Class"><code class="fw-bold">.product-gallery</code></td>
-                    <td data-label="What it does">Wrapper. With no modifier: thumbnails in a row below the photo - works at every width, mobile included.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Class"><code class="fw-bold">.product-gallery-left</code></td>
-                    <td data-label="What it does">
-                      From the <code>md</code> breakpoint up: thumbnails as a
-                      column TO THE LEFT of the photo. Below <code>md</code>
-                      - reverts to the default layout (a row underneath). DOM
-                      order stays the same, only the visual order changes
-                      (<code>order</code>).
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Class"><code class="fw-bold">.product-gallery-right</code></td>
-                    <td data-label="What it does">Same as <code>-left</code>, but the thumbnail column stays on the right (DOM order = visual order).</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Class"><code class="fw-bold">.product-gallery-main</code></td>
-                    <td data-label="What it does">A square container for the main photo (<code>aspect-ratio: 1/1</code>), the image fills it via <code>object-fit: cover</code>.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Class"><code class="fw-bold">.product-gallery-thumbs</code></td>
-                    <td data-label="What it does">The thumbnail bar.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Class"><code class="fw-bold">.gallery-thumb</code></td>
-                    <td data-label="What it does">
-                      A single thumbnail (<code>&lt;button&gt;</code>, 64×64px).
-                      Requires an <code>&lt;img data-large="…"&gt;</code> inside.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Class"><code class="fw-bold">.is-active</code> / <code>.opacity-50</code></td>
-                    <td data-label="What it does">
-                      Thumbnail state - applied by JS after a click (active
-                      one full, the rest dimmed). <code>.opacity-50</code> is
-                      a ready-made utility class, not a separate component class.
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+        <div class="overflow-auto">
+          <table class="table site-doc-table">
+            <thead>
+              <tr>
+                <th scope="col">Class</th>
+                <th scope="col">What it does</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>.product-gallery</code></th>
+                <td>Wrapper. With no modifier: thumbnails in a row below the photo - works at every width, mobile included.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.product-gallery-left</code></th>
+                <td>
+                  From the <code>md</code> breakpoint up: thumbnails as a
+                  column TO THE LEFT of the photo. Below <code>md</code>
+                  - reverts to the default layout (a row underneath). DOM
+                  order stays the same, only the visual order changes
+                  (<code>order</code>).
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.product-gallery-right</code></th>
+                <td>Same as <code>-left</code>, but the thumbnail column stays on the right (DOM order = visual order).</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.product-gallery-main</code></th>
+                <td>A square container for the main photo (<code>aspect-ratio: 1/1</code>), the image fills it via <code>object-fit: cover</code>.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.product-gallery-thumbs</code></th>
+                <td>The thumbnail bar.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.gallery-thumb</code></th>
+                <td>
+                  A single thumbnail (<code>&lt;button&gt;</code>, 64×64px).
+                  Requires an <code>&lt;img data-large="…"&gt;</code> inside.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.is-active</code>  <code>.opacity-50</code></th>
+                <td>
+                  Thumbnail state - applied by JS after a click (active
+                  one full, the rest dimmed). <code>.opacity-50</code> is
+                  a ready-made utility class, not a separate component class.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
-            <div class="component-showcase">
-              <div class="component-preview grid-cols-1 grid-md-cols-2 gap-4 w-100 bg-surface align-items-start">
-                <div>
-                  <p class="text-4 text-muted mb-2">Default (thumbnails below)</p>
-                  <div class="product-gallery" style="max-width: 320px">
-                    <div class="product-gallery-main">
-                      <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?q=80&w=700&auto=format&fit=crop" alt="Product view">
-                    </div>
-                    <div class="product-gallery-thumbs">
-                      <button type="button" class="gallery-thumb is-active" aria-label="Thumbnail 1">
-                        <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?q=80&w=100&auto=format&fit=crop" data-large="https://images.unsplash.com/photo-1544947950-fa07a98d237f?q=80&w=700&auto=format&fit=crop" alt="">
-                      </button>
-                      <button type="button" class="gallery-thumb opacity-50" aria-label="Thumbnail 2">
-                        <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?q=80&w=100&auto=format&fit=crop" data-large="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?q=80&w=700&auto=format&fit=crop" alt="">
-                      </button>
-                      <button type="button" class="gallery-thumb opacity-50" aria-label="Thumbnail 3">
-                        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=100&auto=format&fit=crop" data-large="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=700&auto=format&fit=crop" alt="">
-                      </button>
-                    </div>
-                  </div>
+        <div class="component-showcase">
+          <div class="component-preview grid-cols-1 grid-md-cols-2 gap-4 w-100 bg-surface align-items-start">
+            <div>
+              <p class="text-4 text-muted mb-2">Default (thumbnails below)</p>
+              <div class="product-gallery" style="max-width: 320px">
+                <div class="product-gallery-main">
+                  <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?q=80&w=700&auto=format&fit=crop" alt="Product view">
                 </div>
-                <div>
-                  <p class="text-4 text-muted mb-2"><code>.product-gallery-left</code> (from md)</p>
-                  <div class="product-gallery product-gallery-left" style="max-width: 320px">
-                    <div class="product-gallery-main">
-                      <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=700&auto=format&fit=crop" alt="Product view">
-                    </div>
-                    <div class="product-gallery-thumbs">
-                      <button type="button" class="gallery-thumb is-active" aria-label="Thumbnail 1">
-                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=100&auto=format&fit=crop" data-large="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=700&auto=format&fit=crop" alt="">
-                      </button>
-                      <button type="button" class="gallery-thumb opacity-50" aria-label="Thumbnail 2">
-                        <img src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?q=80&w=100&auto=format&fit=crop" data-large="https://images.unsplash.com/photo-1497215728101-856f4ea42174?q=80&w=700&auto=format&fit=crop" alt="">
-                      </button>
-                      <button type="button" class="gallery-thumb opacity-50" aria-label="Thumbnail 3">
-                        <img src="https://images.unsplash.com/photo-1541888087425-41132243407e?q=80&w=100&auto=format&fit=crop" data-large="https://images.unsplash.com/photo-1541888087425-41132243407e?q=80&w=700&auto=format&fit=crop" alt="">
-                      </button>
-                    </div>
-                  </div>
+                <div class="product-gallery-thumbs">
+                  <button type="button" class="gallery-thumb is-active" aria-label="Thumbnail 1">
+                    <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?q=80&w=100&auto=format&fit=crop" data-large="https://images.unsplash.com/photo-1544947950-fa07a98d237f?q=80&w=700&auto=format&fit=crop" alt="">
+                  </button>
+                  <button type="button" class="gallery-thumb opacity-50" aria-label="Thumbnail 2">
+                    <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?q=80&w=100&auto=format&fit=crop" data-large="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?q=80&w=700&auto=format&fit=crop" alt="">
+                  </button>
+                  <button type="button" class="gallery-thumb opacity-50" aria-label="Thumbnail 3">
+                    <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=100&auto=format&fit=crop" data-large="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=700&auto=format&fit=crop" alt="">
+                  </button>
                 </div>
               </div>
-              <div class="component-code">
-                <button class="btn-copy">Copy</button>
-                <pre><code>&lt;!-- Thumbnails on the left from the md breakpoint --&gt;
+            </div>
+            <div>
+              <p class="text-4 text-muted mb-2"><code>.product-gallery-left</code> (from md)</p>
+              <div class="product-gallery product-gallery-left" style="max-width: 320px">
+                <div class="product-gallery-main">
+                  <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=700&auto=format&fit=crop" alt="Product view">
+                </div>
+                <div class="product-gallery-thumbs">
+                  <button type="button" class="gallery-thumb is-active" aria-label="Thumbnail 1">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=100&auto=format&fit=crop" data-large="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=700&auto=format&fit=crop" alt="">
+                  </button>
+                  <button type="button" class="gallery-thumb opacity-50" aria-label="Thumbnail 2">
+                    <img src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?q=80&w=100&auto=format&fit=crop" data-large="https://images.unsplash.com/photo-1497215728101-856f4ea42174?q=80&w=700&auto=format&fit=crop" alt="">
+                  </button>
+                  <button type="button" class="gallery-thumb opacity-50" aria-label="Thumbnail 3">
+                    <img src="https://images.unsplash.com/photo-1541888087425-41132243407e?q=80&w=100&auto=format&fit=crop" data-large="https://images.unsplash.com/photo-1541888087425-41132243407e?q=80&w=700&auto=format&fit=crop" alt="">
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="component-code">
+            <button class="btn-copy">Copy</button>
+            <pre><code>&lt;!-- Thumbnails on the left from the md breakpoint --&gt;
 &lt;div class="product-gallery product-gallery-left"&gt;
   …
 &lt;/div&gt;</code></pre>
-              </div>
-            </div>
-          </section>
+          </div>
+        </div>
+      </section>
 
-          <!-- ===================================================== -->
-          <!-- 4. RATINGS AND COLOR VARIANTS                         -->
-          <!-- ===================================================== -->
-          <section>
-            <h2 class="text-8 fw-bold mb-3">4. Ratings and color variants</h2>
-            <p class="text-muted mb-4">
-              Two micro-components for inside a product card. Both purely
-              visual - zero JavaScript.
-            </p>
+      <!-- 4. RATINGS AND COLOR VARIANTS                         -->
+      <section>
+        <h2>4. Ratings and color variants</h2>
+        <p>
+          Two micro-components for inside a product card. Both purely
+          visual - zero JavaScript.
+        </p>
 
-            <div class="component-code mb-4">
-              <button class="btn-copy">Copy</button>
-              <pre><code>&lt;!-- Rating of 4.5 out of 5 stars --&gt;
+        <div class="component-code">
+          <button class="btn-copy">Copy</button>
+          <pre><code>&lt;!-- Rating of 4.5 out of 5 stars --&gt;
 &lt;div class="star-rating" style="--rating: 4.5;"&gt;&lt;/div&gt;
 
 &lt;!-- Color choice --&gt;
@@ -345,70 +327,68 @@
   &lt;div class="swatch is-active" style="background-color: #000;" title="Black"&gt;&lt;/div&gt;
   &lt;div class="swatch" style="background-color: #ef4444;" title="Red"&gt;&lt;/div&gt;
 &lt;/div&gt;</code></pre>
-            </div>
+        </div>
 
-            <div class="table-wrapper">
-              <table class="table table-sm table-hover table-cards">
-                <thead class="thead-light">
-                  <tr>
-                    <th>Class / variable</th>
-                    <th>What it does</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td data-label="Class"><code class="fw-bold">.star-rating</code></td>
-                    <td data-label="What it does">
-                      Five stars cut out with an SVG mask from a linear
-                      gradient. The value is set EXCLUSIVELY through the
-                      <code>--rating</code> variable (0-5, fractions allowed)
-                      - there's no class-based equivalent.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Class"><code class="fw-bold">--star-color</code> / <code>--star-bg</code></td>
-                    <td data-label="What it does">Color of the filled and empty part of the stars. Defaults are <code>--warning</code> and <code>--border-color</code>.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Class"><code class="fw-bold">--star-size</code></td>
-                    <td data-label="What it does">Size of a single star (16px by default) - scales the component's whole width (<code>--star-size × 5</code>).</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Class"><code class="fw-bold">.product-swatches</code></td>
-                    <td data-label="What it does">A row of color circles, <code>flex-wrap</code>.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Class"><code class="fw-bold">.swatch</code></td>
-                    <td data-label="What it does">
-                      A 24px circle. Color via inline
-                      <code>style="background-color:…"</code> - there's no set
-                      of ready-made color classes (a product's palette is
-                      arbitrary, not limited to the theme's palette).
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Class"><code class="fw-bold">.swatch.is-active</code></td>
-                    <td data-label="What it does">Outer <code>--primary</code> outline. Apply it manually in HTML or with your own JS - the shop module doesn't manage this.</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </section>
+        <div class="overflow-auto">
+          <table class="table site-doc-table">
+            <thead>
+              <tr>
+                <th scope="col">Class / variable</th>
+                <th scope="col">What it does</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>.star-rating</code></th>
+                <td>
+                  Five stars cut out with an SVG mask from a linear
+                  gradient. The value is set EXCLUSIVELY through the
+                  <code>--rating</code> variable (0-5, fractions allowed)
+                  - there's no class-based equivalent.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>--star-color</code>  <code>--star-bg</code></th>
+                <td>Color of the filled and empty part of the stars. Defaults are <code>--warning</code> and <code>--border-color</code>.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>--star-size</code></th>
+                <td>Size of a single star (16px by default) - scales the component's whole width (<code>--star-size × 5</code>).</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.product-swatches</code></th>
+                <td>A row of color circles, <code>flex-wrap</code>.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.swatch</code></th>
+                <td>
+                  A 24px circle. Color via inline
+                  <code>style="background-color:…"</code> - there's no set
+                  of ready-made color classes (a product's palette is
+                  arbitrary, not limited to the theme's palette).
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.swatch.is-active</code></th>
+                <td>Outer <code>--primary</code> outline. Apply it manually in HTML or with your own JS - the shop module doesn't manage this.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-          <!-- ===================================================== -->
-          <!-- 5. CART                                               -->
-          <!-- ===================================================== -->
-          <section>
-            <h2 class="text-8 fw-bold mb-3">5. Cart</h2>
-            <p class="text-muted mb-4">
-              A cart row with a built-in quantity controller. The +/- buttons
-              are handled by the same module as the gallery - it respects the
-              field's <code>min</code> and <code>max</code> attributes.
-            </p>
+      <!-- 5. CART                                               -->
+      <section>
+        <h2>5. Cart</h2>
+        <p>
+          A cart row with a built-in quantity controller. The +/- buttons
+          are handled by the same module as the gallery - it respects the
+          field's <code>min</code> and <code>max</code> attributes.
+        </p>
 
-            <div class="component-code mb-4">
-              <button class="btn-copy">Copy</button>
-              <pre><code>&lt;div class="cart-item"&gt;
+        <div class="component-code">
+          <button class="btn-copy">Copy</button>
+          <pre><code>&lt;div class="cart-item"&gt;
   &lt;img src="product.jpg" alt="Product" class="cart-item-img"&gt;
 
   &lt;div class="cart-item-info"&gt;
@@ -425,83 +405,81 @@
     &lt;button class="btn-action text-danger" aria-label="Remove"&gt;&amp;times;&lt;/button&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
-            </div>
+        </div>
 
-            <div class="table-wrapper mb-4">
-              <table class="table table-sm table-hover table-cards">
-                <thead class="thead-light">
-                  <tr>
-                    <th>Class</th>
-                    <th>What it does</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td data-label="Class"><code class="fw-bold">.cart-item</code></td>
-                    <td data-label="What it does">The row. Flexbox, <code>flex-wrap</code> - on narrow screens elements wrap instead of squeezing together.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Class"><code class="fw-bold">.cart-item-img</code></td>
-                    <td data-label="What it does">An 80×80px thumbnail, <code>object-fit: cover</code>.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Class"><code class="fw-bold">.cart-item-info</code></td>
-                    <td data-label="What it does"><code>flex-grow: 1</code> - takes up the remaining space, pushing prices and controls to the right.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Class"><code class="fw-bold">.cart-item-controls</code></td>
-                    <td data-label="What it does">The group: quantity controller + price + remove.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Class"><code class="fw-bold">.qty-input</code></td>
-                    <td data-label="What it does">
-                      Wrapper for the controller. Height is forced to
-                      <code>--target-size-min</code> (44px, the B2B rule) -
-                      regardless of the button sizes inside.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Class"><code class="fw-bold">.qty-btn</code></td>
-                    <td data-label="What it does">
-                      A +/- button. JS treats the
-                      <strong>first</strong> <code>.qty-btn</code> as minus,
-                      the <strong>last</strong> one as plus - DOM order
-                      matters here, see the pitfall below.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Class"><code class="fw-bold">.qty-val</code></td>
-                    <td data-label="What it does">
-                      The number field between the buttons. It must be
-                      <code>type="number"</code> with a <code>min</code>
-                      attribute (and optionally <code>max</code>) - that's
-                      where JS reads the limits from; the increment comes from
-                      <code>step</code>. A click on a button fires <code>input</code>
-                      and <code>change</code>, the same as typing a number, so a cart
-                      can simply listen to the field. The browser's native spinner
-                      is hidden.
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </section>
+        <div class="overflow-auto">
+          <table class="table site-doc-table">
+            <thead>
+              <tr>
+                <th scope="col">Class</th>
+                <th scope="col">What it does</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>.cart-item</code></th>
+                <td>The row. Flexbox, <code>flex-wrap</code> - on narrow screens elements wrap instead of squeezing together.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.cart-item-img</code></th>
+                <td>An 80×80px thumbnail, <code>object-fit: cover</code>.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.cart-item-info</code></th>
+                <td><code>flex-grow: 1</code> - takes up the remaining space, pushing prices and controls to the right.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.cart-item-controls</code></th>
+                <td>The group: quantity controller + price + remove.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.qty-input</code></th>
+                <td>
+                  Wrapper for the controller. Height is forced to
+                  <code>--target-size-min</code> (44px, the B2B rule) -
+                  regardless of the button sizes inside.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.qty-btn</code></th>
+                <td>
+                  A +/- button. JS treats the
+                  <strong>first</strong> <code>.qty-btn</code> as minus,
+                  the <strong>last</strong> one as plus - DOM order
+                  matters here, see the pitfall below.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.qty-val</code></th>
+                <td>
+                  The number field between the buttons. It must be
+                  <code>type="number"</code> with a <code>min</code>
+                  attribute (and optionally <code>max</code>) - that's
+                  where JS reads the limits from; the increment comes from
+                  <code>step</code>. A click on a button fires <code>input</code>
+                  and <code>change</code>, the same as typing a number, so a cart
+                  can simply listen to the field. The browser's native spinner
+                  is hidden.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-          <!-- ===================================================== -->
-          <!-- 6. SELECTION TILES                                    -->
-          <!-- ===================================================== -->
-          <section>
-            <h2 class="text-8 fw-bold mb-3">6. Selection tiles</h2>
-            <p class="text-muted mb-4">
-              For picking a delivery or payment method at checkout. A hidden
-              native <code>input[radio]</code>/<code>[checkbox]</code>
-              controls the look of the adjacent <code>.tile-content</code> -
-              zero JavaScript, selection and form validation work natively.
-            </p>
+      <!-- 6. SELECTION TILES                                    -->
+      <section>
+        <h2>6. Selection tiles</h2>
+        <p>
+          For picking a delivery or payment method at checkout. A hidden
+          native <code>input[radio]</code>/<code>[checkbox]</code>
+          controls the look of the adjacent <code>.tile-content</code> -
+          zero JavaScript, selection and form validation work natively.
+        </p>
 
-            <div class="component-code mb-4">
-              <button class="btn-copy">Copy</button>
-              <pre><code>&lt;label class="selection-tile"&gt;
+        <div class="component-code">
+          <button class="btn-copy">Copy</button>
+          <pre><code>&lt;label class="selection-tile"&gt;
   &lt;input type="radio" name="delivery" value="standard" checked&gt;
   &lt;div class="tile-content"&gt;
     &lt;span class="fw-bold"&gt;Standard shipping&lt;/span&gt;
@@ -521,173 +499,127 @@
 &lt;fieldset disabled&gt;
   &lt;label class="selection-tile"&gt;…&lt;/label&gt;
 &lt;/fieldset&gt;</code></pre>
-            </div>
-
-            <div class="table-wrapper">
-              <table class="table table-sm table-hover table-cards">
-                <thead class="thead-light">
-                  <tr>
-                    <th>Class</th>
-                    <th>What it does</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td data-label="Class"><code class="fw-bold">.selection-tile</code></td>
-                    <td data-label="What it does">
-                      On a <code>&lt;label&gt;</code>. The input inside is
-                      visually hidden (not <code>display: none</code>, so it
-                      stays in the accessibility tree and keyboard flow).
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Class"><code class="fw-bold">.tile-content</code></td>
-                    <td data-label="What it does">
-                      The tile's visible content.
-                      <strong>Must be a direct sibling</strong>
-                      of the input - the CSS rule targets it via
-                      <code>:checked + .tile-content</code>.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Class"><code class="fw-bold">input:disabled</code></td>
-                    <td data-label="What it does">The tile dims and takes a not-allowed cursor. Also works for a whole group inside <code>&lt;fieldset disabled&gt;</code>. A checked tile keeps its full colour: “you cannot change this choice” is not the same as “nothing was chosen here”.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Class"><code class="fw-bold">.selection-tile-animated</code></td>
-                    <td data-label="What it does">
-                      On a <code>&lt;label&gt;</code>, alongside
-                      <code>.selection-tile</code>. Disables the immediate
-                      border change, handing the selection effect off to the
-                      <code>.hover-border-trace</code> (or <code>-2</code>)
-                      class added to <code>.tile-content</code>.
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </section>
-
-          <!-- ===================================================== -->
-          <!-- 7. PITFALLS                                           -->
-          <!-- ===================================================== -->
-          <section>
-            <h2 class="text-8 fw-bold mb-3">7. Pitfalls</h2>
-
-            <div class="accordion mb-4">
-              <details class="accordion-item" name="eshop-pulapki" open>
-                <summary class="accordion-header">
-                  <span class="badge badge-danger">1</span>
-                  <span>A thumbnail without <code>data-large</code></span>
-                </summary>
-                <div class="accordion-body">
-                  <p class="text-muted m-0">
-                    The JS module reads the large photo exclusively from the
-                    <code>data-large</code> attribute on the
-                    <code>&lt;img&gt;</code> inside the thumbnail. Without it,
-                    clicking a <code>.gallery-thumb</code> does nothing - no
-                    console error, the <code>if (newSrc)</code> check just
-                    never passes.
-                  </p>
-                </div>
-              </details>
-
-              <details class="accordion-item" name="eshop-pulapki">
-                <summary class="accordion-header">
-                  <span class="badge badge-warning">2</span>
-                  <span>Thumbnail state isn't set automatically</span>
-                </summary>
-                <div class="accordion-body">
-                  <p class="text-muted m-0">
-                    The module only wires up click listeners - it doesn't run
-                    a startup pass over the photos. If you don't manually mark
-                    the first thumbnail as <code>.is-active</code> in the
-                    HTML, and the rest as <code>.opacity-50</code>, every
-                    thumbnail will look identical until the first click.
-                  </p>
-                </div>
-              </details>
-
-              <details class="accordion-item" name="eshop-pulapki">
-                <summary class="accordion-header">
-                  <span class="badge badge-warning">3</span>
-                  <span>More than two <code>.qty-btn</code>s inside a <code>.qty-input</code></span>
-                </summary>
-                <div class="accordion-body">
-                  <p class="text-muted m-0">
-                    JS treats <code>:first-child</code> as minus and
-                    <code>:last-child</code> as plus. An extra button (e.g. a
-                    "Buy now" button dropped into the same container) throws
-                    this pair off - the third element becomes the new "plus",
-                    and the actual plus button stops working. Keep exactly two
-                    <code>.qty-btn</code>s and one <code>.qty-val</code>
-                    inside <code>.qty-input</code>.
-                  </p>
-                </div>
-              </details>
-
-              <details class="accordion-item" name="eshop-pulapki">
-                <summary class="accordion-header">
-                  <span class="badge badge-warning">4</span>
-                  <span><code>.product-list-view</code> on the wrong element</span>
-                </summary>
-                <div class="accordion-body">
-                  <p class="text-muted m-0">
-                    The class must land on the container
-                    <strong>surrounding</strong> the cards (e.g.
-                    <code>.grid-auto</code>), not on a single
-                    <code>.product-card</code>. The SCSS selectors are of the
-                    form <code>.product-list-view .product-card</code> -
-                    nothing changes on the card itself.
-                  </p>
-                </div>
-              </details>
-            </div>
-          </section>
-
-          <!-- ===================================================== -->
-          <!-- 8. RELATED                                            -->
-          <!-- ===================================================== -->
-          <section class="mb-0">
-            <h2 class="text-8 fw-bold mb-3">8. Related pages</h2>
-            <div class="grid-md-cols-3 gap-3">
-              <a href="examples-product-cards.en" class="card hover-shadow">
-                <div class="card-body">
-                  <h3 class="fw-bold text-5 mb-2">Examples: product cards</h3>
-                  <p class="text-4 text-muted m-0">Grid and list view side by side.</p>
-                </div>
-              </a>
-              <a href="docs-buttons.en" class="card hover-shadow">
-                <div class="card-body">
-                  <h3 class="fw-bold text-5 mb-2">Buttons &amp; Badges</h3>
-                  <p class="text-4 text-muted m-0"><code>.badge</code> variants used in <code>.product-badges</code>.</p>
-                </div>
-              </a>
-              <a href="docs-forms.en" class="card hover-shadow">
-                <div class="card-body">
-                  <h3 class="fw-bold text-5 mb-2">Forms &amp; Validation</h3>
-                  <p class="text-4 text-muted m-0">The rest of the checkout form fields.</p>
-                </div>
-              </a>
-            </div>
-          </section>
-
-          <!-- Bottom navigation -->
-          <div
-            class="d-flex justify-content-between align-items-center mt-5 pt-4 border-top"
-          >
-            <a href="docs-onboarding.en" class="btn-secondary"
-              ><svg class="icon" aria-hidden="true"><use href="img/icons-sprite.svg#ph-arrow-left"></use></svg> Back: Onboarding</a
-            >
-            <a
-              href="docs-blog.en"
-              class="btn-primary fw-bold hover-spring"
-              >Next step: Blog &amp; Articles <svg class="icon" aria-hidden="true"><use href="img/icons-sprite.svg#ph-arrow-right"></use></svg></a
-            >
-          </div>
         </div>
-      </main>
-    </div>
+
+        <div class="overflow-auto">
+          <table class="table site-doc-table">
+            <thead>
+              <tr>
+                <th scope="col">Class</th>
+                <th scope="col">What it does</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>.selection-tile</code></th>
+                <td>
+                  On a <code>&lt;label&gt;</code>. The input inside is
+                  visually hidden (not <code>display: none</code>, so it
+                  stays in the accessibility tree and keyboard flow).
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.tile-content</code></th>
+                <td>
+                  The tile's visible content.
+                  <strong>Must be a direct sibling</strong>
+                  of the input - the CSS rule targets it via
+                  <code>:checked + .tile-content</code>.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>input:disabled</code></th>
+                <td>The tile dims and takes a not-allowed cursor. Also works for a whole group inside <code>&lt;fieldset disabled&gt;</code>. A checked tile keeps its full colour: “you cannot change this choice” is not the same as “nothing was chosen here”.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.selection-tile-animated</code></th>
+                <td>
+                  On a <code>&lt;label&gt;</code>, alongside
+                  <code>.selection-tile</code>. Disables the immediate
+                  border change, handing the selection effect off to the
+                  <code>.hover-border-trace</code> (or <code>-2</code>)
+                  class added to <code>.tile-content</code>.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 7. PITFALLS                                           -->
+      <section>
+        <h2>7. Pitfalls</h2>
+
+        <ol class="site-doc-traps">
+          <li data-components="examples-product-cards">
+            <h3>A thumbnail without <code>data-large</code></h3>
+            <p>
+              The JS module reads the large photo exclusively from the
+              <code>data-large</code> attribute on the
+              <code>&lt;img&gt;</code> inside the thumbnail. Without it,
+              clicking a <code>.gallery-thumb</code> does nothing - no
+              console error, the <code>if (newSrc)</code> check just
+              never passes.
+            </p>
+          </li>
+
+          <li data-components="examples-product-cards">
+            <h3>Thumbnail state isn't set automatically</h3>
+            <p>
+              The module only wires up click listeners - it doesn't run
+              a startup pass over the photos. If you don't manually mark
+              the first thumbnail as <code>.is-active</code> in the
+              HTML, and the rest as <code>.opacity-50</code>, every
+              thumbnail will look identical until the first click.
+            </p>
+          </li>
+
+          <li data-components="examples-cart">
+            <h3>More than two <code>.qty-btn</code>s inside a <code>.qty-input</code></h3>
+            <p>
+              JS treats <code>:first-child</code> as minus and
+              <code>:last-child</code> as plus. An extra button (e.g. a
+              "Buy now" button dropped into the same container) throws
+              this pair off - the third element becomes the new "plus",
+              and the actual plus button stops working. Keep exactly two
+              <code>.qty-btn</code>s and one <code>.qty-val</code>
+              inside <code>.qty-input</code>.
+            </p>
+          </li>
+
+          <li data-components="examples-product-cards">
+            <h3><code>.product-list-view</code> on the wrong element</h3>
+            <p>
+              The class must land on the container
+              <strong>surrounding</strong> the cards (e.g.
+              <code>.grid-auto</code>), not on a single
+              <code>.product-card</code>. The SCSS selectors are of the
+              form <code>.product-list-view .product-card</code> -
+              nothing changes on the card itself.
+            </p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- 8. RELATED                                            -->
+      <section>
+        <h2>8. Related pages</h2>
+        <ul class="site-doc-links">
+          <li>
+                <a href="examples-product-cards.en">Examples: product cards</a>
+                <p>Grid and list view side by side.</p>
+              </li>
+          <li>
+                <a href="docs-buttons.en">Buttons &amp; Badges</a>
+                <p><code>.badge</code> variants used in <code>.product-badges</code>.</p>
+              </li>
+          <li>
+                <a href="docs-forms.en">Forms &amp; Validation</a>
+                <p>The rest of the checkout form fields.</p>
+              </li>
+        </ul>
+      </section>
+    </main>
 
     <!-- Scripts -->
 <include src="partials/footer-slim.en.html"></include>

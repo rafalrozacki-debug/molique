@@ -2,538 +2,516 @@
 <html lang="pl">
   <head>
     <include src="partials/head.html" locals='{"title":"Formularze & Walidacja - molique Docs","description":"Referencja formularzy molique: pływające etykiety, walidacja bez JavaScriptu na :user-invalid, checkboxy, grupy pól i upload plików. Tabele klas, zmienne CSS i pułapki strukturalne."}'></include>
-    <link rel="stylesheet" href="css/molique-style-admin.css?v={{ __version }}" />
-    <link rel="stylesheet" href="css/molique-style-docs.css?v={{ __version }}" />
   </head>
   <body>
 <include src="partials/navbar.html"></include>
-    <div class="admin-layout admin-layout-floating">
-      <!-- PASEK BOCZNY -->
-      <include src="partials/docs-sidebar.html"></include>
+    <main class="site-doc">
+      <h1>Formularze &amp; Walidacja</h1>
+      <p class="site-lead">
+        Formularze pod gęste interfejsy B2B: jedna klasa na wszystkie
+        pola, walidacja bez linijki JavaScriptu i wymuszone 44px
+        wysokości. Gotowe układy znajdziesz w
+        <a href="examples-forms-basics">przykładach</a>.
+      </p>
 
-      <!-- GŁÓWNA TREŚĆ -->
-      <main class="admin-main">
-        <div class="docs-content-wrapper">
-          <div class="mb-5 pb-4 border-bottom">
-            <h1 class="text-11 fw-black mb-3">Formularze &amp; Walidacja</h1>
-            <p class="text-6 text-muted">
-              Formularze pod gęste interfejsy B2B: jedna klasa na wszystkie
-              pola, walidacja bez linijki JavaScriptu i wymuszone 44px
-              wysokości. Gotowe układy znajdziesz w
-              <a href="examples-forms-basics">przykładach</a>.
-            </p>
-          </div>
+      <!-- 1. TRZY ZASADY                                        -->
+      <section>
+        <h2>1. Trzy zasady</h2>
+        <p>
+          Formularze molique różnią się od typowych bibliotek w trzech
+          miejscach. Jeśli zrozumiesz te trzy rzeczy, reszta strony to już
+          tylko spis klas.
+        </p>
 
-          <!-- ===================================================== -->
-          <!-- 1. TRZY ZASADY                                        -->
-          <!-- ===================================================== -->
-          <section>
-            <h2 class="text-8 fw-bold mb-3">1. Trzy zasady</h2>
-            <p class="text-muted mb-4">
-              Formularze molique różnią się od typowych bibliotek w trzech
-              miejscach. Jeśli zrozumiesz te trzy rzeczy, reszta strony to już
-              tylko spis klas.
-            </p>
+        <div class="overflow-auto">
+          <table class="table site-doc-table">
+            <thead>
+              <tr>
+                <th scope="col">Zasada</th>
+                <th scope="col">Co to znaczy w praktyce</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">
+                  <strong>Jedna klasa <code>.input</code></strong>
+                </th>
+                <td>
+                  <code>&lt;input&gt;</code>, <code>&lt;select&gt;</code> i
+                  <code>&lt;textarea&gt;</code> dostają tę samą klasę. Nie
+                  ma osobnych <code>.form-select</code> czy
+                  <code>.form-textarea</code> do zapamiętania.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <strong>Walidacja bez JS</strong>
+                </th>
+                <td>
+                  Komunikaty błędów pokazuje sam CSS, na pseudoklasie
+                  <code>:user-invalid</code>. Nie podpinasz żadnego skryptu
+                  - patrz sekcja 4.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <strong>44px minimum</strong>
+                </th>
+                <td>
+                  Każde pole i przycisk ma
+                  <code>min-height: var(--target-size-min)</code> - wymóg
+                  celu dotykowego WCAG 2.2 AAA. Nie zaniżaj tej wartości.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
-            <div class="table-wrapper mb-4">
-              <table class="table table-hover table-cards">
-                <thead class="thead-dark">
-                  <tr>
-                    <th>Zasada</th>
-                    <th>Co to znaczy w praktyce</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td data-label="Zasada">
-                      <strong>Jedna klasa <code>.input</code></strong>
-                    </td>
-                    <td data-label="Co to znaczy">
-                      <code>&lt;input&gt;</code>, <code>&lt;select&gt;</code> i
-                      <code>&lt;textarea&gt;</code> dostają tę samą klasę. Nie
-                      ma osobnych <code>.form-select</code> czy
-                      <code>.form-textarea</code> do zapamiętania.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Zasada">
-                      <strong>Walidacja bez JS</strong>
-                    </td>
-                    <td data-label="Co to znaczy">
-                      Komunikaty błędów pokazuje sam CSS, na pseudoklasie
-                      <code>:user-invalid</code>. Nie podpinasz żadnego skryptu
-                      - patrz sekcja 4.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Zasada">
-                      <strong>44px minimum</strong>
-                    </td>
-                    <td data-label="Co to znaczy">
-                      Każde pole i przycisk ma
-                      <code>min-height: var(--target-size-min)</code> - wymóg
-                      celu dotykowego WCAG 2.2 AAA. Nie zaniżaj tej wartości.
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            <div class="component-showcase mb-4">
-              <div class="component-preview w-100 bg-surface">
-                <div class="w-100" style="max-width: 400px">
-                  <div class="form-floating">
-                    <input
-                      type="text"
-                      class="input"
-                      id="demoName"
-                      placeholder=" "
-                    />
-                    <label for="demoName">Imię i nazwisko</label>
-                  </div>
-                  <div class="form-floating">
-                    <input
-                      type="email"
-                      class="input"
-                      id="valEmail"
-                      placeholder=" "
-                      required
-                    />
-                    <label for="valEmail">Służbowy e-mail (wymagany)</label>
-                    <div class="feedback-invalid">
-                      Proszę podać poprawny adres e-mail.
-                    </div>
-                  </div>
-                  <p class="text-2 text-muted m-0">
-                    Wejdź w drugie pole, wpisz cokolwiek i wyjdź - komunikat
-                    pokaże się bez JavaScriptu.
-                  </p>
+        <div class="component-showcase">
+          <div class="component-preview w-100 bg-surface">
+            <div class="w-100" style="max-width: 400px">
+              <div class="form-floating">
+                <input
+                  type="text"
+                  class="input"
+                  id="demoName"
+                  placeholder=" "
+                />
+                <label for="demoName">Imię i nazwisko</label>
+              </div>
+              <div class="form-floating">
+                <input
+                  type="email"
+                  class="input"
+                  id="valEmail"
+                  placeholder=" "
+                  required
+                />
+                <label for="valEmail">Służbowy e-mail (wymagany)</label>
+                <div class="feedback-invalid">
+                  Proszę podać poprawny adres e-mail.
                 </div>
               </div>
+              <p class="text-2 text-muted m-0">
+                Wejdź w drugie pole, wpisz cokolwiek i wyjdź - komunikat
+                pokaże się bez JavaScriptu.
+              </p>
             </div>
-          </section>
+          </div>
+        </div>
+      </section>
 
-          <!-- ===================================================== -->
-          <!-- 2. POLE I JEGO WARIANTY                               -->
-          <!-- ===================================================== -->
-          <section>
-            <h2 class="text-8 fw-bold mb-3">2. Pole i jego warianty</h2>
+      <!-- 2. POLE I JEGO WARIANTY                               -->
+      <section>
+        <h2>2. Pole i jego warianty</h2>
 
-            <div class="component-code mb-4">
-              <button class="btn-copy">Kopiuj</button>
-              <pre><code>&lt;input type="text" class="input"&gt;
+        <div class="component-code">
+          <button class="btn-copy">Kopiuj</button>
+          <pre><code>&lt;input type="text" class="input"&gt;
 &lt;select class="input"&gt;…&lt;/select&gt;
 &lt;textarea class="input"&gt;&lt;/textarea&gt;
 
 &lt;input type="text" class="input input-sm"&gt;   &lt;!-- niższe --&gt;
 &lt;input type="text" class="input input-lg"&gt;   &lt;!-- wyższe --&gt;</code></pre>
-            </div>
+        </div>
 
-            <div class="table-wrapper mb-4">
-              <table class="table table-sm table-hover table-cards">
-                <thead class="thead-light">
-                  <tr>
-                    <th>Klasa</th>
-                    <th>Na czym</th>
-                    <th>Co robi</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td data-label="Klasa"><code class="fw-bold">.input</code></td>
-                    <td data-label="Na czym">input, select, textarea</td>
-                    <td data-label="Co robi">
-                      Ramka, padding, zaokrąglenie, obwódka focusa i minimalna
-                      wysokość 44px.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasa"><code class="fw-bold">.input-sm</code></td>
-                    <td data-label="Na czym"><code>.input</code></td>
-                    <td data-label="Co robi">
-                      Niższy wariant do gęstych tabel i pasków filtrów.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasa"><code class="fw-bold">.input-lg</code></td>
-                    <td data-label="Na czym"><code>.input</code></td>
-                    <td data-label="Co robi">Wyższy wariant - formularze kontaktowe, hero.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasa"><code class="fw-bold">.input-range</code></td>
-                    <td data-label="Na czym"><code>input[type="range"]</code></td>
-                    <td data-label="Co robi">
-                      Suwak ze spójnym wyglądem w każdej przeglądarce.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasa"><code class="fw-bold">.input-color</code></td>
-                    <td data-label="Na czym"><code>input[type="color"]</code></td>
-                    <td data-label="Co robi">
-                      Próbnik koloru jako schludny kwadrat zamiast natywnego
-                      przycisku.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasa"><code class="fw-bold">.textarea-expandable</code></td>
-                    <td data-label="Na czym"><code>&lt;textarea&gt;</code></td>
-                    <td data-label="Co robi">
-                      Pole wysokości jednej linijki, które rozwija się po
-                      kliknięciu. <strong>Wymaga <code>placeholder=" "</code></strong>
-                      - patrz pułapka nr 1.
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+        <div class="overflow-auto">
+          <table class="table site-doc-table">
+            <thead>
+              <tr>
+                <th scope="col">Klasa</th>
+                <th scope="col">Na czym</th>
+                <th scope="col">Co robi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>.input</code></th>
+                <td data-label="Na czym">input, select, textarea</td>
+                <td data-label="Co robi">
+                  Ramka, padding, zaokrąglenie, obwódka focusa i minimalna
+                  wysokość 44px.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.input-sm</code></th>
+                <td data-label="Na czym"><code>.input</code></td>
+                <td data-label="Co robi">
+                  Niższy wariant do gęstych tabel i pasków filtrów.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.input-lg</code></th>
+                <td data-label="Na czym"><code>.input</code></td>
+                <td data-label="Co robi">Wyższy wariant - formularze kontaktowe, hero.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.input-range</code></th>
+                <td data-label="Na czym"><code>input[type="range"]</code></td>
+                <td data-label="Co robi">
+                  Suwak ze spójnym wyglądem w każdej przeglądarce.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.input-color</code></th>
+                <td data-label="Na czym"><code>input[type="color"]</code></td>
+                <td data-label="Co robi">
+                  Próbnik koloru jako schludny kwadrat zamiast natywnego
+                  przycisku.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.textarea-expandable</code></th>
+                <td data-label="Na czym"><code>&lt;textarea&gt;</code></td>
+                <td data-label="Co robi">
+                  Pole wysokości jednej linijki, które rozwija się po
+                  kliknięciu. <strong>Wymaga <code>placeholder=" "</code></strong>
+                  - patrz pułapka nr 1.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
-            <div class="p-4 bg-surface border rounded-2">
-              <h3 class="fw-bold text-5 mb-2">Pole liczbowe bez strzałek</h3>
-              <p class="text-4 text-muted m-0">
-                <code>input[type="number"].input</code> nie ma natywnego
-                spinnera - w gęstym interfejsie te strzałki są za małe, żeby w
-                nie trafić. Do krokowania służy komponent
-                <code>.qty-input</code> z przyciskami
-                <code>+</code>&nbsp;/&nbsp;<code>−</code>, który obsługuje też
-                klawiaturę i scroll.
-              </p>
-            </div>
-          </section>
+        <div class="site-doc-note">
+          <h3>Pole liczbowe bez strzałek</h3>
+          <p>
+            <code>input[type="number"].input</code> nie ma natywnego
+            spinnera - w gęstym interfejsie te strzałki są za małe, żeby w
+            nie trafić. Do krokowania służy komponent
+            <code>.qty-input</code> z przyciskami
+            <code>+</code>&nbsp;/&nbsp;<code>−</code>, który obsługuje też
+            klawiaturę i scroll.
+          </p>
+        </div>
+      </section>
 
-          <!-- ===================================================== -->
-          <!-- 3. PŁYWAJĄCE ETYKIETY                                 -->
-          <!-- ===================================================== -->
-          <section>
-            <h2 class="text-8 fw-bold mb-3">3. Pływające etykiety</h2>
-            <p class="text-muted mb-4">
-              Etykieta siedzi wewnątrz pola i wędruje do góry, gdy pole nie jest
-              puste. Oszczędza pion - w formularzu na dwanaście pól to różnica
-              rzędu ekranu przewijania.
-            </p>
-            <p class="text-muted mb-4">
-              Mechanizm opiera się na pytaniu „czy widać placeholder?".
-              Pseudoklasa <code>:placeholder-shown</code> jest prawdziwa dokładnie
-              wtedy, gdy pole jest puste - CSS nie ma innego sposobu, żeby to
-              sprawdzić. Stąd dwa nietypowe wymogi poniżej.
-            </p>
+      <!-- 3. PŁYWAJĄCE ETYKIETY                                 -->
+      <section>
+        <h2>3. Pływające etykiety</h2>
+        <p>
+          Etykieta siedzi wewnątrz pola i wędruje do góry, gdy pole nie jest
+          puste. Oszczędza pion - w formularzu na dwanaście pól to różnica
+          rzędu ekranu przewijania.
+        </p>
+        <p>
+          Mechanizm opiera się na pytaniu „czy widać placeholder?".
+          Pseudoklasa <code>:placeholder-shown</code> jest prawdziwa dokładnie
+          wtedy, gdy pole jest puste - CSS nie ma innego sposobu, żeby to
+          sprawdzić. Stąd dwa nietypowe wymogi poniżej.
+        </p>
 
-            <div class="component-code mb-4">
-              <button class="btn-copy">Kopiuj</button>
-              <pre><code>&lt;div class="form-floating"&gt;
+        <div class="component-code">
+          <button class="btn-copy">Kopiuj</button>
+          <pre><code>&lt;div class="form-floating"&gt;
   &lt;!-- placeholder=" " ze spacją - bez tego etykieta nie wróci na miejsce --&gt;
   &lt;input type="text" class="input" id="imie" placeholder=" "&gt;
   &lt;!-- label MUSI stać PO incie: CSS łączy je selektorem rodzeństwa --&gt;
   &lt;label for="imie"&gt;Imię i nazwisko&lt;/label&gt;
 &lt;/div&gt;</code></pre>
-            </div>
+        </div>
 
-            <div class="table-wrapper">
-              <table class="table table-sm table-hover table-cards">
-                <thead class="thead-light">
-                  <tr>
-                    <th>Wymóg</th>
-                    <th>Dlaczego</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td data-label="Wymóg">
-                      Pole w kontenerze <code>.form-floating</code>
-                    </td>
-                    <td data-label="Dlaczego">Daje etykiecie punkt odniesienia do pozycjonowania.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Wymóg">
-                      <code>placeholder=" "</code> (ze spacją)
-                    </td>
-                    <td data-label="Dlaczego">
-                      Pusty <code>placeholder=""</code> nie liczy się jako
-                      pokazany, więc etykieta zostałaby na górze na stałe.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Wymóg">
-                      <code>&lt;label&gt;</code> po incie
-                    </td>
-                    <td data-label="Dlaczego">
-                      Reguła to <code>.input:not(:placeholder-shown) ~ label</code>.
-                      Selektor rodzeństwa sięga tylko w przód - etykieta nad
-                      polem nigdy nie zostanie trafiona.
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </section>
+        <div class="overflow-auto">
+          <table class="table site-doc-table">
+            <thead>
+              <tr>
+                <th scope="col">Wymóg</th>
+                <th scope="col">Dlaczego</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><span>
+                  Pole w kontenerze <code>.form-floating</code>
+                </span></th>
+                <td>Daje etykiecie punkt odniesienia do pozycjonowania.</td>
+              </tr>
+              <tr>
+                <th scope="row"><span>
+                  <code>placeholder=" "</code> (ze spacją)
+                </span></th>
+                <td>
+                  Pusty <code>placeholder=""</code> nie liczy się jako
+                  pokazany, więc etykieta zostałaby na górze na stałe.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><span>
+                  <code>&lt;label&gt;</code> po incie
+                </span></th>
+                <td>
+                  Reguła to <code>.input:not(:placeholder-shown) ~ label</code>.
+                  Selektor rodzeństwa sięga tylko w przód - etykieta nad
+                  polem nigdy nie zostanie trafiona.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-          <!-- ===================================================== -->
-          <!-- 4. WALIDACJA BEZ JS                                   -->
-          <!-- ===================================================== -->
-          <section>
-            <h2 class="text-8 fw-bold mb-3">4. Walidacja bez JavaScriptu</h2>
-            <p class="text-muted mb-4">
-              Cała walidacja stoi na <code>:user-invalid</code>. Różnica wobec
-              starego <code>:invalid</code> jest zasadnicza:
-              <code>:invalid</code> jest prawdziwe od chwili załadowania strony,
-              więc pusty wymagany formularz świeci się na czerwono, zanim
-              użytkownik cokolwiek zrobi. <code>:user-invalid</code> włącza się
-              dopiero, <strong>gdy użytkownik wszedł w pole, wpisał złe dane i
-              z niego wyszedł</strong>.
-            </p>
+      <!-- 4. WALIDACJA BEZ JS                                   -->
+      <section>
+        <h2>4. Walidacja bez JavaScriptu</h2>
+        <p>
+          Cała walidacja stoi na <code>:user-invalid</code>. Różnica wobec
+          starego <code>:invalid</code> jest zasadnicza:
+          <code>:invalid</code> jest prawdziwe od chwili załadowania strony,
+          więc pusty wymagany formularz świeci się na czerwono, zanim
+          użytkownik cokolwiek zrobi. <code>:user-invalid</code> włącza się
+          dopiero, <strong>gdy użytkownik wszedł w pole, wpisał złe dane i
+          z niego wyszedł</strong>.
+        </p>
 
-            <div class="component-code mb-4">
-              <button class="btn-copy">Kopiuj</button>
-              <pre><code>&lt;div class="form-floating"&gt;
+        <div class="component-code">
+          <button class="btn-copy">Kopiuj</button>
+          <pre><code>&lt;div class="form-floating"&gt;
   &lt;input type="email" class="input" id="email" placeholder=" " required&gt;
   &lt;label for="email"&gt;Służbowy e-mail&lt;/label&gt;
 
   &lt;!-- Rodzeństwo inputa. CSS sam pokaże, gdy trzeba --&gt;
   &lt;div class="feedback-invalid"&gt;Błędny adres e-mail.&lt;/div&gt;
 &lt;/div&gt;</code></pre>
-            </div>
+        </div>
 
-            <div class="table-wrapper mb-4">
-              <table class="table table-sm table-hover table-cards">
-                <thead class="thead-light">
-                  <tr>
-                    <th>Element</th>
-                    <th>Rola</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td data-label="Element"><code>required</code>, <code>type</code>, <code>pattern</code></td>
-                    <td data-label="Rola">
-                      Zwykłe atrybuty HTML. To one definiują, co jest błędem -
-                      nie pisze się do tego reguł.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Element"><code class="fw-bold">.feedback-invalid</code></td>
-                    <td data-label="Rola">
-                      Komunikat błędu. Domyślnie ukryty; pokazuje go reguła
-                      <code>.input:user-invalid ~ .feedback-invalid</code>, więc
-                      musi być <strong>rodzeństwem pola i stać po nim</strong>.
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+        <div class="overflow-auto">
+          <table class="table site-doc-table">
+            <thead>
+              <tr>
+                <th scope="col">Element</th>
+                <th scope="col">Rola</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>required</code> <code>type</code> <code>pattern</code></th>
+                <td>
+                  Zwykłe atrybuty HTML. To one definiują, co jest błędem -
+                  nie pisze się do tego reguł.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.feedback-invalid</code></th>
+                <td>
+                  Komunikat błędu. Domyślnie ukryty; pokazuje go reguła
+                  <code>.input:user-invalid ~ .feedback-invalid</code>, więc
+                  musi być <strong>rodzeństwem pola i stać po nim</strong>.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
-            <div class="p-4 bg-surface border rounded-2">
-              <h3 class="fw-bold text-5 mb-2">Co z komunikatami z serwera</h3>
-              <p class="text-4 text-muted m-0">
-                <code>:user-invalid</code> obsługuje wyłącznie reguły, które zna
-                przeglądarka. Błędy z backendu (zajęty login, nieprawidłowy kod
-                rabatowy) nadal renderujesz sam - wystarczy wypisać
-                <code>.feedback-invalid</code> i dodać mu widoczność, bo pole
-                nie jest formalnie niepoprawne.
-              </p>
-            </div>
-          </section>
+        <div class="site-doc-note">
+          <h3>Co z komunikatami z serwera</h3>
+          <p>
+            <code>:user-invalid</code> obsługuje wyłącznie reguły, które zna
+            przeglądarka. Błędy z backendu (zajęty login, nieprawidłowy kod
+            rabatowy) nadal renderujesz sam - wystarczy wypisać
+            <code>.feedback-invalid</code> i dodać mu widoczność, bo pole
+            nie jest formalnie niepoprawne.
+          </p>
+        </div>
+      </section>
 
-          <!-- ===================================================== -->
-          <!-- 5. POZOSTAŁE KONTROLKI                                -->
-          <!-- ===================================================== -->
-          <section>
-            <h2 class="text-8 fw-bold mb-3">5. Pozostałe kontrolki</h2>
+      <!-- 5. POZOSTAŁE KONTROLKI                                -->
+      <section>
+        <h2>5. Pozostałe kontrolki</h2>
 
-            <h3 class="text-6 fw-bold mb-2 mt-4">Checkboxy i radio</h3>
-            <p class="text-muted mb-3">
-              Natywne kontrolki wyglądają inaczej w każdej przeglądarce, więc
-              molique wyłącza ich wygląd przez <code>appearance: none</code> i
-              rysuje własny. Znacznik zaznaczenia to ikona SVG wklejona w CSS
-              jako Data URI - zero dodatkowych plików i zero fontów ikonowych.
-              Zachowanie klawiatury zostaje natywne, bo element pod spodem nadal
-              jest zwykłym <code>&lt;input&gt;</code>.
-            </p>
-            <p class="text-muted mb-3">
-              Od v1.8.4 ptaszek i kropka radia przy zaznaczeniu
-              <strong>wyskakują</strong> z lekkim przestrzeleniem, a przy
-              odznaczeniu po prostu się zwijają. To przejście, nie animacja:
-              pola zaznaczone już w HTML nie podskakują przy każdym wczytaniu
-              strony. Rusza się wyłącznie <code>transform</code>, a przy
-              <code>prefers-reduced-motion</code> znak pojawia się bez ruchu.
-              Bez nowych klas.
-            </p>
-            <div class="component-showcase mb-4">
-              <div class="component-preview w-100 flex-wrap gap-4">
-                <label class="form-check m-0"><input class="form-check-input" type="checkbox"><span class="form-check-label">Kliknij mnie</span></label>
-                <label class="form-check m-0"><input class="form-check-input" type="radio" name="checkPopDemo"><span class="form-check-label">Radio A</span></label>
-                <label class="form-check m-0"><input class="form-check-input" type="radio" name="checkPopDemo"><span class="form-check-label">Radio B</span></label>
-              </div>
-            </div>
-            <div class="component-code mb-4">
-              <button class="btn-copy">Kopiuj</button>
-              <pre><code>&lt;div class="form-check"&gt;
+        <h3>Checkboxy i radio</h3>
+        <p>
+          Natywne kontrolki wyglądają inaczej w każdej przeglądarce, więc
+          molique wyłącza ich wygląd przez <code>appearance: none</code> i
+          rysuje własny. Znacznik zaznaczenia to ikona SVG wklejona w CSS
+          jako Data URI - zero dodatkowych plików i zero fontów ikonowych.
+          Zachowanie klawiatury zostaje natywne, bo element pod spodem nadal
+          jest zwykłym <code>&lt;input&gt;</code>.
+        </p>
+        <p>
+          Od v1.8.4 ptaszek i kropka radia przy zaznaczeniu
+          <strong>wyskakują</strong> z lekkim przestrzeleniem, a przy
+          odznaczeniu po prostu się zwijają. To przejście, nie animacja:
+          pola zaznaczone już w HTML nie podskakują przy każdym wczytaniu
+          strony. Rusza się wyłącznie <code>transform</code>, a przy
+          <code>prefers-reduced-motion</code> znak pojawia się bez ruchu.
+          Bez nowych klas.
+        </p>
+        <div class="component-showcase">
+          <div class="component-preview w-100 flex-wrap gap-4">
+            <label class="form-check m-0"><input class="form-check-input" type="checkbox"><span class="form-check-label">Kliknij mnie</span></label>
+            <label class="form-check m-0"><input class="form-check-input" type="radio" name="checkPopDemo"><span class="form-check-label">Radio A</span></label>
+            <label class="form-check m-0"><input class="form-check-input" type="radio" name="checkPopDemo"><span class="form-check-label">Radio B</span></label>
+          </div>
+        </div>
+        <div class="component-code">
+          <button class="btn-copy">Kopiuj</button>
+          <pre><code>&lt;div class="form-check"&gt;
   &lt;input class="form-check-input" type="checkbox" id="zgoda"&gt;
   &lt;label class="form-check-label" for="zgoda"&gt;Akceptuję regulamin&lt;/label&gt;
 &lt;/div&gt;</code></pre>
-            </div>
+        </div>
 
-            <h3 class="text-6 fw-bold mb-2 mt-4">Grupy pól</h3>
-            <p class="text-muted mb-3">
-              Skleja pole z tekstem, ikoną lub przyciskiem w jeden gładki
-              prostokąt - zaokrąglenia wewnętrznych krawędzi znikają
-              automatycznie, niezależnie od kolejności elementów.
-            </p>
-            <div class="component-code mb-4">
-              <button class="btn-copy">Kopiuj</button>
-              <pre><code>&lt;div class="input-group"&gt;
+        <h3>Grupy pól</h3>
+        <p>
+          Skleja pole z tekstem, ikoną lub przyciskiem w jeden gładki
+          prostokąt - zaokrąglenia wewnętrznych krawędzi znikają
+          automatycznie, niezależnie od kolejności elementów.
+        </p>
+        <div class="component-code">
+          <button class="btn-copy">Kopiuj</button>
+          <pre><code>&lt;div class="input-group"&gt;
   &lt;span class="input-group-text"&gt;https://&lt;/span&gt;
   &lt;input type="text" class="input" placeholder="adres-strony"&gt;
   &lt;button class="btn btn-primary"&gt;Sprawdź&lt;/button&gt;
 &lt;/div&gt;</code></pre>
-            </div>
+        </div>
 
-            <h3 class="text-6 fw-bold mb-2 mt-4">Wybór pliku</h3>
-            <p class="text-muted mb-3">
-              Natywne <code>&lt;input type="file"&gt;</code> jest niestylowalne i
-              w każdej przeglądarce inne. Komponent przykrywa je strefą
-              upuszczania - samo pole zostaje w środku, więc obsługa,
-              przeciąganie pliku i dostępność są nadal natywne.
-            </p>
-            <div class="component-code mb-4">
-              <button class="btn-copy">Kopiuj</button>
-              <pre><code>&lt;div class="file-upload"&gt;
+        <h3>Wybór pliku</h3>
+        <p>
+          Natywne <code>&lt;input type="file"&gt;</code> jest niestylowalne i
+          w każdej przeglądarce inne. Komponent przykrywa je strefą
+          upuszczania - samo pole zostaje w środku, więc obsługa,
+          przeciąganie pliku i dostępność są nadal natywne.
+        </p>
+        <div class="component-code">
+          <button class="btn-copy">Kopiuj</button>
+          <pre><code>&lt;div class="file-upload"&gt;
   &lt;input type="file" name="dokument"&gt;
   &lt;div class="file-upload-icon"&gt;&lt;svg class="icon" aria-hidden="true"&gt;&lt;use href="img/icons-sprite.svg#ph-file-text"&gt;&lt;/use&gt;&lt;/svg&gt;&lt;/div&gt;
   &lt;p class="file-upload-name"&gt;Przeciągnij plik lub kliknij&lt;/p&gt;
 &lt;/div&gt;</code></pre>
+        </div>
+
+        <div class="site-doc-note">
+          <h3>Nazwa pliku podmienia się sama</h3>
+          <p>
+            Auto-ładowany moduł <code>js/modules/molique-file-upload.js</code>
+            nasłuchuje zdarzenia <code>change</code> na ukrytym polu - po
+            wyborze (klikiem lub przeciągnięciem) nadpisuje treść
+            <code>.file-upload-name</code> nazwą pliku. Elementu nie
+            musisz dodawać ręcznie: jeśli go nie ma w markupie, moduł
+            dopisze go sam po pierwszym wyborze pliku.
+          </p>
+        </div>
+
+        <div class="overflow-auto">
+          <table class="table site-doc-table">
+            <thead>
+              <tr>
+                <th scope="col">Klasa</th>
+                <th scope="col">Komponent</th>
+                <th scope="col">Co robi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>.form-check</code></th>
+                <td data-label="Komponent">Checkbox / radio</td>
+                <td data-label="Co robi">Obudowa: ustawia kontrolkę i opis w jednej linii.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.form-check-input</code></th>
+                <td data-label="Komponent">Checkbox / radio</td>
+                <td data-label="Co robi">
+                  Sama kontrolka. Ten sam styl dla
+                  <code>checkbox</code> i <code>radio</code> - kształt
+                  wynika z typu.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.form-check-label</code></th>
+                <td data-label="Komponent">Checkbox / radio</td>
+                <td data-label="Co robi">
+                  Opis. Klikalny, więc powiększa cel dotykowy.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.form-floating</code></th>
+                <td data-label="Komponent">Pływająca etykieta</td>
+                <td data-label="Co robi">Kontener pola z etykietą w środku (sekcja 3).</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.feedback-invalid</code></th>
+                <td data-label="Komponent">Walidacja</td>
+                <td data-label="Co robi">Komunikat błędu (sekcja 4).</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.input-group</code></th>
+                <td data-label="Komponent">Grupa pól</td>
+                <td data-label="Co robi">Skleja pole z dodatkami w jeden prostokąt.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.input-group-text</code></th>
+                <td data-label="Komponent">Grupa pól</td>
+                <td data-label="Co robi">Nieklikalna przystawka: jednostka, prefiks, ikona.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.file-upload</code></th>
+                <td data-label="Komponent">Wybór pliku</td>
+                <td data-label="Co robi">Strefa upuszczania wokół natywnego pola.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.file-upload-animated</code></th>
+                <td data-label="Komponent">Wybór pliku</td>
+                <td data-label="Co robi">Wariant z animowaną ramką reagującą na najechanie.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.file-upload-icon</code></th>
+                <td data-label="Komponent">Wybór pliku</td>
+                <td data-label="Co robi">Ikona w środku strefy.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.file-upload-name</code></th>
+                <td data-label="Komponent">Wybór pliku</td>
+                <td data-label="Co robi">Podpis, który JS nadpisuje nazwą wybranego pliku. Opcjonalny w markupie - bez niego moduł dopisze go sam.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 6. MASKOWANIE I KLAWIATURA                            -->
+      <section>
+        <h2>6. Maskowanie i klawiatura</h2>
+        <p>
+          Jeden atrybut <code>data-mask</code> formatuje pole w trakcie
+          pisania i jednocześnie ustawia to, o czym najłatwiej zapomnieć:
+          <code>inputmode</code> (klawiatura numeryczna na telefonie),
+          <code>autocomplete</code>, <code>pattern</code> i
+          <code>maxlength</code>. Bez JavaScriptu pole zostaje zwykłym
+          <code>.input</code> - traci tylko automatyczne odstępy, nie
+          walidację.
+        </p>
+
+        <p>
+          Poniższe pola są prawdziwe - wpisz w nie coś, wklej numer ze
+          spacjami, spróbuj edytować w środku.
+        </p>
+        <div class="component-showcase">
+          <div class="component-preview d-block">
+            <div class="form-floating">
+              <input type="tel" class="input" id="demo-phone" placeholder=" " data-mask="phone-pl" aria-describedby="demo-phone-hint">
+              <label for="demo-phone">Telefon</label>
+              <div class="text-4 text-muted mt-1" id="demo-phone-hint">Dziewięć cyfr, format 123 456 789</div>
             </div>
-
-            <div class="p-4 bg-surface border rounded-2 mb-4">
-              <h3 class="fw-bold text-5 mb-2">Nazwa pliku podmienia się sama</h3>
-              <p class="text-4 text-muted m-0">
-                Auto-ładowany moduł <code>js/modules/molique-file-upload.js</code>
-                nasłuchuje zdarzenia <code>change</code> na ukrytym polu - po
-                wyborze (klikiem lub przeciągnięciem) nadpisuje treść
-                <code>.file-upload-name</code> nazwą pliku. Elementu nie
-                musisz dodawać ręcznie: jeśli go nie ma w markupie, moduł
-                dopisze go sam po pierwszym wyborze pliku.
-              </p>
+            <div class="form-floating">
+              <input type="text" class="input" id="demo-nip" placeholder=" " data-mask="nip-pl">
+              <label for="demo-nip">NIP</label>
             </div>
-
-            <div class="table-wrapper">
-              <table class="table table-sm table-hover table-cards">
-                <thead class="thead-light">
-                  <tr>
-                    <th>Klasa</th>
-                    <th>Komponent</th>
-                    <th>Co robi</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td data-label="Klasa"><code class="fw-bold">.form-check</code></td>
-                    <td data-label="Komponent">Checkbox / radio</td>
-                    <td data-label="Co robi">Obudowa: ustawia kontrolkę i opis w jednej linii.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasa"><code class="fw-bold">.form-check-input</code></td>
-                    <td data-label="Komponent">Checkbox / radio</td>
-                    <td data-label="Co robi">
-                      Sama kontrolka. Ten sam styl dla
-                      <code>checkbox</code> i <code>radio</code> - kształt
-                      wynika z typu.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasa"><code class="fw-bold">.form-check-label</code></td>
-                    <td data-label="Komponent">Checkbox / radio</td>
-                    <td data-label="Co robi">
-                      Opis. Klikalny, więc powiększa cel dotykowy.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasa"><code class="fw-bold">.form-floating</code></td>
-                    <td data-label="Komponent">Pływająca etykieta</td>
-                    <td data-label="Co robi">Kontener pola z etykietą w środku (sekcja 3).</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasa"><code class="fw-bold">.feedback-invalid</code></td>
-                    <td data-label="Komponent">Walidacja</td>
-                    <td data-label="Co robi">Komunikat błędu (sekcja 4).</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasa"><code class="fw-bold">.input-group</code></td>
-                    <td data-label="Komponent">Grupa pól</td>
-                    <td data-label="Co robi">Skleja pole z dodatkami w jeden prostokąt.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasa"><code class="fw-bold">.input-group-text</code></td>
-                    <td data-label="Komponent">Grupa pól</td>
-                    <td data-label="Co robi">Nieklikalna przystawka: jednostka, prefiks, ikona.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasa"><code class="fw-bold">.file-upload</code></td>
-                    <td data-label="Komponent">Wybór pliku</td>
-                    <td data-label="Co robi">Strefa upuszczania wokół natywnego pola.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasa"><code class="fw-bold">.file-upload-animated</code></td>
-                    <td data-label="Komponent">Wybór pliku</td>
-                    <td data-label="Co robi">Wariant z animowaną ramką reagującą na najechanie.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasa"><code class="fw-bold">.file-upload-icon</code></td>
-                    <td data-label="Komponent">Wybór pliku</td>
-                    <td data-label="Co robi">Ikona w środku strefy.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasa"><code class="fw-bold">.file-upload-name</code></td>
-                    <td data-label="Komponent">Wybór pliku</td>
-                    <td data-label="Co robi">Podpis, który JS nadpisuje nazwą wybranego pliku. Opcjonalny w markupie - bez niego moduł dopisze go sam.</td>
-                  </tr>
-                </tbody>
-              </table>
+            <div class="form-floating">
+              <input type="text" class="input" id="demo-card" placeholder=" " data-mask="card">
+              <label for="demo-card">Numer karty</label>
             </div>
-          </section>
-
-          <!-- ===================================================== -->
-          <!-- 6. MASKOWANIE I KLAWIATURA                            -->
-          <!-- ===================================================== -->
-          <section>
-            <h2 class="text-8 fw-bold mb-3">6. Maskowanie i klawiatura</h2>
-            <p class="text-muted mb-4">
-              Jeden atrybut <code>data-mask</code> formatuje pole w trakcie
-              pisania i jednocześnie ustawia to, o czym najłatwiej zapomnieć:
-              <code>inputmode</code> (klawiatura numeryczna na telefonie),
-              <code>autocomplete</code>, <code>pattern</code> i
-              <code>maxlength</code>. Bez JavaScriptu pole zostaje zwykłym
-              <code>.input</code> - traci tylko automatyczne odstępy, nie
-              walidację.
-            </p>
-
-            <p class="text-4 text-muted mb-2">
-              Poniższe pola są prawdziwe - wpisz w nie coś, wklej numer ze
-              spacjami, spróbuj edytować w środku.
-            </p>
-            <div class="card mb-4">
-              <div class="card-body">
-                <div class="form-floating">
-                  <input type="tel" class="input" id="demo-phone" placeholder=" " data-mask="phone-pl" aria-describedby="demo-phone-hint">
-                  <label for="demo-phone">Telefon</label>
-                  <div class="text-4 text-muted mt-1" id="demo-phone-hint">Dziewięć cyfr, format 123 456 789</div>
-                </div>
-                <div class="form-floating">
-                  <input type="text" class="input" id="demo-nip" placeholder=" " data-mask="nip-pl">
-                  <label for="demo-nip">NIP</label>
-                </div>
-                <div class="form-floating">
-                  <input type="text" class="input" id="demo-card" placeholder=" " data-mask="card">
-                  <label for="demo-card">Numer karty</label>
-                </div>
-                <div class="form-floating">
-                  <input type="text" class="input" id="demo-iban" placeholder=" " data-mask="iban">
-                  <label for="demo-iban">IBAN</label>
-                </div>
-              </div>
+            <div class="form-floating">
+              <input type="text" class="input" id="demo-iban" placeholder=" " data-mask="iban">
+              <label for="demo-iban">IBAN</label>
             </div>
+          </div>
+        </div>
 
-            <div class="component-code mb-4">
-              <button class="btn-copy">Kopiuj</button>
-              <pre><code>&lt;!-- preset: resztę atrybutów dopisze moduł --&gt;
+        <div class="component-code">
+          <button class="btn-copy">Kopiuj</button>
+          <pre><code>&lt;!-- preset: resztę atrybutów dopisze moduł --&gt;
 &lt;input type="tel" class="input" data-mask="phone-pl"&gt;
 
 &lt;!-- maska własna: # cyfra, A litera, * cyfra lub litera --&gt;
@@ -541,170 +519,168 @@
 
 &lt;!-- czysta wartość (bez separatorów) w dodatkowym, ukrytym polu --&gt;
 &lt;input type="text" class="input" data-mask="iban" data-mask-unmasked-name="iban_raw"&gt;</code></pre>
-            </div>
+        </div>
 
-            <h3 class="text-6 fw-bold mb-2 mt-4">Gotowe formaty</h3>
-            <div class="table-wrapper mb-4">
-              <table class="table table-sm table-hover table-cards">
-                <thead class="thead-dark">
-                  <tr>
-                    <th>Preset</th>
-                    <th>Format</th>
-                    <th>Uwagi</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td data-label="Preset"><code class="fw-bold">phone-pl</code></td>
-                    <td data-label="Format"><code>123 456 789</code></td>
-                    <td data-label="Uwagi">Wklejenie z prefiksem <code>+48</code> lub <code>0048</code> obcina prefiks, nie końcówkę numeru.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Preset"><code class="fw-bold">postal-pl</code></td>
-                    <td data-label="Format"><code>00-950</code></td>
-                    <td data-label="Uwagi">-</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Preset"><code class="fw-bold">postal-de</code></td>
-                    <td data-label="Format"><code>10115</code></td>
-                    <td data-label="Uwagi">Bez separatora - daje filtr cyfr i limit długości, nic więcej.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Preset"><code class="fw-bold">nip-pl</code></td>
-                    <td data-label="Format"><code>123-456-78-90</code></td>
-                    <td data-label="Uwagi">-</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Preset"><code class="fw-bold">card</code></td>
-                    <td data-label="Format"><code>4111 1111 1111 1111</code></td>
-                    <td data-label="Uwagi">Maska <strong>zmienia się sama</strong> dla Amexa (karty na 34 i 37): 15 cyfr w układzie 4-6-5.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Preset"><code class="fw-bold">card-expiry</code></td>
-                    <td data-label="Format"><code>05/27</code></td>
-                    <td data-label="Uwagi">-</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Preset"><code class="fw-bold">iban</code></td>
-                    <td data-label="Format"><code>PL61 1090 1014 ...</code></td>
-                    <td data-label="Uwagi">Przyjmuje litery i podnosi je do wielkich. Do 34 znaków, grupy po cztery.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Preset"><code class="fw-bold">nrb-pl</code></td>
-                    <td data-label="Format"><code>12 1234 5678 ...</code></td>
-                    <td data-label="Uwagi">26 cyfr w układzie 2 + sześć grup po cztery.</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+        <h3>Gotowe formaty</h3>
+        <div class="overflow-auto">
+          <table class="table site-doc-table">
+            <thead>
+              <tr>
+                <th scope="col">Preset</th>
+                <th scope="col">Format</th>
+                <th scope="col">Uwagi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>phone-pl</code></th>
+                <td data-label="Format"><code>123 456 789</code></td>
+                <td data-label="Uwagi">Wklejenie z prefiksem <code>+48</code> lub <code>0048</code> obcina prefiks, nie końcówkę numeru.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>postal-pl</code></th>
+                <td data-label="Format"><code>00-950</code></td>
+                <td data-label="Uwagi">-</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>postal-de</code></th>
+                <td data-label="Format"><code>10115</code></td>
+                <td data-label="Uwagi">Bez separatora - daje filtr cyfr i limit długości, nic więcej.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>nip-pl</code></th>
+                <td data-label="Format"><code>123-456-78-90</code></td>
+                <td data-label="Uwagi">-</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>card</code></th>
+                <td data-label="Format"><code>4111 1111 1111 1111</code></td>
+                <td data-label="Uwagi">Maska <strong>zmienia się sama</strong> dla Amexa (karty na 34 i 37): 15 cyfr w układzie 4-6-5.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>card-expiry</code></th>
+                <td data-label="Format"><code>05/27</code></td>
+                <td data-label="Uwagi">-</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>iban</code></th>
+                <td data-label="Format"><code>PL61 1090 1014 ...</code></td>
+                <td data-label="Uwagi">Przyjmuje litery i podnosi je do wielkich. Do 34 znaków, grupy po cztery.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>nrb-pl</code></th>
+                <td data-label="Format"><code>12 1234 5678 ...</code></td>
+                <td data-label="Uwagi">26 cyfr w układzie 2 + sześć grup po cztery.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
-            <h3 class="text-6 fw-bold mb-2 mt-4">Atrybuty i API</h3>
-            <p class="text-muted mb-3">
-              Metody poniżej siedzą w globalnym obiekcie <code>MoliqueMask</code>.
+        <h3>Atrybuty i API</h3>
+        <p>
+          Metody poniżej siedzą w globalnym obiekcie <code>MoliqueMask</code>.
+        </p>
+        <div class="overflow-auto">
+          <table class="table site-doc-table">
+            <thead>
+              <tr>
+                <th scope="col">Element</th>
+                <th scope="col">Rola</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>data-mask</code></th>
+                <td>Nazwa presetu albo maska własna. Rozstrzyganie: najpierw preset po nazwie, potem maska literalna. Literówka w nazwie (<code>phone-PL</code>) daje ostrzeżenie w konsoli i pole zostaje bez maski - zamiast cicho połykać każdy znak.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>data-mask-unmasked-name</code></th>
+                <td>Opcjonalne. Dokłada ukryte pole o tej nazwie z wartością bez separatorów - widoczne pole nadal wysyła wersję z maską.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>format()</code></th>
+                <td>Czysta funkcja, bez pola: <code>format(wartość, maska)</code>. Do formatowania danych przychodzących z serwera.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>value()</code></th>
+                <td>Wartość pola bez separatorów: <code>value(pole)</code>.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>register()</code></th>
+                <td>Własny preset wielokrotnego użytku: <code>register(nazwa, def)</code>, gdzie def to <code>{ mask, inputmode, autocomplete, pattern, uppercase }</code>.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>apply()</code></th>
+                <td>Dla pól dorzuconych po starcie strony. Samo formatowanie działa bez tego (delegacja), ale <code>inputmode</code> musi być ustawione, <strong>zanim</strong> użytkownik wejdzie w pole.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid-md-cols-2 gap-3">
+          <div class="site-doc-note">
+            <h3>Nie na <code>type="number"</code> ani <code>"email"</code></h3>
+            <p>
+              Te dwa typy nie potrafią obsłużyć kursora: odczyt pozycji
+              zwraca <code>null</code>, a ustawienie rzuca wyjątkiem. Maska
+              nie ma tam czego przesuwać, więc moduł <strong>odmawia
+              głośno</strong> i wypisuje ostrzeżenie, zamiast po cichu
+              zrzucać kursor na początek. Kwota i numer karty to
+              <code>type="text"</code> z <code>inputmode="numeric"</code>.
             </p>
-            <div class="table-wrapper mb-4">
-              <table class="table table-sm table-hover table-cards">
-                <thead class="thead-light">
-                  <tr>
-                    <th>Element</th>
-                    <th>Rola</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td data-label="Element"><code class="fw-bold">data-mask</code></td>
-                    <td data-label="Rola">Nazwa presetu albo maska własna. Rozstrzyganie: najpierw preset po nazwie, potem maska literalna. Literówka w nazwie (<code>phone-PL</code>) daje ostrzeżenie w konsoli i pole zostaje bez maski - zamiast cicho połykać każdy znak.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Element"><code class="fw-bold">data-mask-unmasked-name</code></td>
-                    <td data-label="Rola">Opcjonalne. Dokłada ukryte pole o tej nazwie z wartością bez separatorów - widoczne pole nadal wysyła wersję z maską.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Element"><code>format()</code></td>
-                    <td data-label="Rola">Czysta funkcja, bez pola: <code>format(wartość, maska)</code>. Do formatowania danych przychodzących z serwera.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Element"><code>value()</code></td>
-                    <td data-label="Rola">Wartość pola bez separatorów: <code>value(pole)</code>.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Element"><code>register()</code></td>
-                    <td data-label="Rola">Własny preset wielokrotnego użytku: <code>register(nazwa, def)</code>, gdzie def to <code>{ mask, inputmode, autocomplete, pattern, uppercase }</code>.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Element"><code>apply()</code></td>
-                    <td data-label="Rola">Dla pól dorzuconych po starcie strony. Samo formatowanie działa bez tego (delegacja), ale <code>inputmode</code> musi być ustawione, <strong>zanim</strong> użytkownik wejdzie w pole.</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            <div class="grid-md-cols-2 gap-3">
-              <div class="p-4 bg-surface border rounded-2">
-                <h3 class="fw-bold text-5 mb-2">Nie na <code>type="number"</code> ani <code>"email"</code></h3>
-                <p class="text-4 text-muted m-0">
-                  Te dwa typy nie potrafią obsłużyć kursora: odczyt pozycji
-                  zwraca <code>null</code>, a ustawienie rzuca wyjątkiem. Maska
-                  nie ma tam czego przesuwać, więc moduł <strong>odmawia
-                  głośno</strong> i wypisuje ostrzeżenie, zamiast po cichu
-                  zrzucać kursor na początek. Kwota i numer karty to
-                  <code>type="text"</code> z <code>inputmode="numeric"</code>.
-                </p>
-              </div>
-              <div class="p-4 bg-surface border rounded-2">
-                <h3 class="fw-bold text-5 mb-2">Nie pisz <code>maxlength</code> sam</h3>
-                <p class="text-4 text-muted m-0">
-                  Wartość z maską jest dłuższa niż bez niej, więc jedna liczba
-                  nie obsłuży obu stanów. Moduł wylicza limit z maski. Własny
-                  <code>maxlength</code> krótszy od maski obcina wartość - dostaniesz
-                  ostrzeżenie w konsoli, bo objaw (wartość krótsza o jeden znak)
-                  wygląda na błąd backendu.
-                </p>
-              </div>
-              <div class="p-4 bg-surface border rounded-2">
-                <h3 class="fw-bold text-5 mb-2">Co idzie do serwera</h3>
-                <p class="text-4 text-muted m-0">
-                  Domyślnie <strong>to, co widzi użytkownik</strong> - czyli
-                  wartość z separatorami. Zwykły <code>&lt;form&gt;</code> działa
-                  bez żadnego dodatkowego kodu, a nic nie podmienia się za
-                  plecami. Czystą wartość weź przez
-                  <code>data-mask-unmasked-name</code> albo normalizuj na
-                  serwerze.
-                </p>
-              </div>
-              <div class="p-4 bg-surface border rounded-2">
-                <h3 class="fw-bold text-5 mb-2">Wzorzec przyjmuje oba zapisy</h3>
-                <p class="text-4 text-muted m-0">
-                  Każdy <code>pattern</code> z presetu akceptuje wartość
-                  <strong>z separatorami i bez</strong>. Gdyby wymagał spacji,
-                  użytkownik bez JavaScriptu wpisujący same cyfry dostałby
-                  fałszywy błąd walidacji - gorzej, niż gdyby maski nie było
-                  wcale.
-                </p>
-              </div>
-            </div>
-          </section>
-
-          <!-- ===================================================== -->
-          <!-- 7. LICZNIK ZNAKÓW                                     -->
-          <!-- ===================================================== -->
-          <section>
-            <h2 class="text-8 fw-bold mb-3">7. Licznik znaków</h2>
-            <p class="text-muted mb-4">
-              Limit egzekwuje natywny <code>maxlength</code> - z JavaScriptem
-              i bez niego. Atrybut <code>data-char-count</code> dokłada tylko
-              to, czego sam <code>maxlength</code> nie daje: widoczną
-              informację, ile jeszcze zostało.
+          </div>
+          <div class="site-doc-note">
+            <h3>Nie pisz <code>maxlength</code> sam</h3>
+            <p>
+              Wartość z maską jest dłuższa niż bez niej, więc jedna liczba
+              nie obsłuży obu stanów. Moduł wylicza limit z maski. Własny
+              <code>maxlength</code> krótszy od maski obcina wartość - dostaniesz
+              ostrzeżenie w konsoli, bo objaw (wartość krótsza o jeden znak)
+              wygląda na błąd backendu.
             </p>
-
-            <p class="text-4 text-muted mb-2">
-              Pole poniżej jest prawdziwe - pisz, wklejaj, spróbuj przekroczyć
-              limit.
+          </div>
+          <div class="site-doc-note">
+            <h3>Co idzie do serwera</h3>
+            <p>
+              Domyślnie <strong>to, co widzi użytkownik</strong> - czyli
+              wartość z separatorami. Zwykły <code>&lt;form&gt;</code> działa
+              bez żadnego dodatkowego kodu, a nic nie podmienia się za
+              plecami. Czystą wartość weź przez
+              <code>data-mask-unmasked-name</code> albo normalizuj na
+              serwerze.
             </p>
-            <div class="card mb-4">
-              <div class="card-body">
-                <div class="form-floating">
-                  <textarea
+          </div>
+          <div class="site-doc-note">
+            <h3>Wzorzec przyjmuje oba zapisy</h3>
+            <p>
+              Każdy <code>pattern</code> z presetu akceptuje wartość
+              <strong>z separatorami i bez</strong>. Gdyby wymagał spacji,
+              użytkownik bez JavaScriptu wpisujący same cyfry dostałby
+              fałszywy błąd walidacji - gorzej, niż gdyby maski nie było
+              wcale.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. LICZNIK ZNAKÓW                                     -->
+      <section>
+        <h2>7. Licznik znaków</h2>
+        <p>
+          Limit egzekwuje natywny <code>maxlength</code> - z JavaScriptem
+          i bez niego. Atrybut <code>data-char-count</code> dokłada tylko
+          to, czego sam <code>maxlength</code> nie daje: widoczną
+          informację, ile jeszcze zostało.
+        </p>
+
+        <p>
+          Pole poniżej jest prawdziwe - pisz, wklejaj, spróbuj przekroczyć
+          limit.
+        </p>
+        <div class="component-showcase">
+          <div class="component-preview d-block">
+            <div class="form-floating">
+              <textarea
                     class="input"
                     id="demo-note"
                     rows="3"
@@ -712,14 +688,14 @@
                     maxlength="120"
                     data-char-count="Pozostało {remaining} ze {max} znaków"
                   ></textarea>
-                  <label for="demo-note">Uwagi do zamówienia</label>
-                </div>
-              </div>
+              <label for="demo-note">Uwagi do zamówienia</label>
             </div>
+          </div>
+        </div>
 
-            <div class="component-code mb-4">
-              <button class="btn-copy">Kopiuj</button>
-              <pre><code>&lt;!-- format domyślny: 18/200 --&gt;
+        <div class="component-code">
+          <button class="btn-copy">Kopiuj</button>
+          <pre><code>&lt;!-- format domyślny: 18/200 --&gt;
 &lt;textarea class="input" maxlength="200" data-char-count&gt;&lt;/textarea&gt;
 
 &lt;!-- własny tekst: {used}, {remaining}, {max} --&gt;
@@ -728,127 +704,125 @@
 
 &lt;!-- próg ostrzeżenia liczony w znakach do końca (domyślnie 10% limitu) --&gt;
 &lt;input class="input" maxlength="60" data-char-count data-char-count-threshold="5"&gt;</code></pre>
-            </div>
+        </div>
 
-            <div class="table-wrapper mb-4">
-              <table class="table table-sm table-hover table-cards">
-                <thead class="thead-light">
-                  <tr>
-                    <th>Element</th>
-                    <th>Rola</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td data-label="Element"><code class="fw-bold">maxlength</code></td>
-                    <td data-label="Rola">Zwykły atrybut HTML. To <strong>on</strong> pilnuje limitu; licznik tylko go pokazuje. Bez niego moduł nic nie robi i ostrzega w konsoli.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Element"><code class="fw-bold">data-char-count</code></td>
-                    <td data-label="Rola">Puste = format <code>użyte/limit</code>. Z treścią = własny szablon z <code>{used}</code>, <code>{remaining}</code>, <code>{max}</code> - tak licznik dostaje język, bez dokładania tłumaczeń do modułu.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Element"><code class="fw-bold">data-char-count-threshold</code></td>
-                    <td data-label="Rola">Ile znaków do końca włącza ostrzeżenie. Domyślnie 10% limitu, bo sztywna liczba na krótkim polu oznaczałaby „połowa pola".</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Element"><code class="fw-bold">.char-count</code></td>
-                    <td data-label="Rola">Element z liczbą. Moduł tworzy go sam zaraz za polem; jeśli napiszesz własny (jako następne rodzeństwo pola albo w tym samym <code>.form-floating</code>), użyje twojego.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Element"><code>.is-near-limit</code>, <code>.is-at-limit</code></td>
-                    <td data-label="Rola">Stany nadawane przez moduł - kolor ostrzegawczy i alarmowy.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Element"><code>MoliqueCharCount.update(pole)</code></td>
-                    <td data-label="Rola">Po ustawieniu <code>.value</code> z kodu - przypisanie nie wywołuje zdarzenia <code>input</code>.</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+        <div class="overflow-auto">
+          <table class="table site-doc-table">
+            <thead>
+              <tr>
+                <th scope="col">Element</th>
+                <th scope="col">Rola</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>maxlength</code></th>
+                <td>Zwykły atrybut HTML. To <strong>on</strong> pilnuje limitu; licznik tylko go pokazuje. Bez niego moduł nic nie robi i ostrzega w konsoli.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>data-char-count</code></th>
+                <td>Puste = format <code>użyte/limit</code>. Z treścią = własny szablon z <code>{used}</code>, <code>{remaining}</code>, <code>{max}</code> - tak licznik dostaje język, bez dokładania tłumaczeń do modułu.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>data-char-count-threshold</code></th>
+                <td>Ile znaków do końca włącza ostrzeżenie. Domyślnie 10% limitu, bo sztywna liczba na krótkim polu oznaczałaby „połowa pola".</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.char-count</code></th>
+                <td>Element z liczbą. Moduł tworzy go sam zaraz za polem; jeśli napiszesz własny (jako następne rodzeństwo pola albo w tym samym <code>.form-floating</code>), użyje twojego.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.is-near-limit</code> <code>.is-at-limit</code></th>
+                <td>Stany nadawane przez moduł - kolor ostrzegawczy i alarmowy.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>MoliqueCharCount.update(pole)</code></th>
+                <td>Po ustawieniu <code>.value</code> z kodu - przypisanie nie wywołuje zdarzenia <code>input</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
-            <div class="grid-md-cols-2 gap-3">
-              <div class="p-4 bg-surface border rounded-2">
-                <h3 class="fw-bold text-5 mb-2">Emoji kosztuje dwa znaki</h3>
-                <p class="text-4 text-muted m-0">
-                  <code>maxlength</code> liczy <strong>jednostki UTF-16</strong>,
-                  nie znaki: do pola z limitem 10 wejdzie dokładnie pięć
-                  <code>😀</code>. Licznik liczy tak samo - celowo. Gdyby
-                  liczył „znaki", pokazywałby <code>5/10</code> w momencie, w
-                  którym przeglądarka już przestała przyjmować tekst. Polski
-                  ogonek kosztuje jeden, nowa linia w obszarze tekstowym też
-                  jeden.
-                </p>
-              </div>
-              <div class="p-4 bg-surface border rounded-2">
-                <h3 class="fw-bold text-5 mb-2">Wartość z serwera omija limit</h3>
-                <p class="text-4 text-muted m-0">
-                  <code>maxlength</code> ogranicza tylko to, co wpisuje
-                  użytkownik. Wartość ustawiona z kodu przechodzi bez
-                  przeszkód, a pole <strong>nie staje się nieprawidłowe</strong>
-                  (<code>validity.tooLong</code> zostaje <code>false</code>).
-                  Licznik pokaże wtedy uczciwie <code>18/10</code> na czerwono,
-                  zamiast zaokrąglić w dół i ukryć problem - ale walidację po
-                  stronie serwera i tak musisz mieć.
-                </p>
-              </div>
-              <div class="p-4 bg-surface border rounded-2">
-                <h3 class="fw-bold text-5 mb-2">Nie czyta przy każdym znaku</h3>
-                <p class="text-4 text-muted m-0">
-                  Licznik jest powiązany z polem przez
-                  <code>aria-describedby</code>, więc czytnik ekranu odczyta go
-                  przy wejściu w pole. <strong>Celowo nie jest obszarem na
-                  żywo</strong>: komunikat przy każdym naciśnięciu klawisza
-                  zamienia dłuższy opis w strumień liczb i jest zwykłym powodem,
-                  dla którego ludzie wyłączają liczniki.
-                </p>
-              </div>
-              <div class="p-4 bg-surface border rounded-2">
-                <h3 class="fw-bold text-5 mb-2">Razem z maską</h3>
-                <p class="text-4 text-muted m-0">
-                  Da się połączyć z <code>data-mask</code>, ale rzadko ma to
-                  sens: maska sama ustawia <code>maxlength</code> na długość
-                  wzorca, więc licznik odmierzałby znaki <strong>razem z
-                  separatorami</strong>. Licznik jest do swobodnego tekstu,
-                  maska do formatu o stałej długości.
-                </p>
-              </div>
-            </div>
-          </section>
-
-          <!-- ===================================================== -->
-          <!-- 8. KOD JEDNORAZOWY                                    -->
-          <!-- ===================================================== -->
-          <section>
-            <h2 class="text-8 fw-bold mb-3">8. Kod jednorazowy (SMS, 2FA)</h2>
-            <p class="text-muted mb-4">
-              Od v1.8.2. Kod wygląda jak osobne kratki, ale w kodzie strony to
-              <strong>jedno prawdziwe pole</strong>. Dlatego telefon sam wpisze
-              kod z SMS-a, wklejenie całego kodu działa od razu, czytnik ekranu
-              widzi jedno pole z etykietą, a formularz wysyła jedną wartość.
-              Sześć osobnych pól psuje każdą z tych rzeczy - iPhone wpisuje kod
-              z SMS-a tylko w pole, które ma fokus.
+        <div class="grid-md-cols-2 gap-3">
+          <div class="site-doc-note">
+            <h3>Emoji kosztuje dwa znaki</h3>
+            <p>
+              <code>maxlength</code> liczy <strong>jednostki UTF-16</strong>,
+              nie znaki: do pola z limitem 10 wejdzie dokładnie pięć
+              <code>😀</code>. Licznik liczy tak samo - celowo. Gdyby
+              liczył „znaki", pokazywałby <code>5/10</code> w momencie, w
+              którym przeglądarka już przestała przyjmować tekst. Polski
+              ogonek kosztuje jeden, nowa linia w obszarze tekstowym też
+              jeden.
             </p>
-
-            <p class="text-4 text-muted mb-2">
-              Pole poniżej jest prawdziwe - wpisz cyfry, wklej „Twój kod: 482 913”
-              albo kliknij w środek.
+          </div>
+          <div class="site-doc-note">
+            <h3>Wartość z serwera omija limit</h3>
+            <p>
+              <code>maxlength</code> ogranicza tylko to, co wpisuje
+              użytkownik. Wartość ustawiona z kodu przechodzi bez
+              przeszkód, a pole <strong>nie staje się nieprawidłowe</strong>
+              (<code>validity.tooLong</code> zostaje <code>false</code>).
+              Licznik pokaże wtedy uczciwie <code>18/10</code> na czerwono,
+              zamiast zaokrąglić w dół i ukryć problem - ale walidację po
+              stronie serwera i tak musisz mieć.
             </p>
-            <div class="card mb-4">
-              <div class="card-body">
-                <form id="otpDemoForm" onsubmit="event.preventDefault(); MoliqueToast.show({ message: 'Kod ' + this.code.value + ' przyjęty', type: 'success' })">
-                  <label for="otpDemo" class="d-block mb-2 fw-semibold">Kod z SMS-a</label>
-                  <div class="otp mb-3" data-otp-autosubmit>
-                    <input id="otpDemo" class="input otp-input" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required>
-                  </div>
-                  <p class="text-4 text-muted m-0">Po szóstej cyfrze formularz wysyła się sam (<code>data-otp-autosubmit</code>).</p>
-                </form>
-              </div>
-            </div>
+          </div>
+          <div class="site-doc-note">
+            <h3>Nie czyta przy każdym znaku</h3>
+            <p>
+              Licznik jest powiązany z polem przez
+              <code>aria-describedby</code>, więc czytnik ekranu odczyta go
+              przy wejściu w pole. <strong>Celowo nie jest obszarem na
+              żywo</strong>: komunikat przy każdym naciśnięciu klawisza
+              zamienia dłuższy opis w strumień liczb i jest zwykłym powodem,
+              dla którego ludzie wyłączają liczniki.
+            </p>
+          </div>
+          <div class="site-doc-note">
+            <h3>Razem z maską</h3>
+            <p>
+              Da się połączyć z <code>data-mask</code>, ale rzadko ma to
+              sens: maska sama ustawia <code>maxlength</code> na długość
+              wzorca, więc licznik odmierzałby znaki <strong>razem z
+              separatorami</strong>. Licznik jest do swobodnego tekstu,
+              maska do formatu o stałej długości.
+            </p>
+          </div>
+        </div>
+      </section>
 
-            <div class="component-code mb-4">
-              <button class="btn-copy">Kopiuj</button>
-              <pre><code>&lt;label for="code"&gt;Kod z SMS-a&lt;/label&gt;
+      <!-- 8. KOD JEDNORAZOWY                                    -->
+      <section>
+        <h2>8. Kod jednorazowy (SMS, 2FA)</h2>
+        <p>
+          Od v1.8.2. Kod wygląda jak osobne kratki, ale w kodzie strony to
+          <strong>jedno prawdziwe pole</strong>. Dlatego telefon sam wpisze
+          kod z SMS-a, wklejenie całego kodu działa od razu, czytnik ekranu
+          widzi jedno pole z etykietą, a formularz wysyła jedną wartość.
+          Sześć osobnych pól psuje każdą z tych rzeczy - iPhone wpisuje kod
+          z SMS-a tylko w pole, które ma fokus.
+        </p>
+
+        <p>
+          Pole poniżej jest prawdziwe - wpisz cyfry, wklej „Twój kod: 482 913”
+          albo kliknij w środek.
+        </p>
+        <div class="component-showcase">
+          <div class="component-preview d-block">
+            <form id="otpDemoForm" onsubmit="event.preventDefault(); MoliqueToast.show({ message: 'Kod ' + this.code.value + ' przyjęty', type: 'success' })">
+              <label for="otpDemo" class="d-block mb-2 fw-semibold">Kod z SMS-a</label>
+              <div class="otp mb-3" data-otp-autosubmit>
+                <input id="otpDemo" class="input otp-input" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required>
+              </div>
+              <p class="text-4 text-muted m-0">Po szóstej cyfrze formularz wysyła się sam (<code>data-otp-autosubmit</code>).</p>
+            </form>
+          </div>
+        </div>
+
+        <div class="component-code">
+          <button class="btn-copy">Kopiuj</button>
+          <pre><code>&lt;label for="code"&gt;Kod z SMS-a&lt;/label&gt;
 &lt;div class="otp"&gt;
   &lt;input id="code" class="input otp-input" name="code" type="text"
          inputmode="numeric" autocomplete="one-time-code"
@@ -860,108 +834,106 @@
     console.log(e.detail.value); // np. sprawdź kod od razu
   });
 &lt;/script&gt;</code></pre>
-            </div>
+        </div>
 
-            <div class="table-wrapper mb-4">
-              <table class="table table-sm table-hover table-cards">
-                <thead class="thead-light">
-                  <tr>
-                    <th>Element</th>
-                    <th>Rola</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td data-label="Element"><code class="fw-bold">.otp</code> &gt; <code class="fw-bold">input.otp-input</code></td>
-                    <td data-label="Rola">Pole musi być bezpośrednim dzieckiem <code>.otp</code>. Kratki dorysowuje moduł <code>molique-otp.js</code>, który ładuje się sam. Bez JS zostaje zwykłe pole z rozsuniętymi cyframi, które też działa.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Element"><code class="fw-bold">maxlength</code></td>
-                    <td data-label="Rola">Liczba kratek (1-12). Bez niego moduł nie rysuje kratek i ostrzega w konsoli.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Element"><code class="fw-bold">inputmode</code></td>
-                    <td data-label="Rola"><code>numeric</code> = same cyfry (litery i spacje znikają). Inna wartość albo brak = litery i cyfry, np. kody zapasowe.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Element"><code class="fw-bold">autocomplete="one-time-code"</code></td>
-                    <td data-label="Rola">Podpowiedź kodu z SMS-a nad klawiaturą telefonu.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Element"><code class="fw-bold">pattern</code>, <code class="fw-bold">required</code></td>
-                    <td data-label="Rola">Zwykła walidacja przeglądarki. Niepełny kod po próbie wysłania: kratki na czerwono (<code>:user-invalid</code>).</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Element"><code class="fw-bold">data-otp-autosubmit</code></td>
-                    <td data-label="Rola">Na <code>.otp</code>: po ostatnim znaku formularz wysyła się sam (<code>requestSubmit()</code>, więc walidacja i własne obsługi zdarzenia <code>submit</code> działają).</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Element"><code>otp:complete</code></td>
-                    <td data-label="Rola">Zdarzenie na <code>.otp</code> po wpisaniu ostatniego znaku, <code>e.detail.value</code> to kod. Raz na każde zapełnienie pola.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Element"><code>MoliqueOtp.update(pole)</code></td>
-                    <td data-label="Rola">Po ustawieniu <code>.value</code> z kodu. Pole dodane później (AJAX) dostaje kratki samo.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Element"><code>--otp-size</code>, <code>--otp-gap</code></td>
-                    <td data-label="Rola">Bok kratki (3rem) i odstęp (8 px). Na wąskim telefonie kratki i tak się zwężają, żeby się zmieściły.</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+        <div class="overflow-auto">
+          <table class="table site-doc-table">
+            <thead>
+              <tr>
+                <th scope="col">Element</th>
+                <th scope="col">Rola</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>.otp</code> &gt; <code>input.otp-input</code></th>
+                <td>Pole musi być bezpośrednim dzieckiem <code>.otp</code>. Kratki dorysowuje moduł <code>molique-otp.js</code>, który ładuje się sam. Bez JS zostaje zwykłe pole z rozsuniętymi cyframi, które też działa.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>maxlength</code></th>
+                <td>Liczba kratek (1-12). Bez niego moduł nie rysuje kratek i ostrzega w konsoli.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>inputmode</code></th>
+                <td><code>numeric</code> = same cyfry (litery i spacje znikają). Inna wartość albo brak = litery i cyfry, np. kody zapasowe.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>autocomplete="one-time-code"</code></th>
+                <td>Podpowiedź kodu z SMS-a nad klawiaturą telefonu.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>pattern</code> <code>required</code></th>
+                <td>Zwykła walidacja przeglądarki. Niepełny kod po próbie wysłania: kratki na czerwono (<code>:user-invalid</code>).</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>data-otp-autosubmit</code></th>
+                <td>Na <code>.otp</code>: po ostatnim znaku formularz wysyła się sam (<code>requestSubmit()</code>, więc walidacja i własne obsługi zdarzenia <code>submit</code> działają).</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>otp:complete</code></th>
+                <td>Zdarzenie na <code>.otp</code> po wpisaniu ostatniego znaku, <code>e.detail.value</code> to kod. Raz na każde zapełnienie pola.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>MoliqueOtp.update(pole)</code></th>
+                <td>Po ustawieniu <code>.value</code> z kodu. Pole dodane później (AJAX) dostaje kratki samo.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>--otp-size</code> <code>--otp-gap</code></th>
+                <td>Bok kratki (3rem) i odstęp (8 px). Na wąskim telefonie kratki i tak się zwężają, żeby się zmieściły.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
-            <div class="grid-md-cols-2 gap-3">
-              <div class="p-4 bg-surface border rounded-2">
-                <h3 class="fw-bold text-5 mb-2">Wklejony kod jest czyszczony przed przycięciem</h3>
-                <p class="text-4 text-muted m-0">
-                  „123-456” wklejone w pole z <code>maxlength="6"</code>
-                  przeglądarka przycięłaby do „123-45”, a po usunięciu kreski
-                  zostałoby pięć cyfr. Moduł przejmuje wklejanie, najpierw
-                  zostawia same cyfry, potem przycina - z całego SMS-a zostaje
-                  sam kod.
-                </p>
-              </div>
-              <div class="p-4 bg-surface border rounded-2">
-                <h3 class="fw-bold text-5 mb-2">Kod wpisuje się od początku do końca</h3>
-                <p class="text-4 text-muted m-0">
-                  Kliknięcie w środkową kratkę nie przenosi kursora w środek -
-                  zostaje na końcu, a poprawka to Backspace. Kursor w środku
-                  pisałby w kratkę, której rysunek nie pokazuje jako aktywnej.
-                </p>
-              </div>
-            </div>
-          </section>
-
-          <!-- ===================================================== -->
-          <!-- 9. SIŁA HASŁA                                         -->
-          <!-- ===================================================== -->
-          <section>
-            <h2 class="text-8 fw-bold mb-3">9. Siła hasła</h2>
-            <p class="text-muted mb-4">
-              Od v1.8.3. Atrybut <code>data-password-strength</code> na polu
-              hasła dokłada pod nim pasek i słowo: Słabe, Średnie, Dobre, Bardzo
-              dobre. To <strong>podpowiedź, nie walidacja</strong> - niczego nie
-              blokuje. Wymóg stawia <code>minlength</code> (pilnuje go
-              przeglądarka) i serwer.
+        <div class="grid-md-cols-2 gap-3">
+          <div class="site-doc-note">
+            <h3>Wklejony kod jest czyszczony przed przycięciem</h3>
+            <p>
+              „123-456” wklejone w pole z <code>maxlength="6"</code>
+              przeglądarka przycięłaby do „123-45”, a po usunięciu kreski
+              zostałoby pięć cyfr. Moduł przejmuje wklejanie, najpierw
+              zostawia same cyfry, potem przycina - z całego SMS-a zostaje
+              sam kod.
             </p>
-
-            <p class="text-4 text-muted mb-2">
-              Pole poniżej jest prawdziwe. Porównaj „Mruczek12!” i „korekta pociąg
-              ławka”.
+          </div>
+          <div class="site-doc-note">
+            <h3>Kod wpisuje się od początku do końca</h3>
+            <p>
+              Kliknięcie w środkową kratkę nie przenosi kursora w środek -
+              zostaje na końcu, a poprawka to Backspace. Kursor w środku
+              pisałby w kratkę, której rysunek nie pokazuje jako aktywnej.
             </p>
-            <div class="card mb-4">
-              <div class="card-body">
-                <div class="form-floating">
-                  <input type="password" class="input" id="pwDemo" placeholder=" " autocomplete="new-password" minlength="10" data-password-strength>
-                  <label for="pwDemo">Nowe hasło (min. 10 znaków)</label>
-                </div>
-              </div>
-            </div>
+          </div>
+        </div>
+      </section>
 
-            <div class="component-code mb-4">
-              <button class="btn-copy">Kopiuj</button>
-              <pre><code>&lt;div class="form-floating"&gt;
+      <!-- 9. SIŁA HASŁA                                         -->
+      <section>
+        <h2>9. Siła hasła</h2>
+        <p>
+          Od v1.8.3. Atrybut <code>data-password-strength</code> na polu
+          hasła dokłada pod nim pasek i słowo: Słabe, Średnie, Dobre, Bardzo
+          dobre. To <strong>podpowiedź, nie walidacja</strong> - niczego nie
+          blokuje. Wymóg stawia <code>minlength</code> (pilnuje go
+          przeglądarka) i serwer.
+        </p>
+
+        <p>
+          Pole poniżej jest prawdziwe. Porównaj „Mruczek12!” i „korekta pociąg
+          ławka”.
+        </p>
+        <div class="component-showcase">
+          <div class="component-preview d-block">
+            <div class="form-floating">
+              <input type="password" class="input" id="pwDemo" placeholder=" " autocomplete="new-password" minlength="10" data-password-strength>
+              <label for="pwDemo">Nowe hasło (min. 10 znaków)</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="component-code">
+          <button class="btn-copy">Kopiuj</button>
+          <pre><code>&lt;div class="form-floating"&gt;
   &lt;input type="password" class="input" id="pw" placeholder=" "
          autocomplete="new-password" minlength="10" data-password-strength&gt;
   &lt;label for="pw"&gt;Nowe hasło&lt;/label&gt;
@@ -969,262 +941,208 @@
 
 &lt;!-- własne słowa, np. w innym języku --&gt;
 &lt;input type="password" class="input" data-password-strength="Słabe|Tak sobie|Dobre|Świetne"&gt;</code></pre>
-            </div>
+        </div>
 
-            <div class="table-wrapper mb-4">
-              <table class="table table-sm table-hover table-cards">
-                <thead class="thead-light">
-                  <tr>
-                    <th>Element</th>
-                    <th>Rola</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td data-label="Element"><code class="fw-bold">data-password-strength</code></td>
-                    <td data-label="Rola">Puste = słowa w języku <code>&lt;html lang&gt;</code> (pl, de, en). Z treścią = cztery własne słowa rozdzielone <code>|</code>.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Element"><code class="fw-bold">.password-strength</code></td>
-                    <td data-label="Rola">Element pod polem (pod całym <code>.form-floating</code>, żeby nie rozdzielić pola i etykiety). Moduł tworzy go sam; własny, postawiony zaraz za polem, zostaje użyty. Atrybut <code>data-score</code> (0-4) nadaje moduł.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Element"><code>&lt;meter&gt;</code></td>
-                    <td data-label="Rola">Pasek to natywny miernik: kolor z <code>low</code>/<code>high</code>/<code>optimum</code>, pomalowany przez <a href="docs-typography">natywne znaczniki</a> (<code>--danger</code>, <code>--warning</code>, <code>--success</code>).</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Element"><code class="fw-bold">.password-strength-label</code></td>
-                    <td data-label="Rola">Słowo. To ono niesie znaczenie (sam kolor nie wystarcza) i to ono jest podpięte do pola przez <code>aria-describedby</code>.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Element"><code>password:strength</code></td>
-                    <td data-label="Rola">Zdarzenie na polu przy zmianie poziomu, <code>e.detail.score</code> od 0 do 4.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Element"><code>MoliquePasswordStrength</code></td>
-                    <td data-label="Rola"><code>.update(pole)</code> po <code>.value</code> z kodu, <code>.score(tekst)</code> - sama ocena.</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+        <div class="overflow-auto">
+          <table class="table site-doc-table">
+            <thead>
+              <tr>
+                <th scope="col">Element</th>
+                <th scope="col">Rola</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>data-password-strength</code></th>
+                <td>Puste = słowa w języku <code>&lt;html lang&gt;</code> (pl, de, en). Z treścią = cztery własne słowa rozdzielone <code>|</code>.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.password-strength</code></th>
+                <td>Element pod polem (pod całym <code>.form-floating</code>, żeby nie rozdzielić pola i etykiety). Moduł tworzy go sam; własny, postawiony zaraz za polem, zostaje użyty. Atrybut <code>data-score</code> (0-4) nadaje moduł.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>&lt;meter&gt;</code></th>
+                <td>Pasek to natywny miernik: kolor z <code>low</code>/<code>high</code>/<code>optimum</code>, pomalowany przez <a href="docs-typography">natywne znaczniki</a> (<code>--danger</code>, <code>--warning</code>, <code>--success</code>).</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.password-strength-label</code></th>
+                <td>Słowo. To ono niesie znaczenie (sam kolor nie wystarcza) i to ono jest podpięte do pola przez <code>aria-describedby</code>.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>password:strength</code></th>
+                <td>Zdarzenie na polu przy zmianie poziomu, <code>e.detail.score</code> od 0 do 4.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>MoliquePasswordStrength</code></th>
+                <td><code>.update(pole)</code> po <code>.value</code> z kodu, <code>.score(tekst)</code> - sama ocena.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
-            <div class="grid-md-cols-2 gap-3">
-              <div class="p-4 bg-surface border rounded-2">
-                <h3 class="fw-bold text-5 mb-2">Długość przed znakami specjalnymi</h3>
-                <p class="text-4 text-muted m-0">
-                  „korekta pociąg ławka” to Bardzo dobre, „Mruczek12!” tylko Dobre.
-                  Tak ocenia też aktualne zalecenie NIST: długie hasło z samych
-                  słów jest trudniejsze do złamania niż krótkie z mieszanką
-                  znaków. Hasło z listy najpopularniejszych, ciąg z klawiatury
-                  („qwerty”, „12345678”) albo powtórzony znak jest słabe bez
-                  względu na długość.
-                </p>
-              </div>
-              <div class="p-4 bg-surface border rounded-2">
-                <h3 class="fw-bold text-5 mb-2">Poniżej minlength nigdy na zielono</h3>
-                <p class="text-4 text-muted m-0">
-                  Hasło krótsze niż <code>minlength</code> dostaje najwyżej
-                  „Słabe” i słowa „Za krótkie (min. 10)”, bo przeglądarka i tak
-                  go nie wyśle. Hasło nie opuszcza pola: moduł nie wysyła
-                  żądań, niczego nie zapisuje ani nie loguje.
-                </p>
-              </div>
-            </div>
-          </section>
-
-          <!-- ===================================================== -->
-          <!-- 10. ZMIENNE                                           -->
-          <!-- ===================================================== -->
-          <section>
-            <h2 class="text-8 fw-bold mb-3">10. Zmienne</h2>
-            <div class="table-wrapper mb-3">
-              <table class="table table-sm table-hover table-cards">
-                <thead class="thead-light">
-                  <tr>
-                    <th>Zmienna</th>
-                    <th>Domyślnie</th>
-                    <th>Steruje</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td data-label="Zmienna"><code class="fw-bold">--input-border-width</code></td>
-                    <td data-label="Domyślnie"><code>1px</code></td>
-                    <td data-label="Steruje">Grubość ramki pól.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Zmienna"><code class="fw-bold">--input-padding-y</code></td>
-                    <td data-label="Domyślnie"><code>calc(var(--spacing-unit) * 1.25)</code></td>
-                    <td data-label="Steruje">
-                      Pionowy padding. Warianty <code>-sm</code> i
-                      <code>-lg</code> nadpisują go same.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Zmienna"><code class="fw-bold">--textarea-rows-expanded</code></td>
-                    <td data-label="Domyślnie"><code>6</code></td>
-                    <td data-label="Steruje">
-                      Do ilu wierszy rozwija się
-                      <code>.textarea-expandable</code>.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Zmienna"><code class="fw-bold">--target-size-min</code></td>
-                    <td data-label="Domyślnie"><code>44px</code></td>
-                    <td data-label="Steruje">Minimalna wysokość pól i przycisków.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Zmienna"><code class="fw-bold">--focus-ring-color</code></td>
-                    <td data-label="Domyślnie">primary, krycie 25%</td>
-                    <td data-label="Steruje">Obwódka pola z focusem klawiatury.</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <p class="text-4 text-muted m-0">
-              Pełna lista: <a href="docs-variables">Zmienne CSS</a>.
+        <div class="grid-md-cols-2 gap-3">
+          <div class="site-doc-note">
+            <h3>Długość przed znakami specjalnymi</h3>
+            <p>
+              „korekta pociąg ławka” to Bardzo dobre, „Mruczek12!” tylko Dobre.
+              Tak ocenia też aktualne zalecenie NIST: długie hasło z samych
+              słów jest trudniejsze do złamania niż krótkie z mieszanką
+              znaków. Hasło z listy najpopularniejszych, ciąg z klawiatury
+              („qwerty”, „12345678”) albo powtórzony znak jest słabe bez
+              względu na długość.
             </p>
-          </section>
+          </div>
+          <div class="site-doc-note">
+            <h3>Poniżej minlength nigdy na zielono</h3>
+            <p>
+              Hasło krótsze niż <code>minlength</code> dostaje najwyżej
+              „Słabe” i słowa „Za krótkie (min. 10)”, bo przeglądarka i tak
+              go nie wyśle. Hasło nie opuszcza pola: moduł nie wysyła
+              żądań, niczego nie zapisuje ani nie loguje.
+            </p>
+          </div>
+        </div>
+      </section>
 
-          <!-- ===================================================== -->
-          <!-- 11. PUŁAPKI                                           -->
-          <!-- ===================================================== -->
-          <section>
-            <h2 class="text-8 fw-bold mb-3">11. Pułapki</h2>
+      <!-- 10. ZMIENNE                                           -->
+      <section>
+        <h2>10. Zmienne</h2>
+        <div class="overflow-auto">
+          <table class="table site-doc-table">
+            <thead>
+              <tr>
+                <th scope="col">Zmienna</th>
+                <th scope="col">Domyślnie</th>
+                <th scope="col">Steruje</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>--input-border-width</code></th>
+                <td data-label="Domyślnie"><code>1px</code></td>
+                <td data-label="Steruje">Grubość ramki pól.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>--input-padding-y</code></th>
+                <td data-label="Domyślnie"><code>calc(var(--spacing-unit) * 1.25)</code></td>
+                <td data-label="Steruje">
+                  Pionowy padding. Warianty <code>-sm</code> i
+                  <code>-lg</code> nadpisują go same.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>--textarea-rows-expanded</code></th>
+                <td data-label="Domyślnie"><code>6</code></td>
+                <td data-label="Steruje">
+                  Do ilu wierszy rozwija się
+                  <code>.textarea-expandable</code>.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>--target-size-min</code></th>
+                <td data-label="Domyślnie"><code>44px</code></td>
+                <td data-label="Steruje">Minimalna wysokość pól i przycisków.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>--focus-ring-color</code></th>
+                <td data-label="Domyślnie">primary, krycie 25%</td>
+                <td data-label="Steruje">Obwódka pola z focusem klawiatury.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Pełna lista: <a href="docs-variables">Zmienne CSS</a>.
+        </p>
+      </section>
 
-            <div class="accordion mb-4">
-              <details class="accordion-item" name="form-pulapki" open>
-                <summary class="accordion-header">
-                  <span class="badge badge-danger">1</span>
-                  <span>Brak <code>placeholder=" "</code></span>
-                </summary>
-                <div class="accordion-body">
-                  <p class="text-muted mb-3">
-                    Najczęstszy błąd na tej stronie i dotyczy
-                    <strong>dwóch</strong> komponentów: pływających etykiet i
-                    rozwijanej textarea. Oba pytają CSS-a
-                    <code>:placeholder-shown</code>, czyli „czy pole jest
-                    puste?". Bez placeholdera odpowiedź brzmi zawsze „nie" -
-                    etykieta zostaje na górze, a textarea nigdy się nie zwija.
-                  </p>
-                  <div class="component-code">
-                    <button class="btn-copy">Kopiuj</button>
-                    <pre><code>&lt;!-- ŹLE - pusty placeholder nie liczy się jako pokazany --&gt;
+      <!-- 11. PUŁAPKI                                           -->
+      <section>
+        <h2>11. Pułapki</h2>
+
+        <ol class="site-doc-traps">
+          <li data-components="examples-forms-basics">
+            <h3>Brak <code>placeholder=" "</code></h3>
+            <p>
+              Najczęstszy błąd w formularzach. Dotyczy
+              <strong>dwóch</strong> komponentów: pływających etykiet i
+              rozwijanej textarea. Oba pytają CSS-a
+              <code>:placeholder-shown</code>, czyli „czy pole jest
+              puste?". Bez placeholdera odpowiedź brzmi zawsze „nie" -
+              etykieta zostaje na górze, a textarea nigdy się nie zwija.
+            </p>
+            <div class="component-code">
+              <button class="btn-copy">Kopiuj</button>
+              <pre><code>&lt;!-- ŹLE - pusty placeholder nie liczy się jako pokazany --&gt;
 &lt;input class="input" placeholder=""&gt;
 &lt;input class="input"&gt;
 
 &lt;!-- DOBRZE - spacja w środku --&gt;
 &lt;input class="input" placeholder=" "&gt;</code></pre>
-                  </div>
-                </div>
-              </details>
-
-              <details class="accordion-item" name="form-pulapki">
-                <summary class="accordion-header">
-                  <span class="badge badge-danger">2</span>
-                  <span>Etykieta nad polem zamiast pod</span>
-                </summary>
-                <div class="accordion-body">
-                  <p class="text-muted mb-3">
-                    Odruch podpowiada napisać <code>&lt;label&gt;</code> przed
-                    <code>&lt;input&gt;</code> - tak wygląda zwykły formularz.
-                    Przy pływających etykietach to nie zadziała: reguła używa
-                    selektora rodzeństwa <code>~</code>, który sięga wyłącznie
-                    w przód. Wizualnie etykieta i tak trafi na miejsce, bo
-                    pozycjonuje ją CSS.
-                  </p>
-                  <p class="text-4 text-muted m-0">
-                    To samo dotyczy <code>.feedback-invalid</code> - komunikat
-                    postawiony przed polem nigdy się nie pokaże.
-                  </p>
-                </div>
-              </details>
-
-              <details class="accordion-item" name="form-pulapki">
-                <summary class="accordion-header">
-                  <span class="badge badge-danger">3</span>
-                  <span>Użycie <code>:invalid</code> zamiast <code>:user-invalid</code></span>
-                </summary>
-                <div class="accordion-body">
-                  <p class="text-muted mb-3">
-                    <code>:invalid</code> jest prawdziwe od razu po
-                    załadowaniu strony, więc formularz rejestracji wita
-                    użytkownika kompletem czerwonych pól, zanim ten cokolwiek
-                    kliknie. Wygląda to jak zepsuta strona.
-                    <code>:user-invalid</code> czeka na interakcję - i to jego
-                    używa molique.
-                  </p>
-                </div>
-              </details>
-
-              <details class="accordion-item" name="form-pulapki">
-                <summary class="accordion-header">
-                  <span class="badge badge-danger">4</span>
-                  <span>Zaniżanie wysokości pól</span>
-                </summary>
-                <div class="accordion-body">
-                  <p class="text-muted mb-3">
-                    Kuszące przy gęstym CRM-ie: <code>height: 32px</code> na
-                    <code>.input</code> i mieści się więcej wierszy. To łamie
-                    cel dotykowy 44px, przez co na telefonie w pole trudno
-                    trafić palcem. Jeśli naprawdę potrzebujesz ciaśniej, użyj
-                    <code>.input-sm</code> - zmniejsza padding, ale pilnuje
-                    dolnej granicy.
-                  </p>
-                </div>
-              </details>
             </div>
-          </section>
+          </li>
 
-          <!-- ===================================================== -->
-          <!-- 12. POWIĄZANE                                         -->
-          <!-- ===================================================== -->
-          <section>
-            <h2 class="text-8 fw-bold mb-3">12. Powiązane strony</h2>
-            <div class="grid-cols-1 grid-md-cols-3 gap-3">
-              <a href="docs-select" class="card hover-shadow">
-                <div class="card-body">
-                  <h3 class="fw-bold text-5 mb-2">Select &amp; Switche</h3>
-                  <p class="text-4 text-muted m-0">
-                    Listy z wyszukiwarką, multi select, przełączniki.
-                  </p>
-                </div>
-              </a>
-              <a href="examples-forms-basics" class="card hover-shadow">
-                <div class="card-body">
-                  <h3 class="fw-bold text-5 mb-2">Przykłady: formularze</h3>
-                  <p class="text-4 text-muted m-0">
-                    Gotowe układy, grupy pól, upload, checkboxy.
-                  </p>
-                </div>
-              </a>
-              <a href="docs-variables" class="card hover-shadow">
-                <div class="card-body">
-                  <h3 class="fw-bold text-5 mb-2">Zmienne CSS</h3>
-                  <p class="text-4 text-muted m-0">
-                    Pełna referencja zmiennych, w tym pól formularzy.
-                  </p>
-                </div>
-              </a>
-            </div>
-          </section>
+          <li data-components="examples-forms-basics">
+            <h3>Etykieta nad polem zamiast pod</h3>
+            <p>
+              Odruch podpowiada napisać <code>&lt;label&gt;</code> przed
+              <code>&lt;input&gt;</code> - tak wygląda zwykły formularz.
+              Przy pływających etykietach to nie zadziała: reguła używa
+              selektora rodzeństwa <code>~</code>, który sięga wyłącznie
+              w przód. Wizualnie etykieta i tak trafi na miejsce, bo
+              pozycjonuje ją CSS.
+            </p>
+            <p>
+              To samo dotyczy <code>.feedback-invalid</code> - komunikat
+              postawiony przed polem nigdy się nie pokaże.
+            </p>
+          </li>
 
-          <!-- Nawigacja dół -->
-          <div
-            class="d-flex justify-content-between align-items-center mt-5 pt-4 border-top"
-          >
-            <a href="docs-charts" class="btn btn-secondary"
-              ><svg class="icon" aria-hidden="true"><use href="img/icons-sprite.svg#ph-arrow-left"></use></svg> Wstecz: Wykresy &amp; Dane</a
-            >
-            <a
-              href="docs-select"
-              class="btn btn-primary fw-bold hover-spring"
-              >Następny krok: Select &amp; Switche <svg class="icon" aria-hidden="true"><use href="img/icons-sprite.svg#ph-arrow-right"></use></svg></a
-            >
-          </div>
-        </div>
-      </main>
-    </div>
+          <li data-components="examples-forms-basics">
+            <h3>Użycie <code>:invalid</code> zamiast <code>:user-invalid</code></h3>
+            <p>
+              <code>:invalid</code> jest prawdziwe od razu po
+              załadowaniu strony, więc formularz rejestracji wita
+              użytkownika kompletem czerwonych pól, zanim ten cokolwiek
+              kliknie. Wygląda to jak zepsuta strona.
+              <code>:user-invalid</code> czeka na interakcję - i to jego
+              używa molique.
+            </p>
+          </li>
+
+          <li data-components="examples-forms-basics examples-input-groups">
+            <h3>Zaniżanie wysokości pól</h3>
+            <p>
+              Kuszące przy gęstym CRM-ie: <code>height: 32px</code> na
+              <code>.input</code> i mieści się więcej wierszy. To łamie
+              cel dotykowy 44px, przez co na telefonie w pole trudno
+              trafić palcem. Jeśli naprawdę potrzebujesz ciaśniej, użyj
+              <code>.input-sm</code> - zmniejsza padding, ale pilnuje
+              dolnej granicy.
+            </p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- 12. POWIĄZANE                                         -->
+      <section>
+        <h2>12. Powiązane strony</h2>
+        <ul class="site-doc-links">
+          <li>
+                <a href="docs-select">Select &amp; Switche</a>
+                <p>Listy z wyszukiwarką, multi select, przełączniki.</p>
+              </li>
+          <li>
+                <a href="examples-forms-basics">Przykłady: formularze</a>
+                <p>Gotowe układy, grupy pól, upload, checkboxy.</p>
+              </li>
+          <li>
+                <a href="docs-variables">Zmienne CSS</a>
+                <p>Pełna referencja zmiennych, w tym pól formularzy.</p>
+              </li>
+        </ul>
+      </section>
+    </main>
 
 <include src="partials/footer-slim.html"></include>
 

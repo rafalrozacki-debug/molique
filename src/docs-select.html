@@ -2,69 +2,55 @@
 <html lang="pl">
   <head>
     <include src="partials/head.html" locals='{"title":"Searchable Select & Switche - molique Docs","description":"Referencja select z wyszukiwarką i multi selecta molique na Popover API oraz przełączników iOS-style. Struktura HTML, API JavaScript, warianty i pułapki."}'></include>
-    <link rel="stylesheet" href="css/molique-style-admin.css?v={{ __version }}" />
-    <link rel="stylesheet" href="css/molique-style-docs.css?v={{ __version }}" />
   </head>
   <body>
 <include src="partials/navbar.html"></include>
-    <div class="admin-layout admin-layout-floating">
-      <!-- PASEK BOCZNY -->
-      <include src="partials/docs-sidebar.html"></include>
+    <main class="site-doc">
+      <h1>Searchable Select &amp; Switche</h1>
+      <p class="site-lead">
+        Dwa selecty na Popover API - pojedynczy wybór z wyszukiwarką i
+        wielokrotny z tagami - oraz przełączniki w stylu iOS. Gotowe
+        zestawy: <a href="examples-select">select</a> i
+        <a href="examples-switches">switche</a>.
+      </p>
 
-      <!-- GŁÓWNA TREŚĆ -->
-      <main class="admin-main">
-        <div class="docs-content-wrapper">
-          <div class="mb-5 pb-4 border-bottom">
-            <h1 class="text-11 fw-black mb-3">Searchable Select &amp; Switche</h1>
-            <p class="text-6 text-muted">
-              Dwa selecty na Popover API - pojedynczy wybór z wyszukiwarką i
-              wielokrotny z tagami - oraz przełączniki w stylu iOS. Gotowe
-              zestawy: <a href="examples-select">select</a> i
-              <a href="examples-switches">switche</a>.
-            </p>
-          </div>
+      <!-- 1. DLACZEGO POPOVER API                               -->
+      <section>
+        <h2>1. Dlaczego Popover API</h2>
+        <p>
+          Natywny <code>&lt;select&gt;</code> nie ma wyszukiwarki ani
+          wielokrotnego wyboru z tagami. Zamiast odtwarzać go w całości
+          w JavaScripcie, oba komponenty stoją na atrybucie
+          <code>popover</code>: rozwijane menu trafia do
+          <strong>top layer</strong> - osobnej warstwy przeglądarki nad
+          całą resztą strony.
+        </p>
 
-          <!-- ===================================================== -->
-          <!-- 1. DLACZEGO POPOVER API                               -->
-          <!-- ===================================================== -->
-          <section>
-            <h2 class="text-8 fw-bold mb-3">1. Dlaczego Popover API</h2>
-            <p class="text-muted mb-4">
-              Natywny <code>&lt;select&gt;</code> nie ma wyszukiwarki ani
-              wielokrotnego wyboru z tagami. Zamiast odtwarzać go w całości
-              w JavaScripcie, oba komponenty stoją na atrybucie
-              <code>popover</code>: rozwijane menu trafia do
-              <strong>top layer</strong> - osobnej warstwy przeglądarki nad
-              całą resztą strony.
-            </p>
+        <div class="site-doc-note">
+          <h3>Efekt: menu nigdy nie jest przycięte</h3>
+          <p>
+            Menu w tabeli z przewijaniem, w modalu, w karcie z
+            <code>overflow: hidden</code> - w każdym z tych miejsc
+            zwykły <code>position: absolute</code> zostałby ucięty przez
+            rodzica. Top layer jest poza tą hierarchią, więc menu zawsze
+            wychodzi na wierzch, a kotwiczenie do przycisku jest
+            automatyczne (niejawny anchor).
+          </p>
+        </div>
+      </section>
 
-            <div class="p-4 bg-surface border rounded-2">
-              <h3 class="fw-bold text-5 mb-2">Efekt: menu nigdy nie jest przycięte</h3>
-              <p class="text-4 text-muted m-0">
-                Menu w tabeli z przewijaniem, w modalu, w karcie z
-                <code>overflow: hidden</code> - w każdym z tych miejsc
-                zwykły <code>position: absolute</code> zostałby ucięty przez
-                rodzica. Top layer jest poza tą hierarchią, więc menu zawsze
-                wychodzi na wierzch, a kotwiczenie do przycisku jest
-                automatyczne (niejawny anchor).
-              </p>
-            </div>
-          </section>
+      <!-- 2. SELECT Z WYSZUKIWARKĄ                              -->
+      <section>
+        <h2>2. Select z wyszukiwarką</h2>
+        <p>
+          Pojedynczy wybór z listy. Wyszukiwarka jest
+          <strong>opcjonalna</strong> - bez pola tekstowego komponent
+          działa jak zwykły select, tylko z menu w top layer.
+        </p>
 
-          <!-- ===================================================== -->
-          <!-- 2. SELECT Z WYSZUKIWARKĄ                              -->
-          <!-- ===================================================== -->
-          <section>
-            <h2 class="text-8 fw-bold mb-3">2. Select z wyszukiwarką</h2>
-            <p class="text-muted mb-4">
-              Pojedynczy wybór z listy. Wyszukiwarka jest
-              <strong>opcjonalna</strong> - bez pola tekstowego komponent
-              działa jak zwykły select, tylko z menu w top layer.
-            </p>
-
-            <div class="component-code mb-4">
-              <button class="btn-copy">Kopiuj</button>
-              <pre><code>&lt;div class="select-search"&gt;
+        <div class="component-code">
+          <button class="btn-copy">Kopiuj</button>
+          <pre><code>&lt;div class="select-search"&gt;
   &lt;button type="button" class="input select-search-trigger"
           popovertarget="klient-select"&gt;
     &lt;span&gt;Wybierz z listy…&lt;/span&gt;
@@ -79,109 +65,107 @@
     &lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
-            </div>
+        </div>
 
-            <div class="table-wrapper mb-4">
-              <table class="table table-sm table-hover table-cards">
-                <thead class="thead-light">
-                  <tr>
-                    <th>Klasa / atrybut</th>
-                    <th>Co robi</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td data-label="Klasa"><code class="fw-bold">.select-search</code></td>
-                    <td data-label="Co robi">Obudowa. Niejawny anchor dla menu.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasa"><code class="fw-bold">.select-search-trigger</code></td>
-                    <td data-label="Co robi">
-                      Przycisk otwierający. Wymaga
-                      <code>popovertarget</code> wskazującego na
-                      <code>id</code> menu.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasa"><code class="fw-bold">.select-search-menu</code></td>
-                    <td data-label="Co robi">
-                      Panel. Wymaga atrybutu <code>popover</code> i
-                      unikalnego <code>id</code> - bez nich nie trafi do top
-                      layer i zniknie jak zwykły <code>&lt;div&gt;</code>.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasa"><code class="fw-bold">.select-search-input</code></td>
-                    <td data-label="Co robi">Pole wyszukiwania. Opcjonalne.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasa"><code class="fw-bold">.select-search-list</code></td>
-                    <td data-label="Co robi">Kontener opcji.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasa"><code class="fw-bold">.select-search-option</code></td>
-                    <td data-label="Co robi">
-                      Pojedyncza opcja. Wymaga <code>data-value</code> -
-                      moduł czyta stąd wartość przy wyborze.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasa"><code class="fw-bold">.is-selected</code></td>
-                    <td data-label="Co robi">Opcja aktualnie wybrana. Nadaje ją skrypt.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasa"><code class="fw-bold">.is-hidden</code></td>
-                    <td data-label="Co robi">
-                      Opcja odfiltrowana przez wyszukiwarkę. Też skrypt.
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+        <div class="overflow-auto">
+          <table class="table site-doc-table">
+            <thead>
+              <tr>
+                <th scope="col">Klasa / atrybut</th>
+                <th scope="col">Co robi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>.select-search</code></th>
+                <td>Obudowa. Niejawny anchor dla menu.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.select-search-trigger</code></th>
+                <td>
+                  Przycisk otwierający. Wymaga
+                  <code>popovertarget</code> wskazującego na
+                  <code>id</code> menu.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.select-search-menu</code></th>
+                <td>
+                  Panel. Wymaga atrybutu <code>popover</code> i
+                  unikalnego <code>id</code> - bez nich nie trafi do top
+                  layer i zniknie jak zwykły <code>&lt;div&gt;</code>.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.select-search-input</code></th>
+                <td>Pole wyszukiwania. Opcjonalne.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.select-search-list</code></th>
+                <td>Kontener opcji.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.select-search-option</code></th>
+                <td>
+                  Pojedyncza opcja. Wymaga <code>data-value</code> -
+                  moduł czyta stąd wartość przy wyborze.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.is-selected</code></th>
+                <td>Opcja aktualnie wybrana. Nadaje ją skrypt.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.is-hidden</code></th>
+                <td>
+                  Opcja odfiltrowana przez wyszukiwarkę. Też skrypt.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
-            <div class="p-4 bg-surface border rounded-2 mb-4">
-              <h3 class="fw-bold text-5 mb-2">Delegacja zdarzeń - działa z AJAX-em</h3>
-              <p class="text-4 text-muted m-0">
-                Moduł nasłuchuje na kontenerze, nie na pojedynczych opcjach,
-                więc obsługuje też <code>.select-search-option</code>
-                dolane do DOM <strong>po</strong> starcie strony - np. wynik
-                zapytania AJAX. Nie trzeba niczego re-inicjalizować.
-              </p>
-            </div>
+        <div class="site-doc-note">
+          <h3>Delegacja zdarzeń - działa z AJAX-em</h3>
+          <p>
+            Moduł nasłuchuje na kontenerze, nie na pojedynczych opcjach,
+            więc obsługuje też <code>.select-search-option</code>
+            dolane do DOM <strong>po</strong> starcie strony - np. wynik
+            zapytania AJAX. Nie trzeba niczego re-inicjalizować.
+          </p>
+        </div>
 
-            <div class="p-4 bg-surface border rounded-2 mb-4">
-              <h3 class="fw-bold text-5 mb-2">Klawiatura i czytniki ekranu</h3>
-              <p class="text-4 text-muted m-0">Działa bez dodatkowego kodu. Strzałki przesuwają podświetlenie, Home i End skaczą na początek i koniec, Enter wybiera, Esc zamyka, a Enter w polu nie wysyła formularza. Fokus zostaje w polu, a podświetloną opcję podaje czytnikowi <code>aria-activedescendant</code>. W <code>.custom-select</code> strzałki przenoszą fokus między prawdziwymi checkboxami, które zostają checkboxami. Szukanie pomija polskie znaki: „lodz” znajdzie Łódź.</p>
-            </div>
+        <div class="site-doc-note">
+          <h3>Klawiatura i czytniki ekranu</h3>
+          <p>Działa bez dodatkowego kodu. Strzałki przesuwają podświetlenie, Home i End skaczą na początek i koniec, Enter wybiera, Esc zamyka, a Enter w polu nie wysyła formularza. Fokus zostaje w polu, a podświetloną opcję podaje czytnikowi <code>aria-activedescendant</code>. W <code>.custom-select</code> strzałki przenoszą fokus między prawdziwymi checkboxami, które zostają checkboxami. Szukanie pomija polskie znaki: „lodz” znajdzie Łódź.</p>
+        </div>
 
-            <h3 class="text-6 fw-bold mb-2 mt-4">Ustawianie wartości z JavaScriptu</h3>
-            <p class="text-muted mb-3">
-              Do programowego wypełnienia (np. otwarcie formularza edycji z
-              danymi rekordu) służy jedna funkcja globalna - synchronizuje
-              etykietę na przycisku i podświetlenie tak samo, jak wybór
-              myszką.
-            </p>
-            <div class="component-code">
-              <button class="btn-copy">Kopiuj</button>
-              <pre><code>const hidden = document.querySelector('#klient-id');
+        <h3>Ustawianie wartości z JavaScriptu</h3>
+        <p>
+          Do programowego wypełnienia (np. otwarcie formularza edycji z
+          danymi rekordu) służy jedna funkcja globalna - synchronizuje
+          etykietę na przycisku i podświetlenie tak samo, jak wybór
+          myszką.
+        </p>
+        <div class="component-code">
+          <button class="btn-copy">Kopiuj</button>
+          <pre><code>const hidden = document.querySelector('#klient-id');
 MoliqueSelectSearch.setValue(hidden, '2');</code></pre>
-            </div>
-          </section>
+        </div>
+      </section>
 
-          <!-- ===================================================== -->
-          <!-- 3. MULTI SELECT                                       -->
-          <!-- ===================================================== -->
-          <section>
-            <h2 class="text-8 fw-bold mb-3">3. Multi select</h2>
-            <p class="text-muted mb-4">
-              Wielokrotny wybór z tagami na przycisku. Struktura opcji to
-              zwykły <code>&lt;label&gt;</code> z checkboxem - zaznaczanie
-              działa więc natywnie, bez logiki w JS.
-            </p>
+      <!-- 3. MULTI SELECT                                       -->
+      <section>
+        <h2>3. Multi select</h2>
+        <p>
+          Wielokrotny wybór z tagami na przycisku. Struktura opcji to
+          zwykły <code>&lt;label&gt;</code> z checkboxem - zaznaczanie
+          działa więc natywnie, bez logiki w JS.
+        </p>
 
-            <div class="component-code mb-4">
-              <button class="btn-copy">Kopiuj</button>
-              <pre><code>&lt;div class="custom-select"&gt;
+        <div class="component-code">
+          <button class="btn-copy">Kopiuj</button>
+          <pre><code>&lt;div class="custom-select"&gt;
   &lt;button type="button" class="custom-select-trigger"
           popovertarget="skills-select"&gt;
     &lt;div class="custom-select-pills"&gt;…&lt;/div&gt;
@@ -200,267 +184,220 @@ MoliqueSelectSearch.setValue(hidden, '2');</code></pre>
     &lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
-            </div>
+        </div>
 
-            <div class="table-wrapper">
-              <table class="table table-sm table-hover table-cards">
-                <thead class="thead-light">
-                  <tr>
-                    <th>Klasa</th>
-                    <th>Co robi</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td data-label="Klasa"><code class="fw-bold">.custom-select</code></td>
-                    <td data-label="Co robi">Obudowa.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasa"><code class="fw-bold">.custom-select-trigger</code></td>
-                    <td data-label="Co robi">
-                      Przycisk. W środku <code>.custom-select-pills</code>
-                      zamiast pojedynczej etykiety.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasa"><code class="fw-bold">.custom-select-pills</code></td>
-                    <td data-label="Co robi">
-                      Rząd tagów wybranych opcji, wewnątrz
-                      <code>.badge</code>.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasa"><code class="fw-bold">.custom-select-dropdown</code></td>
-                    <td data-label="Co robi">
-                      Panel. Wymaga <code>popover</code> i <code>id</code> -
-                      tak samo jak w selekcie pojedynczym.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasa"><code class="fw-bold">.custom-select-search</code></td>
-                    <td data-label="Co robi">Kontener pola wyszukiwania. Pole filtruje opcje i chowa kategorie bez trafień.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasa"><code class="fw-bold">.custom-select-list</code></td>
-                    <td data-label="Co robi">Kontener kategorii i opcji.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasa"><code class="fw-bold">.custom-select-category</code></td>
-                    <td data-label="Co robi">Nagłówek grupujący opcje.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasa"><code class="fw-bold">.custom-select-option</code></td>
-                    <td data-label="Co robi">
-                      Na <code>&lt;label&gt;</code>. W środku zwykły
-                      <code>input[type="checkbox"].form-check-input</code>.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasa"><code class="fw-bold">.icon-chevron</code></td>
-                    <td data-label="Co robi">
-                      Strzałka w przycisku; obraca się o 180° po otwarciu.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasa"><code class="fw-bold">.search-icon</code></td>
-                    <td data-label="Co robi">Ikona lupy w polu wyszukiwania.</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </section>
+        <div class="overflow-auto">
+          <table class="table site-doc-table">
+            <thead>
+              <tr>
+                <th scope="col">Klasa</th>
+                <th scope="col">Co robi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>.custom-select</code></th>
+                <td>Obudowa.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.custom-select-trigger</code></th>
+                <td>
+                  Przycisk. W środku <code>.custom-select-pills</code>
+                  zamiast pojedynczej etykiety.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.custom-select-pills</code></th>
+                <td>
+                  Rząd tagów wybranych opcji, wewnątrz
+                  <code>.badge</code>.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.custom-select-dropdown</code></th>
+                <td>
+                  Panel. Wymaga <code>popover</code> i <code>id</code> -
+                  tak samo jak w selekcie pojedynczym.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.custom-select-search</code></th>
+                <td>Kontener pola wyszukiwania. Pole filtruje opcje i chowa kategorie bez trafień.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.custom-select-list</code></th>
+                <td>Kontener kategorii i opcji.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.custom-select-category</code></th>
+                <td>Nagłówek grupujący opcje.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.custom-select-option</code></th>
+                <td>
+                  Na <code>&lt;label&gt;</code>. W środku zwykły
+                  <code>input[type="checkbox"].form-check-input</code>.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.icon-chevron</code></th>
+                <td>
+                  Strzałka w przycisku; obraca się o 180° po otwarciu.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.search-icon</code></th>
+                <td>Ikona lupy w polu wyszukiwania.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-          <!-- ===================================================== -->
-          <!-- 4. PRZEŁĄCZNIKI                                       -->
-          <!-- ===================================================== -->
-          <section>
-            <h2 class="text-8 fw-bold mb-3">4. Przełączniki</h2>
-            <p class="text-muted mb-4">
-              Checkbox przebrany za suwak w stylu iOS. Cały mechanizm to
-              <code>appearance: none</code> na checkboxie i pseudoelement
-              jako pływająca gałka - zero JavaScriptu, zero dodatkowych
-              elementów w DOM.
-            </p>
+      <!-- 4. PRZEŁĄCZNIKI                                       -->
+      <section>
+        <h2>4. Przełączniki</h2>
+        <p>
+          Checkbox przebrany za suwak w stylu iOS. Cały mechanizm to
+          <code>appearance: none</code> na checkboxie i pseudoelement
+          jako pływająca gałka - zero JavaScriptu, zero dodatkowych
+          elementów w DOM.
+        </p>
 
-            <div class="component-code mb-4">
-              <button class="btn-copy">Kopiuj</button>
-              <pre><code>&lt;label class="form-switch"&gt;
+        <div class="component-code">
+          <button class="btn-copy">Kopiuj</button>
+          <pre><code>&lt;label class="form-switch"&gt;
   &lt;input type="checkbox" class="form-switch-input" checked&gt;
   &lt;span class="form-switch-label"&gt;Powiadomienia e-mail&lt;/span&gt;
 &lt;/label&gt;</code></pre>
-            </div>
+        </div>
 
-            <div class="table-wrapper mb-4">
-              <table class="table table-sm table-hover table-cards">
-                <thead class="thead-light">
-                  <tr>
-                    <th>Klasa</th>
-                    <th>Co robi</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td data-label="Klasa"><code class="fw-bold">.form-switch</code></td>
-                    <td data-label="Co robi">
-                      Na <code>&lt;label&gt;</code>. Klik w dowolnym miejscu
-                      - także w tekst - przełącza stan.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasa"><code class="fw-bold">.form-switch-input</code></td>
-                    <td data-label="Co robi">
-                      Sam checkbox, przestylowany na suwak 44×24px. Kolor
-                      zaznaczenia to zawsze <code>--success</code> - patrz
-                      pułapka nr 3.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasa"><code class="fw-bold">.form-switch-label</code></td>
-                    <td data-label="Co robi">Podpis obok suwaka.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasa"><code class="fw-bold">.form-switch-square</code></td>
-                    <td data-label="Co robi">Wariant z prostymi rogami zamiast okrągłych.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasa"><code class="fw-bold">.form-switch-outline</code></td>
-                    <td data-label="Co robi">
-                      Wariant z samą ramką zamiast wypełnionego tła - mniej
-                      dominujący wizualnie.
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+        <div class="overflow-auto">
+          <table class="table site-doc-table">
+            <thead>
+              <tr>
+                <th scope="col">Klasa</th>
+                <th scope="col">Co robi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>.form-switch</code></th>
+                <td>
+                  Na <code>&lt;label&gt;</code>. Klik w dowolnym miejscu
+                  - także w tekst - przełącza stan.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.form-switch-input</code></th>
+                <td>
+                  Sam checkbox, przestylowany na suwak 44×24px. Kolor
+                  zaznaczenia to zawsze <code>--success</code> - patrz
+                  pułapka nr 3.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.form-switch-label</code></th>
+                <td>Podpis obok suwaka.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.form-switch-square</code></th>
+                <td>Wariant z prostymi rogami zamiast okrągłych.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.form-switch-outline</code></th>
+                <td>
+                  Wariant z samą ramką zamiast wypełnionego tła - mniej
+                  dominujący wizualnie.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
-            <div class="p-4 bg-surface border rounded-2 mt-4">
-              <h3 class="fw-bold text-5 mb-2">Switch jako wyzwalacz collapse</h3>
-              <p class="text-4 text-muted m-0">
-                <code>.form-switch</code> ustawiony tuż przed
-                <code>.grid-expand</code> (jako rodzeństwo) odsłania treść
-                pod spodem po zaznaczeniu - zero JS. Pełny opis mechanizmu
-                i pułapka ze strukturą w
-                <a href="docs-interactive">dokumentacji interakcji</a>.
-              </p>
-            </div>
-          </section>
+        <div class="site-doc-note">
+          <h3>Switch jako wyzwalacz collapse</h3>
+          <p>
+            <code>.form-switch</code> ustawiony tuż przed
+            <code>.grid-expand</code> (jako rodzeństwo) odsłania treść
+            pod spodem po zaznaczeniu - zero JS. Pełny opis mechanizmu
+            i pułapka ze strukturą w
+            <a href="docs-interactive">dokumentacji interakcji</a>.
+          </p>
+        </div>
+      </section>
 
-          <!-- ===================================================== -->
-          <!-- 5. PUŁAPKI                                            -->
-          <!-- ===================================================== -->
-          <section>
-            <h2 class="text-8 fw-bold mb-3">5. Pułapki</h2>
+      <!-- 5. PUŁAPKI                                            -->
+      <section>
+        <h2>5. Pułapki</h2>
 
-            <div class="accordion mb-4">
-              <details class="accordion-item" name="select-pulapki" open>
-                <summary class="accordion-header">
-                  <span class="badge badge-danger">1</span>
-                  <span>Brak <code>popover</code> lub <code>id</code> na panelu</span>
-                </summary>
-                <div class="accordion-body">
-                  <p class="text-muted mb-3">
-                    Bez atrybutu <code>popover</code> panel jest zwykłym
-                    <code>&lt;div&gt;</code> - przycisk z
-                    <code>popovertarget</code> nie ma go czym otworzyć, więc
-                    kliknięcie nic nie robi. Bez zgodnego <code>id</code>
-                    przycisk wskazuje donikąd. Oba objawiają się identycznie:
-                    menu się nie pojawia, bez błędu w konsoli.
-                  </p>
-                  <div class="component-code">
-                    <button class="btn-copy">Kopiuj</button>
-                    <pre><code>&lt;!-- ŹLE - brak popover, przycisk nic nie otworzy --&gt;
+        <ol class="site-doc-traps">
+          <li data-components="examples-select">
+            <h3>Brak <code>popover</code> lub <code>id</code> na panelu</h3>
+            <p>
+              Bez atrybutu <code>popover</code> panel jest zwykłym
+              <code>&lt;div&gt;</code> - przycisk z
+              <code>popovertarget</code> nie ma go czym otworzyć, więc
+              kliknięcie nic nie robi. Bez zgodnego <code>id</code>
+              przycisk wskazuje donikąd. Oba objawiają się identycznie:
+              menu się nie pojawia, bez błędu w konsoli.
+            </p>
+            <div class="component-code">
+              <button class="btn-copy">Kopiuj</button>
+              <pre><code>&lt;!-- ŹLE - brak popover, przycisk nic nie otworzy --&gt;
 &lt;div class="select-search-menu" id="x"&gt;…&lt;/div&gt;
 
 &lt;!-- DOBRZE --&gt;
 &lt;div class="select-search-menu" popover id="x"&gt;…&lt;/div&gt;</code></pre>
-                  </div>
-                </div>
-              </details>
-
-              <details class="accordion-item" name="select-pulapki">
-                <summary class="accordion-header">
-                  <span class="badge badge-danger">2</span>
-                  <span>Brak <code>data-value</code> na opcji</span>
-                </summary>
-                <div class="accordion-body">
-                  <p class="text-muted mb-3">
-                    Moduł czyta wartość opcji wyłącznie z atrybutu
-                    <code>data-value</code>, nie z treści elementu. Opcja bez
-                    niego wybierze się wizualnie - podświetli i wstawi
-                    etykietę - ale pole ukryte zostanie puste, więc formularz
-                    wyśle brak wartości.
-                  </p>
-                </div>
-              </details>
-
-              <details class="accordion-item" name="select-pulapki">
-                <summary class="accordion-header">
-                  <span class="badge badge-warning">3</span>
-                  <span>Kolor przełącznika jest na stałe zielony</span>
-                </summary>
-                <div class="accordion-body">
-                  <p class="text-muted mb-3">
-                    Zaznaczony <code>.form-switch-input</code> zawsze bierze
-                    <code>--success</code> - nie ma modyfikatora koloru ani
-                    zmiennej lokalnej do nadpisania per instancja. Jeśli
-                    potrzebujesz innego koloru (np. czerwonego przełącznika
-                    „usuń dane"), jedyna droga to własna reguła CSS celująca
-                    w konkretną klasę, bo zmiana <code>--success</code>
-                    globalnie zmieni też wszystkie inne miejsca tego koloru
-                    w projekcie.
-                  </p>
-                </div>
-              </details>
             </div>
-          </section>
+          </li>
 
-          <!-- ===================================================== -->
-          <!-- 6. POWIĄZANE                                          -->
-          <!-- ===================================================== -->
-          <section class="mb-0">
-            <h2 class="text-8 fw-bold mb-3">6. Powiązane strony</h2>
-            <div class="grid-md-cols-3 gap-3">
-              <a href="examples-select" class="card hover-shadow">
-                <div class="card-body">
-                  <h3 class="fw-bold text-5 mb-2">Przykłady: select</h3>
-                  <p class="text-4 text-muted m-0">
-                    Oba warianty w kontekście formularza.
-                  </p>
-                </div>
-              </a>
-              <a href="examples-switches" class="card hover-shadow">
-                <div class="card-body">
-                  <h3 class="fw-bold text-5 mb-2">Przykłady: switche</h3>
-                  <p class="text-4 text-muted m-0">
-                    Wszystkie warianty obok siebie.
-                  </p>
-                </div>
-              </a>
-              <a href="docs-forms" class="card hover-shadow">
-                <div class="card-body">
-                  <h3 class="fw-bold text-5 mb-2">Formularze &amp; Walidacja</h3>
-                  <p class="text-4 text-muted m-0">
-                    Pozostałe pola i mechanizm walidacji.
-                  </p>
-                </div>
-              </a>
-            </div>
-          </section>
+          <li data-components="examples-select">
+            <h3>Brak <code>data-value</code> na opcji</h3>
+            <p>
+              Moduł czyta wartość opcji wyłącznie z atrybutu
+              <code>data-value</code>, nie z treści elementu. Opcja bez
+              niego wybierze się wizualnie - podświetli i wstawi
+              etykietę - ale pole ukryte zostanie puste, więc formularz
+              wyśle brak wartości.
+            </p>
+          </li>
 
-          <!-- Nawigacja dół -->
-          <div
-            class="d-flex justify-content-between align-items-center mt-5 pt-4 border-top"
-          >
-            <a href="docs-forms" class="btn-secondary"
-              ><svg class="icon" aria-hidden="true"><use href="img/icons-sprite.svg#ph-arrow-left"></use></svg> Wstecz: Formularze &amp; Walidacja</a
-            >
-            <a href="docs-animations" class="btn-primary fw-bold hover-spring"
-              >Następny krok: Animacje <svg class="icon" aria-hidden="true"><use href="img/icons-sprite.svg#ph-arrow-right"></use></svg></a
-            >
-          </div>
-        </div>
-      </main>
-    </div>
+          <li data-components="examples-switches">
+            <h3>Kolor przełącznika jest na stałe zielony</h3>
+            <p>
+              Zaznaczony <code>.form-switch-input</code> zawsze bierze
+              <code>--success</code> - nie ma modyfikatora koloru ani
+              zmiennej lokalnej do nadpisania per instancja. Jeśli
+              potrzebujesz innego koloru (np. czerwonego przełącznika
+              „usuń dane"), jedyna droga to własna reguła CSS celująca
+              w konkretną klasę, bo zmiana <code>--success</code>
+              globalnie zmieni też wszystkie inne miejsca tego koloru
+              w projekcie.
+            </p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- 6. POWIĄZANE                                          -->
+      <section>
+        <h2>6. Powiązane strony</h2>
+        <ul class="site-doc-links">
+          <li>
+                <a href="examples-select">Przykłady: select</a>
+                <p>Oba warianty w kontekście formularza.</p>
+              </li>
+          <li>
+                <a href="examples-switches">Przykłady: switche</a>
+                <p>Wszystkie warianty obok siebie.</p>
+              </li>
+          <li>
+                <a href="docs-forms">Formularze &amp; Walidacja</a>
+                <p>Pozostałe pola i mechanizm walidacji.</p>
+              </li>
+        </ul>
+      </section>
+    </main>
 
 <include src="partials/footer-slim.html"></include>
 

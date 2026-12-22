@@ -2,408 +2,390 @@
 <html lang="de">
   <head>
     <include src="partials/head.html" locals='{"title":"Abschnitte, Hero & Zeitleiste - molique Docs","description":"Referenz fur molique Abschnitte: Seiten-Header mit Overlay, Hero mit Ausschnitt, Scroll-Driven Parallax, Zeitleiste und Stepper. Klassentabellen und Fallstricke."}'></include>
-    <link rel="stylesheet" href="css/molique-style-admin.css?v={{ __version }}" />
-    <link rel="stylesheet" href="css/molique-style-docs.css?v={{ __version }}" />
   </head>
   <body>
 <include src="partials/navbar.de.html"></include>
-    <div class="admin-layout admin-layout-floating">
-      <!-- PASEK BOCZNY -->
-      <include src="partials/docs-sidebar.de.html"></include>
+    <main class="site-doc">
+      <h1>Abschnitte, Hero &amp; Zeitleiste</h1>
+      <p class="site-lead">
+        Die Bausteine einer Angebotsseite: ein Header mit Foto, ein
+        Overlay für Text, Parallax und Zeitleisten. Fertige Blöcke:
+        <a href="examples-hero-sections.de">Hero-Beispiele</a> und
+        <a href="examples-timeline.de">Zeitleiste</a>.
+      </p>
 
-      <!-- GŁÓWNA TREŚĆ -->
-      <main class="admin-main">
-        <div class="docs-content-wrapper">
-          <div class="mb-5 pb-4 border-bottom">
-            <h1 class="text-11 fw-black mb-3">Abschnitte, Hero &amp; Zeitleiste</h1>
-            <p class="text-6 text-muted">
-              Die Bausteine einer Angebotsseite: ein Header mit Foto, ein
-              Overlay für Text, Parallax und Zeitleisten. Fertige Blöcke:
-              <a href="examples-hero-sections.de">Hero-Beispiele</a> und
-              <a href="examples-timeline.de">Zeitleiste</a>.
-            </p>
-          </div>
+      <!-- 1. NAGŁÓWEK ZE ZDJĘCIEM                               -->
+      <section>
+        <h2>1. Ein Header mit Foto</h2>
+        <p>
+          <code>.page-header</code> ist ein Abschnitt mit
+          Hintergrundbild - das Bild selbst übergeben Sie per
+          <code>background-image</code>, da es aus dem Inhalt stammt,
+          nicht aus dem Framework. Die Klasse kümmert sich nur um die
+          Rahmung: Füllung, Zentrierung, keine Wiederholung.
+        </p>
 
-          <!-- ===================================================== -->
-          <!-- 1. NAGŁÓWEK ZE ZDJĘCIEM                               -->
-          <!-- ===================================================== -->
-          <section>
-            <h2 class="text-8 fw-bold mb-3">1. Ein Header mit Foto</h2>
-            <p class="text-muted mb-4">
-              <code>.page-header</code> ist ein Abschnitt mit
-              Hintergrundbild - das Bild selbst übergeben Sie per
-              <code>background-image</code>, da es aus dem Inhalt stammt,
-              nicht aus dem Framework. Die Klasse kümmert sich nur um die
-              Rahmung: Füllung, Zentrierung, keine Wiederholung.
-            </p>
-
-            <div class="component-code mb-4">
-              <button class="btn-copy">Kopieren</button>
-              <pre><code>&lt;header class="page-header has-overlay p-5"
+        <div class="component-code">
+          <button class="btn-copy">Kopieren</button>
+          <pre><code>&lt;header class="page-header has-overlay p-5"
         style="background-image: url(foto.jpg)"&gt;
   &lt;div class="overlay overlay-dark overlay-60"&gt;&lt;/div&gt;
   &lt;div class="container position-relative z-10"&gt;
     &lt;h1 class="text-white"&gt;Seitentitel&lt;/h1&gt;
   &lt;/div&gt;
 &lt;/header&gt;</code></pre>
+        </div>
+
+        <div class="overflow-auto">
+          <table class="table site-doc-table">
+            <thead>
+              <tr>
+                <th scope="col">Klasse</th>
+                <th scope="col">Was sie tut</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>.page-header</code></th>
+                <td>
+                  Rahmt das Hintergrundbild: <code>cover</code>,
+                  zentriert, keine Wiederholung.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.has-overlay</code></th>
+                <td>
+                  Am Elternelement. Bereitet den Kontext für ein
+                  Overlay vor - ohne es hat das Overlay nichts, worauf
+                  es sich beziehen kann.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 2. NAKŁADKI                                           -->
+      <section>
+        <h2>2. Overlays</h2>
+        <p>
+          Ein Foto ist selten gleichmäßig dunkel, weißer Text kann daher
+          in einer Ecke lesbar sein, in der anderen nicht. Ein Overlay
+          ist eine Farbschicht zwischen Foto und Inhalt. Die Trennung in
+          <strong>Farbe</strong> und <strong>Deckkraft</strong>
+          erlaubt es, eines anzupassen, ohne das andere anzufassen, und
+          <code>.overlay</code> hat bereits einen sinnvollen
+          Standardwert: 50 % Abdunkelung.
+        </p>
+
+        <div class="component-showcase">
+          <div class="component-preview w-100 p-0">
+            <div
+              class="has-overlay position-relative d-flex align-items-center justify-content-center bg-dark"
+              style="height: 180px"
+            >
+              <div class="overlay overlay-primary overlay-60"></div>
+              <span class="position-relative z-10 text-white fw-bold text-6">
+                overlay-primary + overlay-60
+              </span>
             </div>
+          </div>
+        </div>
 
-            <div class="table-wrapper">
-              <table class="table table-sm table-hover table-cards">
-                <thead class="thead-light">
-                  <tr>
-                    <th>Klasse</th>
-                    <th>Was sie tut</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td data-label="Klasse"><code class="fw-bold">.page-header</code></td>
-                    <td data-label="Was sie tut">
-                      Rahmt das Hintergrundbild: <code>cover</code>,
-                      zentriert, keine Wiederholung.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasse"><code class="fw-bold">.has-overlay</code></td>
-                    <td data-label="Was sie tut">
-                      Am Elternelement. Bereitet den Kontext für ein
-                      Overlay vor - ohne es hat das Overlay nichts, worauf
-                      es sich beziehen kann.
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </section>
+        <div class="overflow-auto">
+          <table class="table site-doc-table">
+            <thead>
+              <tr>
+                <th scope="col">Klasse</th>
+                <th scope="col">Gruppe</th>
+                <th scope="col">Was sie tut</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>.overlay</code></th>
+                <td data-label="Gruppe">Basis</td>
+                <td data-label="Was sie tut">
+                  Eine Schicht, die das Elternelement ausfüllt. Von
+                  sich aus gibt sie bereits <strong>50 %
+                  Abdunkelung</strong> - die Farb- und Deckkraftklassen
+                  ändern nur diese. Benötigt
+                  <code>.has-overlay</code> darüber.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.overlay-dark</code></th>
+                <td data-label="Gruppe">Farbe</td>
+                <td data-label="Was sie tut">
+                  Abdunkelung. Weiter: <code>.overlay-light</code>,
+                  <code>.overlay-primary</code>. Reines Schwarz ist
+                  <code>.bg-overlay</code>.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.bg-overlay</code></th>
+                <td data-label="Gruppe">Farbe</td>
+                <td data-label="Was sie tut">Ein schwarzes Overlay, ohne Theme-Farbton.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.overlay-10</code> - <code>.overlay-90</code></th>
+                <td data-label="Gruppe">Deckkraft</td>
+                <td data-label="Was sie tut">
+                  In Zehn-Prozent-Schritten. Ohne eine davon gilt der
+                  Standard von 50 %.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
-          <!-- ===================================================== -->
-          <!-- 2. NAKŁADKI                                           -->
-          <!-- ===================================================== -->
-          <section>
-            <h2 class="text-8 fw-bold mb-3">2. Overlays</h2>
-            <p class="text-muted mb-4">
-              Ein Foto ist selten gleichmäßig dunkel, weißer Text kann daher
-              in einer Ecke lesbar sein, in der anderen nicht. Ein Overlay
-              ist eine Farbschicht zwischen Foto und Inhalt. Die Trennung in
-              <strong>Farbe</strong> und <strong>Deckkraft</strong>
-              erlaubt es, eines anzupassen, ohne das andere anzufassen, und
-              <code>.overlay</code> hat bereits einen sinnvollen
-              Standardwert: 50 % Abdunkelung.
-            </p>
+        <div class="site-doc-note">
+          <h3>Inhalt muss über dem Overlay liegen</h3>
+          <p>
+            Das Overlay liegt <strong>auf</strong> dem Foto, aber auch
+            auf allem anderen darin. Inhalt muss also angehoben werden:
+            <code>.position-relative</code> plus <code>.z-10</code>.
+            Wird das übersprungen, entsteht der Effekt „Text zusammen
+            mit dem Foto abgedunkelt" - der häufigste Fehler bei Heroes.
+          </p>
+        </div>
+      </section>
 
-            <div class="component-showcase mb-4">
-              <div class="component-preview w-100 p-0">
-                <div
-                  class="has-overlay position-relative d-flex align-items-center justify-content-center bg-dark"
-                  style="height: 180px"
-                >
-                  <div class="overlay overlay-primary overlay-60"></div>
-                  <span class="position-relative z-10 text-white fw-bold text-6">
-                    overlay-primary + overlay-60
-                  </span>
-                </div>
-              </div>
-            </div>
+      <!-- 3. HERO Z WYCIĘCIEM                                   -->
+      <section>
+        <h2>3. Hero mit Ausschnitt</h2>
+        <p>
+          Ein Layout, bei dem Inhalt in die Ecke eines Fotos hineinragt
+          - das Foto sieht aus, als hätte es eine ausgeschnittene Ecke.
+          Der Effekt ist <strong>nur auf dem Desktop</strong>: Auf
+          einem schmalen Bildschirm gibt es nichts auszuschneiden, die
+          Blöcke stapeln sich also untereinander.
+        </p>
 
-            <div class="table-wrapper mb-4">
-              <table class="table table-sm table-hover table-cards">
-                <thead class="thead-light">
-                  <tr>
-                    <th>Klasse</th>
-                    <th>Gruppe</th>
-                    <th>Was sie tut</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td data-label="Klasse"><code class="fw-bold">.overlay</code></td>
-                    <td data-label="Gruppe">Basis</td>
-                    <td data-label="Was sie tut">
-                      Eine Schicht, die das Elternelement ausfüllt. Von
-                      sich aus gibt sie bereits <strong>50 %
-                      Abdunkelung</strong> - die Farb- und Deckkraftklassen
-                      ändern nur diese. Benötigt
-                      <code>.has-overlay</code> darüber.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasse"><code class="fw-bold">.overlay-dark</code></td>
-                    <td data-label="Gruppe">Farbe</td>
-                    <td data-label="Was sie tut">
-                      Abdunkelung. Weiter: <code>.overlay-light</code>,
-                      <code>.overlay-primary</code>. Reines Schwarz ist
-                      <code>.bg-overlay</code>.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasse"><code class="fw-bold">.bg-overlay</code></td>
-                    <td data-label="Gruppe">Farbe</td>
-                    <td data-label="Was sie tut">Ein schwarzes Overlay, ohne Theme-Farbton.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasse"><code class="fw-bold">.overlay-10</code> - <code class="fw-bold">.overlay-90</code></td>
-                    <td data-label="Gruppe">Deckkraft</td>
-                    <td data-label="Was sie tut">
-                      In Zehn-Prozent-Schritten. Ohne eine davon gilt der
-                      Standard von 50 %.
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            <div class="p-4 bg-surface border rounded-2">
-              <h3 class="fw-bold text-5 mb-2">Inhalt muss über dem Overlay liegen</h3>
-              <p class="text-4 text-muted m-0">
-                Das Overlay liegt <strong>auf</strong> dem Foto, aber auch
-                auf allem anderen darin. Inhalt muss also angehoben werden:
-                <code>.position-relative</code> plus <code>.z-10</code>.
-                Wird das übersprungen, entsteht der Effekt „Text zusammen
-                mit dem Foto abgedunkelt" - der häufigste Fehler bei Heroes.
-              </p>
-            </div>
-          </section>
-
-          <!-- ===================================================== -->
-          <!-- 3. HERO Z WYCIĘCIEM                                   -->
-          <!-- ===================================================== -->
-          <section>
-            <h2 class="text-8 fw-bold mb-3">3. Hero mit Ausschnitt</h2>
-            <p class="text-muted mb-4">
-              Ein Layout, bei dem Inhalt in die Ecke eines Fotos hineinragt
-              - das Foto sieht aus, als hätte es eine ausgeschnittene Ecke.
-              Der Effekt ist <strong>nur auf dem Desktop</strong>: Auf
-              einem schmalen Bildschirm gibt es nichts auszuschneiden, die
-              Blöcke stapeln sich also untereinander.
-            </p>
-
-            <div class="component-code mb-4">
-              <button class="btn-copy">Kopieren</button>
-              <pre><code>&lt;div class="hero-with-cutout"&gt;
+        <div class="component-code">
+          <button class="btn-copy">Kopieren</button>
+          <pre><code>&lt;div class="hero-with-cutout"&gt;
   &lt;img src="foto.jpg" alt=""&gt;
   &lt;div class="cutout-wrapper cutout-md-bl p-5"&gt;
     &lt;h2&gt;Inhalt im Ausschnitt&lt;/h2&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
-            </div>
+        </div>
 
-            <div class="table-wrapper mb-4">
-              <table class="table table-sm table-hover table-cards">
-                <thead class="thead-light">
-                  <tr>
-                    <th>Klasse</th>
-                    <th>Was sie tut</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td data-label="Klasse"><code class="fw-bold">.hero-with-cutout</code></td>
-                    <td data-label="Was sie tut">Die Hülle: Foto plus Inhaltsblock.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasse"><code class="fw-bold">.cutout-wrapper</code></td>
-                    <td data-label="Was sie tut">
-                      Der in das Foto hineinragende Block. Sein Hintergrund
-                      kommt aus <code>--cutout-bg</code>; stellen Sie ihn
-                      auf die Farbe des Abschnitts ein, sonst verschmilzt
-                      der Ausschnitt nicht mit dem Seitenhintergrund.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasse"><code class="fw-bold">.cutout-md-bl</code></td>
-                    <td data-label="Was sie tut">
-                      Welche Ecke des Fotos ausgeschnitten wird:
-                      <code>bl</code> - unten links. Weiter:
-                      <code>.cutout-md-br</code>, <code>.cutout-md-tl</code>,
-                      <code>.cutout-md-tr</code>. Das Präfix
-                      <code>md</code> sagt direkt, dass der Effekt ab
-                      Tablet-Breite beginnt.
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+        <div class="overflow-auto">
+          <table class="table site-doc-table">
+            <thead>
+              <tr>
+                <th scope="col">Klasse</th>
+                <th scope="col">Was sie tut</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>.hero-with-cutout</code></th>
+                <td>Die Hülle: Foto plus Inhaltsblock.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.cutout-wrapper</code></th>
+                <td>
+                  Der in das Foto hineinragende Block. Sein Hintergrund
+                  kommt aus <code>--cutout-bg</code>; stellen Sie ihn
+                  auf die Farbe des Abschnitts ein, sonst verschmilzt
+                  der Ausschnitt nicht mit dem Seitenhintergrund.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.cutout-md-bl</code></th>
+                <td>
+                  Welche Ecke des Fotos ausgeschnitten wird:
+                  <code>bl</code> - unten links. Weiter:
+                  <code>.cutout-md-br</code>, <code>.cutout-md-tl</code>,
+                  <code>.cutout-md-tr</code>. Das Präfix
+                  <code>md</code> sagt direkt, dass der Effekt ab
+                  Tablet-Breite beginnt.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
-            <div class="p-4 bg-surface border rounded-2">
-              <h3 class="fw-bold text-5 mb-2">Der Rundungsradius</h3>
-              <p class="text-4 text-muted m-0">
-                Die Größe des Ausschnitts stellt
-                <code>--cutout-radius</code> ein (Standard 32px). Dieselbe
-                Variable steuert die Ausschnitt-Illusion im Header des
-                Admin-Panels - siehe
-                <a href="docs-admin.de">Admin-Panel</a>.
-              </p>
-            </div>
-          </section>
+        <div class="site-doc-note">
+          <h3>Der Rundungsradius</h3>
+          <p>
+            Die Größe des Ausschnitts stellt
+            <code>--cutout-radius</code> ein (Standard 32px). Dieselbe
+            Variable steuert die Ausschnitt-Illusion im Header des
+            Admin-Panels - siehe
+            <a href="docs-admin.de">Admin-Panel</a>.
+          </p>
+        </div>
+      </section>
 
-          <!-- ===================================================== -->
-          <!-- 4. PARALLAX I SEKCJE NAKŁADANE                        -->
-          <!-- ===================================================== -->
-          <section>
-            <h2 class="text-8 fw-bold mb-3">4. Parallax und gestapelte Abschnitte</h2>
+      <!-- 4. PARALLAX I SEKCJE NAKŁADANE                        -->
+      <section>
+        <h2>4. Parallax und gestapelte Abschnitte</h2>
 
-            <h3 class="text-6 fw-bold mb-2 mt-4">Parallax</h3>
-            <p class="text-muted mb-3">
-              Ein Hintergrund, der sich langsamer bewegt als der Inhalt. Die
-              Bewegung wird von der <strong>Scroll-Position gesteuert, nicht
-              von einem <code>scroll</code>-Event in JS</strong> - dadurch
-              wird die Animation außerhalb des Hauptthreads berechnet und
-              ruckelt nicht bei einer schweren Seite.
-            </p>
-            <div class="component-code mb-4">
-              <button class="btn-copy">Kopieren</button>
-              <pre><code>&lt;div class="parallax-container"&gt;
+        <h3>Parallax</h3>
+        <p>
+          Ein Hintergrund, der sich langsamer bewegt als der Inhalt. Die
+          Bewegung wird von der <strong>Scroll-Position gesteuert, nicht
+          von einem <code>scroll</code>-Event in JS</strong> - dadurch
+          wird die Animation außerhalb des Hauptthreads berechnet und
+          ruckelt nicht bei einer schweren Seite.
+        </p>
+        <div class="component-code">
+          <button class="btn-copy">Kopieren</button>
+          <pre><code>&lt;div class="parallax-container"&gt;
   &lt;img class="parallax-bg" src="foto.jpg" alt=""&gt;
   &lt;div class="parallax-content"&gt;
     &lt;h2&gt;Inhalt obenauf&lt;/h2&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
-            </div>
+        </div>
 
-            <h3 class="text-6 fw-bold mb-2 mt-4">Gestapelte Abschnitte</h3>
-            <p class="text-muted mb-3">
-              Aufeinanderfolgende Abschnitte fahren wie ein Kartenstapel
-              über die vorherigen. Das beruht auf
-              <code>position: sticky</code> und funktioniert daher ohne
-              Skript.
-            </p>
-            <div class="component-code mb-4">
-              <button class="btn-copy">Kopieren</button>
-              <pre><code>&lt;div class="stacking-container"&gt;
+        <h3>Gestapelte Abschnitte</h3>
+        <p>
+          Aufeinanderfolgende Abschnitte fahren wie ein Kartenstapel
+          über die vorherigen. Das beruht auf
+          <code>position: sticky</code> und funktioniert daher ohne
+          Skript.
+        </p>
+        <div class="component-code">
+          <button class="btn-copy">Kopieren</button>
+          <pre><code>&lt;div class="stacking-container"&gt;
   &lt;section class="section-stacked"&gt;Erster&lt;/section&gt;
   &lt;section class="section-stacked"&gt;Zweiter fährt über den ersten&lt;/section&gt;
 &lt;/div&gt;</code></pre>
-            </div>
+        </div>
 
-            <div class="table-wrapper">
-              <table class="table table-sm table-hover table-cards">
-                <thead class="thead-light">
-                  <tr>
-                    <th>Klasse</th>
-                    <th>Was sie tut</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td data-label="Klasse"><code class="fw-bold">.parallax-container</code></td>
-                    <td data-label="Was sie tut">Die Hülle; schneidet den überstehenden Hintergrund zu.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasse"><code class="fw-bold">.parallax-bg</code></td>
-                    <td data-label="Was sie tut">
-                      Das Hintergrundbild. Absichtlich höher als der
-                      Container - es braucht Spielraum zum Verschieben.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasse"><code class="fw-bold">.parallax-content</code></td>
-                    <td data-label="Was sie tut">Der Inhalt über dem Hintergrund.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasse"><code class="fw-bold">.stacking-container</code></td>
-                    <td data-label="Was sie tut">Die Hülle für gestapelte Abschnitte.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasse"><code class="fw-bold">.stacking-container-snap</code></td>
-                    <td data-label="Was sie tut">
-                      Eine Variante mit Einrasten: Das Scrollen stoppt bei
-                      einem vollständigen Abschnitt. Benötigt eine eigene
-                      Höhe und eigenes Scrollen.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasse"><code class="fw-bold">.section-stacked</code></td>
-                    <td data-label="Was sie tut">Ein einzelner Abschnitt im Stapel.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasse"><code class="fw-bold">.bg-gradient-corners</code></td>
-                    <td data-label="Was sie tut">
-                      Ein dezenter Schein in den Ecken eines Abschnitts -
-                      ein Hintergrund ohne Foto (immer dunkel).
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasse"><code class="fw-bold">.bg-gradient-corners-light</code></td>
-                    <td data-label="Was sie tut">
-                      Derselbe Schein, auf hellem Hintergrund, der sich mit dem Theme umdreht.
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+        <div class="overflow-auto">
+          <table class="table site-doc-table">
+            <thead>
+              <tr>
+                <th scope="col">Klasse</th>
+                <th scope="col">Was sie tut</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>.parallax-container</code></th>
+                <td>Die Hülle; schneidet den überstehenden Hintergrund zu.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.parallax-bg</code></th>
+                <td>
+                  Das Hintergrundbild. Absichtlich höher als der
+                  Container - es braucht Spielraum zum Verschieben.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.parallax-content</code></th>
+                <td>Der Inhalt über dem Hintergrund.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.stacking-container</code></th>
+                <td>Die Hülle für gestapelte Abschnitte.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.stacking-container-snap</code></th>
+                <td>
+                  Eine Variante mit Einrasten: Das Scrollen stoppt bei
+                  einem vollständigen Abschnitt. Benötigt eine eigene
+                  Höhe und eigenes Scrollen.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.section-stacked</code></th>
+                <td>Ein einzelner Abschnitt im Stapel.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.bg-gradient-corners</code></th>
+                <td>
+                  Ein dezenter Schein in den Ecken eines Abschnitts -
+                  ein Hintergrund ohne Foto (immer dunkel).
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.bg-gradient-corners-light</code></th>
+                <td>
+                  Derselbe Schein, auf hellem Hintergrund, der sich mit dem Theme umdreht.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
-            <h3 class="text-6 fw-bold mb-2 mt-5">Filmisches Licht in den Ecken</h3>
-            <p class="text-muted mb-3"><code>.bg-cinema</code> ist ein dunkler Hintergrund in den Farben eines Filmplakats: kühles Licht in der oberen linken Ecke, Bernstein unten rechts und ein tiefes Fast-Schwarz dazwischen. Beide Lichthöfe atmen sehr langsam, jeder in seinem eigenen Tempo. Der Hintergrund ist immer dunkel (unabhängig vom Theme), weißer Text ist darauf also sicher.</p>
-            <div class="bg-cinema rounded-4 mb-3" style="padding: 56px 40px">
-              <p class="text-2 fw-semibold mb-2" style="letter-spacing: .2em; opacity: .7">.BG-CINEMA</p>
-              <h4 class="text-8 fw-semibold mb-2">Filmisches Licht</h4>
-              <p class="text-4 mb-0" style="opacity: .8">Kühles Blau in den Schatten, Bernstein in den Lichtern.</p>
-            </div>
-            <div class="component-code mb-4">
-              <button class="btn-copy">Kopieren</button>
-              <pre><code>&lt;section class="bg-cinema"&gt;…&lt;/section&gt;
+        <h3>Filmisches Licht in den Ecken</h3>
+        <p><code>.bg-cinema</code> ist ein dunkler Hintergrund in den Farben eines Filmplakats: kühles Licht in der oberen linken Ecke, Bernstein unten rechts und ein tiefes Fast-Schwarz dazwischen. Beide Lichthöfe atmen sehr langsam, jeder in seinem eigenen Tempo. Der Hintergrund ist immer dunkel (unabhängig vom Theme), weißer Text ist darauf also sicher.</p>
+        <div class="component-showcase"><div class="component-preview p-0">
+              <div class="bg-cinema w-100" style="padding: 56px 40px">
+          <p class="text-2 fw-semibold mb-2" style="letter-spacing: .2em; opacity: .7">.BG-CINEMA</p>
+          <h4 class="text-8 fw-semibold mb-2">Filmisches Licht</h4>
+          <p class="text-4 mb-0" style="opacity: .8">Kühles Blau in den Schatten, Bernstein in den Lichtern.</p>
+        </div>
+            </div></div>
+        <div class="component-code">
+          <button class="btn-copy">Kopieren</button>
+          <pre><code>&lt;section class="bg-cinema"&gt;…&lt;/section&gt;
 
 &lt;!-- das klassische Film-Teal statt Blau - nur Variablen --&gt;
 &lt;section class="bg-cinema"
   style="--cinema-1: rgb(14 110 122 / 0.75); --cinema-2: rgb(224 122 46 / 0.6); --cinema-bg: #070C0F"&gt;…&lt;/section&gt;</code></pre>
-            </div>
-            <p class="text-muted mb-3">Die Lichthöfe sind Ellipsen, die aus Breite und Höhe berechnet werden, und bleiben so auf einem breiten Hero, einer Karte und einer hohen Spalte in den Ecken. Funktioniert mit Rundungen (<code>.rounded-*</code> beschneidet die Lichthöfe mit den Ecken). Das dezente Filmkorn ist eine im CSS eingebettete SVG-Kachel, ohne zusätzliche Datei; neben dem Look verdeckt es das Banding langer, dunkler Verläufe. Die Bewegung nutzt nur <code>transform</code> und <code>opacity</code> und stoppt bei <code>prefers-reduced-motion</code>.</p>
-            <div class="table-wrapper">
-              <table class="table table-sm table-hover table-cards">
-                <thead class="thead-light">
-                  <tr>
-                    <th>Variable</th>
-                    <th>Standard</th>
-                    <th>Was sie macht</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td data-label="Variable"><code class="fw-bold">--cinema-1</code></td>
-                    <td data-label="Standard"><code>rgb(34 92 150 / 0.7)</code></td>
-                    <td data-label="Was sie macht">Farbe des Lichts oben links. Eine vollständige Farbe - Hex funktioniert auch.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Variable"><code class="fw-bold">--cinema-2</code></td>
-                    <td data-label="Standard"><code>rgb(230 136 58 / 0.55)</code></td>
-                    <td data-label="Was sie macht">Farbe des Lichts unten rechts.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Variable"><code class="fw-bold">--cinema-bg</code></td>
-                    <td data-label="Standard"><code>#0A0E16</code></td>
-                    <td data-label="Was sie macht">Der Hintergrund unter den Lichthöfen. Ein Literal, keine Theme-Variable, damit er sich im dunklen Modus nicht umkehrt.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Variable"><code class="fw-bold">--cinema-speed</code></td>
-                    <td data-label="Standard"><code>16s</code></td>
-                    <td data-label="Was sie macht">Ein Zyklus des ersten Lichthofs; der zweite rechnet ×1.25, so laufen sie auseinander.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Variable"><code class="fw-bold">--cinema-grain</code></td>
-                    <td data-label="Standard"><code>url(…)</code></td>
-                    <td data-label="Was sie macht">Das Korn. <code>none</code> schaltet es ab.</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </section>
+        </div>
+        <p>Die Lichthöfe sind Ellipsen, die aus Breite und Höhe berechnet werden, und bleiben so auf einem breiten Hero, einer Karte und einer hohen Spalte in den Ecken. Funktioniert mit Rundungen (<code>.rounded-*</code> beschneidet die Lichthöfe mit den Ecken). Das dezente Filmkorn ist eine im CSS eingebettete SVG-Kachel, ohne zusätzliche Datei; neben dem Look verdeckt es das Banding langer, dunkler Verläufe. Die Bewegung nutzt nur <code>transform</code> und <code>opacity</code> und stoppt bei <code>prefers-reduced-motion</code>.</p>
+        <div class="overflow-auto">
+          <table class="table site-doc-table">
+            <thead>
+              <tr>
+                <th scope="col">Variable</th>
+                <th scope="col">Standard</th>
+                <th scope="col">Was sie macht</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>--cinema-1</code></th>
+                <td data-label="Standard"><code>rgb(34 92 150 / 0.7)</code></td>
+                <td data-label="Was sie macht">Farbe des Lichts oben links. Eine vollständige Farbe - Hex funktioniert auch.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>--cinema-2</code></th>
+                <td data-label="Standard"><code>rgb(230 136 58 / 0.55)</code></td>
+                <td data-label="Was sie macht">Farbe des Lichts unten rechts.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>--cinema-bg</code></th>
+                <td data-label="Standard"><code>#0A0E16</code></td>
+                <td data-label="Was sie macht">Der Hintergrund unter den Lichthöfen. Ein Literal, keine Theme-Variable, damit er sich im dunklen Modus nicht umkehrt.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>--cinema-speed</code></th>
+                <td data-label="Standard"><code>16s</code></td>
+                <td data-label="Was sie macht">Ein Zyklus des ersten Lichthofs; der zweite rechnet ×1.25, so laufen sie auseinander.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>--cinema-grain</code></th>
+                <td data-label="Standard"><code>url(…)</code></td>
+                <td data-label="Was sie macht">Das Korn. <code>none</code> schaltet es ab.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-          <!-- ===================================================== -->
-          <!-- 5. OŚ CZASU                                           -->
-          <!-- ===================================================== -->
-          <section>
-            <h2 class="text-8 fw-bold mb-3">5. Zeitleiste</h2>
-            <p class="text-muted mb-4">
-              Für die Unternehmensgeschichte, Projektphasen, ein Changelog.
-              Zwei Layouts: ein grundlegendes mit Inhalt auf einer Seite der
-              Achse und <code>.timeline-labeled</code> mit Daten in einer
-              eigenen Spalte.
-            </p>
+      <!-- 5. OŚ CZASU                                           -->
+      <section>
+        <h2>5. Zeitleiste</h2>
+        <p>
+          Für die Unternehmensgeschichte, Projektphasen, ein Changelog.
+          Zwei Layouts: ein grundlegendes mit Inhalt auf einer Seite der
+          Achse und <code>.timeline-labeled</code> mit Daten in einer
+          eigenen Spalte.
+        </p>
 
-            <div class="component-code mb-4">
-              <button class="btn-copy">Kopieren</button>
-              <pre><code>&lt;ul class="timeline timeline-labeled"&gt;
+        <div class="component-code">
+          <button class="btn-copy">Kopieren</button>
+          <pre><code>&lt;ul class="timeline timeline-labeled"&gt;
   &lt;li class="timeline-item"&gt;
     &lt;div class="timeline-label"&gt;2026&lt;/div&gt;
     &lt;div class="timeline-separator"&gt;
@@ -413,171 +395,163 @@
     &lt;div class="timeline-content"&gt;Ereignisbeschreibung&lt;/div&gt;
   &lt;/li&gt;
 &lt;/ul&gt;</code></pre>
-            </div>
+        </div>
 
-            <div class="table-wrapper mb-4">
-              <table class="table table-sm table-hover table-cards">
-                <thead class="thead-light">
-                  <tr>
-                    <th>Klasse</th>
-                    <th>Was sie tut</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td data-label="Klasse"><code class="fw-bold">.timeline</code></td>
-                    <td data-label="Was sie tut">Die Hülle der Zeitleiste.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasse"><code class="fw-bold">.timeline-item</code></td>
-                    <td data-label="Was sie tut">Ein einzelnes Ereignis.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasse"><code class="fw-bold">.timeline-content</code></td>
-                    <td data-label="Was sie tut">Der Inhalt des Ereignisses.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasse"><code class="fw-bold">.timeline-badge</code></td>
-                    <td data-label="Was sie tut">Der Marker auf der Achse im grundlegenden Layout.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasse"><code class="fw-bold">.timeline-large</code></td>
-                    <td data-label="Was sie tut">Eine Variante mit größeren Abständen.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasse"><code class="fw-bold">.timeline-numbered</code></td>
-                    <td data-label="Was sie tut">Nummeriert die Ereignisse automatisch.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasse"><code class="fw-bold">.timeline-labeled</code></td>
-                    <td data-label="Was sie tut">
-                      Ein Layout mit Daten in einer separaten Spalte links.
-                      Benötigt drei Blöcke pro Ereignis - siehe Code oben.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasse"><code class="fw-bold">.timeline-label</code></td>
-                    <td data-label="Was sie tut">Die Datumsspalte. Breite: <code>--timeline-label-width</code>.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasse"><code class="fw-bold">.timeline-separator</code></td>
-                    <td data-label="Was sie tut">Die mittlere Spalte: Punkt und Linie.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasse"><code class="fw-bold">.timeline-node</code></td>
-                    <td data-label="Was sie tut">
-                      Der Punkt. Farbe über <code>.node-primary</code>,
-                      <code>.node-success</code>, <code>.node-danger</code>
-                      oder die Variable <code>--timeline-dot-color</code>.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasse"><code class="fw-bold">.timeline-line</code></td>
-                    <td data-label="Was sie tut">Die vertikale Linie, die Ereignisse verbindet.</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+        <div class="overflow-auto">
+          <table class="table site-doc-table">
+            <thead>
+              <tr>
+                <th scope="col">Klasse</th>
+                <th scope="col">Was sie tut</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>.timeline</code></th>
+                <td>Die Hülle der Zeitleiste.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.timeline-item</code></th>
+                <td>Ein einzelnes Ereignis.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.timeline-content</code></th>
+                <td>Der Inhalt des Ereignisses.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.timeline-badge</code></th>
+                <td>Der Marker auf der Achse im grundlegenden Layout.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.timeline-large</code></th>
+                <td>Eine Variante mit größeren Abständen.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.timeline-numbered</code></th>
+                <td>Nummeriert die Ereignisse automatisch.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.timeline-labeled</code></th>
+                <td>
+                  Ein Layout mit Daten in einer separaten Spalte links.
+                  Benötigt drei Blöcke pro Ereignis - siehe Code oben.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.timeline-label</code></th>
+                <td>Die Datumsspalte. Breite: <code>--timeline-label-width</code>.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.timeline-separator</code></th>
+                <td>Die mittlere Spalte: Punkt und Linie.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.timeline-node</code></th>
+                <td>
+                  Der Punkt. Farbe über <code>.node-primary</code>,
+                  <code>.node-success</code>, <code>.node-danger</code>
+                  oder die Variable <code>--timeline-dot-color</code>.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.timeline-line</code></th>
+                <td>Die vertikale Linie, die Ereignisse verbindet.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
-            <div class="p-4 bg-surface border rounded-2">
-              <h3 class="fw-bold text-5 mb-2">Variablen der Zeitleiste</h3>
-              <p class="text-4 text-muted m-0">
-                <code>--timeline-spacing</code> (Abstand zwischen
-                Ereignissen), <code>--timeline-dot-size</code>,
-                <code>--timeline-dot-color</code>,
-                <code>--timeline-line-color</code>,
-                <code>--timeline-label-width</code>. Die
-                <code>.node-*</code>-Klassen sind eine Abkürzung für die
-                häufigsten Punktfarben; für eine beliebige Farbe nutzen Sie
-                die Variable.
-              </p>
-            </div>
-          </section>
+        <div class="site-doc-note">
+          <h3>Variablen der Zeitleiste</h3>
+          <p>
+            <code>--timeline-spacing</code> (Abstand zwischen
+            Ereignissen), <code>--timeline-dot-size</code>,
+            <code>--timeline-dot-color</code>,
+            <code>--timeline-line-color</code>,
+            <code>--timeline-label-width</code>. Die
+            <code>.node-*</code>-Klassen sind eine Abkürzung für die
+            häufigsten Punktfarben; für eine beliebige Farbe nutzen Sie
+            die Variable.
+          </p>
+        </div>
+      </section>
 
-          <!-- ===================================================== -->
-          <!-- 6. STEPPER                                            -->
-          <!-- ===================================================== -->
-          <section>
-            <h2 class="text-8 fw-bold mb-3">6. Stepper</h2>
-            <p class="text-muted mb-4">
-              Eine Zeitleiste zeigt die <strong>Vergangenheit</strong>, ein
-              Stepper den <strong>Fortschritt in einem Prozess</strong>:
-              Bestellung, Einführung, mehrstufiges Formular. Daher die
-              beiden Zustände, die eine Zeitleiste nicht hat.
-            </p>
+      <!-- 6. STEPPER                                            -->
+      <section>
+        <h2>6. Stepper</h2>
+        <p>
+          Eine Zeitleiste zeigt die <strong>Vergangenheit</strong>, ein
+          Stepper den <strong>Fortschritt in einem Prozess</strong>:
+          Bestellung, Einführung, mehrstufiges Formular. Daher die
+          beiden Zustände, die eine Zeitleiste nicht hat.
+        </p>
 
-            <div class="component-code mb-4">
-              <button class="btn-copy">Kopieren</button>
-              <pre><code>&lt;div class="stepper stepper-numbered"&gt;
+        <div class="component-code">
+          <button class="btn-copy">Kopieren</button>
+          <pre><code>&lt;div class="stepper stepper-numbered"&gt;
   &lt;div class="step is-completed"&gt;Warenkorb&lt;/div&gt;
   &lt;div class="step is-active"&gt;Lieferung&lt;/div&gt;
   &lt;div class="step"&gt;Zahlung&lt;/div&gt;
 &lt;/div&gt;</code></pre>
-            </div>
+        </div>
 
-            <div class="table-wrapper">
-              <table class="table table-sm table-hover table-cards">
-                <thead class="thead-light">
-                  <tr>
-                    <th>Klasse</th>
-                    <th>Was sie tut</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td data-label="Klasse"><code class="fw-bold">.stepper</code></td>
-                    <td data-label="Was sie tut">Die Hülle der Schritte.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasse"><code class="fw-bold">.stepper-numbered</code></td>
-                    <td data-label="Was sie tut">Nummeriert die Schritte, statt Punkte zu zeichnen.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasse"><code class="fw-bold">.step</code></td>
-                    <td data-label="Was sie tut">Ein einzelner Schritt.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasse"><code class="fw-bold">.step-line</code></td>
-                    <td data-label="Was sie tut">Die Verbindung zwischen Schritten.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasse"><code class="fw-bold">.is-active</code></td>
-                    <td data-label="Was sie tut">Der aktuelle Schritt. Sollte genau einer sein.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasse"><code class="fw-bold">.is-completed</code></td>
-                    <td data-label="Was sie tut">Ein abgeschlossener Schritt - alle vor dem aktuellen.</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </section>
+        <div class="overflow-auto">
+          <table class="table site-doc-table">
+            <thead>
+              <tr>
+                <th scope="col">Klasse</th>
+                <th scope="col">Was sie tut</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>.stepper</code></th>
+                <td>Die Hülle der Schritte.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.stepper-numbered</code></th>
+                <td>Nummeriert die Schritte, statt Punkte zu zeichnen.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.step</code></th>
+                <td>Ein einzelner Schritt.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.step-line</code></th>
+                <td>Die Verbindung zwischen Schritten.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.is-active</code></th>
+                <td>Der aktuelle Schritt. Sollte genau einer sein.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.is-completed</code></th>
+                <td>Ein abgeschlossener Schritt - alle vor dem aktuellen.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-          <!-- ===================================================== -->
-          <!-- 7. PUŁAPKI                                            -->
-          <!-- ===================================================== -->
-          <section>
-            <h2 class="text-8 fw-bold mb-3">7. Fallstricke</h2>
+      <!-- 7. PUŁAPKI                                            -->
+      <section>
+        <h2>7. Fallstricke</h2>
 
-            <div class="accordion mb-4">
-              <details class="accordion-item" name="sec-pulapki" open>
-                <summary class="accordion-header">
-                  <span class="badge badge-danger">1</span>
-                  <span>Ein Overlay ohne <code>.has-overlay</code> am Elternelement</span>
-                </summary>
-                <div class="accordion-body">
-                  <p class="text-muted mb-3">
-                    Das Overlay ist absolut positioniert und sucht daher den
-                    nächsten Vorfahren mit eigenem Kontext. Ohne
-                    <code>.has-overlay</code> findet es etwas weiter oben -
-                    im schlimmsten Fall die gesamte Seite - und läuft über
-                    den Abschnitt hinaus. Diese Klasse gibt außerdem
-                    <code>overflow: hidden</code>, damit abgerundete Ecken
-                    des Containers das Overlay zuschneiden.
-                  </p>
-                  <div class="component-code">
-                    <button class="btn-copy">Kopieren</button>
-                    <pre><code>&lt;!-- FALSCH - das Overlay läuft über den Abschnitt hinaus --&gt;
+        <ol class="site-doc-traps">
+          <li data-components="examples-hero-sections examples-background-video">
+            <h3>Ein Overlay ohne <code>.has-overlay</code> am Elternelement</h3>
+            <p>
+              Das Overlay ist absolut positioniert und sucht daher den
+              nächsten Vorfahren mit eigenem Kontext. Ohne
+              <code>.has-overlay</code> findet es etwas weiter oben -
+              im schlimmsten Fall die gesamte Seite - und läuft über
+              den Abschnitt hinaus. Diese Klasse gibt außerdem
+              <code>overflow: hidden</code>, damit abgerundete Ecken
+              des Containers das Overlay zuschneiden.
+            </p>
+            <div class="component-code">
+              <button class="btn-copy">Kopieren</button>
+              <pre><code>&lt;!-- FALSCH - das Overlay läuft über den Abschnitt hinaus --&gt;
 &lt;div class="page-header"&gt;
   &lt;div class="overlay"&gt;&lt;/div&gt;
 &lt;/div&gt;
@@ -586,117 +560,73 @@
 &lt;div class="page-header has-overlay"&gt;
   &lt;div class="overlay"&gt;&lt;/div&gt;
 &lt;/div&gt;</code></pre>
-                  </div>
-                </div>
-              </details>
-
-              <details class="accordion-item" name="sec-pulapki">
-                <summary class="accordion-header">
-                  <span class="badge badge-danger">2</span>
-                  <span>Inhalt unter statt über dem Overlay</span>
-                </summary>
-                <div class="accordion-body">
-                  <p class="text-muted mb-3">
-                    Das Overlay bedeckt alles im Elternelement, auch Text
-                    und Buttons. Symptom: Die Schrift wirkt zusammen mit
-                    dem Foto abgedunkelt, und ein Button reagiert nicht auf
-                    Klicks, weil die Schicht über ihm liegt. Heben Sie den
-                    Inhalt mit <code>.position-relative</code> und
-                    <code>.z-10</code> an.
-                  </p>
-                </div>
-              </details>
-
-              <details class="accordion-item" name="sec-pulapki">
-                <summary class="accordion-header">
-                  <span class="badge badge-danger">3</span>
-                  <span>Den Ausschnitt auf einem schmalen Fenster prüfen</span>
-                </summary>
-                <div class="accordion-body">
-                  <p class="text-muted mb-3">
-                    <code>.cutout-md-*</code> greift erst ab Tablet-Breite -
-                    auf dem Telefon stapeln sich die Blöcke untereinander,
-                    da es in einer schmalen Spalte nichts auszuschneiden
-                    gibt. Das ist beabsichtigt, kein Fehler. Das Präfix
-                    <code>md</code> im Namen sagt das direkt.
-                  </p>
-                  <p class="text-4 text-muted m-0">
-                    Zweitens: <code>.cutout-wrapper</code> nimmt seinen
-                    Hintergrund aus <code>--cutout-bg</code>. Hat der
-                    Abschnitt einen anderen Hintergrund als den Standard,
-                    setzen Sie diese Variable - sonst zeichnet sich der
-                    Ausschnitt als Rechteck in einer anderen Farbe ab.
-                  </p>
-                </div>
-              </details>
-
-              <details class="accordion-item" name="sec-pulapki">
-                <summary class="accordion-header">
-                  <span class="badge badge-danger">4</span>
-                  <span>Eine Zeitleiste für einen Prozess verwendet</span>
-                </summary>
-                <div class="accordion-body">
-                  <p class="text-muted mb-3">
-                    <code>.timeline</code> hat keine Zustände - jedes
-                    Ereignis sieht gleich aus, da es die Vergangenheit
-                    beschreibt. Um zu zeigen, wo der Benutzer sich gerade
-                    befindet, dient <code>.stepper</code> mit den Zuständen
-                    <code>.is-active</code> und <code>.is-completed</code>.
-                    Das Markieren des „aktuellen" Ereignisses auf einer
-                    Zeitleiste würde eigenes CSS erfordern.
-                  </p>
-                </div>
-              </details>
             </div>
-          </section>
+          </li>
 
-          <!-- ===================================================== -->
-          <!-- 8. POWIĄZANE                                          -->
-          <!-- ===================================================== -->
-          <section>
-            <h2 class="text-8 fw-bold mb-3">8. Verwandte Seiten</h2>
-            <div class="grid-md-cols-3 gap-3">
-              <a href="examples-hero-sections.de" class="card hover-shadow">
-                <div class="card-body">
-                  <h3 class="fw-bold text-5 mb-2">Beispiele: Hero</h3>
-                  <p class="text-4 text-muted m-0">
-                    Fertige Header, Ausschnitte und Overlays.
-                  </p>
-                </div>
-              </a>
-              <a href="examples-timeline.de" class="card hover-shadow">
-                <div class="card-body">
-                  <h3 class="fw-bold text-5 mb-2">Beispiele: Zeitleiste</h3>
-                  <p class="text-4 text-muted m-0">
-                    Varianten von Zeitleiste und Stepper.
-                  </p>
-                </div>
-              </a>
-              <a href="docs-layout.de" class="card hover-shadow">
-                <div class="card-body">
-                  <h3 class="fw-bold text-5 mb-2">Grid &amp; Layout</h3>
-                  <p class="text-4 text-muted m-0">
-                    Das Raster, auf dem Sie diese Abschnitte aufbauen.
-                  </p>
-                </div>
-              </a>
-            </div>
-          </section>
+          <li data-components="examples-hero-sections examples-background-video">
+            <h3>Inhalt unter statt über dem Overlay</h3>
+            <p>
+              Das Overlay bedeckt alles im Elternelement, auch Text
+              und Buttons. Symptom: Die Schrift wirkt zusammen mit
+              dem Foto abgedunkelt, und ein Button reagiert nicht auf
+              Klicks, weil die Schicht über ihm liegt. Heben Sie den
+              Inhalt mit <code>.position-relative</code> und
+              <code>.z-10</code> an.
+            </p>
+          </li>
 
-          <!-- Nawigacja dół -->
-          <div
-            class="d-flex justify-content-between align-items-center mt-5 pt-4 border-top"
-          >
-            <a href="docs-navbar.de" class="btn-secondary"
-              ><svg class="icon" aria-hidden="true"><use href="img/icons-sprite.svg#ph-arrow-left"></use></svg> Zurück: Navigation &amp; Menü</a
-            >
-            <a href="docs-typography.de" class="btn-primary fw-bold hover-spring"
-              >Nächster Schritt: Typografie &amp; Farben <svg class="icon" aria-hidden="true"><use href="img/icons-sprite.svg#ph-arrow-right"></use></svg></a
-            >
-          </div>
-        </div>
-      </main>
-    </div>
+          <li data-components="examples-hero-sections">
+            <h3>Den Ausschnitt auf einem schmalen Fenster prüfen</h3>
+            <p>
+              <code>.cutout-md-*</code> greift erst ab Tablet-Breite -
+              auf dem Telefon stapeln sich die Blöcke untereinander,
+              da es in einer schmalen Spalte nichts auszuschneiden
+              gibt. Das ist beabsichtigt, kein Fehler. Das Präfix
+              <code>md</code> im Namen sagt das direkt.
+            </p>
+            <p>
+              Zweitens: <code>.cutout-wrapper</code> nimmt seinen
+              Hintergrund aus <code>--cutout-bg</code>. Hat der
+              Abschnitt einen anderen Hintergrund als den Standard,
+              setzen Sie diese Variable - sonst zeichnet sich der
+              Ausschnitt als Rechteck in einer anderen Farbe ab.
+            </p>
+          </li>
+
+          <li data-components="examples-timeline examples-stepper">
+            <h3>Eine Zeitleiste für einen Prozess verwendet</h3>
+            <p>
+              <code>.timeline</code> hat keine Zustände - jedes
+              Ereignis sieht gleich aus, da es die Vergangenheit
+              beschreibt. Um zu zeigen, wo der Benutzer sich gerade
+              befindet, dient <code>.stepper</code> mit den Zuständen
+              <code>.is-active</code> und <code>.is-completed</code>.
+              Das Markieren des „aktuellen" Ereignisses auf einer
+              Zeitleiste würde eigenes CSS erfordern.
+            </p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- 8. POWIĄZANE                                          -->
+      <section>
+        <h2>8. Verwandte Seiten</h2>
+        <ul class="site-doc-links">
+          <li>
+                <a href="examples-hero-sections.de">Beispiele: Hero</a>
+                <p>Fertige Header, Ausschnitte und Overlays.</p>
+              </li>
+          <li>
+                <a href="examples-timeline.de">Beispiele: Zeitleiste</a>
+                <p>Varianten von Zeitleiste und Stepper.</p>
+              </li>
+          <li>
+                <a href="docs-layout.de">Grid &amp; Layout</a>
+                <p>Das Raster, auf dem Sie diese Abschnitte aufbauen.</p>
+              </li>
+        </ul>
+      </section>
+    </main>
 
 <include src="partials/footer-slim.de.html"></include>
 

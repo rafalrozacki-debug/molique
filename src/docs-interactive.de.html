@@ -2,159 +2,145 @@
 <html lang="de">
   <head>
     <include src="partials/head.html" locals='{"title":"Modale, Tabs & Akkordeons - molique Docs","description":"Referenz der interaktiven molique-Komponenten: natives dialog, JavaScript-freie Akkordeons und Tabs, Toasts, Tooltips und Kontextmenüs. Klassentabellen, API und Fallstricke."}'></include>
-    <link rel="stylesheet" href="css/molique-style-admin.css?v={{ __version }}" />
-    <link rel="stylesheet" href="css/molique-style-docs.css?v={{ __version }}" />
   </head>
   <body>
 <include src="partials/navbar.de.html"></include>
-    <div class="admin-layout admin-layout-floating">
-      <!-- SEITENLEISTE -->
-      <include src="partials/docs-sidebar.de.html"></include>
+    <main class="site-doc">
+      <h1>Modale, Tabs &amp; Akkordeons</h1>
+      <p class="site-lead">
+        Komponenten, für die andere Frameworks Hunderte Kilobyte
+        JavaScript aufwenden. Hier übernimmt das der Browser: ein
+        natives <code>&lt;dialog&gt;</code>,
+        <code>&lt;details&gt;</code> und versteckte Radio-Felder.
+        Fertige Blöcke finden Sie in den
+        <a href="examples-modals.de">Beispielen</a>.
+      </p>
 
-      <!-- HAUPTINHALT -->
-      <main class="admin-main">
-        <div class="docs-content-wrapper">
-          <div class="mb-5 pb-4 border-bottom">
-            <h1 class="text-11 fw-black mb-3">Modale, Tabs &amp; Akkordeons</h1>
-            <p class="text-6 text-muted">
-              Komponenten, für die andere Frameworks Hunderte Kilobyte
-              JavaScript aufwenden. Hier übernimmt das der Browser: ein
-              natives <code>&lt;dialog&gt;</code>,
-              <code>&lt;details&gt;</code> und versteckte Radio-Felder.
-              Fertige Blöcke finden Sie in den
-              <a href="examples-modals.de">Beispielen</a>.
-            </p>
-          </div>
+      <!-- 1. WIE VIEL JS BRAUCHT JEDE KOMPONENTE                -->
+      <section>
+        <h2>1. Wie viel JavaScript jede Komponente braucht</h2>
+        <p>
+          Das ist die wichtigste Tabelle auf dieser Seite. Vier von
+          sieben Komponenten brauchen überhaupt kein Skript - sie
+          funktionieren auch, wenn JS nicht lädt.
+        </p>
 
-          <!-- ===================================================== -->
-          <!-- 1. WIE VIEL JS BRAUCHT JEDE KOMPONENTE                -->
-          <!-- ===================================================== -->
-          <section>
-            <h2 class="text-8 fw-bold mb-3">1. Wie viel JavaScript jede Komponente braucht</h2>
-            <p class="text-muted mb-4">
-              Das ist die wichtigste Tabelle auf dieser Seite. Vier von
-              sieben Komponenten brauchen überhaupt kein Skript - sie
-              funktionieren auch, wenn JS nicht lädt.
-            </p>
+        <div class="overflow-auto">
+          <table class="table site-doc-table">
+            <thead>
+              <tr>
+                <th scope="col">Komponente</th>
+                <th scope="col">Mechanismus</th>
+                <th scope="col">JavaScript</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>.accordion-item</code></th>
+                <td data-label="Mechanismus"><code>&lt;details&gt;</code></td>
+                <td data-label="JavaScript"><span class="badge badge-success">null</span></td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.tabs</code></th>
+                <td data-label="Mechanismus">Verstecktes <code>input[type="radio"]</code></td>
+                <td data-label="JavaScript"><span class="badge badge-success">null</span></td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.tooltip-element</code></th>
+                <td data-label="Mechanismus">Attribut <code>data-tooltip</code> + CSS</td>
+                <td data-label="JavaScript"><span class="badge badge-success">null</span></td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.tooltip-popover</code></th>
+                <td data-label="Mechanismus">Popover API (<code>popover="hint"</code>) + Anchor Positioning</td>
+                <td data-label="JavaScript"><span class="badge badge-warning">automatisch geladenes Modul</span></td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.grid-expand</code></th>
+                <td data-label="Mechanismus">Animiertes <code>grid-template-rows</code></td>
+                <td data-label="JavaScript"><span class="badge badge-success">null</span></td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.popover-context</code></th>
+                <td data-label="Mechanismus">Popover API + Anchor Positioning</td>
+                <td data-label="JavaScript">
+                  <span class="badge badge-warning">nur Umklappen</span>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.modal-dialog</code></th>
+                <td data-label="Mechanismus">Natives <code>&lt;dialog&gt;</code></td>
+                <td data-label="JavaScript">
+                  <span class="badge badge-warning">eine Zeile</span>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.toast</code></th>
+                <td data-label="Mechanismus">Popover API</td>
+                <td data-label="JavaScript"><span class="badge badge-danger">erforderlich</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-            <div class="table-wrapper mb-4">
-              <table class="table table-hover table-cards">
-                <thead class="thead-dark">
-                  <tr>
-                    <th>Komponente</th>
-                    <th>Mechanismus</th>
-                    <th>JavaScript</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td data-label="Komponente"><code>.accordion-item</code></td>
-                    <td data-label="Mechanismus"><code>&lt;details&gt;</code></td>
-                    <td data-label="JavaScript"><span class="badge badge-success">null</span></td>
-                  </tr>
-                  <tr>
-                    <td data-label="Komponente"><code>.tabs</code></td>
-                    <td data-label="Mechanismus">Verstecktes <code>input[type="radio"]</code></td>
-                    <td data-label="JavaScript"><span class="badge badge-success">null</span></td>
-                  </tr>
-                  <tr>
-                    <td data-label="Komponente"><code>.tooltip-element</code></td>
-                    <td data-label="Mechanismus">Attribut <code>data-tooltip</code> + CSS</td>
-                    <td data-label="JavaScript"><span class="badge badge-success">null</span></td>
-                  </tr>
-                  <tr>
-                    <td data-label="Komponente"><code>.tooltip-popover</code></td>
-                    <td data-label="Mechanismus">Popover API (<code>popover="hint"</code>) + Anchor Positioning</td>
-                    <td data-label="JavaScript"><span class="badge badge-warning">automatisch geladenes Modul</span></td>
-                  </tr>
-                  <tr>
-                    <td data-label="Komponente"><code>.grid-expand</code></td>
-                    <td data-label="Mechanismus">Animiertes <code>grid-template-rows</code></td>
-                    <td data-label="JavaScript"><span class="badge badge-success">null</span></td>
-                  </tr>
-                  <tr>
-                    <td data-label="Komponente"><code>.popover-context</code></td>
-                    <td data-label="Mechanismus">Popover API + Anchor Positioning</td>
-                    <td data-label="JavaScript">
-                      <span class="badge badge-warning">nur Umklappen</span>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Komponente"><code>.modal-dialog</code></td>
-                    <td data-label="Mechanismus">Natives <code>&lt;dialog&gt;</code></td>
-                    <td data-label="JavaScript">
-                      <span class="badge badge-warning">eine Zeile</span>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Komponente"><code>.toast</code></td>
-                    <td data-label="Mechanismus">Popover API</td>
-                    <td data-label="JavaScript"><span class="badge badge-danger">erforderlich</span></td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </section>
+      <!-- 2. MODALE                                             -->
+      <section>
+        <h2>2. Modale</h2>
+        <p>
+          Die Grundlage ist ein natives <code>&lt;dialog&gt;</code>. Der
+          Browser liefert vier Dinge kostenlos, die in JS-Bibliotheken
+          eigenen Code erfordern: einen abgedunkelten Hintergrund
+          (<code>::backdrop</code>), eine <strong>Fokus-Falle</strong>
+          (Tab entkommt nicht aus dem Modal), Schließen mit der Esc-Taste
+          und die Beförderung in den Top Layer, sodass kein
+          <code>z-index</code> und kein <code>overflow</code> es verdecken kann.
+        </p>
 
-          <!-- ===================================================== -->
-          <!-- 2. MODALE                                             -->
-          <!-- ===================================================== -->
-          <section>
-            <h2 class="text-8 fw-bold mb-3">2. Modale</h2>
-            <p class="text-muted mb-4">
-              Die Grundlage ist ein natives <code>&lt;dialog&gt;</code>. Der
-              Browser liefert vier Dinge kostenlos, die in JS-Bibliotheken
-              eigenen Code erfordern: einen abgedunkelten Hintergrund
-              (<code>::backdrop</code>), eine <strong>Fokus-Falle</strong>
-              (Tab entkommt nicht aus dem Modal), Schließen mit der Esc-Taste
-              und die Beförderung in den Top Layer, sodass kein
-              <code>z-index</code> und kein <code>overflow</code> es verdecken kann.
-            </p>
+        <div class="overflow-auto">
+          <table class="table site-doc-table">
+            <thead>
+              <tr>
+                <th scope="col">Aktion</th>
+                <th scope="col">Wie</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Öffnen</th>
+                <td>
+                  <code>.showModal()</code> auf dem Element. Das ist die
+                  einzige Stelle, an der das Modal JS benötigt -
+                  <strong>verwenden Sie <code>.showModal()</code>, nicht
+                  <code>.show()</code></strong>, siehe Fallstrick Nr. 1.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Schließen per Button</th>
+                <td>
+                  Ein Button innerhalb von <code>&lt;form
+                  method="dialog"&gt;</code>. Der Browser schließt es
+                  selbst - null Skript.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Schließen per Klick auf den Hintergrund</th>
+                <td>
+                  Wird global von <code>molique-script.js</code>
+                  behandelt, für jedes Modal auf der Seite.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Schließen mit der Esc-Taste</th>
+                <td>Nativ. Nichts zu tun.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
-            <div class="table-wrapper mb-4">
-              <table class="table table-sm table-hover table-cards">
-                <thead class="thead-light">
-                  <tr>
-                    <th>Aktion</th>
-                    <th>Wie</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td data-label="Aktion">Öffnen</td>
-                    <td data-label="Wie">
-                      <code>.showModal()</code> auf dem Element. Das ist die
-                      einzige Stelle, an der das Modal JS benötigt -
-                      <strong>verwenden Sie <code>.showModal()</code>, nicht
-                      <code>.show()</code></strong>, siehe Fallstrick Nr. 1.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Aktion">Schließen per Button</td>
-                    <td data-label="Wie">
-                      Ein Button innerhalb von <code>&lt;form
-                      method="dialog"&gt;</code>. Der Browser schließt es
-                      selbst - null Skript.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Aktion">Schließen per Klick auf den Hintergrund</td>
-                    <td data-label="Wie">
-                      Wird global von <code>molique-script.js</code>
-                      behandelt, für jedes Modal auf der Seite.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Aktion">Schließen mit der Esc-Taste</td>
-                    <td data-label="Wie">Nativ. Nichts zu tun.</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            <div class="component-code mb-4">
-              <button class="btn-copy">Kopieren</button>
-              <pre><code>&lt;button onclick="document.getElementById('meinModal').showModal()"&gt;Öffnen&lt;/button&gt;
+        <div class="component-code">
+          <button class="btn-copy">Kopieren</button>
+          <pre><code>&lt;button onclick="document.getElementById('meinModal').showModal()"&gt;Öffnen&lt;/button&gt;
 
 &lt;dialog id="meinModal" class="modal-dialog"&gt;
   &lt;div class="card"&gt;
@@ -168,118 +154,116 @@
     &lt;/div&gt;
   &lt;/div&gt;
 &lt;/dialog&gt;</code></pre>
-            </div>
+        </div>
 
-            <div class="table-wrapper mb-4">
-              <table class="table table-sm table-hover table-cards">
-                <thead class="thead-light">
-                  <tr>
-                    <th>Klasse</th>
-                    <th>Was sie macht</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td data-label="Klasse"><code class="fw-bold">.modal-dialog</code></td>
-                    <td data-label="Was sie macht">
-                      Ein zentriertes Fenster. Die Basisvariante.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasse"><code class="fw-bold">.modal-sm</code></td>
-                    <td data-label="Was sie macht">Ein schmaleres Fenster - kurze Meldungen.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasse"><code class="fw-bold">.modal-context</code></td>
-                    <td data-label="Was sie macht">
-                      Ein Seitenpanel auf dem Desktop, auf dem Smartphone
-                      ein von unten aufsteigendes Panel (Bottom Sheet).
-                      Dasselbe Markup.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasse"><code class="fw-bold">.modal-confirm</code></td>
-                    <td data-label="Was sie macht">
-                      Ein Bestätigungsfenster - zentriertes Icon und zwei Buttons.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasse"><code class="fw-bold">.modal-confirm-icon</code></td>
-                    <td data-label="Was sie macht">
-                      Ein großes Icon über der Frage. Farbe über eine
-                      Textklasse vergeben, z. B. <code>.text-danger</code>
-                      beim Löschen.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasse"><code class="fw-bold">.modal-action-list</code></td>
-                    <td data-label="Was sie macht">Eine vertikale Aktionsliste im Seitenpanel.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasse"><code class="fw-bold">.modal-action-btn</code></td>
-                    <td data-label="Was sie macht">Eine einzelne Aktion in der Liste.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasse"><code class="fw-bold">.modal-divider</code></td>
-                    <td data-label="Was sie macht">Trennlinie zwischen Aktionsgruppen.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasse"><code class="fw-bold">.is-fallback</code></td>
-                    <td data-label="Was sie macht">
-                      Das Sicherheitsnetz, gesetzt per JS. Nach jedem Öffnen prüft
-                      <code>molique-modal-guard.js</code> (automatisch geladen, sobald
-                      die Seite ein <code>.modal-dialog</code> enthält), ob das Fenster
-                      tatsächlich gezeichnet wurde. Hat es auch beim zweiten Blick
-                      keine Größe oder ist es transparent, bekommt es diese Klasse und
-                      wird als einfacher Block gezeichnet, ohne Flex, Prozentwerte und
-                      Animation. Schützt vor „abgedunkelt, aber kein Fenster“, wo die
-                      Seite nicht mehr reagiert. Du schreibst sie nie selbst.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasse"><code class="fw-bold">.modal-close-btn</code></td>
-                    <td data-label="Was sie macht">
-                      Das × in der Ecke. Platzieren Sie es innerhalb eines
-                      <code>&lt;form method="dialog"&gt;</code>, damit es
-                      ohne Skript funktioniert.
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+        <div class="overflow-auto">
+          <table class="table site-doc-table">
+            <thead>
+              <tr>
+                <th scope="col">Klasse</th>
+                <th scope="col">Was sie macht</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>.modal-dialog</code></th>
+                <td>
+                  Ein zentriertes Fenster. Die Basisvariante.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.modal-sm</code></th>
+                <td>Ein schmaleres Fenster - kurze Meldungen.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.modal-context</code></th>
+                <td>
+                  Ein Seitenpanel auf dem Desktop, auf dem Smartphone
+                  ein von unten aufsteigendes Panel (Bottom Sheet).
+                  Dasselbe Markup.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.modal-confirm</code></th>
+                <td>
+                  Ein Bestätigungsfenster - zentriertes Icon und zwei Buttons.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.modal-confirm-icon</code></th>
+                <td>
+                  Ein großes Icon über der Frage. Farbe über eine
+                  Textklasse vergeben, z. B. <code>.text-danger</code>
+                  beim Löschen.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.modal-action-list</code></th>
+                <td>Eine vertikale Aktionsliste im Seitenpanel.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.modal-action-btn</code></th>
+                <td>Eine einzelne Aktion in der Liste.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.modal-divider</code></th>
+                <td>Trennlinie zwischen Aktionsgruppen.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.is-fallback</code></th>
+                <td>
+                  Das Sicherheitsnetz, gesetzt per JS. Nach jedem Öffnen prüft
+                  <code>molique-modal-guard.js</code> (automatisch geladen, sobald
+                  die Seite ein <code>.modal-dialog</code> enthält), ob das Fenster
+                  tatsächlich gezeichnet wurde. Hat es auch beim zweiten Blick
+                  keine Größe oder ist es transparent, bekommt es diese Klasse und
+                  wird als einfacher Block gezeichnet, ohne Flex, Prozentwerte und
+                  Animation. Schützt vor „abgedunkelt, aber kein Fenster“, wo die
+                  Seite nicht mehr reagiert. Du schreibst sie nie selbst.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.modal-close-btn</code></th>
+                <td>
+                  Das × in der Ecke. Platzieren Sie es innerhalb eines
+                  <code>&lt;form method="dialog"&gt;</code>, damit es
+                  ohne Skript funktioniert.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
-            <div class="component-showcase">
-              <div class="component-preview w-100">
-                <button
-                  class="btn btn-primary hover-spring"
-                  onclick="document.getElementById('demoModal').showModal()"
-                >
-                  Modal öffnen
-                </button>
-              </div>
-            </div>
-          </section>
+        <div class="component-showcase">
+          <div class="component-preview w-100">
+            <button
+              class="btn btn-primary hover-spring"
+              onclick="document.getElementById('demoModal').showModal()"
+            >
+              Modal öffnen
+            </button>
+          </div>
+        </div>
+      </section>
 
-          <!-- ===================================================== -->
-          <!-- 3. AKKORDEONS                                         -->
-          <!-- ===================================================== -->
-          <section>
-            <h2 class="text-8 fw-bold mb-3">3. Akkordeons</h2>
-            <p class="text-muted mb-4">
-              Jede Position ist ein <code>&lt;details&gt;</code>. Aufklappen,
-              Tastaturbedienung und Textsuche im eingeklappten Inhalt
-              (Strg+F öffnet den richtigen Abschnitt) sind nativ.
-            </p>
-            <p class="text-muted mb-4">
-              Damit <strong>immer nur eine</strong> Position gleichzeitig
-              offen ist, geben Sie allen dasselbe Attribut
-              <code>name</code> - der Browser kümmert sich um den Rest,
-              genau wie bei einer Gruppe von Radio-Feldern.
-            </p>
+      <!-- 3. AKKORDEONS                                         -->
+      <section>
+        <h2>3. Akkordeons</h2>
+        <p>
+          Jede Position ist ein <code>&lt;details&gt;</code>. Aufklappen,
+          Tastaturbedienung und Textsuche im eingeklappten Inhalt
+          (Strg+F öffnet den richtigen Abschnitt) sind nativ.
+        </p>
+        <p>
+          Damit <strong>immer nur eine</strong> Position gleichzeitig
+          offen ist, geben Sie allen dasselbe Attribut
+          <code>name</code> - der Browser kümmert sich um den Rest,
+          genau wie bei einer Gruppe von Radio-Feldern.
+        </p>
 
-            <div class="component-code mb-4">
-              <button class="btn-copy">Kopieren</button>
-              <pre><code>&lt;div class="accordion"&gt;
+        <div class="component-code">
+          <button class="btn-copy">Kopieren</button>
+          <pre><code>&lt;div class="accordion"&gt;
   &lt;details class="accordion-item" name="faq" open&gt;
     &lt;summary class="accordion-header"&gt;Erste Frage&lt;/summary&gt;
     &lt;div class="accordion-body"&gt;Antwort…&lt;/div&gt;
@@ -289,106 +273,106 @@
     &lt;div class="accordion-body"&gt;Antwort…&lt;/div&gt;
   &lt;/details&gt;
 &lt;/div&gt;</code></pre>
-            </div>
+        </div>
 
-            <div class="table-wrapper mb-4">
-              <table class="table table-sm table-hover table-cards">
-                <thead class="thead-light">
-                  <tr>
-                    <th>Klasse</th>
-                    <th>Auf</th>
-                    <th>Was sie macht</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td data-label="Klasse"><code class="fw-bold">.accordion</code></td>
-                    <td data-label="Auf"><code>&lt;div&gt;</code></td>
-                    <td data-label="Was sie macht">Hülle der Gruppe - Rahmen und Abrundung für das Ganze.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasse"><code class="fw-bold">.accordion-item</code></td>
-                    <td data-label="Auf"><code>&lt;details&gt;</code></td>
-                    <td data-label="Was sie macht">Eine einzelne Position.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasse"><code class="fw-bold">.accordion-header</code></td>
-                    <td data-label="Auf"><code>&lt;summary&gt;</code></td>
-                    <td data-label="Was sie macht">
-                      Eine klickbare Leiste mit Pfeil. Bietet Platz für
-                      mehrere Elemente nebeneinander (z. B. eine Plakette
-                      und Text) - sie bleiben links ausgerichtet.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasse"><code class="fw-bold">.accordion-body</code></td>
-                    <td data-label="Auf"><code>&lt;div&gt;</code></td>
-                    <td data-label="Was sie macht">Der aufklappbare Inhalt.</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+        <div class="overflow-auto">
+          <table class="table site-doc-table">
+            <thead>
+              <tr>
+                <th scope="col">Klasse</th>
+                <th scope="col">Auf</th>
+                <th scope="col">Was sie macht</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>.accordion</code></th>
+                <td data-label="Auf"><code>&lt;div&gt;</code></td>
+                <td data-label="Was sie macht">Hülle der Gruppe - Rahmen und Abrundung für das Ganze.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.accordion-item</code></th>
+                <td data-label="Auf"><code>&lt;details&gt;</code></td>
+                <td data-label="Was sie macht">Eine einzelne Position.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.accordion-header</code></th>
+                <td data-label="Auf"><code>&lt;summary&gt;</code></td>
+                <td data-label="Was sie macht">
+                  Eine klickbare Leiste mit Pfeil. Bietet Platz für
+                  mehrere Elemente nebeneinander (z. B. eine Plakette
+                  und Text) - sie bleiben links ausgerichtet.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.accordion-body</code></th>
+                <td data-label="Auf"><code>&lt;div&gt;</code></td>
+                <td data-label="Was sie macht">Der aufklappbare Inhalt.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
-            <div class="p-4 bg-surface border rounded-2">
-              <h3 class="fw-bold text-5 mb-2">
-                Etwas anderes aufklappen: <code>.grid-expand</code>
-              </h3>
-              <p class="text-4 text-muted mb-3">
-                Die Animation von <code>height</code> von null auf „wie viel
-                herauskommt" ist in reinem CSS unmöglich -
-                <code>height: auto</code> lässt sich nicht animieren. Der
-                Trick besteht darin, <code>grid-template-rows</code> von
-                <code>0fr</code> auf <code>1fr</code> zu animieren. Nützlich
-                überall dort, wo <code>&lt;details&gt;</code> nicht passt:
-                eine aufklappbare Tabellenzeile, „mehr anzeigen" unter einer
-                Beschreibung.
-              </p>
-              <p class="text-4 text-muted mb-3">
-                Zwei Elemente: <code>.grid-expand</code> ist der animierte
-                Container, <code>.grid-expand-inner</code> umhüllt den
-                Inhalt (ohne es gibt es nichts zu komprimieren). Es öffnet
-                sich auf drei Arten - wählen Sie eine, abhängig davon, was
-                das Aufklappen steuert.
-              </p>
-              <div class="table-wrapper mb-3">
-                <table class="table table-sm table-hover table-cards">
-                  <thead class="thead-light">
-                    <tr>
-                      <th>Auslöser</th>
-                      <th>Wann</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td data-label="Auslöser"><code>.is-open</code></td>
-                      <td data-label="Wann">Sie fügen die Klasse selbst hinzu und entfernen sie - z. B. aus eigenem JS.</td>
-                    </tr>
-                    <tr>
-                      <td data-label="Auslöser"><code>details[open]</code></td>
-                      <td data-label="Wann"><code>.grid-expand</code> liegt innerhalb eines nativen <code>&lt;details&gt;</code> - null JS.</td>
-                    </tr>
-                    <tr>
-                      <td data-label="Auslöser"><code>.form-switch + .grid-expand</code></td>
-                      <td data-label="Wann">Ein iOS-artiger Switch direkt vor dem Container (Geschwister, nicht verschachtelt) - null JS.</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-              <div class="component-code mb-3">
-                <button class="btn-copy">Kopieren</button>
-                <pre><code>&lt;div class="grid-expand is-open"&gt;
+        <div class="site-doc-note">
+          <h3>
+            Etwas anderes aufklappen: <code>.grid-expand</code>
+          </h3>
+          <p>
+            Die Animation von <code>height</code> von null auf „wie viel
+            herauskommt" ist in reinem CSS unmöglich -
+            <code>height: auto</code> lässt sich nicht animieren. Der
+            Trick besteht darin, <code>grid-template-rows</code> von
+            <code>0fr</code> auf <code>1fr</code> zu animieren. Nützlich
+            überall dort, wo <code>&lt;details&gt;</code> nicht passt:
+            eine aufklappbare Tabellenzeile, „mehr anzeigen" unter einer
+            Beschreibung.
+          </p>
+          <p>
+            Zwei Elemente: <code>.grid-expand</code> ist der animierte
+            Container, <code>.grid-expand-inner</code> umhüllt den
+            Inhalt (ohne es gibt es nichts zu komprimieren). Es öffnet
+            sich auf drei Arten - wählen Sie eine, abhängig davon, was
+            das Aufklappen steuert.
+          </p>
+          <div class="overflow-auto">
+            <table class="table site-doc-table">
+              <thead>
+                <tr>
+                  <th scope="col">Auslöser</th>
+                  <th scope="col">Wann</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row"><code>.is-open</code></th>
+                  <td>Sie fügen die Klasse selbst hinzu und entfernen sie - z. B. aus eigenem JS.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>details[open]</code></th>
+                  <td><code>.grid-expand</code> liegt innerhalb eines nativen <code>&lt;details&gt;</code> - null JS.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>.form-switch + .grid-expand</code></th>
+                  <td>Ein iOS-artiger Switch direkt vor dem Container (Geschwister, nicht verschachtelt) - null JS.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="component-code">
+            <button class="btn-copy">Kopieren</button>
+            <pre><code>&lt;div class="grid-expand is-open"&gt;
   &lt;div class="grid-expand-inner"&gt;Inhalt, der sich aufklappt&lt;/div&gt;
 &lt;/div&gt;</code></pre>
-              </div>
-              <p class="text-4 text-muted mb-3">
-                Die dritte Variante - ein Switch (vollständige Beschreibung
-                in der <a href="docs-select.de">Formulardokumentation</a>),
-                der ein Feld darunter freilegt, ein häufiges Muster in
-                Formularen („Benachrichtigungen senden?" → E-Mail-Adressfeld):
-              </p>
-              <div class="component-code">
-                <button class="btn-copy">Kopieren</button>
-                <pre><code>&lt;label class="form-switch"&gt;
+          </div>
+          <p>
+            Die dritte Variante - ein Switch (vollständige Beschreibung
+            in der <a href="docs-select.de">Formulardokumentation</a>),
+            der ein Feld darunter freilegt, ein häufiges Muster in
+            Formularen („Benachrichtigungen senden?" → E-Mail-Adressfeld):
+          </p>
+          <div class="component-code">
+            <button class="btn-copy">Kopieren</button>
+            <pre><code>&lt;label class="form-switch"&gt;
   &lt;input type="checkbox" class="form-switch-input"&gt;
   &lt;span class="form-switch-label"&gt;E-Mail-Benachrichtigungen senden&lt;/span&gt;
 &lt;/label&gt;
@@ -400,39 +384,37 @@
     &lt;input type="email" class="input" placeholder="E-Mail-Adresse"&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
-              </div>
-              <p class="text-4 text-muted mb-3 mt-3">
-                Der umgekehrte Fall: Inhalt sichtbar, solange der Schalter aus ist. <code>.grid-expand-unchecked</code> ist standardmäßig offen und klappt zu, wenn ein <code>.form-switch</code> weiter vorne im selben Elternelement eingeschaltet wird, auch wenn dazwischen ein anderes Panel liegt:
-              </p>
-              <div class="component-code">
-                <button class="btn-copy">Kopieren</button>
-                <pre><code>&lt;div class="grid-expand grid-expand-unchecked"&gt;
+          </div>
+          <p>
+            Der umgekehrte Fall: Inhalt sichtbar, solange der Schalter aus ist. <code>.grid-expand-unchecked</code> ist standardmäßig offen und klappt zu, wenn ein <code>.form-switch</code> weiter vorne im selben Elternelement eingeschaltet wird, auch wenn dazwischen ein anderes Panel liegt:
+          </p>
+          <div class="component-code">
+            <button class="btn-copy">Kopieren</button>
+            <pre><code>&lt;div class="grid-expand grid-expand-unchecked"&gt;
   &lt;div class="grid-expand-inner"&gt;Sichtbar, solange der Schalter aus ist&lt;/div&gt;
 &lt;/div&gt;</code></pre>
-              </div>
-            </div>
-          </section>
+          </div>
+        </div>
+      </section>
 
-          <!-- ===================================================== -->
-          <!-- 4. TABS                                               -->
-          <!-- ===================================================== -->
-          <section>
-            <h2 class="text-8 fw-bold mb-3">4. Tabs</h2>
-            <p class="text-muted mb-4">
-              Tabs sind eine <strong>als Reiter getarnte Gruppe von
-              Radio-Feldern</strong>. Ein verstecktes
-              <code>input[type="radio"]</code> hält den Zustand, und der
-              sichtbare Tab ist ein <code>&lt;label&gt;</code>, das darauf
-              zeigt. Da nur ein Radio-Feld in einer Gruppe ausgewählt sein
-              kann, erhalten Sie die gegenseitige Ausschließung kostenlos -
-              und dank der Versteckung per <code>clip</code>-Technik statt
-              <code>display: none</code> auch die Bedienung mit den
-              Pfeiltasten.
-            </p>
+      <!-- 4. TABS                                               -->
+      <section>
+        <h2>4. Tabs</h2>
+        <p>
+          Tabs sind eine <strong>als Reiter getarnte Gruppe von
+          Radio-Feldern</strong>. Ein verstecktes
+          <code>input[type="radio"]</code> hält den Zustand, und der
+          sichtbare Tab ist ein <code>&lt;label&gt;</code>, das darauf
+          zeigt. Da nur ein Radio-Feld in einer Gruppe ausgewählt sein
+          kann, erhalten Sie die gegenseitige Ausschließung kostenlos -
+          und dank der Versteckung per <code>clip</code>-Technik statt
+          <code>display: none</code> auch die Bedienung mit den
+          Pfeiltasten.
+        </p>
 
-            <div class="component-code mb-4">
-              <button class="btn-copy">Kopieren</button>
-              <pre><code>&lt;div class="tabs"&gt;
+        <div class="component-code">
+          <button class="btn-copy">Kopieren</button>
+          <pre><code>&lt;div class="tabs"&gt;
   &lt;!-- Zustand: alle Inputs MUESSEN denselben name haben --&gt;
   &lt;input type="radio" name="meine-tabs" id="tab-1" class="tab-input" checked&gt;
   &lt;input type="radio" name="meine-tabs" id="tab-2" class="tab-input"&gt;
@@ -447,91 +429,89 @@
     &lt;div class="tab-pane"&gt;Inhalt des zweiten&lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
-            </div>
+        </div>
 
-            <div class="table-wrapper mb-4">
-              <table class="table table-sm table-hover table-cards">
-                <thead class="thead-light">
-                  <tr>
-                    <th>Klasse</th>
-                    <th>Was sie macht</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td data-label="Klasse"><code class="fw-bold">.tabs</code></td>
-                    <td data-label="Was sie macht">Die Hülle der Komponente.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasse"><code class="fw-bold">.tab-input</code></td>
-                    <td data-label="Was sie macht">
-                      Das versteckte, zustandshaltende Radio-Feld.
-                      Gemeinsamer <code>name</code> innerhalb eines Tab-Sets.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasse"><code class="fw-bold">.tabs-header</code></td>
-                    <td data-label="Was sie macht">Die Leiste mit den Tabs.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasse"><code class="fw-bold">.tab-label</code></td>
-                    <td data-label="Was sie macht">
-                      Der sichtbare Tab. <code>for</code> muss auf die
-                      <code>id</code> des passenden Feldes zeigen.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasse"><code class="fw-bold">.tabs-content</code></td>
-                    <td data-label="Was sie macht">Der Container der Panels.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasse"><code class="fw-bold">.tab-pane</code></td>
-                    <td data-label="Was sie macht">
-                      Ein Inhaltspanel. <strong>Die Reihenfolge der Panels
-                      muss der Reihenfolge der Radio-Felder
-                      entsprechen</strong> - siehe Fallstrick Nr. 3.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasse"><code class="fw-bold">.tabs-pill</code></td>
-                    <td data-label="Was sie macht">
-                      Eine Erscheinungsvariante: Tabs als Pillen statt Unterstreichung.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasse"><code class="fw-bold">.tabs-pill</code> ohne <code>.tabs-content</code></td>
-                    <td data-label="Was sie macht">Ein Umschalter für sich, ohne Panels: ein Filter oder die Navigation zwischen Seiten. Die Breite richtet sich dann nach der Pille, Nachbarn in einer Zeile werden also nicht weggeschoben. Mit Panels nimmt <code>.tabs</code> wie bisher die volle Breite ein.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasse"><code class="fw-bold">.tabs-pill-indicator</code></td>
-                    <td data-label="Was sie macht">
-                      Der gleitende Hintergrund der aktiven Pille. Die
-                      Breite berechnet sich aus der Variable
-                      <code>--tab-count</code> - setzen Sie sie auf die
-                      Anzahl der Tabs.
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </section>
+        <div class="overflow-auto">
+          <table class="table site-doc-table">
+            <thead>
+              <tr>
+                <th scope="col">Klasse</th>
+                <th scope="col">Was sie macht</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>.tabs</code></th>
+                <td>Die Hülle der Komponente.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.tab-input</code></th>
+                <td>
+                  Das versteckte, zustandshaltende Radio-Feld.
+                  Gemeinsamer <code>name</code> innerhalb eines Tab-Sets.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.tabs-header</code></th>
+                <td>Die Leiste mit den Tabs.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.tab-label</code></th>
+                <td>
+                  Der sichtbare Tab. <code>for</code> muss auf die
+                  <code>id</code> des passenden Feldes zeigen.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.tabs-content</code></th>
+                <td>Der Container der Panels.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.tab-pane</code></th>
+                <td>
+                  Ein Inhaltspanel. <strong>Die Reihenfolge der Panels
+                  muss der Reihenfolge der Radio-Felder
+                  entsprechen</strong> - siehe Fallstrick Nr. 3.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.tabs-pill</code></th>
+                <td>
+                  Eine Erscheinungsvariante: Tabs als Pillen statt Unterstreichung.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.tabs-pill</code> ohne <code>.tabs-content</code></th>
+                <td>Ein Umschalter für sich, ohne Panels: ein Filter oder die Navigation zwischen Seiten. Die Breite richtet sich dann nach der Pille, Nachbarn in einer Zeile werden also nicht weggeschoben. Mit Panels nimmt <code>.tabs</code> wie bisher die volle Breite ein.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.tabs-pill-indicator</code></th>
+                <td>
+                  Der gleitende Hintergrund der aktiven Pille. Die
+                  Breite berechnet sich aus der Variable
+                  <code>--tab-count</code> - setzen Sie sie auf die
+                  Anzahl der Tabs.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-          <!-- ===================================================== -->
-          <!-- 5. TOASTS                                             -->
-          <!-- ===================================================== -->
-          <section>
-            <h2 class="text-8 fw-bold mb-3">5. Toasts</h2>
-            <p class="text-muted mb-4">
-              Die einzige Komponente auf dieser Seite, die
-              <strong>JavaScript erfordert</strong> - eine Benachrichtigung
-              erscheint naturgemäß als Reaktion auf ein Ereignis, sie kann
-              also nicht im HTML stehen. Sie bauen das Markup nicht selbst;
-              Sie rufen eine Funktion auf.
-            </p>
+      <!-- 5. TOASTS                                             -->
+      <section>
+        <h2>5. Toasts</h2>
+        <p>
+          Die einzige Komponente auf dieser Seite, die
+          <strong>JavaScript erfordert</strong> - eine Benachrichtigung
+          erscheint naturgemäß als Reaktion auf ein Ereignis, sie kann
+          also nicht im HTML stehen. Sie bauen das Markup nicht selbst;
+          Sie rufen eine Funktion auf.
+        </p>
 
-            <div class="component-code mb-4">
-              <button class="btn-copy">Kopieren</button>
-              <pre><code>MoliqueToast.show({
+        <div class="component-code">
+          <button class="btn-copy">Kopieren</button>
+          <pre><code>MoliqueToast.show({
   message: 'Änderungen gespeichert',
   type: 'success',        // success | danger | warning | info
   position: 'top-right',  // top-left | top-center | top-right
@@ -544,119 +524,119 @@
   announce: undefined     // 'polite' | 'assertive' | false (Screenreader)
 });
 // gibt { element, close() } zurück - Code kann den Toast schließen</code></pre>
-            </div>
+        </div>
 
-            <div class="table-wrapper mb-4">
-              <table class="table table-sm table-hover table-cards">
-                <thead class="thead-light">
-                  <tr>
-                    <th>Parameter</th>
-                    <th>Standard</th>
-                    <th>Hinweise</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td data-label="Parameter"><code>message</code></td>
-                    <td data-label="Standard"><code>'Benachrichtigung'</code></td>
-                    <td data-label="Hinweise">
-                      Der Inhalt der Meldung - eingefügt als <strong>Text</strong>
-                      (seit v1.7.37). Markup erscheint wörtlich, daher kann Text
-                      aus der URL, einer Serverantwort oder einem Formular keinen
-                      Code ausführen.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Parameter"><code>type</code></td>
-                    <td data-label="Standard"><code>'info'</code></td>
-                    <td data-label="Hinweise">
-                      Ein unbekannter Wert fällt still auf <code>info</code>
-                      zurück, statt die Seite zum Absturz zu bringen.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Parameter"><code>position</code></td>
-                    <td data-label="Standard"><code>'top-right'</code></td>
-                    <td data-label="Hinweise">
-                      Der Container für die jeweilige Ecke entsteht bei der
-                      ersten Verwendung von selbst.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Parameter"><code>duration</code></td>
-                    <td data-label="Standard"><code>4000</code></td>
-                    <td data-label="Hinweise">Zeit in Millisekunden.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Parameter"><code>html</code></td>
-                    <td data-label="Standard"><code>false</code></td>
-                    <td data-label="Hinweise">Nur <code>true</code> schaltet HTML in der Meldung ein. Nur mit Text verwenden, den vollständig der Code der Seite schreibt - nie mit etwas, das von Nutzern oder vom Server kommt.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Parameter"><code>sound</code></td>
-                    <td data-label="Standard"><code>false</code></td>
-                    <td data-label="Hinweise">
-                      Seit v1.7.58. <code>true</code> spielt den Ton des
-                      <code>type</code>. Ein Text ist ein Tonname aus
-                      <code>MoliqueSound.register()</code> oder eine Datei-URL
-                      (<code>'/sounds/ding.mp3'</code>). Details weiter unten.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Parameter"><code>vibrate</code></td>
-                    <td data-label="Standard"><code>false</code></td>
-                    <td data-label="Hinweise">
-                      Seit v1.7.58. <code>true</code> ist ein kurzes Muster je
-                      nach <code>type</code>, ein Array ist ein eigenes Muster
-                      in Millisekunden. Nur unter Android - das iPhone hat
-                      keine Vibrations-API.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Parameter"><code>sticky</code></td>
-                    <td data-label="Standard"><code>false</code></td>
-                    <td data-label="Hinweise">
-                      Seit v1.7.65. <code>true</code> = der Toast zählt nicht
-                      herunter und hat keinen Zeitbalken; er bleibt, bis ihn
-                      jemand schließt oder Code <code>close()</code> aufruft.
-                      <code>duration</code> wird dann ignoriert. Siehe unten.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Parameter"><code>announce</code></td>
-                    <td data-label="Standard">nach <code>type</code></td>
-                    <td data-label="Hinweise">
-                      Seit v1.8.0. Wie ein Screenreader die Meldung ansagt:
-                      <code>danger</code> sofort (<code>'assertive'</code>,
-                      unterbricht), der Rest nach dem laufenden Satz
-                      (<code>'polite'</code>). <code>false</code> = keine
-                      Ansage, wenn die Seite es schon anders sagt.
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+        <div class="overflow-auto">
+          <table class="table site-doc-table">
+            <thead>
+              <tr>
+                <th scope="col">Parameter</th>
+                <th scope="col">Standard</th>
+                <th scope="col">Hinweise</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>message</code></th>
+                <td data-label="Standard"><code>'Benachrichtigung'</code></td>
+                <td data-label="Hinweise">
+                  Der Inhalt der Meldung - eingefügt als <strong>Text</strong>
+                  (seit v1.7.37). Markup erscheint wörtlich, daher kann Text
+                  aus der URL, einer Serverantwort oder einem Formular keinen
+                  Code ausführen.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>type</code></th>
+                <td data-label="Standard"><code>'info'</code></td>
+                <td data-label="Hinweise">
+                  Ein unbekannter Wert fällt still auf <code>info</code>
+                  zurück, statt die Seite zum Absturz zu bringen.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>position</code></th>
+                <td data-label="Standard"><code>'top-right'</code></td>
+                <td data-label="Hinweise">
+                  Der Container für die jeweilige Ecke entsteht bei der
+                  ersten Verwendung von selbst.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>duration</code></th>
+                <td data-label="Standard"><code>4000</code></td>
+                <td data-label="Hinweise">Zeit in Millisekunden.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>html</code></th>
+                <td data-label="Standard"><code>false</code></td>
+                <td data-label="Hinweise">Nur <code>true</code> schaltet HTML in der Meldung ein. Nur mit Text verwenden, den vollständig der Code der Seite schreibt - nie mit etwas, das von Nutzern oder vom Server kommt.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>sound</code></th>
+                <td data-label="Standard"><code>false</code></td>
+                <td data-label="Hinweise">
+                  Seit v1.7.58. <code>true</code> spielt den Ton des
+                  <code>type</code>. Ein Text ist ein Tonname aus
+                  <code>MoliqueSound.register()</code> oder eine Datei-URL
+                  (<code>'/sounds/ding.mp3'</code>). Details weiter unten.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>vibrate</code></th>
+                <td data-label="Standard"><code>false</code></td>
+                <td data-label="Hinweise">
+                  Seit v1.7.58. <code>true</code> ist ein kurzes Muster je
+                  nach <code>type</code>, ein Array ist ein eigenes Muster
+                  in Millisekunden. Nur unter Android - das iPhone hat
+                  keine Vibrations-API.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>sticky</code></th>
+                <td data-label="Standard"><code>false</code></td>
+                <td data-label="Hinweise">
+                  Seit v1.7.65. <code>true</code> = der Toast zählt nicht
+                  herunter und hat keinen Zeitbalken; er bleibt, bis ihn
+                  jemand schließt oder Code <code>close()</code> aufruft.
+                  <code>duration</code> wird dann ignoriert. Siehe unten.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>announce</code></th>
+                <td data-label="Standard">nach <code>type</code></td>
+                <td data-label="Hinweise">
+                  Seit v1.8.0. Wie ein Screenreader die Meldung ansagt:
+                  <code>danger</code> sofort (<code>'assertive'</code>,
+                  unterbricht), der Rest nach dem laufenden Satz
+                  (<code>'polite'</code>). <code>false</code> = keine
+                  Ansage, wenn die Seite es schon anders sagt.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
-            <h3 class="text-6 fw-bold mb-2 mt-4">Stapel: mehrere Toasts zugleich</h3>
-            <p class="text-muted mb-3">
-              Seit v1.7.61 bilden die Toasts einer Ecke einen Stapel: der
-              neueste vorne, ältere warten dahinter als Kartenkanten. Das ist
-              eine Warteschlange: <strong>nur der vordere</strong> Toast zählt
-              herunter. Verschwindet er, rückt der nächste nach vorne und
-              beginnt erst dann seinen eigenen Countdown. Nichts verschwindet,
-              bevor es jemand lesen kann. Der Countdown hält auch an, solange
-              Zeiger oder Fokus auf dem Toast liegen. Die Karten dahinter sind
-              von der Bedienung ausgenommen (<code>inert</code>), damit Tab
-              nicht auf ihren verdeckten Buttons landet.
-            </p>
+        <h3>Stapel: mehrere Toasts zugleich</h3>
+        <p>
+          Seit v1.7.61 bilden die Toasts einer Ecke einen Stapel: der
+          neueste vorne, ältere warten dahinter als Kartenkanten. Das ist
+          eine Warteschlange: <strong>nur der vordere</strong> Toast zählt
+          herunter. Verschwindet er, rückt der nächste nach vorne und
+          beginnt erst dann seinen eigenen Countdown. Nichts verschwindet,
+          bevor es jemand lesen kann. Der Countdown hält auch an, solange
+          Zeiger oder Fokus auf dem Toast liegen. Die Karten dahinter sind
+          von der Bedienung ausgenommen (<code>inert</code>), damit Tab
+          nicht auf ihren verdeckten Buttons landet.
+        </p>
 
-            <div class="component-showcase mb-4">
-              <div class="component-preview w-100 flex-wrap gap-2">
-                <button class="btn-primary" onclick="['Rechnung RE/12/2026 gespeichert', 'E-Mail an den Kunden gesendet', 'Die Steuernummer der Firma fehlt', 'Wechselkurse konnten nicht geladen werden'].forEach((m, i) => MoliqueToast.show({ message: m, type: ['success', 'info', 'warning', 'danger'][i] }))">Vier Toasts zugleich</button>
-              </div>
-              <div class="component-code">
-                <button class="btn-copy">Kopieren</button>
-                <pre><code>&lt;!-- Die alte Spalte statt des Stapels, für die ganze Seite --&gt;
+        <div class="component-showcase">
+          <div class="component-preview w-100 flex-wrap gap-2">
+            <button class="btn-primary" onclick="['Rechnung RE/12/2026 gespeichert', 'E-Mail an den Kunden gesendet', 'Die Steuernummer der Firma fehlt', 'Wechselkurse konnten nicht geladen werden'].forEach((m, i) => MoliqueToast.show({ message: m, type: ['success', 'info', 'warning', 'danger'][i] }))">Vier Toasts zugleich</button>
+          </div>
+          <div class="component-code">
+            <button class="btn-copy">Kopieren</button>
+            <pre><code>&lt;!-- Die alte Spalte statt des Stapels, für die ganze Seite --&gt;
 &lt;html lang="de" data-toast-stack="off"&gt;
 
 /* Aussehen des Stapels: Tokens auf :root */
@@ -665,725 +645,651 @@
   --toast-stack-scale: 0.05;   /* wie viel kleiner sie ist */
   --toast-stack-visible: 3;    /* wie viele Karten zugleich sichtbar sind */
 }</code></pre>
-              </div>
-            </div>
+          </div>
+        </div>
 
-            <h3 class="text-6 fw-bold mb-2 mt-4">Ein Toast, der bleibt</h3>
-            <p class="text-muted mb-3">
-              Seit v1.7.65 hält <code>sticky: true</code> einen Toast auf dem
-              Bildschirm, bis der Nutzer ihn schließt. Für Meldungen, die man
-              lesen oder auf die man reagieren muss: fehlgeschlagenes
-              Speichern, verlorene Verbindung, Sitzung läuft gleich ab. Nicht
-              für „Gespeichert“ - eine Bestätigung, die man von Hand schließen
-              muss, nervt schnell. <code>show()</code> gibt
-              <code>{ element, close() }</code> zurück, Code kann den Toast also
-              selbst schließen, sobald sich die Sache erledigt hat (die
-              Verbindung ist zurück).
-            </p>
+        <h3>Ein Toast, der bleibt</h3>
+        <p>
+          Seit v1.7.65 hält <code>sticky: true</code> einen Toast auf dem
+          Bildschirm, bis der Nutzer ihn schließt. Für Meldungen, die man
+          lesen oder auf die man reagieren muss: fehlgeschlagenes
+          Speichern, verlorene Verbindung, Sitzung läuft gleich ab. Nicht
+          für „Gespeichert“ - eine Bestätigung, die man von Hand schließen
+          muss, nervt schnell. <code>show()</code> gibt
+          <code>{ element, close() }</code> zurück, Code kann den Toast also
+          selbst schließen, sobald sich die Sache erledigt hat (die
+          Verbindung ist zurück).
+        </p>
 
-            <div class="component-showcase mb-4">
-              <div class="component-preview w-100 flex-wrap gap-2">
-                <button class="btn-danger" onclick="window.moliqueStickyDemo = MoliqueToast.show({ message: 'Keine Verbindung zum Server. Änderungen werden gespeichert, sobald das Netz zurück ist.', type: 'danger', sticky: true })">Toast zeigen, der bleibt</button>
-                <button class="btn-outline-secondary" onclick="window.moliqueStickyDemo && window.moliqueStickyDemo.close()">Verbindung zurück (per Code schließen)</button>
-              </div>
-              <div class="component-code">
-                <button class="btn-copy">Kopieren</button>
-                <pre><code>const offline = MoliqueToast.show({
+        <div class="component-showcase">
+          <div class="component-preview w-100 flex-wrap gap-2">
+            <button class="btn-danger" onclick="window.moliqueStickyDemo = MoliqueToast.show({ message: 'Keine Verbindung zum Server. Änderungen werden gespeichert, sobald das Netz zurück ist.', type: 'danger', sticky: true })">Toast zeigen, der bleibt</button>
+            <button class="btn-outline-secondary" onclick="window.moliqueStickyDemo && window.moliqueStickyDemo.close()">Verbindung zurück (per Code schließen)</button>
+          </div>
+          <div class="component-code">
+            <button class="btn-copy">Kopieren</button>
+            <pre><code>const offline = MoliqueToast.show({
   message: 'Keine Verbindung zum Server.',
   type: 'danger',
   sticky: true
 });
 
 window.addEventListener('online', () => offline.close());</code></pre>
-              </div>
-            </div>
+          </div>
+        </div>
 
-            <p class="text-muted mb-4">
-              <strong>Im Stapel blockiert ein bleibender Toast die Warteschlange nicht.</strong>
-              Eine neue Meldung steht trotzdem vorn und zählt ihre eigene Zeit
-              herunter, und sobald sie weg ist, liegt der bleibende Toast wieder
-              oben. Ältere Toasts dahinter warten, bis ihn jemand schließt -
-              nichts verschwindet ungesehen. Ab dieser Version hat der
-              „×“-Button auf jedem Toast eine Screenreader-Beschriftung
-              („Schließen“, in der Sprache der Seite).
-            </p>
+        <p>
+          <strong>Im Stapel blockiert ein bleibender Toast die Warteschlange nicht.</strong>
+          Eine neue Meldung steht trotzdem vorn und zählt ihre eigene Zeit
+          herunter, und sobald sie weg ist, liegt der bleibende Toast wieder
+          oben. Ältere Toasts dahinter warten, bis ihn jemand schließt -
+          nichts verschwindet ungesehen. Ab dieser Version hat der
+          „×“-Button auf jedem Toast eine Screenreader-Beschriftung
+          („Schließen“, in der Sprache der Seite).
+        </p>
 
-            <h3 class="text-6 fw-bold mb-2 mt-4">Screenreader und ein offenes Modal</h3>
-            <p class="text-muted mb-3">
-              Seit v1.8.0 ist ein Toast <strong>zu hören</strong>: Sein Text
-              landet in einem unsichtbaren Bereich, den ein Screenreader
-              ansagt. Angesagt wird nur die Meldung, ohne den
-              „Schließen“-Button. Ein Fehler unterbricht den Screenreader, eine
-              Bestätigung wartet, bis er den Satz beendet hat. Vorher war ein
-              Toast für blinde Nutzer stumm.
-            </p>
-            <p class="text-muted mb-3">
-              Ein Toast, der bei <strong>offenem Modal</strong> erscheint,
-              landet im Fenster. Ein Modal schaltet den Rest der Seite ab, auch
-              ein darüber gezeichnetes Popover, deshalb war ein solcher Toast
-              bis v1.7.66 zu sehen, aber ein Klick auf „×“ ging an das Fenster
-              darunter, und ein Screenreader sah ihn nicht - ein bleibender
-              Toast ließ sich gar nicht schließen. Schließt sich das Fenster,
-              ziehen die Toasts, die noch zu sehen sind, eine Etage tiefer und
-              zählen dort weiter, wo sie waren.
-            </p>
+        <h3>Screenreader und ein offenes Modal</h3>
+        <p>
+          Seit v1.8.0 ist ein Toast <strong>zu hören</strong>: Sein Text
+          landet in einem unsichtbaren Bereich, den ein Screenreader
+          ansagt. Angesagt wird nur die Meldung, ohne den
+          „Schließen“-Button. Ein Fehler unterbricht den Screenreader, eine
+          Bestätigung wartet, bis er den Satz beendet hat. Vorher war ein
+          Toast für blinde Nutzer stumm.
+        </p>
+        <p>
+          Ein Toast, der bei <strong>offenem Modal</strong> erscheint,
+          landet im Fenster. Ein Modal schaltet den Rest der Seite ab, auch
+          ein darüber gezeichnetes Popover, deshalb war ein solcher Toast
+          bis v1.7.66 zu sehen, aber ein Klick auf „×“ ging an das Fenster
+          darunter, und ein Screenreader sah ihn nicht - ein bleibender
+          Toast ließ sich gar nicht schließen. Schließt sich das Fenster,
+          ziehen die Toasts, die noch zu sehen sind, eine Etage tiefer und
+          zählen dort weiter, wo sie waren.
+        </p>
 
-            <div class="component-showcase mb-4">
-              <div class="component-preview w-100 flex-wrap gap-2">
-                <button class="btn-primary" onclick="document.getElementById('toastModalDemo').showModal()">Modal öffnen</button>
-              </div>
-              <div class="component-code">
-                <button class="btn-copy">Kopieren</button>
-                <pre><code>// Im Projekt ist nichts zu tun - der Toast findet
+        <div class="component-showcase">
+          <div class="component-preview w-100 flex-wrap gap-2">
+            <button class="btn-primary" onclick="document.getElementById('toastModalDemo').showModal()">Modal öffnen</button>
+          </div>
+          <div class="component-code">
+            <button class="btn-copy">Kopieren</button>
+            <pre><code>// Im Projekt ist nichts zu tun - der Toast findet
 // das offene Fenster selbst. Eigene Ansage statt der Standardansage:
 MoliqueToast.show({ message: 'Gespeichert', announce: false });</code></pre>
-              </div>
+          </div>
+        </div>
+
+        <dialog class="modal-dialog" id="toastModalDemo">
+          <div class="card">
+            <div class="card-header">Kunde bearbeiten</div>
+            <div class="card-body">
+              <p class="m-0">Ein jetzt gezeigter Toast erscheint in der Ecke des Bildschirms und lässt sich schließen.</p>
             </div>
+            <div class="card-footer d-flex gap-2 justify-content-end">
+              <button class="btn-outline-secondary" onclick="document.getElementById('toastModalDemo').close()">Fenster schließen</button>
+              <button class="btn-danger" onclick="MoliqueToast.show({ message: 'Nicht gespeichert: Die USt-IdNr. fehlt.', type: 'danger', sticky: true })">Speichern</button>
+            </div>
+          </div>
+        </dialog>
 
-            <dialog class="modal-dialog" id="toastModalDemo">
-              <div class="card">
-                <div class="card-header">Kunde bearbeiten</div>
-                <div class="card-body">
-                  <p class="m-0">Ein jetzt gezeigter Toast erscheint in der Ecke des Bildschirms und lässt sich schließen.</p>
-                </div>
-                <div class="card-footer d-flex gap-2 justify-content-end">
-                  <button class="btn-outline-secondary" onclick="document.getElementById('toastModalDemo').close()">Fenster schließen</button>
-                  <button class="btn-danger" onclick="MoliqueToast.show({ message: 'Nicht gespeichert: Die USt-IdNr. fehlt.', type: 'danger', sticky: true })">Speichern</button>
-                </div>
-              </div>
-            </dialog>
+        <h3>Ton und Vibration</h3>
+        <p>
+          Seit v1.7.58. Eine Benachrichtigung ist standardmäßig stumm: Sie
+          spielt nur dann einen Ton, wenn der Aufruf ihn verlangt. Das
+          Modul <code>molique-sound.js</code> lädt sich beim ersten
+          solchen Aufruf selbst nach. Die vier eingebauten Töne, einer pro
+          Typ, entstehen im Browser (Web Audio API), es gibt also keine
+          Dateien zum Herunterladen. Der Schalter neben den Buttons stellt
+          sie in diesem Browser dauerhaft stumm.
+        </p>
 
-            <h3 class="text-6 fw-bold mb-2 mt-4">Ton und Vibration</h3>
-            <p class="text-muted mb-3">
-              Seit v1.7.58. Eine Benachrichtigung ist standardmäßig stumm: Sie
-              spielt nur dann einen Ton, wenn der Aufruf ihn verlangt. Das
-              Modul <code>molique-sound.js</code> lädt sich beim ersten
-              solchen Aufruf selbst nach. Die vier eingebauten Töne, einer pro
-              Typ, entstehen im Browser (Web Audio API), es gibt also keine
-              Dateien zum Herunterladen. Der Schalter neben den Buttons stellt
-              sie in diesem Browser dauerhaft stumm.
-            </p>
-
-            <div class="component-showcase mb-4">
-              <div class="component-preview w-100 flex-wrap gap-2">
-                <button class="btn-success" onclick="MoliqueToast.show({ message: 'Änderungen gespeichert', type: 'success', sound: true, vibrate: true })">Erfolg</button>
-                <button class="btn-info" onclick="MoliqueToast.show({ message: 'Neue Nachricht', type: 'info', sound: true, vibrate: true })">Info</button>
-                <button class="btn-warning" onclick="MoliqueToast.show({ message: 'Die Sitzung endet in 5 Minuten', type: 'warning', sound: true, vibrate: true })">Warnung</button>
-                <button class="btn-danger" onclick="MoliqueToast.show({ message: 'Speichern fehlgeschlagen', type: 'danger', sound: true, vibrate: true })">Fehler</button>
-                <label class="form-switch">
-                  <input type="checkbox" class="form-switch-input" data-sound-toggle />
-                  <span class="form-switch-label">Benachrichtigungstöne</span>
-                </label>
-              </div>
-              <div class="component-code">
-                <button class="btn-copy">Kopieren</button>
-                <pre><code>MoliqueToast.show({ message: 'Änderungen gespeichert', type: 'success', sound: true });
+        <div class="component-showcase">
+          <div class="component-preview w-100 flex-wrap gap-2">
+            <button class="btn-success" onclick="MoliqueToast.show({ message: 'Änderungen gespeichert', type: 'success', sound: true, vibrate: true })">Erfolg</button>
+            <button class="btn-info" onclick="MoliqueToast.show({ message: 'Neue Nachricht', type: 'info', sound: true, vibrate: true })">Info</button>
+            <button class="btn-warning" onclick="MoliqueToast.show({ message: 'Die Sitzung endet in 5 Minuten', type: 'warning', sound: true, vibrate: true })">Warnung</button>
+            <button class="btn-danger" onclick="MoliqueToast.show({ message: 'Speichern fehlgeschlagen', type: 'danger', sound: true, vibrate: true })">Fehler</button>
+            <label class="form-switch">
+              <input type="checkbox" class="form-switch-input" data-sound-toggle />
+              <span class="form-switch-label">Benachrichtigungstöne</span>
+            </label>
+          </div>
+          <div class="component-code">
+            <button class="btn-copy">Kopieren</button>
+            <pre><code>MoliqueToast.show({ message: 'Änderungen gespeichert', type: 'success', sound: true });
 
 &lt;!-- Stummschalter (aktiviert = Ton an) --&gt;
 &lt;label class="form-switch"&gt;
   &lt;input type="checkbox" class="form-switch-input" data-sound-toggle&gt;
   &lt;span class="form-switch-label"&gt;Benachrichtigungstöne&lt;/span&gt;
 &lt;/label&gt;</code></pre>
-              </div>
-            </div>
+          </div>
+        </div>
 
-            <div class="table-wrapper mb-4">
-              <table class="table table-sm table-hover table-cards">
-                <thead class="thead-light">
-                  <tr>
-                    <th>API</th>
-                    <th>Was es tut</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td data-label="API"><code>[data-sound-toggle]</code></td>
-                    <td data-label="Was es tut">
-                      Ein Stummschalter: eine Checkbox (aktiviert = Ton an)
-                      oder ein Button (<code>aria-pressed</code>). Alle
-                      Schalter auf der Seite und in anderen Tabs teilen einen
-                      Zustand. Stummschalten gilt auch für die Vibration und
-                      bleibt in <code>localStorage</code> unter
-                      <code>molique-sound</code>. Das Einschalten spielt eine
-                      kurze Bestätigung.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="API"><code>MoliqueSound.play(name)</code></td>
-                    <td data-label="Was es tut">
-                      Ein Ton ohne Toast: <code>success</code>,
-                      <code>info</code>, <code>warning</code>,
-                      <code>danger</code>, ein Name aus
-                      <code>register()</code> oder eine Datei-URL. Gibt ein
-                      Promise mit <code>true</code> zurück, wenn der Ton
-                      tatsächlich gestartet ist.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="API"><code>MoliqueSound.register(name, definition)</code></td>
-                    <td data-label="Was es tut">
-                      Ein eigener Ton: <code>{ notes: [[523, 110, 0.5], [659,
-                      110]] }</code>. Jede Note ist eine Frequenz in Hz, der
-                      Abstand zur nächsten Note in ms (der Ton klingt länger
-                      und überlagert die nächste) und eine optionale
-                      Lautstärke 0-1. Bis zu 8 Noten. Optional
-                      <code>wave</code> (<code>sine</code>,
-                      <code>triangle</code>, <code>square</code>,
-                      <code>sawtooth</code>) und <code>room: false</code>, also
-                      ohne Hall und Echo. Statt einer Definition geht auch eine
-                      Datei-URL, die ohne Hall spielt. Wer <code>success</code>
-                      oder <code>danger</code> überschreibt, ändert den Ton
-                      aller Toasts dieses Typs.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="API"><code>MoliqueSound.vibrate(typ | muster)</code></td>
-                    <td data-label="Was es tut">Vibration ohne Toast.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="API"><code>MoliqueSound.setVolume(0-1)</code></td>
-                    <td data-label="Was es tut">Lautstärke, standardmäßig <code>0.3</code>.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="API">
-                      <code>mute()</code>, <code>unmute()</code>,
-                      <code>toggle()</code>, <code>isMuted()</code>
-                    </td>
-                    <td data-label="Was es tut">
-                      Stummschalten per Code, z. B. aus Ihrem eigenen
-                      Einstellungsmenü. Jede Änderung löst das Ereignis
-                      <code>sound:change</code> auf <code>document</code> aus
-                      (<code>detail.muted</code>).
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="API"><code>MoliqueSound.refresh()</code></td>
-                    <td data-label="Was es tut">
-                      Setzt den Zustand eines Schalters, der nach dem Start der
-                      Seite hinzukam (z. B. per AJAX). Klicken funktioniert
-                      auch ohne, die Behandlung ist delegiert.
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+        <div class="overflow-auto">
+          <table class="table site-doc-table">
+            <thead>
+              <tr>
+                <th scope="col">API</th>
+                <th scope="col">Was es tut</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>[data-sound-toggle]</code></th>
+                <td>
+                  Ein Stummschalter: eine Checkbox (aktiviert = Ton an)
+                  oder ein Button (<code>aria-pressed</code>). Alle
+                  Schalter auf der Seite und in anderen Tabs teilen einen
+                  Zustand. Stummschalten gilt auch für die Vibration und
+                  bleibt in <code>localStorage</code> unter
+                  <code>molique-sound</code>. Das Einschalten spielt eine
+                  kurze Bestätigung.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>MoliqueSound.play(name)</code></th>
+                <td>
+                  Ein Ton ohne Toast: <code>success</code>,
+                  <code>info</code>, <code>warning</code>,
+                  <code>danger</code>, ein Name aus
+                  <code>register()</code> oder eine Datei-URL. Gibt ein
+                  Promise mit <code>true</code> zurück, wenn der Ton
+                  tatsächlich gestartet ist.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>MoliqueSound.register(name, definition)</code></th>
+                <td>
+                  Ein eigener Ton: <code>{ notes: [[523, 110, 0.5], [659,
+                  110]] }</code>. Jede Note ist eine Frequenz in Hz, der
+                  Abstand zur nächsten Note in ms (der Ton klingt länger
+                  und überlagert die nächste) und eine optionale
+                  Lautstärke 0-1. Bis zu 8 Noten. Optional
+                  <code>wave</code> (<code>sine</code>,
+                  <code>triangle</code>, <code>square</code>,
+                  <code>sawtooth</code>) und <code>room: false</code>, also
+                  ohne Hall und Echo. Statt einer Definition geht auch eine
+                  Datei-URL, die ohne Hall spielt. Wer <code>success</code>
+                  oder <code>danger</code> überschreibt, ändert den Ton
+                  aller Toasts dieses Typs.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>MoliqueSound.vibrate(typ | muster)</code></th>
+                <td>Vibration ohne Toast.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>MoliqueSound.setVolume(0-1)</code></th>
+                <td>Lautstärke, standardmäßig <code>0.3</code>.</td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <code>mute()</code> <code>unmute()</code>
+                  <code>toggle()</code> <code>isMuted()</code>
+                </th>
+                <td>
+                  Stummschalten per Code, z. B. aus Ihrem eigenen
+                  Einstellungsmenü. Jede Änderung löst das Ereignis
+                  <code>sound:change</code> auf <code>document</code> aus
+                  (<code>detail.muted</code>).
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>MoliqueSound.refresh()</code></th>
+                <td>
+                  Setzt den Zustand eines Schalters, der nach dem Start der
+                  Seite hinzukam (z. B. per AJAX). Klicken funktioniert
+                  auch ohne, die Behandlung ist delegiert.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
-            <div class="p-4 bg-surface border rounded-2 mb-4">
-              <h3 class="fw-bold text-5 mb-2">Wann der Browser stumm bleibt</h3>
-              <ul class="text-4 text-muted mb-3">
-                <li>
-                  <strong>Vor dem ersten Klick, Tippen oder Tastendruck auf
-                  der Seite.</strong> Das ist eine Regel der Browser und lässt
-                  sich nicht umgehen. Eine Benachrichtigung vom Server auf
-                  einer Seite, die noch niemand berührt hat, bleibt stumm. Das
-                  Modul hebt einen solchen Ton nicht für später auf, denn er
-                  käme beim nächsten Klick, wenn die Benachrichtigung schon
-                  weg ist.
-                </li>
-                <li>
-                  <strong>Ein iPhone mit eingeschaltetem
-                  Stummschalter.</strong> Safari bleibt dann still, daran
-                  lässt sich nichts ändern.
-                </li>
-                <li>
-                  <strong>Der erste Ton in Safari</strong> kann verloren
-                  gehen, wenn das Modul erst für diese Benachrichtigung
-                  nachgeladen wurde. Safari lässt Ton nur während eines Klicks
-                  starten. Laden Sie das Modul von Anfang an: Ein
-                  <code>[data-sound-toggle]</code> auf der Seite genügt,
-                  ebenso <code>&lt;script src="js/modules/molique-sound.js"
-                  defer&gt;</code> (der Autoloader lädt es nicht doppelt).
-                </li>
-              </ul>
-              <p class="text-4 text-muted m-0">
-                Ton ist eine Ergänzung, nie das einzige Signal: Die Meldung
-                steht immer im Toast selbst. Das Objekt
-                <code>MoliqueSound</code> existiert erst nach dem Laden des
-                Moduls, daher braucht <code>register()</code> beim Seitenstart
-                ein von Anfang an geladenes Modul.
-              </p>
-            </div>
+        <div class="site-doc-note">
+          <h3>Wann der Browser stumm bleibt</h3>
+          <ul>
+            <li>
+              <strong>Vor dem ersten Klick, Tippen oder Tastendruck auf
+              der Seite.</strong> Das ist eine Regel der Browser und lässt
+              sich nicht umgehen. Eine Benachrichtigung vom Server auf
+              einer Seite, die noch niemand berührt hat, bleibt stumm. Das
+              Modul hebt einen solchen Ton nicht für später auf, denn er
+              käme beim nächsten Klick, wenn die Benachrichtigung schon
+              weg ist.
+            </li>
+            <li>
+              <strong>Ein iPhone mit eingeschaltetem
+              Stummschalter.</strong> Safari bleibt dann still, daran
+              lässt sich nichts ändern.
+            </li>
+            <li>
+              <strong>Der erste Ton in Safari</strong> kann verloren
+              gehen, wenn das Modul erst für diese Benachrichtigung
+              nachgeladen wurde. Safari lässt Ton nur während eines Klicks
+              starten. Laden Sie das Modul von Anfang an: Ein
+              <code>[data-sound-toggle]</code> auf der Seite genügt,
+              ebenso <code>&lt;script src="js/modules/molique-sound.js"
+              defer&gt;</code> (der Autoloader lädt es nicht doppelt).
+            </li>
+          </ul>
+          <p>
+            Ton ist eine Ergänzung, nie das einzige Signal: Die Meldung
+            steht immer im Toast selbst. Das Objekt
+            <code>MoliqueSound</code> existiert erst nach dem Laden des
+            Moduls, daher braucht <code>register()</code> beim Seitenstart
+            ein von Anfang an geladenes Modul.
+          </p>
+        </div>
 
-            <div class="p-4 bg-surface border rounded-2 mb-4">
-              <h3 class="fw-bold text-5 mb-2">Toast-Klassen und PurgeCSS</h3>
-              <p class="text-4 text-muted m-0">
-                Die Klassen <code>.toast-success</code>,
-                <code>.toast-top-right</code> und die übrigen kommen nicht
-                in Ihrem HTML vor - das Skript fügt sie hinzu. PurgeCSS hält
-                sie für toten Code und entfernt sie, wodurch
-                Benachrichtigungen ihren Stil verlieren. Deshalb liefert
-                molique eine fertige Safelist; Details in
-                <a href="docs-purgecss.de">PurgeCSS &amp; Safelist</a>.
-              </p>
-            </div>
+        <div class="site-doc-note">
+          <h3>Toast-Klassen und PurgeCSS</h3>
+          <p>
+            Die Klassen <code>.toast-success</code>,
+            <code>.toast-top-right</code> und die übrigen kommen nicht
+            in Ihrem HTML vor - das Skript fügt sie hinzu. PurgeCSS hält
+            sie für toten Code und entfernt sie, wodurch
+            Benachrichtigungen ihren Stil verlieren. Deshalb liefert
+            molique eine fertige Safelist; Details in
+            <a href="docs-purgecss.de">PurgeCSS &amp; Safelist</a>.
+          </p>
+        </div>
 
-            <div class="table-wrapper">
-              <table class="table table-sm table-hover table-cards">
-                <thead class="thead-light">
-                  <tr>
-                    <th>Klasse</th>
-                    <th>Was sie macht</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td data-label="Klasse"><code class="fw-bold">.toast-container</code></td>
-                    <td data-label="Was sie macht">Der Container der Bildschirmecke; wird vom Skript erzeugt.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasse"><code class="fw-bold">.toast</code></td>
-                    <td data-label="Was sie macht">Eine einzelne Benachrichtigung.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasse"><code class="fw-bold">.toast-progress</code></td>
-                    <td data-label="Was sie macht">
-                      Ein Balken, der bis zum Verschwinden herunterzählt.
-                      Die Animation <code>toastProgressAnim</code> muss
-                      ebenfalls auf der Safelist stehen.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasse">
-                      <code class="fw-bold">.toast-success</code>,
-                      <code class="fw-bold">.toast-danger</code>,
-                      <code class="fw-bold">.toast-warning</code>,
-                      <code class="fw-bold">.toast-info</code>
-                    </td>
-                    <td data-label="Was sie macht">Farben gemäß dem Parameter <code>type</code>.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasse">
-                      <code class="fw-bold">.toast-top-left</code>,
-                      <code class="fw-bold">.toast-top-center</code>,
-                      <code class="fw-bold">.toast-top-right</code>,
-                      <code class="fw-bold">.toast-bottom-left</code>,
-                      <code class="fw-bold">.toast-bottom-center</code>,
-                      <code class="fw-bold">.toast-bottom-right</code>
-                    </td>
-                    <td data-label="Was sie macht">Die sechs Positionen gemäß dem Parameter <code>position</code>.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasse"><code class="fw-bold">.is-closing</code></td>
-                    <td data-label="Was sie macht">Der Zustand beim Verschwinden; wird vom Skript vergeben.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasse">
-                      <code class="fw-bold">.toast-stack</code>,
-                      <code class="fw-bold">.is-front</code>
-                    </td>
-                    <td data-label="Was sie macht">
-                      Der Container im Stapelmodus und der vordere Toast (seit
-                      v1.7.61). Vergibt das Skript; ohne
-                      <code>data-toast-stack="off"</code> ist der Stapel
-                      Standard.
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </section>
+        <div class="overflow-auto">
+          <table class="table site-doc-table">
+            <thead>
+              <tr>
+                <th scope="col">Klasse</th>
+                <th scope="col">Was sie macht</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>.toast-container</code></th>
+                <td>Der Container der Bildschirmecke; wird vom Skript erzeugt.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.toast</code></th>
+                <td>Eine einzelne Benachrichtigung.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.toast-progress</code></th>
+                <td>
+                  Ein Balken, der bis zum Verschwinden herunterzählt.
+                  Die Animation <code>toastProgressAnim</code> muss
+                  ebenfalls auf der Safelist stehen.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <code>.toast-success</code>
+                  <code>.toast-danger</code>
+                  <code>.toast-warning</code>
+                  <code>.toast-info</code>
+                </th>
+                <td>Farben gemäß dem Parameter <code>type</code>.</td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <code>.toast-top-left</code>
+                  <code>.toast-top-center</code>
+                  <code>.toast-top-right</code>
+                  <code>.toast-bottom-left</code>
+                  <code>.toast-bottom-center</code>
+                  <code>.toast-bottom-right</code>
+                </th>
+                <td>Die sechs Positionen gemäß dem Parameter <code>position</code>.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.is-closing</code></th>
+                <td>Der Zustand beim Verschwinden; wird vom Skript vergeben.</td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <code>.toast-stack</code>
+                  <code>.is-front</code>
+                </th>
+                <td>
+                  Der Container im Stapelmodus und der vordere Toast (seit
+                  v1.7.61). Vergibt das Skript; ohne
+                  <code>data-toast-stack="off"</code> ist der Stapel
+                  Standard.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-          <!-- ===================================================== -->
-          <!-- 6. TOOLTIPS UND KONTEXTMENÜS                          -->
-          <!-- ===================================================== -->
-          <section>
-            <h2 class="text-8 fw-bold mb-3">6. Tooltips und Kontextmenüs</h2>
+      <!-- 6. TOOLTIPS UND KONTEXTMENÜS                          -->
+      <section>
+        <h2>6. Tooltips und Kontextmenüs</h2>
 
-            <h3 class="text-6 fw-bold mb-2 mt-4">Tooltip</h3>
-            <p class="text-muted mb-3">
-              Der Inhalt steckt im Attribut <code>data-tooltip</code>, und
-              CSS zeichnet die Sprechblase. Null Skript und null
-              zusätzliche Elemente im Baum.
-            </p>
-            <div class="component-code mb-4">
-              <button class="btn-copy">Kopieren</button>
-              <pre><code>&lt;span class="tooltip-element" data-tooltip="Erklärung"&gt;Hier hovern&lt;/span&gt;</code></pre>
-            </div>
+        <h3>Tooltip</h3>
+        <p>
+          Der Inhalt steckt im Attribut <code>data-tooltip</code>, und
+          CSS zeichnet die Sprechblase. Null Skript und null
+          zusätzliche Elemente im Baum.
+        </p>
+        <div class="component-code">
+          <button class="btn-copy">Kopieren</button>
+          <pre><code>&lt;span class="tooltip-element" data-tooltip="Erklärung"&gt;Hier hovern&lt;/span&gt;</code></pre>
+        </div>
 
-            <p class="text-muted mb-3">
-              Ein kurzes Label bleibt einzeilig, längerer Text bricht bei
-              <code>--tooltip-max-width</code> (standardmäßig 280px) um und ist
-              zentriert. Für einen ganzen Satz (warum ein Feld gesperrt ist,
-              woher eine Zahl stammt) ergänze <code>.tooltip-element-wide</code> -
-              mehrere Zeilen eines Satzes lesen sich linksbündig besser:
-            </p>
-            <p class="mb-3">
-              <span class="tooltip-element tooltip-element-wide" data-tooltip="Dieses Feld ist gesperrt, weil die Bestellung bereits an das Lager übergeben wurde.">Warum kann ich das nicht ändern?</span>
-            </p>
-            <div class="component-code mb-4">
-              <button class="btn-copy">Kopieren</button>
-              <pre><code>&lt;span class="tooltip-element tooltip-element-wide"
+        <p>
+          Ein kurzes Label bleibt einzeilig, längerer Text bricht bei
+          <code>--tooltip-max-width</code> (standardmäßig 280px) um und ist
+          zentriert. Für einen ganzen Satz (warum ein Feld gesperrt ist,
+          woher eine Zahl stammt) ergänze <code>.tooltip-element-wide</code> -
+          mehrere Zeilen eines Satzes lesen sich linksbündig besser:
+        </p>
+        <p>
+          <span class="tooltip-element tooltip-element-wide" data-tooltip="Dieses Feld ist gesperrt, weil die Bestellung bereits an das Lager übergeben wurde.">Warum kann ich das nicht ändern?</span>
+        </p>
+        <div class="component-code">
+          <button class="btn-copy">Kopieren</button>
+          <pre><code>&lt;span class="tooltip-element tooltip-element-wide"
       data-tooltip="Dieses Feld ist gesperrt, weil die Bestellung bereits an das Lager übergeben wurde."&gt;Warum kann ich das nicht ändern?&lt;/span&gt;</code></pre>
-            </div>
+        </div>
 
-            <p class="text-muted mb-3">
-              Am Rand eines beschneidenden Containers verliert eine zentrierte Sprechblase ohne jedes Signal einen Teil ihres Inhalts. Ein Auslöser am linken Rand (erste Spalte eines Formulars oder einer Tabelle) bekommt <code>.tooltip-element-start</code>, einer am rechten Rand <code>.tooltip-element-end</code>. Beide lassen sich mit <code>.tooltip-element-bottom</code> und <code>.tooltip-element-wide</code> kombinieren:
-            </p>
-            <p class="mb-3">
-              <span class="tooltip-element tooltip-element-start" data-tooltip="Die Sprechblase beginnt am linken Rand des Auslösers.">Überfahren</span>
-            </p>
-            <div class="component-code mb-4">
-              <button class="btn-copy">Kopieren</button>
-              <pre><code>&lt;span class="tooltip-element tooltip-element-start" data-tooltip="Die Sprechblase beginnt am linken Rand des Auslösers."&gt;Überfahren&lt;/span&gt;</code></pre>
-            </div>
+        <p>
+          Am Rand eines beschneidenden Containers verliert eine zentrierte Sprechblase ohne jedes Signal einen Teil ihres Inhalts. Ein Auslöser am linken Rand (erste Spalte eines Formulars oder einer Tabelle) bekommt <code>.tooltip-element-start</code>, einer am rechten Rand <code>.tooltip-element-end</code>. Beide lassen sich mit <code>.tooltip-element-bottom</code> und <code>.tooltip-element-wide</code> kombinieren:
+        </p>
+        <p>
+          <span class="tooltip-element tooltip-element-start" data-tooltip="Die Sprechblase beginnt am linken Rand des Auslösers.">Überfahren</span>
+        </p>
+        <div class="component-code">
+          <button class="btn-copy">Kopieren</button>
+          <pre><code>&lt;span class="tooltip-element tooltip-element-start" data-tooltip="Die Sprechblase beginnt am linken Rand des Auslösers."&gt;Überfahren&lt;/span&gt;</code></pre>
+        </div>
 
-            <h3 class="text-6 fw-bold mb-2 mt-4">Ein Tooltip, den nichts abschneidet</h3>
-            <p class="text-muted mb-3">
-              <code>.tooltip-element</code> zeichnet die Sprechblase als
-              Pseudo-Element im Auslöser, daher schneidet sie jeder Vorfahr mit
-              <code>overflow</code> ab: <code>.table-wrapper</code>,
-              <code>.card</code>, ein Akkordeon, der Inhalt eines Modals. Dort
-              verwende <code>.tooltip-popover</code>: ein eigenes Element mit dem
-              Attribut <code>popover="hint"</code>, das beim Öffnen im Top Layer
-              landet. Der Auslöser verweist über <code>aria-describedby</code>
-              darauf - die einzige Verbindung, ohne dieses Attribut öffnet sich
-              also nichts, und ein Screenreader bekommt immer die Beschreibung.
-            </p>
-            <div class="table-wrapper mb-3">
-              <table class="table table-sm">
-                <thead class="thead-light">
-                  <tr>
-                    <th>Bestellung</th>
-                    <th>Status</th>
-                    <th>Aktionen</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>#1042</td>
-                    <td><span class="badge badge-warning">Im Lager</span></td>
-                    <td><button type="button" class="btn-action" aria-describedby="demo-tip-locked">Bearbeiten</button></td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <div id="demo-tip-locked" class="tooltip-popover" popover="hint" role="tooltip">Die Bearbeitung ist gesperrt, weil die Bestellung bereits an das Lager übergeben wurde.</div>
-            <div class="component-code mb-4">
-              <button class="btn-copy">Kopieren</button>
-              <pre><code>&lt;button type="button" class="btn-action" aria-describedby="tip-locked"&gt;Bearbeiten&lt;/button&gt;
+        <h3>Ein Tooltip, den nichts abschneidet</h3>
+        <p>
+          <code>.tooltip-element</code> zeichnet die Sprechblase als
+          Pseudo-Element im Auslöser, daher schneidet sie jeder Vorfahr mit
+          <code>overflow</code> ab: <code>.table-wrapper</code>,
+          <code>.card</code>, ein Akkordeon, der Inhalt eines Modals. Dort
+          verwende <code>.tooltip-popover</code>: ein eigenes Element mit dem
+          Attribut <code>popover="hint"</code>, das beim Öffnen im Top Layer
+          landet. Der Auslöser verweist über <code>aria-describedby</code>
+          darauf - die einzige Verbindung, ohne dieses Attribut öffnet sich
+          also nichts, und ein Screenreader bekommt immer die Beschreibung.
+        </p>
+        <div class="component-showcase">
+          <div class="component-preview p-0"><div class="table-wrapper w-100"><table class="table table-sm">
+            <thead class="thead-light">
+              <tr>
+                <th>Bestellung</th>
+                <th>Status</th>
+                <th>Aktionen</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>#1042</td>
+                <td><span class="badge badge-warning">Im Lager</span></td>
+                <td><button type="button" class="btn-action" aria-describedby="demo-tip-locked">Bearbeiten</button></td>
+              </tr>
+            </tbody>
+          </table></div></div>
+        </div>
+        <div id="demo-tip-locked" class="tooltip-popover" popover="hint" role="tooltip">Die Bearbeitung ist gesperrt, weil die Bestellung bereits an das Lager übergeben wurde.</div>
+        <div class="component-code">
+          <button class="btn-copy">Kopieren</button>
+          <pre><code>&lt;button type="button" class="btn-action" aria-describedby="tip-locked"&gt;Bearbeiten&lt;/button&gt;
 
 &lt;div id="tip-locked" class="tooltip-popover" popover="hint" role="tooltip"&gt;
   Die Bearbeitung ist gesperrt, weil die Bestellung bereits übergeben wurde.
 &lt;/div&gt;</code></pre>
-            </div>
-            <p class="text-muted mb-3">
-              Die Sprechblase öffnet sich beim Überfahren (nach 150 ms, damit
-              ein vorbeiziehender Zeiger nichts aufleuchten lässt), sofort bei
-              Tastaturfokus und bei Berührung. Sie schließt sich, wenn der
-              Zeiger geht (auf die Sprechblase selbst kann man zum Weiterlesen
-              fahren), bei <kbd>Esc</kbd>, wenn der Fokus wandert und bei einem
-              Tippen anderswo. Es ist immer nur eine offen. Ein Popover reagiert
-              nicht von selbst auf Überfahren, daher übernimmt das
-              <code>js/modules/molique-tooltip-popover.js</code>, das automatisch
-              geladen wird, sobald die Seite ein <code>.tooltip-popover</code>
-              enthält. Das Modul arbeitet mit Delegation, später nachgeladene
-              Zeilen (AJAX) brauchen also keine neue Initialisierung. Seit 1.7.41 lädt der
-              Autoloader das Modul auch dann nach, wenn das erste
-              <code>.tooltip-popover</code> erst später auf die Seite kommt.
-            </p>
-            <p class="text-muted mb-3">
-              Die Sprechblase steht über dem Auslöser und klappt bei Platzmangel
-              darunter oder rückt zur Seite. Die Breite reicht bis
-              <code>--tooltip-max-width</code>, ein kurzes Label bleibt also
-              einzeilig, und ein Satz bricht ohne eigene Variante um. Es gibt
-              keinen Pfeil, weil er nach dem Umklappen in die falsche Richtung
-              zeigen würde. <code>popover="hint"</code> (Chrome/Edge 133+) sorgt
-              dafür, dass die Sprechblase ein offenes Menü nicht schließt. Ein
-              Browser, der diesen Wert nicht kennt, behandelt ihn als
-              <code>manual</code> - die Sprechblase funktioniert gleich, weil das
-              Schließen ohnehin das Modul übernimmt. Ohne Anchor Positioning
-              berechnet das Modul die Position selbst relativ zum Fenster und
-              schließt die Sprechblase beim Scrollen. Öffnen per Code:
-              <code>MoliqueTooltipPopover.show(trigger)</code> und
-              <code>MoliqueTooltipPopover.hide()</code>.
-            </p>
-
-            <h3 class="text-6 fw-bold mb-2 mt-4">Kontextmenü</h3>
-            <p class="text-muted mb-3">
-              Ein kleines Menü, das sich an seinen auslösenden Button
-              heftet. Es basiert auf der Popover API und Anchor
-              Positioning und landet daher im Top Layer - weder ein
-              <code>overflow</code> einer Tabelle noch eine Karte kann es
-              zuschneiden. JavaScript erledigt hier nur eines: Es prüft, ob
-              das Menü über den unteren Fensterrand hinausragen würde, und
-              klappt es dann über den Button
-              (<code>.is-flipped</code>).
-            </p>
-
-            <div class="table-wrapper">
-              <table class="table table-sm table-hover table-cards">
-                <thead class="thead-light">
-                  <tr>
-                    <th>Klasse</th>
-                    <th>Was sie macht</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td data-label="Klasse"><code class="fw-bold">.tooltip-element</code></td>
-                    <td data-label="Was sie macht">
-                      Ein Element mit Sprechblase. Erfordert das Attribut
-                      <code>data-tooltip</code>.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasse"><code class="fw-bold">.tooltip-element-wide</code></td>
-                    <td data-label="Was sie macht">
-                      Die Variante für ganze Sätze: richtet den umbrochenen Text
-                      linksbündig aus. Den Umbruch bei <code>--tooltip-max-width</code>
-                      (standardmäßig 280px) hat seit 1.7.34 jede Sprechblase.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasse"><code class="fw-bold">.tooltip-popover</code></td>
-                    <td data-label="Was sie macht">
-                      Eine Sprechblase im Top Layer, die kein <code>overflow</code>
-                      abschneidet. Ein Element mit <code>popover="hint"</code>,
-                      <code>role="tooltip"</code> und <code>id</code>, auf das
-                      <code>aria-describedby</code> des Auslösers verweist.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasse"><code class="fw-bold">.tooltip-popover-bottom</code></td>
-                    <td data-label="Was sie macht">
-                      Standardmäßig unter dem Auslöser, darüber nur bei Platzmangel.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasse"><code class="fw-bold">.popover-context</code></td>
-                    <td data-label="Was sie macht">
-                      Ein Menü mit dem Attribut <code>popover</code> und
-                      eigener <code>id</code>.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasse"><code class="fw-bold">.popover-action-btn</code></td>
-                    <td data-label="Was sie macht">Ein Menüpunkt.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasse"><code class="fw-bold">.is-flipped</code></td>
-                    <td data-label="Was sie macht">
-                      Das über den Button geklappte Menü bei Platzmangel.
-                      Wird von JS vergeben.
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </section>
-
-          <!-- ===================================================== -->
-          <!-- 7. FALLSTRICKE                                        -->
-          <!-- ===================================================== -->
-          <section>
-            <h2 class="text-8 fw-bold mb-3">7. Fallstricke</h2>
-
-            <div class="accordion mb-4">
-              <details class="accordion-item" name="int-pulapki" open>
-                <summary class="accordion-header">
-                  <span class="badge badge-danger">1</span>
-                  <span><code>.show()</code> statt <code>.showModal()</code></span>
-                </summary>
-                <div class="accordion-body">
-                  <p class="text-muted mb-3">
-                    Beide Methoden öffnen ein <code>&lt;dialog&gt;</code>,
-                    aber nur <code>.showModal()</code> macht daraus ein
-                    Modal. Nach <code>.show()</code> gibt es keinen
-                    abgedunkelten Hintergrund, Esc schließt nicht, und der
-                    Fokus kann frei auf den Inhalt darunter entweichen - für
-                    jemanden, der die Tastatur nutzt, wird das Fenster dann
-                    zu einer Falle ohne Ausgang.
-                  </p>
-                  <div class="component-code">
-                    <button class="btn-copy">Kopieren</button>
-                    <pre><code>meinDialog.show();       // FALSCH - gewöhnliches Fenster ohne Hintergrund, ohne Esc
-meinDialog.showModal();  // RICHTIG</code></pre>
-                  </div>
-                </div>
-              </details>
-
-              <details class="accordion-item" name="int-pulapki">
-                <summary class="accordion-header">
-                  <span class="badge badge-danger">2</span>
-                  <span>Ein Schließen-Button außerhalb von <code>&lt;form method="dialog"&gt;</code></span>
-                </summary>
-                <div class="accordion-body">
-                  <p class="text-muted mb-3">
-                    Es ist dieses Formular, das das Modal nativ schließt.
-                    Ein daneben platzierter Button bewirkt nichts, bis Sie
-                    ihm eine JS-Steuerung hinzufügen. Das gilt auch für das
-                    × (<code>.modal-close-btn</code>) in der Ecke.
-                  </p>
-                </div>
-              </details>
-
-              <details class="accordion-item" name="int-pulapki">
-                <summary class="accordion-header">
-                  <span class="badge badge-danger">3</span>
-                  <span>Verschobene Reihenfolge von Tabs und Panels</span>
-                </summary>
-                <div class="accordion-body">
-                  <p class="text-muted mb-3">
-                    CSS verbindet ein Radio-Feld mit seinem Panel
-                    <strong>nach Position</strong>, nicht nach Namen - das
-                    dritte ausgewählte Feld zeigt das dritte
-                    <code>.tab-pane</code>. Ein Panel in einer anderen
-                    Reihenfolge als die Inputs zu platzieren oder etwas
-                    dazwischen einzufügen, führt dazu, dass die Tabs den
-                    falschen Inhalt zeigen.
-                  </p>
-                  <p class="text-4 text-muted m-0">
-                    Eine zweite Variante desselben Fehlers: zwei Tab-Sets
-                    auf einer Seite mit demselben <code>name</code>. Ein
-                    Klick in einem schaltet beide um.
-                  </p>
-                </div>
-              </details>
-
-              <details class="accordion-item" name="int-pulapki">
-                <summary class="accordion-header">
-                  <span class="badge badge-danger">4</span>
-                  <span>Ungestylte Toasts nach Aktivierung von PurgeCSS</span>
-                </summary>
-                <div class="accordion-body">
-                  <p class="text-muted mb-3">
-                    Ein klassisches Symptom: Lokal funktioniert alles, und
-                    nach dem Deployment sind die Benachrichtigungen weiße,
-                    farblose Rechtecke mit einem stehenden Fortschrittsbalken.
-                    Der Grund ist immer derselbe - die
-                    <code>toast-*</code>-Klassen werden von JS hinzugefügt,
-                    daher sieht sie PurgeCSS nie in den Dateien und entfernt
-                    sie. Binden Sie die mitgelieferte Safelist ein.
-                  </p>
-                </div>
-              </details>
-
-              <details class="accordion-item" name="int-pulapki">
-                <summary class="accordion-header">
-                  <span class="badge badge-danger">5</span>
-                  <span>Animation von <code>height</code> statt <code>.grid-expand</code></span>
-                </summary>
-                <div class="accordion-body">
-                  <p class="text-muted mb-3">
-                    <code>height: auto</code> ist nicht animierbar, daher
-                    besteht der typische Workaround darin, die Höhe in JS
-                    zu messen und in Pixeln einzutragen. Neben dem
-                    zusätzlichen Code löst das bei jedem Frame eine
-                    Layout-Neuberechnung aus. <code>.grid-expand</code>
-                    animiert <code>grid-template-rows</code> und muss die
-                    Zielhöhe nicht kennen.
-                  </p>
-                </div>
-              </details>
-
-              <details class="accordion-item" name="int-pulapki">
-                <summary class="accordion-header">
-                  <span class="badge badge-danger">6</span>
-                  <span><code>.grid-expand</code> innerhalb von <code>&lt;label class="form-switch"&gt;</code></span>
-                </summary>
-                <div class="accordion-body">
-                  <p class="text-muted mb-3">
-                    Die Variante „Switch legt Inhalt frei" erfordert, dass
-                    <code>.grid-expand</code> ein <strong>Geschwister</strong>
-                    von <code>.form-switch</code> ist, nicht sein Kind. Das
-                    gesamte <code>&lt;label&gt;</code> leitet Klicks an sein
-                    eigenes <code>&lt;input&gt;</code> weiter - wird
-                    <code>.grid-expand</code> hineingesetzt, schaltet ein
-                    Klick irgendwo im freigelegten Inhalt (z. B. in einem
-                    Formularfeld) zusätzlich den Switch um.
-                  </p>
-                </div>
-              </details>
-
-              <details class="accordion-item" name="int-pulapki">
-                <summary class="accordion-header">
-                  <span class="badge badge-danger">7</span>
-                  <span>Ein Toast mit <code>sound: true</code> bleibt stumm</span>
-                </summary>
-                <div class="accordion-body">
-                  <p class="text-muted mb-3">
-                    Meist ist das kein Fehler: Die Person hat auf der Seite
-                    noch nichts angeklickt, Benachrichtigungen mit dem
-                    Schalter stummgeschaltet (die Wahl bleibt in
-                    <code>localStorage</code>, auch nach dem Neuladen) oder
-                    nutzt ein iPhone mit eingeschaltetem Stummschalter. Prüfen
-                    Sie <code>MoliqueSound.isMuted()</code> in der Konsole.
-                    Mehrere gleichzeitig ausgelöste Toasts ergeben einen Ton,
-                    keinen Akkord - das ist Absicht.
-                  </p>
-                </div>
-              </details>
-
-              <details class="accordion-item" name="int-pulapki">
-                <summary class="accordion-header">
-                  <span class="badge badge-danger">8</span>
-                  <span>Zehn Toasts zugleich ergeben eine lange Warteschlange</span>
-                </summary>
-                <div class="accordion-body">
-                  <p class="text-muted mb-3">
-                    Im Stapel zählt nur der vordere Toast herunter, zehn
-                    Meldungen zu je 4 Sekunden brauchen also 40 Sekunden. Bei
-                    vielen Fehlern zugleich (etwa serverseitige
-                    Formularvalidierung) zeigen Sie einen zusammenfassenden
-                    Toast („5 Felder korrigieren“) und die Details an den
-                    Feldern. Braucht ein Projekt wirklich viele gleichzeitig
-                    herunterzählende Meldungen, kehren Sie mit
-                    <code>data-toast-stack="off"</code> zur Spalte zurück.
-                  </p>
-                </div>
-              </details>
-            </div>
-          </section>
-
-          <!-- ===================================================== -->
-          <!-- 8. VERWANDTE SEITEN                                   -->
-          <!-- ===================================================== -->
-          <section>
-            <h2 class="text-8 fw-bold mb-3">8. Verwandte Seiten</h2>
-            <div class="grid-cols-1 grid-md-cols-3 gap-3">
-              <a href="examples-modals.de" class="card hover-shadow">
-                <div class="card-body">
-                  <h3 class="fw-bold text-5 mb-2">Beispiele: Modale</h3>
-                  <p class="text-4 text-muted m-0">
-                    Bestätigungsfenster, Seitenpanels, Bottom Sheets.
-                  </p>
-                </div>
-              </a>
-              <a href="examples-tabs.de" class="card hover-shadow">
-                <div class="card-body">
-                  <h3 class="fw-bold text-5 mb-2">Beispiele: Tabs</h3>
-                  <p class="text-4 text-muted m-0">
-                    Erscheinungsvarianten, einschließlich Pillen.
-                  </p>
-                </div>
-              </a>
-              <a href="docs-purgecss.de" class="card hover-shadow">
-                <div class="card-body">
-                  <h3 class="fw-bold text-5 mb-2">PurgeCSS &amp; Safelist</h3>
-                  <p class="text-4 text-muted m-0">
-                    Warum Toasts nach dem Deployment ihren Stil verlieren.
-                  </p>
-                </div>
-              </a>
-            </div>
-          </section>
-
-          <!-- Navigation unten -->
-          <div
-            class="d-flex justify-content-between align-items-center mt-5 pt-4 border-top"
-          >
-            <a href="docs-tables.de" class="btn btn-secondary"
-              ><svg class="icon" aria-hidden="true"><use href="img/icons-sprite.svg#ph-arrow-left"></use></svg> Zurück: Tabellen &amp; Listen</a
-            >
-            <a
-              href="docs-components-extra.de"
-              class="btn btn-primary fw-bold hover-spring"
-              >Nächster Schritt: Karussells &amp; Lightbox <svg class="icon" aria-hidden="true"><use href="img/icons-sprite.svg#ph-arrow-right"></use></svg></a
-            >
-          </div>
         </div>
-      </main>
-    </div>
+        <p>
+          Die Sprechblase öffnet sich beim Überfahren (nach 150 ms, damit
+          ein vorbeiziehender Zeiger nichts aufleuchten lässt), sofort bei
+          Tastaturfokus und bei Berührung. Sie schließt sich, wenn der
+          Zeiger geht (auf die Sprechblase selbst kann man zum Weiterlesen
+          fahren), bei <kbd>Esc</kbd>, wenn der Fokus wandert und bei einem
+          Tippen anderswo. Es ist immer nur eine offen. Ein Popover reagiert
+          nicht von selbst auf Überfahren, daher übernimmt das
+          <code>js/modules/molique-tooltip-popover.js</code>, das automatisch
+          geladen wird, sobald die Seite ein <code>.tooltip-popover</code>
+          enthält. Das Modul arbeitet mit Delegation, später nachgeladene
+          Zeilen (AJAX) brauchen also keine neue Initialisierung. Seit 1.7.41 lädt der
+          Autoloader das Modul auch dann nach, wenn das erste
+          <code>.tooltip-popover</code> erst später auf die Seite kommt.
+        </p>
+        <p>
+          Die Sprechblase steht über dem Auslöser und klappt bei Platzmangel
+          darunter oder rückt zur Seite. Die Breite reicht bis
+          <code>--tooltip-max-width</code>, ein kurzes Label bleibt also
+          einzeilig, und ein Satz bricht ohne eigene Variante um. Es gibt
+          keinen Pfeil, weil er nach dem Umklappen in die falsche Richtung
+          zeigen würde. <code>popover="hint"</code> (Chrome/Edge 133+) sorgt
+          dafür, dass die Sprechblase ein offenes Menü nicht schließt. Ein
+          Browser, der diesen Wert nicht kennt, behandelt ihn als
+          <code>manual</code> - die Sprechblase funktioniert gleich, weil das
+          Schließen ohnehin das Modul übernimmt. Ohne Anchor Positioning
+          berechnet das Modul die Position selbst relativ zum Fenster und
+          schließt die Sprechblase beim Scrollen. Öffnen per Code:
+          <code>MoliqueTooltipPopover.show(trigger)</code> und
+          <code>MoliqueTooltipPopover.hide()</code>.
+        </p>
+
+        <h3>Kontextmenü</h3>
+        <p>
+          Ein kleines Menü, das sich an seinen auslösenden Button
+          heftet. Es basiert auf der Popover API und Anchor
+          Positioning und landet daher im Top Layer - weder ein
+          <code>overflow</code> einer Tabelle noch eine Karte kann es
+          zuschneiden. JavaScript erledigt hier nur eines: Es prüft, ob
+          das Menü über den unteren Fensterrand hinausragen würde, und
+          klappt es dann über den Button
+          (<code>.is-flipped</code>).
+        </p>
+
+        <div class="component-showcase">
+          <div class="component-preview p-0"><div class="table-wrapper w-100"><table class="table table-sm table-hover table-cards">
+            <thead class="thead-light">
+              <tr>
+                <th>Klasse</th>
+                <th>Was sie macht</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="Klasse"><code class="fw-bold">.tooltip-element</code></td>
+                <td data-label="Was sie macht">
+                  Ein Element mit Sprechblase. Erfordert das Attribut
+                  <code>data-tooltip</code>.
+                </td>
+              </tr>
+              <tr>
+                <td data-label="Klasse"><code class="fw-bold">.tooltip-element-wide</code></td>
+                <td data-label="Was sie macht">
+                  Die Variante für ganze Sätze: richtet den umbrochenen Text
+                  linksbündig aus. Den Umbruch bei <code>--tooltip-max-width</code>
+                  (standardmäßig 280px) hat seit 1.7.34 jede Sprechblase.
+                </td>
+              </tr>
+              <tr>
+                <td data-label="Klasse"><code class="fw-bold">.tooltip-popover</code></td>
+                <td data-label="Was sie macht">
+                  Eine Sprechblase im Top Layer, die kein <code>overflow</code>
+                  abschneidet. Ein Element mit <code>popover="hint"</code>,
+                  <code>role="tooltip"</code> und <code>id</code>, auf das
+                  <code>aria-describedby</code> des Auslösers verweist.
+                </td>
+              </tr>
+              <tr>
+                <td data-label="Klasse"><code class="fw-bold">.tooltip-popover-bottom</code></td>
+                <td data-label="Was sie macht">
+                  Standardmäßig unter dem Auslöser, darüber nur bei Platzmangel.
+                </td>
+              </tr>
+              <tr>
+                <td data-label="Klasse"><code class="fw-bold">.popover-context</code></td>
+                <td data-label="Was sie macht">
+                  Ein Menü mit dem Attribut <code>popover</code> und
+                  eigener <code>id</code>.
+                </td>
+              </tr>
+              <tr>
+                <td data-label="Klasse"><code class="fw-bold">.popover-action-btn</code></td>
+                <td data-label="Was sie macht">Ein Menüpunkt.</td>
+              </tr>
+              <tr>
+                <td data-label="Klasse"><code class="fw-bold">.is-flipped</code></td>
+                <td data-label="Was sie macht">
+                  Das über den Button geklappte Menü bei Platzmangel.
+                  Wird von JS vergeben.
+                </td>
+              </tr>
+            </tbody>
+          </table></div></div>
+        </div>
+      </section>
+
+      <!-- 7. FALLSTRICKE                                        -->
+      <section>
+        <h2>7. Fallstricke</h2>
+
+        <ol class="site-doc-traps">
+          <li data-components="examples-modals">
+            <h3><code>.show()</code> statt <code>.showModal()</code></h3>
+            <p>
+              Beide Methoden öffnen ein <code>&lt;dialog&gt;</code>,
+              aber nur <code>.showModal()</code> macht daraus ein
+              Modal. Nach <code>.show()</code> gibt es keinen
+              abgedunkelten Hintergrund, Esc schließt nicht, und der
+              Fokus kann frei auf den Inhalt darunter entweichen - für
+              jemanden, der die Tastatur nutzt, wird das Fenster dann
+              zu einer Falle ohne Ausgang.
+            </p>
+            <div class="component-code">
+              <button class="btn-copy">Kopieren</button>
+              <pre><code>meinDialog.show();       // FALSCH - gewöhnliches Fenster ohne Hintergrund, ohne Esc
+meinDialog.showModal();  // RICHTIG</code></pre>
+            </div>
+          </li>
+
+          <li data-components="examples-modals">
+            <h3>Ein Schließen-Button außerhalb von <code>&lt;form method="dialog"&gt;</code></h3>
+            <p>
+              Es ist dieses Formular, das das Modal nativ schließt.
+              Ein daneben platzierter Button bewirkt nichts, bis Sie
+              ihm eine JS-Steuerung hinzufügen. Das gilt auch für das
+              × (<code>.modal-close-btn</code>) in der Ecke.
+            </p>
+          </li>
+
+          <li>
+            <h3>Verschobene Reihenfolge von Tabs und Panels</h3>
+            <p>
+              CSS verbindet ein Radio-Feld mit seinem Panel
+              <strong>nach Position</strong>, nicht nach Namen - das
+              dritte ausgewählte Feld zeigt das dritte
+              <code>.tab-pane</code>. Ein Panel in einer anderen
+              Reihenfolge als die Inputs zu platzieren oder etwas
+              dazwischen einzufügen, führt dazu, dass die Tabs den
+              falschen Inhalt zeigen.
+            </p>
+            <p>
+              Eine zweite Variante desselben Fehlers: zwei Tab-Sets
+              auf einer Seite mit demselben <code>name</code>. Ein
+              Klick in einem schaltet beide um.
+            </p>
+          </li>
+
+          <li data-components="examples-toasts">
+            <h3>Ungestylte Toasts nach Aktivierung von PurgeCSS</h3>
+            <p>
+              Ein klassisches Symptom: Lokal funktioniert alles, und
+              nach dem Deployment sind die Benachrichtigungen weiße,
+              farblose Rechtecke mit einem stehenden Fortschrittsbalken.
+              Der Grund ist immer derselbe - die
+              <code>toast-*</code>-Klassen werden von JS hinzugefügt,
+              daher sieht sie PurgeCSS nie in den Dateien und entfernt
+              sie. Binden Sie die mitgelieferte Safelist ein.
+            </p>
+          </li>
+
+          <li data-components="examples-switches examples-status-feedback">
+            <h3>Animation von <code>height</code> statt <code>.grid-expand</code></h3>
+            <p>
+              <code>height: auto</code> ist nicht animierbar, daher
+              besteht der typische Workaround darin, die Höhe in JS
+              zu messen und in Pixeln einzutragen. Neben dem
+              zusätzlichen Code löst das bei jedem Frame eine
+              Layout-Neuberechnung aus. <code>.grid-expand</code>
+              animiert <code>grid-template-rows</code> und muss die
+              Zielhöhe nicht kennen.
+            </p>
+          </li>
+
+          <li data-components="examples-switches">
+            <h3><code>.grid-expand</code> innerhalb von <code>&lt;label class="form-switch"&gt;</code></h3>
+            <p>
+              Die Variante „Switch legt Inhalt frei" erfordert, dass
+              <code>.grid-expand</code> ein <strong>Geschwister</strong>
+              von <code>.form-switch</code> ist, nicht sein Kind. Das
+              gesamte <code>&lt;label&gt;</code> leitet Klicks an sein
+              eigenes <code>&lt;input&gt;</code> weiter - wird
+              <code>.grid-expand</code> hineingesetzt, schaltet ein
+              Klick irgendwo im freigelegten Inhalt (z. B. in einem
+              Formularfeld) zusätzlich den Switch um.
+            </p>
+          </li>
+
+          <li data-components="examples-toasts">
+            <h3>Ein Toast mit <code>sound: true</code> bleibt stumm</h3>
+            <p>
+              Meist ist das kein Fehler: Die Person hat auf der Seite
+              noch nichts angeklickt, Benachrichtigungen mit dem
+              Schalter stummgeschaltet (die Wahl bleibt in
+              <code>localStorage</code>, auch nach dem Neuladen) oder
+              nutzt ein iPhone mit eingeschaltetem Stummschalter. Prüfen
+              Sie <code>MoliqueSound.isMuted()</code> in der Konsole.
+              Mehrere gleichzeitig ausgelöste Toasts ergeben einen Ton,
+              keinen Akkord - das ist Absicht.
+            </p>
+          </li>
+
+          <li data-components="examples-toasts">
+            <h3>Zehn Toasts zugleich ergeben eine lange Warteschlange</h3>
+            <p>
+              Im Stapel zählt nur der vordere Toast herunter, zehn
+              Meldungen zu je 4 Sekunden brauchen also 40 Sekunden. Bei
+              vielen Fehlern zugleich (etwa serverseitige
+              Formularvalidierung) zeigen Sie einen zusammenfassenden
+              Toast („5 Felder korrigieren“) und die Details an den
+              Feldern. Braucht ein Projekt wirklich viele gleichzeitig
+              herunterzählende Meldungen, kehren Sie mit
+              <code>data-toast-stack="off"</code> zur Spalte zurück.
+            </p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- 8. VERWANDTE SEITEN                                   -->
+      <section>
+        <h2>8. Verwandte Seiten</h2>
+        <ul class="site-doc-links">
+          <li>
+                <a href="examples-modals.de">Beispiele: Modale</a>
+                <p>Bestätigungsfenster, Seitenpanels, Bottom Sheets.</p>
+              </li>
+          <li>
+                <a href="examples-tabs.de">Beispiele: Tabs</a>
+                <p>Erscheinungsvarianten, einschließlich Pillen.</p>
+              </li>
+          <li>
+                <a href="docs-purgecss.de">PurgeCSS &amp; Safelist</a>
+                <p>Warum Toasts nach dem Deployment ihren Stil verlieren.</p>
+              </li>
+        </ul>
+      </section>
+    </main>
 
     <!-- MODAL-DEMO -->
     <dialog id="demoModal" class="modal-dialog">

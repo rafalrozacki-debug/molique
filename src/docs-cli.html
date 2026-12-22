@@ -2,72 +2,57 @@
 <html lang="pl">
   <head>
     <include src="partials/head.html" locals='{"title":"CLI molique-jit - molique Docs","description":"Wiersz poleceń dla silnika JIT molique: instalacja z npm, komendy init/build/watch, plik molique.config.mjs i 8 generatorów gotowych komponentów HTML (make:*)."}'></include>
-    <link rel="stylesheet" href="css/molique-style-admin.css?v={{ __version }}" />
-    <link rel="stylesheet" href="css/molique-style-docs.css?v={{ __version }}" />
   </head>
   <body>
 <include src="partials/navbar.html"></include>
-    <div class="admin-layout admin-layout-floating">
-      <!-- PASEK BOCZNY -->
-      <include src="partials/docs-sidebar.html"></include>
+    <main class="site-doc">
+      <h1>CLI molique-jit</h1>
+      <p class="site-lead">
+        Wiersz poleceń, którym obsługujesz silnik
+        <a href="docs-jit">molique JIT</a>: budowanie, tryb
+        nasłuchujący na żywo, konfiguracja - plus 8 generatorów
+        gotowych bloków HTML.
+      </p>
 
-      <!-- GŁÓWNA TREŚĆ -->
-      <main class="admin-main">
-        <div class="docs-content-wrapper">
-          <div class="mb-5 pb-4 border-bottom">
-            <span class="badge badge-success mb-3">Na npm</span>
-            <h1 class="text-11 fw-black mb-3">CLI molique-jit</h1>
-            <p class="text-6 text-muted">
-              Wiersz poleceń, którym obsługujesz silnik
-              <a href="docs-jit">molique JIT</a>: budowanie, tryb
-              nasłuchujący na żywo, konfiguracja - plus 8 generatorów
-              gotowych bloków HTML.
-            </p>
-          </div>
-
-          <!-- ===================================================== -->
-          <!-- 1. INSTALACJA                                         -->
-          <!-- ===================================================== -->
-          <section id="instalacja">
-            <h2 class="text-8 fw-bold mb-3">1. Instalacja</h2>
-            <p class="text-muted mb-3">
-              Pakiet jest opublikowany na npm jako <code>molique-jit</code>.
-              Zwykle wystarczy zależność deweloperska:
-            </p>
-            <div class="component-code mb-4">
-              <button class="btn-copy">Kopiuj</button>
-              <pre><code>npm install --save-dev molique-jit</code></pre>
-            </div>
-            <p class="text-muted mb-3">
-              Albo bez instalacji, jednorazowo przez <code>npx</code>:
-            </p>
-            <div class="component-code mb-4">
-              <button class="btn-copy">Kopiuj</button>
-              <pre><code>npx molique-jit init
+      <!-- 1. INSTALACJA                                         -->
+      <section id="instalacja">
+        <h2>1. Instalacja</h2>
+        <p>
+          Pakiet jest opublikowany na npm jako <code>molique-jit</code>.
+          Zwykle wystarczy zależność deweloperska:
+        </p>
+        <div class="component-code">
+          <button class="btn-copy">Kopiuj</button>
+          <pre><code>npm install --save-dev molique-jit</code></pre>
+        </div>
+        <p>
+          Albo bez instalacji, jednorazowo przez <code>npx</code>:
+        </p>
+        <div class="component-code">
+          <button class="btn-copy">Kopiuj</button>
+          <pre><code>npx molique-jit init
 npx molique-jit build</code></pre>
-            </div>
-            <p class="text-muted m-0">
-              Strona pakietu:
-              <a href="https://www.npmjs.com/package/molique-jit"
-                target="_blank" rel="noopener">npmjs.com/package/molique-jit</a>.
-              Kod źródłowy jest jawny w repozytorium:
-              <a href="https://github.com/rafalrozacki-debug/molique/tree/main/tools/jit"
-                target="_blank" rel="noopener">github.com/rafalrozacki-debug/molique</a>.
-            </p>
-          </section>
+        </div>
+        <p>
+          Strona pakietu:
+          <a href="https://www.npmjs.com/package/molique-jit"
+            target="_blank" rel="noopener">npmjs.com/package/molique-jit</a>.
+          Kod źródłowy jest jawny w repozytorium:
+          <a href="https://github.com/rafalrozacki-debug/molique/tree/main/tools/jit"
+            target="_blank" rel="noopener">github.com/rafalrozacki-debug/molique</a>.
+        </p>
+      </section>
 
-          <!-- ===================================================== -->
-          <!-- 2. KONFIGURACJA                                       -->
-          <!-- ===================================================== -->
-          <section>
-            <h2 class="text-8 fw-bold mb-3">2. Plik konfiguracyjny <code>molique.config.mjs</code></h2>
-            <p class="text-muted mb-3">
-              Komenda <code>init</code> tworzy ten plik za Ciebie, z komentarzami
-              przy każdym polu. Pełny, ręcznie napisany przykład:
-            </p>
-            <div class="component-code mb-4">
-              <button class="btn-copy">Kopiuj</button>
-              <pre><code>// molique.config.mjs
+      <!-- 2. KONFIGURACJA                                       -->
+      <section>
+        <h2>2. Plik konfiguracyjny <code>molique.config.mjs</code></h2>
+        <p>
+          Komenda <code>init</code> tworzy ten plik za Ciebie, z komentarzami
+          przy każdym polu. Pełny, ręcznie napisany przykład:
+        </p>
+        <div class="component-code">
+          <button class="btn-copy">Kopiuj</button>
+          <pre><code>// molique.config.mjs
 export default {
   // Gdzie szukać nazw klas.
   content: ['**/*.html', '**/*.php'],
@@ -82,300 +67,284 @@ export default {
 
   minify: true,
 };</code></pre>
-            </div>
+        </div>
 
-            <p class="text-muted mb-3">
-              Jeśli masz kilka niezależnych stron w jednym projekcie (np.
-              główną witrynę i osobny landing kampanii), pole
-              <code>targets</code> zastępuje <code>content</code>/
-              <code>output</code> powyżej i buduje każdy cel osobno - landing
-              dostaje własny, mały plik CSS, bez reszty:
-            </p>
-            <div class="component-code mb-4">
-              <button class="btn-copy">Kopiuj</button>
-              <pre><code>export default {
+        <p>
+          Jeśli masz kilka niezależnych stron w jednym projekcie (np.
+          główną witrynę i osobny landing kampanii), pole
+          <code>targets</code> zastępuje <code>content</code>/
+          <code>output</code> powyżej i buduje każdy cel osobno - landing
+          dostaje własny, mały plik CSS, bez reszty:
+        </p>
+        <div class="component-code">
+          <button class="btn-copy">Kopiuj</button>
+          <pre><code>export default {
   targets: [
     { content: ['src/**/*.html'], output: 'css/molique-jit.css' },
     { content: ['landing-kampania.html'], output: 'css/landing-kampania.css' },
   ],
 };</code></pre>
-            </div>
+        </div>
 
-            <div class="table-wrapper mb-4">
-              <table class="table table-hover">
-                <thead class="thead-light">
-                  <tr>
-                    <th>Pole</th>
-                    <th>Domyślnie</th>
-                    <th>Opis</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><code>content</code></td>
-                    <td><code>['**/*.html', '**/*.php']</code></td>
-                    <td>Gdzie szukać klas (wzorce glob).</td>
-                  </tr>
-                  <tr>
-                    <td><code>output</code></td>
-                    <td><code>css/molique-jit.css</code></td>
-                    <td>Ścieżka pliku wynikowego.</td>
-                  </tr>
-                  <tr>
-                    <td><code>safelist</code></td>
-                    <td><code>[]</code></td>
-                    <td>Klasy Twojego projektu, których skan mógłby nie znaleźć (np. sklejane w backendzie).</td>
-                  </tr>
-                  <tr>
-                    <td><code>minify</code></td>
-                    <td><code>true</code></td>
-                    <td>Obecnie efektywnie bez znaczenia - źródłowe dane są już skompresowane u źródła.</td>
-                  </tr>
-                  <tr>
-                    <td><code>targets</code></td>
-                    <td>-</td>
-                    <td>Lista niezależnych buildów; gdy podana, zastępuje <code>content</code>/<code>output</code>.</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </section>
+        <div class="overflow-auto">
+          <table class="table site-doc-table">
+            <thead>
+              <tr>
+                <th scope="col">Pole</th>
+                <th scope="col">Domyślnie</th>
+                <th scope="col">Opis</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>content</code></th>
+                <td data-label="Domyślnie"><code>['**/*.html', '**/*.php']</code></td>
+                <td data-label="Opis">Gdzie szukać klas (wzorce glob).</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>output</code></th>
+                <td data-label="Domyślnie"><code>css/molique-jit.css</code></td>
+                <td data-label="Opis">Ścieżka pliku wynikowego.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>safelist</code></th>
+                <td data-label="Domyślnie"><code>[]</code></td>
+                <td data-label="Opis">Klasy Twojego projektu, których skan mógłby nie znaleźć (np. sklejane w backendzie).</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>minify</code></th>
+                <td data-label="Domyślnie"><code>true</code></td>
+                <td data-label="Opis">Obecnie efektywnie bez znaczenia - źródłowe dane są już skompresowane u źródła.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>targets</code></th>
+                <td data-label="Domyślnie">-</td>
+                <td data-label="Opis">Lista niezależnych buildów; gdy podana, zastępuje <code>content</code>/<code>output</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-          <!-- ===================================================== -->
-          <!-- 3. KOMENDY CLI                                        -->
-          <!-- ===================================================== -->
-          <section>
-            <h2 class="text-8 fw-bold mb-3">3. Komendy silnika</h2>
-            <p class="text-muted mb-4">
-              Binarka nazywa się <code>molique-jit</code> (nie samo
-              <code>molique</code>), żeby nie kolidować z innymi narzędziami o
-              krótszej nazwie. CLI rozumie polecenia po angielsku, ale też ich
-              polskie i niemieckie odpowiedniki - wygodne w zespołach, które na
-              co dzień mówią jednym z tych języków.
-            </p>
+      <!-- 3. KOMENDY CLI                                        -->
+      <section>
+        <h2>3. Komendy silnika</h2>
+        <p>
+          Binarka nazywa się <code>molique-jit</code> (nie samo
+          <code>molique</code>), żeby nie kolidować z innymi narzędziami o
+          krótszej nazwie. CLI rozumie polecenia po angielsku, ale też ich
+          polskie i niemieckie odpowiedniki - wygodne w zespołach, które na
+          co dzień mówią jednym z tych języków.
+        </p>
 
-            <div class="table-wrapper mb-4">
-              <table class="table table-hover">
-                <thead class="thead-light">
-                  <tr>
-                    <th>Angielski (kanoniczny)</th>
-                    <th>Polski alias</th>
-                    <th>Niemiecki alias</th>
-                    <th>Co robi</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><code>init</code></td>
-                    <td><code>start</code></td>
-                    <td><code>start</code></td>
-                    <td>Tworzy plik <code>molique.config.mjs</code> ze wzorcową konfiguracją.</td>
-                  </tr>
-                  <tr>
-                    <td><code>build</code></td>
-                    <td><code>buduj</code></td>
-                    <td><code>bauen</code></td>
-                    <td>Jednorazowo kompiluje CSS do pliku(ów) wyjściowego(ych).</td>
-                  </tr>
-                  <tr>
-                    <td><code>watch</code></td>
-                    <td><code>obserwuj</code></td>
-                    <td><code>beobachten</code></td>
-                    <td>Nasłuchuje zmian plików i przebudowuje na żywo (~50ms debounce).</td>
-                  </tr>
-                  <tr>
-                    <td><code>--minify</code> / <code>-m</code></td>
-                    <td><code>--minifikuj</code></td>
-                    <td><code>--minifizieren</code></td>
-                    <td>Wymusza kompresję wyjścia.</td>
-                  </tr>
-                  <tr>
-                    <td><code>--config</code> / <code>-c</code></td>
-                    <td><code>--konfiguracja</code></td>
-                    <td><code>--konfiguration</code></td>
-                    <td>Wskazuje własną ścieżkę pliku konfiguracyjnego.</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+        <div class="overflow-auto">
+          <table class="table site-doc-table">
+            <thead>
+              <tr>
+                <th scope="col">Angielski (kanoniczny)</th>
+                <th scope="col">Polski alias</th>
+                <th scope="col">Niemiecki alias</th>
+                <th scope="col">Co robi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>init</code></th>
+                <td data-label="Polski alias"><code>start</code></td>
+                <td data-label="Niemiecki alias"><code>start</code></td>
+                <td data-label="Co robi">Tworzy plik <code>molique.config.mjs</code> ze wzorcową konfiguracją.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>build</code></th>
+                <td data-label="Polski alias"><code>buduj</code></td>
+                <td data-label="Niemiecki alias"><code>bauen</code></td>
+                <td data-label="Co robi">Jednorazowo kompiluje CSS do pliku(ów) wyjściowego(ych).</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>watch</code></th>
+                <td data-label="Polski alias"><code>obserwuj</code></td>
+                <td data-label="Niemiecki alias"><code>beobachten</code></td>
+                <td data-label="Co robi">Nasłuchuje zmian plików i przebudowuje na żywo (~50ms debounce).</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>--minify</code>  <code>-m</code></th>
+                <td data-label="Polski alias"><code>--minifikuj</code></td>
+                <td data-label="Niemiecki alias"><code>--minifizieren</code></td>
+                <td data-label="Co robi">Wymusza kompresję wyjścia.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>--config</code>  <code>-c</code></th>
+                <td data-label="Polski alias"><code>--konfiguracja</code></td>
+                <td data-label="Niemiecki alias"><code>--konfiguration</code></td>
+                <td data-label="Co robi">Wskazuje własną ścieżkę pliku konfiguracyjnego.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
-            <p class="text-muted mb-3">Wszystkie trzy warianty językowe robią dokładnie to samo:</p>
+        <p>Wszystkie trzy warianty językowe robią dokładnie to samo:</p>
 
-            <div class="tabs tabs-pill mb-4" style="--tab-count: 3">
-              <input type="radio" name="cli-lang-tabs" id="cli-lang-1" class="tab-input" checked />
-              <input type="radio" name="cli-lang-tabs" id="cli-lang-2" class="tab-input" />
-              <input type="radio" name="cli-lang-tabs" id="cli-lang-3" class="tab-input" />
+        <div class="tabs tabs-pill" style="--tab-count: 3">
+          <input type="radio" name="cli-lang-tabs" id="cli-lang-1" class="tab-input" checked />
+          <input type="radio" name="cli-lang-tabs" id="cli-lang-2" class="tab-input" />
+          <input type="radio" name="cli-lang-tabs" id="cli-lang-3" class="tab-input" />
 
-              <div class="tabs-header">
-                <div class="tabs-pill-indicator"></div>
-                <label for="cli-lang-1" class="tab-label">Standard</label>
-                <label for="cli-lang-2" class="tab-label">Polski</label>
-                <label for="cli-lang-3" class="tab-label">Deutsch</label>
-              </div>
+          <div class="tabs-header">
+            <div class="tabs-pill-indicator"></div>
+            <label for="cli-lang-1" class="tab-label">Standard</label>
+            <label for="cli-lang-2" class="tab-label">Polski</label>
+            <label for="cli-lang-3" class="tab-label">Deutsch</label>
+          </div>
 
-              <div class="tabs-content mt-3">
-                <div class="tab-pane">
-                  <div class="component-code">
-                    <button class="btn-copy">Kopiuj</button>
-                    <pre><code>npx molique-jit init
+          <div class="tabs-content">
+            <div class="tab-pane">
+              <div class="component-code">
+                <button class="btn-copy">Kopiuj</button>
+                <pre><code>npx molique-jit init
 npx molique-jit build --minify
 npx molique-jit watch --config ./custom.config.mjs</code></pre>
-                  </div>
-                </div>
-                <div class="tab-pane">
-                  <div class="component-code">
-                    <button class="btn-copy">Kopiuj</button>
-                    <pre><code>npx molique-jit start
-npx molique-jit buduj --minifikuj
-npx molique-jit obserwuj --konfiguracja ./custom.config.mjs</code></pre>
-                  </div>
-                </div>
-                <div class="tab-pane">
-                  <div class="component-code">
-                    <button class="btn-copy">Kopiuj</button>
-                    <pre><code>npx molique-jit start
-npx molique-jit bauen --minifizieren
-npx molique-jit beobachten --konfiguration ./custom.config.mjs</code></pre>
-                  </div>
-                </div>
               </div>
             </div>
-
-            <div class="p-4 bg-surface border rounded-2">
-              <h3 class="fw-bold text-5 mb-2">Kody wyjścia</h3>
-              <p class="text-4 text-muted m-0">
-                <code>build</code> kończy się kodem <code>0</code> przy
-                sukcesie i <code>1</code> przy błędzie (np. gdy plik
-                konfiguracyjny wskazuje nieistniejący folder) - wygodne do
-                spięcia z CI, np. jako krok przed publikacją.
-              </p>
+            <div class="tab-pane">
+              <div class="component-code">
+                <button class="btn-copy">Kopiuj</button>
+                <pre><code>npx molique-jit start
+npx molique-jit buduj --minifikuj
+npx molique-jit obserwuj --konfiguracja ./custom.config.mjs</code></pre>
+              </div>
             </div>
-          </section>
-
-          <!-- ===================================================== -->
-          <!-- 4. GENERATORY KOMPONENTÓW                             -->
-          <!-- ===================================================== -->
-          <section id="generator">
-            <h2 class="text-8 fw-bold mb-3">4. Generatory komponentów: <code>make:*</code></h2>
-            <p class="text-muted mb-4">
-              Osobna rodzina komend, niezależna od budowania CSS. Każda
-              uruchamia w terminalu interaktywny kreator (strzałki + Enter),
-              a na końcu wypisuje gotowy, wklejalny blok HTML - zgodny co do
-              znaku z prawdziwymi, działającymi przykładami z tej
-              dokumentacji. Sama komenda <code>make:component</code> niczego
-              nie generuje - wypisuje spis wszystkich dostępnych generatorów,
-              żeby nie trzeba było pamiętać nazw:
-            </p>
-            <div class="component-code mb-4">
-              <button class="btn-copy">Kopiuj</button>
-              <pre><code>npx molique-jit make:component</code></pre>
+            <div class="tab-pane">
+              <div class="component-code">
+                <button class="btn-copy">Kopiuj</button>
+                <pre><code>npx molique-jit start
+npx molique-jit bauen --minifizieren
+npx molique-jit beobachten --konfiguration ./custom.config.mjs</code></pre>
+              </div>
             </div>
-
-            <div class="table-wrapper mb-4">
-              <table class="table table-hover">
-                <thead class="thead-light">
-                  <tr>
-                    <th>Komenda</th>
-                    <th>Polski alias</th>
-                    <th>Niemiecki alias</th>
-                    <th>Generuje</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><code>make:modal</code></td>
-                    <td><code>zrob:modal</code></td>
-                    <td><code>mache:modal</code></td>
-                    <td>Modal (<code>&lt;dialog&gt;</code>) - Standard / Confirm / Context</td>
-                  </tr>
-                  <tr>
-                    <td><code>make:layout</code></td>
-                    <td><code>zrob:uklad</code></td>
-                    <td><code>mache:layout</code></td>
-                    <td>Szkielet strony - Admin Dashboard / Hero (Simple + Cutout) / Bento Grid</td>
-                  </tr>
-                  <tr>
-                    <td><code>make:nav</code></td>
-                    <td><code>zrob:nawigacje</code></td>
-                    <td><code>mache:nav</code></td>
-                    <td>Navbar - offcanvas, 3 warianty tła, opcjonalnie Mega Menu / Theme Switch / Language Switch</td>
-                  </tr>
-                  <tr>
-                    <td><code>make:table</code></td>
-                    <td><code>zrob:tabele</code></td>
-                    <td><code>mache:tabelle</code></td>
-                    <td>Tabela B2B z automatycznym <code>data-label</code> na mobile</td>
-                  </tr>
-                  <tr>
-                    <td><code>make:chart</code></td>
-                    <td><code>zrob:wykres</code></td>
-                    <td><code>mache:diagramm</code></td>
-                    <td>Wykres CSS/SVG - Radial Bar / Funnel / Pipeline / Stock Bar</td>
-                  </tr>
-                  <tr>
-                    <td><code>make:form</code></td>
-                    <td><code>zrob:formularz</code></td>
-                    <td><code>mache:formular</code></td>
-                    <td>Formularz - Floating Labels / Klasyczny, opcjonalnie Searchable Select / Premium Multi Select / Drag &amp; Drop File Upload</td>
-                  </tr>
-                  <tr>
-                    <td><code>make:popover</code></td>
-                    <td><code>zrob:popover</code></td>
-                    <td><code>mache:popover</code></td>
-                    <td>Menu kontekstowe <code>.popover-context</code> (CSS Anchor Positioning)</td>
-                  </tr>
-                  <tr>
-                    <td><code>make:widget</code></td>
-                    <td><code>zrob:widget</code></td>
-                    <td><code>mache:widget</code></td>
-                    <td>Speed Dial / Before-After Slider / Stepper / Share Bar</td>
-                  </tr>
-                  <tr>
-                    <td><code>make:component</code></td>
-                    <td colspan="2">-</td>
-                    <td>Wypisuje ten spis (nie jest generatorem)</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            <div class="p-4 bg-surface border rounded-2 mb-4">
-              <h3 class="fw-bold text-5 mb-2">Flaga <code>-n, --count</code></h3>
-              <p class="text-4 text-muted m-0">
-                Każdy generator, który tworzy listę o zmiennej długości
-                (pozycje menu, wiersze tabeli, etapy wykresu…), przyjmuje
-                <code>-n, --count &lt;liczba&gt;</code> - pomija TYLKO pytanie
-                „ile?", reszta kreatora (etykiety, warianty, kolory) nadal
-                działa interaktywnie:
-              </p>
-            </div>
-
-            <div class="component-code mb-4">
-              <button class="btn-copy">Kopiuj</button>
-              <pre><code>npx molique-jit make:modal
-npx molique-jit make:table --count 5</code></pre>
-            </div>
-
-            <p class="text-muted m-0">
-              Na koniec każdego generatora wybierasz, czy kod ma trafić na
-              ekran konsoli (do skopiowania myszką) czy od razu zapisać się
-              do pliku - narzędzie nigdy nie nadpisuje istniejącego pliku bez
-              wyraźnego potwierdzenia.
-            </p>
-          </section>
-
-          <!-- NAWIGACJA -->
-          <div class="d-flex justify-content-between align-items-center pt-4 border-top">
-            <a href="docs-jit" class="btn btn-secondary">
-              <svg class="icon" aria-hidden="true"><use href="img/icons-sprite.svg#ph-arrow-left"></use></svg> Wróć: molique JIT
-            </a>
-            <a href="docs-roadmap" class="btn btn-primary fw-bold hover-spring">
-              Roadmapa <svg class="icon" aria-hidden="true"><use href="img/icons-sprite.svg#ph-arrow-right"></use></svg>
-            </a>
           </div>
         </div>
-      </main>
-    </div>
+
+        <div class="site-doc-note">
+          <h3>Kody wyjścia</h3>
+          <p>
+            <code>build</code> kończy się kodem <code>0</code> przy
+            sukcesie i <code>1</code> przy błędzie (np. gdy plik
+            konfiguracyjny wskazuje nieistniejący folder) - wygodne do
+            spięcia z CI, np. jako krok przed publikacją.
+          </p>
+        </div>
+      </section>
+
+      <!-- 4. GENERATORY KOMPONENTÓW                             -->
+      <section id="generator">
+        <h2>4. Generatory komponentów: <code>make:*</code></h2>
+        <p>
+          Osobna rodzina komend, niezależna od budowania CSS. Każda
+          uruchamia w terminalu interaktywny kreator (strzałki + Enter),
+          a na końcu wypisuje gotowy, wklejalny blok HTML - zgodny co do
+          znaku z prawdziwymi, działającymi przykładami z tej
+          dokumentacji. Sama komenda <code>make:component</code> niczego
+          nie generuje - wypisuje spis wszystkich dostępnych generatorów,
+          żeby nie trzeba było pamiętać nazw:
+        </p>
+        <div class="component-code">
+          <button class="btn-copy">Kopiuj</button>
+          <pre><code>npx molique-jit make:component</code></pre>
+        </div>
+
+        <div class="overflow-auto">
+          <table class="table site-doc-table">
+            <thead>
+              <tr>
+                <th scope="col">Komenda</th>
+                <th scope="col">Polski alias</th>
+                <th scope="col">Niemiecki alias</th>
+                <th scope="col">Generuje</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>make:modal</code></th>
+                <td data-label="Polski alias"><code>zrob:modal</code></td>
+                <td data-label="Niemiecki alias"><code>mache:modal</code></td>
+                <td data-label="Generuje">Modal (<code>&lt;dialog&gt;</code>) - Standard / Confirm / Context</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>make:layout</code></th>
+                <td data-label="Polski alias"><code>zrob:uklad</code></td>
+                <td data-label="Niemiecki alias"><code>mache:layout</code></td>
+                <td data-label="Generuje">Szkielet strony - Admin Dashboard / Hero (Simple + Cutout) / Bento Grid</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>make:nav</code></th>
+                <td data-label="Polski alias"><code>zrob:nawigacje</code></td>
+                <td data-label="Niemiecki alias"><code>mache:nav</code></td>
+                <td data-label="Generuje">Navbar - offcanvas, 3 warianty tła, opcjonalnie Mega Menu / Theme Switch / Language Switch</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>make:table</code></th>
+                <td data-label="Polski alias"><code>zrob:tabele</code></td>
+                <td data-label="Niemiecki alias"><code>mache:tabelle</code></td>
+                <td data-label="Generuje">Tabela B2B z automatycznym <code>data-label</code> na mobile</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>make:chart</code></th>
+                <td data-label="Polski alias"><code>zrob:wykres</code></td>
+                <td data-label="Niemiecki alias"><code>mache:diagramm</code></td>
+                <td data-label="Generuje">Wykres CSS/SVG - Radial Bar / Funnel / Pipeline / Stock Bar</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>make:form</code></th>
+                <td data-label="Polski alias"><code>zrob:formularz</code></td>
+                <td data-label="Niemiecki alias"><code>mache:formular</code></td>
+                <td data-label="Generuje">Formularz - Floating Labels / Klasyczny, opcjonalnie Searchable Select / Premium Multi Select / Drag &amp; Drop File Upload</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>make:popover</code></th>
+                <td data-label="Polski alias"><code>zrob:popover</code></td>
+                <td data-label="Niemiecki alias"><code>mache:popover</code></td>
+                <td data-label="Generuje">Menu kontekstowe <code>.popover-context</code> (CSS Anchor Positioning)</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>make:widget</code></th>
+                <td data-label="Polski alias"><code>zrob:widget</code></td>
+                <td data-label="Niemiecki alias"><code>mache:widget</code></td>
+                <td data-label="Generuje">Speed Dial / Before-After Slider / Stepper / Share Bar</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>make:component</code></th>
+                <td data-label="Polski alias" colspan="2">-</td>
+                <td data-label="Generuje">Wypisuje ten spis (nie jest generatorem)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="site-doc-note">
+          <h3>Flaga <code>-n, --count</code></h3>
+          <p>
+            Każdy generator, który tworzy listę o zmiennej długości
+            (pozycje menu, wiersze tabeli, etapy wykresu…), przyjmuje
+            <code>-n, --count &lt;liczba&gt;</code> - pomija TYLKO pytanie
+            „ile?", reszta kreatora (etykiety, warianty, kolory) nadal
+            działa interaktywnie:
+          </p>
+        </div>
+
+        <div class="component-code">
+          <button class="btn-copy">Kopiuj</button>
+          <pre><code>npx molique-jit make:modal
+npx molique-jit make:table --count 5</code></pre>
+        </div>
+
+        <p>
+          Na koniec każdego generatora wybierasz, czy kod ma trafić na
+          ekran konsoli (do skopiowania myszką) czy od razu zapisać się
+          do pliku - narzędzie nigdy nie nadpisuje istniejącego pliku bez
+          wyraźnego potwierdzenia.
+        </p>
+      </section>
+    </main>
 
 <include src="partials/footer-slim.html"></include>
 

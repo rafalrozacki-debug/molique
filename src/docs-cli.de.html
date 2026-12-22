@@ -2,73 +2,58 @@
 <html lang="de">
   <head>
     <include src="partials/head.html" locals='{"title":"CLI molique-jit - molique Docs","description":"Die Kommandozeile für die JIT-Engine von molique: Installation über npm, die Befehle init/build/watch, die Datei molique.config.mjs und 8 Generatoren für fertige HTML-Komponenten (make:*)."}'></include>
-    <link rel="stylesheet" href="css/molique-style-admin.css?v={{ __version }}" />
-    <link rel="stylesheet" href="css/molique-style-docs.css?v={{ __version }}" />
   </head>
   <body>
 <include src="partials/navbar.de.html"></include>
-    <div class="admin-layout admin-layout-floating">
-      <!-- SEITENLEISTE -->
-      <include src="partials/docs-sidebar.de.html"></include>
+    <main class="site-doc">
+      <h1>CLI molique-jit</h1>
+      <p class="site-lead">
+        Die Kommandozeile, mit der Sie die
+        <a href="docs-jit.de">molique JIT</a>-Engine bedienen: Bauen,
+        Live-Watch-Modus, Konfiguration - dazu 8 Generatoren für
+        fertige HTML-Bausteine.
+      </p>
 
-      <!-- HAUPTINHALT -->
-      <main class="admin-main">
-        <div class="docs-content-wrapper">
-          <div class="mb-5 pb-4 border-bottom">
-            <span class="badge badge-success mb-3">Auf npm</span>
-            <h1 class="text-11 fw-black mb-3">CLI molique-jit</h1>
-            <p class="text-6 text-muted">
-              Die Kommandozeile, mit der Sie die
-              <a href="docs-jit.de">molique JIT</a>-Engine bedienen: Bauen,
-              Live-Watch-Modus, Konfiguration - dazu 8 Generatoren für
-              fertige HTML-Bausteine.
-            </p>
-          </div>
-
-          <!-- ===================================================== -->
-          <!-- 1. INSTALLATION                                       -->
-          <!-- ===================================================== -->
-          <section id="installation">
-            <h2 class="text-8 fw-bold mb-3">1. Installation</h2>
-            <p class="text-muted mb-3">
-              Das Paket ist auf npm als <code>molique-jit</code>
-              veröffentlicht. Meist genügt eine Dev-Abhängigkeit:
-            </p>
-            <div class="component-code mb-4">
-              <button class="btn-copy">Kopieren</button>
-              <pre><code>npm install --save-dev molique-jit</code></pre>
-            </div>
-            <p class="text-muted mb-3">
-              Oder ohne Installation, einmalig über <code>npx</code>:
-            </p>
-            <div class="component-code mb-4">
-              <button class="btn-copy">Kopieren</button>
-              <pre><code>npx molique-jit init
+      <!-- 1. INSTALLATION                                       -->
+      <section id="installation">
+        <h2>1. Installation</h2>
+        <p>
+          Das Paket ist auf npm als <code>molique-jit</code>
+          veröffentlicht. Meist genügt eine Dev-Abhängigkeit:
+        </p>
+        <div class="component-code">
+          <button class="btn-copy">Kopieren</button>
+          <pre><code>npm install --save-dev molique-jit</code></pre>
+        </div>
+        <p>
+          Oder ohne Installation, einmalig über <code>npx</code>:
+        </p>
+        <div class="component-code">
+          <button class="btn-copy">Kopieren</button>
+          <pre><code>npx molique-jit init
 npx molique-jit build</code></pre>
-            </div>
-            <p class="text-muted m-0">
-              Paketseite:
-              <a href="https://www.npmjs.com/package/molique-jit"
-                target="_blank" rel="noopener">npmjs.com/package/molique-jit</a>.
-              Der Quellcode liegt offen im Repository:
-              <a href="https://github.com/rafalrozacki-debug/molique/tree/main/tools/jit"
-                target="_blank" rel="noopener">github.com/rafalrozacki-debug/molique</a>.
-            </p>
-          </section>
+        </div>
+        <p>
+          Paketseite:
+          <a href="https://www.npmjs.com/package/molique-jit"
+            target="_blank" rel="noopener">npmjs.com/package/molique-jit</a>.
+          Der Quellcode liegt offen im Repository:
+          <a href="https://github.com/rafalrozacki-debug/molique/tree/main/tools/jit"
+            target="_blank" rel="noopener">github.com/rafalrozacki-debug/molique</a>.
+        </p>
+      </section>
 
-          <!-- ===================================================== -->
-          <!-- 2. KONFIGURATION                                      -->
-          <!-- ===================================================== -->
-          <section>
-            <h2 class="text-8 fw-bold mb-3">2. Die Datei <code>molique.config.mjs</code></h2>
-            <p class="text-muted mb-3">
-              Der Befehl <code>init</code> erstellt diese Datei für Sie, mit
-              Kommentaren zu jedem Feld. Ein vollständiges, handgeschriebenes
-              Beispiel:
-            </p>
-            <div class="component-code mb-4">
-              <button class="btn-copy">Kopieren</button>
-              <pre><code>// molique.config.mjs
+      <!-- 2. KONFIGURATION                                      -->
+      <section>
+        <h2>2. Die Datei <code>molique.config.mjs</code></h2>
+        <p>
+          Der Befehl <code>init</code> erstellt diese Datei für Sie, mit
+          Kommentaren zu jedem Feld. Ein vollständiges, handgeschriebenes
+          Beispiel:
+        </p>
+        <div class="component-code">
+          <button class="btn-copy">Kopieren</button>
+          <pre><code>// molique.config.mjs
 export default {
   // Wo nach Klassennamen gesucht wird.
   content: ['**/*.html', '**/*.php'],
@@ -83,304 +68,288 @@ export default {
 
   minify: true,
 };</code></pre>
-            </div>
+        </div>
 
-            <p class="text-muted mb-3">
-              Bei mehreren unabhängigen Seiten in einem Projekt (z. B. der
-              Hauptseite und einer separaten Kampagnen-Landingpage) ersetzt
-              das Feld <code>targets</code> die obigen
-              <code>content</code>/<code>output</code>-Felder und baut jedes
-              Ziel unabhängig - die Landingpage bekommt ihre eigene, kleine
-              CSS-Datei, ohne den Rest:
-            </p>
-            <div class="component-code mb-4">
-              <button class="btn-copy">Kopieren</button>
-              <pre><code>export default {
+        <p>
+          Bei mehreren unabhängigen Seiten in einem Projekt (z. B. der
+          Hauptseite und einer separaten Kampagnen-Landingpage) ersetzt
+          das Feld <code>targets</code> die obigen
+          <code>content</code>/<code>output</code>-Felder und baut jedes
+          Ziel unabhängig - die Landingpage bekommt ihre eigene, kleine
+          CSS-Datei, ohne den Rest:
+        </p>
+        <div class="component-code">
+          <button class="btn-copy">Kopieren</button>
+          <pre><code>export default {
   targets: [
     { content: ['src/**/*.html'], output: 'css/molique-jit.css' },
     { content: ['landing-kampagne.html'], output: 'css/landing-kampagne.css' },
   ],
 };</code></pre>
-            </div>
+        </div>
 
-            <div class="table-wrapper mb-4">
-              <table class="table table-hover">
-                <thead class="thead-light">
-                  <tr>
-                    <th>Feld</th>
-                    <th>Standard</th>
-                    <th>Beschreibung</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><code>content</code></td>
-                    <td><code>['**/*.html', '**/*.php']</code></td>
-                    <td>Wo nach Klassen gesucht wird (Glob-Muster).</td>
-                  </tr>
-                  <tr>
-                    <td><code>output</code></td>
-                    <td><code>css/molique-jit.css</code></td>
-                    <td>Pfad der Ausgabedatei.</td>
-                  </tr>
-                  <tr>
-                    <td><code>safelist</code></td>
-                    <td><code>[]</code></td>
-                    <td>Klassen Ihres Projekts, die der Scan übersehen könnte (z. B. im Backend zusammengesetzt).</td>
-                  </tr>
-                  <tr>
-                    <td><code>minify</code></td>
-                    <td><code>true</code></td>
-                    <td>Aktuell praktisch wirkungslos - die Quelldaten sind bereits an der Quelle komprimiert.</td>
-                  </tr>
-                  <tr>
-                    <td><code>targets</code></td>
-                    <td>-</td>
-                    <td>Eine Liste unabhängiger Builds; wenn vorhanden, ersetzt sie <code>content</code>/<code>output</code>.</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </section>
+        <div class="overflow-auto">
+          <table class="table site-doc-table">
+            <thead>
+              <tr>
+                <th scope="col">Feld</th>
+                <th scope="col">Standard</th>
+                <th scope="col">Beschreibung</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>content</code></th>
+                <td data-label="Standard"><code>['**/*.html', '**/*.php']</code></td>
+                <td data-label="Beschreibung">Wo nach Klassen gesucht wird (Glob-Muster).</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>output</code></th>
+                <td data-label="Standard"><code>css/molique-jit.css</code></td>
+                <td data-label="Beschreibung">Pfad der Ausgabedatei.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>safelist</code></th>
+                <td data-label="Standard"><code>[]</code></td>
+                <td data-label="Beschreibung">Klassen Ihres Projekts, die der Scan übersehen könnte (z. B. im Backend zusammengesetzt).</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>minify</code></th>
+                <td data-label="Standard"><code>true</code></td>
+                <td data-label="Beschreibung">Aktuell praktisch wirkungslos - die Quelldaten sind bereits an der Quelle komprimiert.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>targets</code></th>
+                <td data-label="Standard">-</td>
+                <td data-label="Beschreibung">Eine Liste unabhängiger Builds; wenn vorhanden, ersetzt sie <code>content</code>/<code>output</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-          <!-- ===================================================== -->
-          <!-- 3. ENGINE-BEFEHLE                                     -->
-          <!-- ===================================================== -->
-          <section>
-            <h2 class="text-8 fw-bold mb-3">3. Engine-Befehle</h2>
-            <p class="text-muted mb-4">
-              Die Binärdatei heißt <code>molique-jit</code> (nicht nur
-              <code>molique</code>), um Kollisionen mit anderen Tools mit
-              kürzerem Namen zu vermeiden. Das CLI versteht Befehle auf
-              Englisch, aber auch ihre polnischen und deutschen Entsprechungen -
-              praktisch für Teams, die im Alltag eine dieser Sprachen
-              verwenden.
-            </p>
+      <!-- 3. ENGINE-BEFEHLE                                     -->
+      <section>
+        <h2>3. Engine-Befehle</h2>
+        <p>
+          Die Binärdatei heißt <code>molique-jit</code> (nicht nur
+          <code>molique</code>), um Kollisionen mit anderen Tools mit
+          kürzerem Namen zu vermeiden. Das CLI versteht Befehle auf
+          Englisch, aber auch ihre polnischen und deutschen Entsprechungen -
+          praktisch für Teams, die im Alltag eine dieser Sprachen
+          verwenden.
+        </p>
 
-            <div class="table-wrapper mb-4">
-              <table class="table table-hover">
-                <thead class="thead-light">
-                  <tr>
-                    <th>Englisch (kanonisch)</th>
-                    <th>Polnisches Alias</th>
-                    <th>Deutsches Alias</th>
-                    <th>Was es tut</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><code>init</code></td>
-                    <td><code>start</code></td>
-                    <td><code>start</code></td>
-                    <td>Erstellt eine <code>molique.config.mjs</code> mit einer Beispielkonfiguration.</td>
-                  </tr>
-                  <tr>
-                    <td><code>build</code></td>
-                    <td><code>buduj</code></td>
-                    <td><code>bauen</code></td>
-                    <td>Kompiliert CSS einmalig in die Ausgabedatei(en).</td>
-                  </tr>
-                  <tr>
-                    <td><code>watch</code></td>
-                    <td><code>obserwuj</code></td>
-                    <td><code>beobachten</code></td>
-                    <td>Beobachtet Dateien und baut live neu (~50ms Debounce).</td>
-                  </tr>
-                  <tr>
-                    <td><code>--minify</code> / <code>-m</code></td>
-                    <td><code>--minifikuj</code></td>
-                    <td><code>--minifizieren</code></td>
-                    <td>Erzwingt die Komprimierung der Ausgabe.</td>
-                  </tr>
-                  <tr>
-                    <td><code>--config</code> / <code>-c</code></td>
-                    <td><code>--konfiguracja</code></td>
-                    <td><code>--konfiguration</code></td>
-                    <td>Verweist auf einen eigenen Konfigurationsdateipfad.</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+        <div class="overflow-auto">
+          <table class="table site-doc-table">
+            <thead>
+              <tr>
+                <th scope="col">Englisch (kanonisch)</th>
+                <th scope="col">Polnisches Alias</th>
+                <th scope="col">Deutsches Alias</th>
+                <th scope="col">Was es tut</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>init</code></th>
+                <td data-label="Polnisches Alias"><code>start</code></td>
+                <td data-label="Deutsches Alias"><code>start</code></td>
+                <td data-label="Was es tut">Erstellt eine <code>molique.config.mjs</code> mit einer Beispielkonfiguration.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>build</code></th>
+                <td data-label="Polnisches Alias"><code>buduj</code></td>
+                <td data-label="Deutsches Alias"><code>bauen</code></td>
+                <td data-label="Was es tut">Kompiliert CSS einmalig in die Ausgabedatei(en).</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>watch</code></th>
+                <td data-label="Polnisches Alias"><code>obserwuj</code></td>
+                <td data-label="Deutsches Alias"><code>beobachten</code></td>
+                <td data-label="Was es tut">Beobachtet Dateien und baut live neu (~50ms Debounce).</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>--minify</code>  <code>-m</code></th>
+                <td data-label="Polnisches Alias"><code>--minifikuj</code></td>
+                <td data-label="Deutsches Alias"><code>--minifizieren</code></td>
+                <td data-label="Was es tut">Erzwingt die Komprimierung der Ausgabe.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>--config</code>  <code>-c</code></th>
+                <td data-label="Polnisches Alias"><code>--konfiguracja</code></td>
+                <td data-label="Deutsches Alias"><code>--konfiguration</code></td>
+                <td data-label="Was es tut">Verweist auf einen eigenen Konfigurationsdateipfad.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
-            <p class="text-muted mb-3">Alle drei Sprachvarianten tun genau dasselbe:</p>
+        <p>Alle drei Sprachvarianten tun genau dasselbe:</p>
 
-            <div class="tabs tabs-pill mb-4" style="--tab-count: 3">
-              <input type="radio" name="cli-lang-tabs" id="cli-lang-1" class="tab-input" checked />
-              <input type="radio" name="cli-lang-tabs" id="cli-lang-2" class="tab-input" />
-              <input type="radio" name="cli-lang-tabs" id="cli-lang-3" class="tab-input" />
+        <div class="tabs tabs-pill" style="--tab-count: 3">
+          <input type="radio" name="cli-lang-tabs" id="cli-lang-1" class="tab-input" checked />
+          <input type="radio" name="cli-lang-tabs" id="cli-lang-2" class="tab-input" />
+          <input type="radio" name="cli-lang-tabs" id="cli-lang-3" class="tab-input" />
 
-              <div class="tabs-header">
-                <div class="tabs-pill-indicator"></div>
-                <label for="cli-lang-1" class="tab-label">Standard</label>
-                <label for="cli-lang-2" class="tab-label">Polnisch</label>
-                <label for="cli-lang-3" class="tab-label">Deutsch</label>
-              </div>
+          <div class="tabs-header">
+            <div class="tabs-pill-indicator"></div>
+            <label for="cli-lang-1" class="tab-label">Standard</label>
+            <label for="cli-lang-2" class="tab-label">Polnisch</label>
+            <label for="cli-lang-3" class="tab-label">Deutsch</label>
+          </div>
 
-              <div class="tabs-content mt-3">
-                <div class="tab-pane">
-                  <div class="component-code">
-                    <button class="btn-copy">Kopieren</button>
-                    <pre><code>npx molique-jit init
+          <div class="tabs-content">
+            <div class="tab-pane">
+              <div class="component-code">
+                <button class="btn-copy">Kopieren</button>
+                <pre><code>npx molique-jit init
 npx molique-jit build --minify
 npx molique-jit watch --config ./custom.config.mjs</code></pre>
-                  </div>
-                </div>
-                <div class="tab-pane">
-                  <div class="component-code">
-                    <button class="btn-copy">Kopieren</button>
-                    <pre><code>npx molique-jit start
-npx molique-jit buduj --minifikuj
-npx molique-jit obserwuj --konfiguracja ./custom.config.mjs</code></pre>
-                  </div>
-                </div>
-                <div class="tab-pane">
-                  <div class="component-code">
-                    <button class="btn-copy">Kopieren</button>
-                    <pre><code>npx molique-jit start
-npx molique-jit bauen --minifizieren
-npx molique-jit beobachten --konfiguration ./custom.config.mjs</code></pre>
-                  </div>
-                </div>
               </div>
             </div>
-
-            <div class="p-4 bg-surface border rounded-2">
-              <h3 class="fw-bold text-5 mb-2">Exit-Codes</h3>
-              <p class="text-4 text-muted m-0">
-                <code>build</code> endet bei Erfolg mit dem Code
-                <code>0</code> und bei einem Fehler mit <code>1</code>
-                (z. B. wenn die Konfiguration auf einen nicht existierenden
-                Ordner verweist) - praktisch zur Einbindung in CI, etwa als
-                Schritt vor der Veröffentlichung.
-              </p>
+            <div class="tab-pane">
+              <div class="component-code">
+                <button class="btn-copy">Kopieren</button>
+                <pre><code>npx molique-jit start
+npx molique-jit buduj --minifikuj
+npx molique-jit obserwuj --konfiguracja ./custom.config.mjs</code></pre>
+              </div>
             </div>
-          </section>
-
-          <!-- ===================================================== -->
-          <!-- 4. KOMPONENTEN-GENERATOREN                            -->
-          <!-- ===================================================== -->
-          <section id="generator">
-            <h2 class="text-8 fw-bold mb-3">4. Komponenten-Generatoren: <code>make:*</code></h2>
-            <p class="text-muted mb-4">
-              Eine eigenständige Befehlsfamilie, unabhängig vom CSS-Build.
-              Jeder Befehl startet einen interaktiven Assistenten im
-              Terminal (Pfeiltasten + Enter) und gibt am Ende einen fertigen,
-              einfügbaren HTML-Block aus - zeichengenau identisch mit den
-              echten, funktionierenden Beispielen in dieser Dokumentation.
-              <code>make:component</code> selbst erzeugt nichts - es gibt
-              eine Liste aller verfügbaren Generatoren aus, damit Sie sich
-              die Namen nicht merken müssen:
-            </p>
-            <div class="component-code mb-4">
-              <button class="btn-copy">Kopieren</button>
-              <pre><code>npx molique-jit make:component</code></pre>
+            <div class="tab-pane">
+              <div class="component-code">
+                <button class="btn-copy">Kopieren</button>
+                <pre><code>npx molique-jit start
+npx molique-jit bauen --minifizieren
+npx molique-jit beobachten --konfiguration ./custom.config.mjs</code></pre>
+              </div>
             </div>
-
-            <div class="table-wrapper mb-4">
-              <table class="table table-hover">
-                <thead class="thead-light">
-                  <tr>
-                    <th>Befehl</th>
-                    <th>Polnisches Alias</th>
-                    <th>Deutsches Alias</th>
-                    <th>Erzeugt</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><code>make:modal</code></td>
-                    <td><code>zrob:modal</code></td>
-                    <td><code>mache:modal</code></td>
-                    <td>Modal (<code>&lt;dialog&gt;</code>) - Standard / Confirm / Context</td>
-                  </tr>
-                  <tr>
-                    <td><code>make:layout</code></td>
-                    <td><code>zrob:uklad</code></td>
-                    <td><code>mache:layout</code></td>
-                    <td>Seitengerüst - Admin Dashboard / Hero (Simple + Cutout) / Bento Grid</td>
-                  </tr>
-                  <tr>
-                    <td><code>make:nav</code></td>
-                    <td><code>zrob:nawigacje</code></td>
-                    <td><code>mache:nav</code></td>
-                    <td>Navbar - Offcanvas, 3 Hintergrundvarianten, optional Mega Menu / Theme Switch / Language Switch</td>
-                  </tr>
-                  <tr>
-                    <td><code>make:table</code></td>
-                    <td><code>zrob:tabele</code></td>
-                    <td><code>mache:tabelle</code></td>
-                    <td>B2B-Tabelle mit automatischem <code>data-label</code> auf Mobile</td>
-                  </tr>
-                  <tr>
-                    <td><code>make:chart</code></td>
-                    <td><code>zrob:wykres</code></td>
-                    <td><code>mache:diagramm</code></td>
-                    <td>CSS/SVG-Diagramm - Radial Bar / Funnel / Pipeline / Stock Bar</td>
-                  </tr>
-                  <tr>
-                    <td><code>make:form</code></td>
-                    <td><code>zrob:formularz</code></td>
-                    <td><code>mache:formular</code></td>
-                    <td>Formular - Floating Labels / Klassisch, optional Searchable Select / Premium Multi Select / Drag &amp; Drop File Upload</td>
-                  </tr>
-                  <tr>
-                    <td><code>make:popover</code></td>
-                    <td><code>zrob:popover</code></td>
-                    <td><code>mache:popover</code></td>
-                    <td>Kontextmenü <code>.popover-context</code> (CSS Anchor Positioning)</td>
-                  </tr>
-                  <tr>
-                    <td><code>make:widget</code></td>
-                    <td><code>zrob:widget</code></td>
-                    <td><code>mache:widget</code></td>
-                    <td>Speed Dial / Before-After Slider / Stepper / Share Bar</td>
-                  </tr>
-                  <tr>
-                    <td><code>make:component</code></td>
-                    <td colspan="2">-</td>
-                    <td>Gibt diese Liste aus (kein Generator)</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            <div class="p-4 bg-surface border rounded-2 mb-4">
-              <h3 class="fw-bold text-5 mb-2">Die Option <code>-n, --count</code></h3>
-              <p class="text-4 text-muted m-0">
-                Jeder Generator, der eine Liste variabler Länge erzeugt
-                (Menüpunkte, Tabellenzeilen, Diagrammschritte …), akzeptiert
-                <code>-n, --count &lt;n&gt;</code> - überspringt NUR die
-                Frage „wie viele?", der Rest des Assistenten (Beschriftungen,
-                Varianten, Farben) bleibt weiterhin interaktiv:
-              </p>
-            </div>
-
-            <div class="component-code mb-4">
-              <button class="btn-copy">Kopieren</button>
-              <pre><code>npx molique-jit make:modal
-npx molique-jit make:table --count 5</code></pre>
-            </div>
-
-            <p class="text-muted m-0">
-              Am Ende jedes Generators wählen Sie, ob der Code direkt in der
-              Konsole ausgegeben wird (zum Kopieren mit der Maus) oder in
-              einer Datei gespeichert wird - das Tool überschreibt eine
-              vorhandene Datei nie ohne ausdrückliche Bestätigung.
-            </p>
-          </section>
-
-          <!-- NAVIGATION -->
-          <div class="d-flex justify-content-between align-items-center pt-4 border-top">
-            <a href="docs-jit.de" class="btn btn-secondary">
-              <svg class="icon" aria-hidden="true"><use href="img/icons-sprite.svg#ph-arrow-left"></use></svg> Zurück: molique JIT
-            </a>
-            <a href="docs-roadmap.de" class="btn btn-primary fw-bold hover-spring">
-              Roadmap <svg class="icon" aria-hidden="true"><use href="img/icons-sprite.svg#ph-arrow-right"></use></svg>
-            </a>
           </div>
         </div>
-      </main>
-    </div>
+
+        <div class="site-doc-note">
+          <h3>Exit-Codes</h3>
+          <p>
+            <code>build</code> endet bei Erfolg mit dem Code
+            <code>0</code> und bei einem Fehler mit <code>1</code>
+            (z. B. wenn die Konfiguration auf einen nicht existierenden
+            Ordner verweist) - praktisch zur Einbindung in CI, etwa als
+            Schritt vor der Veröffentlichung.
+          </p>
+        </div>
+      </section>
+
+      <!-- 4. KOMPONENTEN-GENERATOREN                            -->
+      <section id="generator">
+        <h2>4. Komponenten-Generatoren: <code>make:*</code></h2>
+        <p>
+          Eine eigenständige Befehlsfamilie, unabhängig vom CSS-Build.
+          Jeder Befehl startet einen interaktiven Assistenten im
+          Terminal (Pfeiltasten + Enter) und gibt am Ende einen fertigen,
+          einfügbaren HTML-Block aus - zeichengenau identisch mit den
+          echten, funktionierenden Beispielen in dieser Dokumentation.
+          <code>make:component</code> selbst erzeugt nichts - es gibt
+          eine Liste aller verfügbaren Generatoren aus, damit Sie sich
+          die Namen nicht merken müssen:
+        </p>
+        <div class="component-code">
+          <button class="btn-copy">Kopieren</button>
+          <pre><code>npx molique-jit make:component</code></pre>
+        </div>
+
+        <div class="overflow-auto">
+          <table class="table site-doc-table">
+            <thead>
+              <tr>
+                <th scope="col">Befehl</th>
+                <th scope="col">Polnisches Alias</th>
+                <th scope="col">Deutsches Alias</th>
+                <th scope="col">Erzeugt</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>make:modal</code></th>
+                <td data-label="Polnisches Alias"><code>zrob:modal</code></td>
+                <td data-label="Deutsches Alias"><code>mache:modal</code></td>
+                <td data-label="Erzeugt">Modal (<code>&lt;dialog&gt;</code>) - Standard / Confirm / Context</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>make:layout</code></th>
+                <td data-label="Polnisches Alias"><code>zrob:uklad</code></td>
+                <td data-label="Deutsches Alias"><code>mache:layout</code></td>
+                <td data-label="Erzeugt">Seitengerüst - Admin Dashboard / Hero (Simple + Cutout) / Bento Grid</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>make:nav</code></th>
+                <td data-label="Polnisches Alias"><code>zrob:nawigacje</code></td>
+                <td data-label="Deutsches Alias"><code>mache:nav</code></td>
+                <td data-label="Erzeugt">Navbar - Offcanvas, 3 Hintergrundvarianten, optional Mega Menu / Theme Switch / Language Switch</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>make:table</code></th>
+                <td data-label="Polnisches Alias"><code>zrob:tabele</code></td>
+                <td data-label="Deutsches Alias"><code>mache:tabelle</code></td>
+                <td data-label="Erzeugt">B2B-Tabelle mit automatischem <code>data-label</code> auf Mobile</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>make:chart</code></th>
+                <td data-label="Polnisches Alias"><code>zrob:wykres</code></td>
+                <td data-label="Deutsches Alias"><code>mache:diagramm</code></td>
+                <td data-label="Erzeugt">CSS/SVG-Diagramm - Radial Bar / Funnel / Pipeline / Stock Bar</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>make:form</code></th>
+                <td data-label="Polnisches Alias"><code>zrob:formularz</code></td>
+                <td data-label="Deutsches Alias"><code>mache:formular</code></td>
+                <td data-label="Erzeugt">Formular - Floating Labels / Klassisch, optional Searchable Select / Premium Multi Select / Drag &amp; Drop File Upload</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>make:popover</code></th>
+                <td data-label="Polnisches Alias"><code>zrob:popover</code></td>
+                <td data-label="Deutsches Alias"><code>mache:popover</code></td>
+                <td data-label="Erzeugt">Kontextmenü <code>.popover-context</code> (CSS Anchor Positioning)</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>make:widget</code></th>
+                <td data-label="Polnisches Alias"><code>zrob:widget</code></td>
+                <td data-label="Deutsches Alias"><code>mache:widget</code></td>
+                <td data-label="Erzeugt">Speed Dial / Before-After Slider / Stepper / Share Bar</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>make:component</code></th>
+                <td data-label="Polnisches Alias" colspan="2">-</td>
+                <td data-label="Erzeugt">Gibt diese Liste aus (kein Generator)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="site-doc-note">
+          <h3>Die Option <code>-n, --count</code></h3>
+          <p>
+            Jeder Generator, der eine Liste variabler Länge erzeugt
+            (Menüpunkte, Tabellenzeilen, Diagrammschritte …), akzeptiert
+            <code>-n, --count &lt;n&gt;</code> - überspringt NUR die
+            Frage „wie viele?", der Rest des Assistenten (Beschriftungen,
+            Varianten, Farben) bleibt weiterhin interaktiv:
+          </p>
+        </div>
+
+        <div class="component-code">
+          <button class="btn-copy">Kopieren</button>
+          <pre><code>npx molique-jit make:modal
+npx molique-jit make:table --count 5</code></pre>
+        </div>
+
+        <p>
+          Am Ende jedes Generators wählen Sie, ob der Code direkt in der
+          Konsole ausgegeben wird (zum Kopieren mit der Maus) oder in
+          einer Datei gespeichert wird - das Tool überschreibt eine
+          vorhandene Datei nie ohne ausdrückliche Bestätigung.
+        </p>
+      </section>
+    </main>
 
 <include src="partials/footer-slim.de.html"></include>
 

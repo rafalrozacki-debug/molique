@@ -3,45 +3,32 @@
   <head>
     <include src="partials/head.html" locals='{"title":"Admin Panel - molique Docs","description":"molique admin panel reference: sidebar layout, width toggle, navigation with an expandable submenu (tree / drill-down), mobile Bottom Nav and a Faux Cutout header. Classes, variants and pitfalls."}'></include>
     <link rel="stylesheet" href="css/molique-style-admin.css?v={{ __version }}" />
-    <link rel="stylesheet" href="css/molique-style-docs.css?v={{ __version }}" />
   </head>
   <body>
 <include src="partials/navbar.en.html"></include>
-    <div class="admin-layout admin-layout-floating">
-      <!-- SIDEBAR -->
-      <include src="partials/docs-sidebar.en.html"></include>
+    <main class="site-doc">
+      <h1>Admin Panel (Dashboard)</h1>
+      <p class="site-lead">
+        A complete skeleton for CRM, ERP and B2B panels - a sidebar
+        layout, navigation with an expandable tree, and a "Faux
+        Cutout" header. Requires a separate
+        <code>molique-style-admin.css</code> file. A working panel is in the
+        <a href="examples-admin-layout.en">examples</a>.
+      </p>
 
-      <!-- MAIN CONTENT -->
-      <main class="admin-main">
-        <div class="docs-content-wrapper">
-          <div class="mb-5 pb-4 border-bottom">
-            <h1 class="text-11 fw-black mb-3">Admin Panel (Dashboard)</h1>
-            <p class="text-6 text-muted">
-              A complete skeleton for CRM, ERP and B2B panels - a sidebar
-              layout, navigation with an expandable tree, and a "Faux
-              Cutout" header. Requires a separate
-              <code>molique-style-admin.css</code> file - this page (like
-              every documentation page) is itself a live example of it. The
-              full layout is in the
-              <a href="examples-admin-layout.en">examples</a>.
-            </p>
-          </div>
+      <!-- 1. LAYOUT STRUCTURE                                   -->
+      <section>
+        <h2>1. Layout structure</h2>
+        <p>
+          Three classes split the screen into a sidebar and content.
+          <code>.admin-layout</code> is a two-column CSS Grid - a
+          variable controls the sidebar width, so the size variants
+          (below) don't need separate grid rules.
+        </p>
 
-          <!-- ===================================================== -->
-          <!-- 1. LAYOUT STRUCTURE                                   -->
-          <!-- ===================================================== -->
-          <section>
-            <h2 class="text-8 fw-bold mb-3">1. Layout structure</h2>
-            <p class="text-muted mb-4">
-              Three classes split the screen into a sidebar and content.
-              <code>.admin-layout</code> is a two-column CSS Grid - a
-              variable controls the sidebar width, so the size variants
-              (below) don't need separate grid rules.
-            </p>
-
-            <div class="component-code mb-4">
-              <button class="btn-copy">Copy</button>
-              <pre><code>&lt;div class="admin-layout"&gt;
+        <div class="component-code">
+          <button class="btn-copy">Copy</button>
+          <pre><code>&lt;div class="admin-layout"&gt;
   &lt;aside class="admin-sidebar"&gt;
     &lt;a href="#" class="admin-brand admin-logo-compact"&gt;Logo&lt;/a&gt;
     &lt;ul class="admin-nav"&gt;
@@ -57,138 +44,138 @@
     &lt;!-- Panel content --&gt;
   &lt;/main&gt;
 &lt;/div&gt;</code></pre>
-            </div>
+        </div>
 
-            <div class="table-wrapper mb-4">
-              <table class="table table-sm table-hover table-cards">
-                <thead class="thead-light">
-                  <tr>
-                    <th>Class</th>
-                    <th>What it does</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td data-label="Class"><code class="fw-bold">.admin-layout</code></td>
-                    <td data-label="What it does">
-                      A two-column grid. Below 768px the columns disappear -
-                      the sidebar becomes a horizontal bar at the bottom of
-                      the screen (Bottom Nav), and <code>.admin-main</code>
-                      takes up the full width.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Class"><code class="fw-bold">.admin-sidebar</code></td>
-                    <td data-label="What it does">
-                      <code>position: sticky</code> on desktop,
-                      <code>position: fixed</code> (bottom of the screen) on
-                      mobile. The background is always dark, regardless of
-                      light/dark theme - see pitfall #1.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Class"><code class="fw-bold">--admin-main-padding</code></td>
-                    <td data-label="What it does">The inner padding of <code>.admin-main</code>, 32 px by default. Up to 768 px <code>--admin-main-padding-mobile</code> applies, 12 px by default. Set it on <code>:root</code>. The bottom padding stays larger because the mobile navigation bar sits over it.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Class"><code class="fw-bold">.admin-main</code></td>
-                    <td data-label="What it does">The content column. It cuts off whatever is wider than itself (<code>overflow-x: clip</code>) but does not scroll on its own - the page does. That is what makes <code>.position-sticky</code> work inside the panel (since 1.7.54). Up to 1.7.53 this was <code>overflow-x: hidden</code>, which turned the column into a scroll container, so every sticky element scrolled away with the page.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Class"><code class="fw-bold">.admin-rail</code></td>
-                    <td data-label="What it does">An optional SECOND column between the sidebar and the content: sub-navigation, filters, a list of records. <strong>Deliberately without a background</strong> - it sits on <code>--bg-body</code>, so in floating mode it reads as the ground between two cards rather than a third card. The grid track is added by a <code>:has()</code> rule only once the element exists: an empty track would generate a second <code>gap</code> in floating mode and shift the layout of every page without a rail. It sticks like the sidebar. Width: <code>--admin-rail-width</code> (240px). On mobile the grid collapses to one column anyway, so the rail stacks ABOVE the content - it is not hidden, because silently losing content is undiagnosable.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Class"><code class="fw-bold">.admin-rail-hide-mobile</code></td>
-                    <td data-label="What it does">Opt-in: drops the rail below 768px. For rails that merely duplicate navigation available elsewhere - not for ones carrying content of their own.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Class"><code class="fw-bold">.admin-main</code></td>
-                    <td data-label="What it does">The content column. <code>overflow-x: hidden</code> - wide tables need their own <code>.table-wrapper</code>.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Class"><code class="fw-bold">.admin-brand</code></td>
-                    <td data-label="What it does">The sidebar logo - fits an image, SVG, or text, and never breaks the width.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Class"><code class="fw-bold">.sidebar-md</code> / <code>.sidebar-sm</code></td>
-                    <td data-label="What it does">
-                      On <code>.admin-layout</code>. They narrow the sidebar:
-                      <code>-md</code>
-                      = icon above a small caption, <code>-sm</code> = icons
-                      only. Usually applied by the toggle's JS (section 2),
-                      but they also work as a fixed class in the markup.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Class"><code class="fw-bold">.admin-layout-floating</code></td>
-                    <td data-label="What it does">Pulls the sidebar and content away from the window edges and rounds both corners. On mobile the gap disappears automatically.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Class"><code class="fw-bold">.admin-logo-hide</code> / <code>.admin-logo-compact</code></td>
-                    <td data-label="What it does">
-                      Logo behavior in <code>-md</code>/<code>-sm</code> and
-                      on mobile: hide it entirely or collapse it to a
-                      32×32px square badge.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Class"><code class="fw-bold">.admin-logo-swap</code></td>
-                    <td data-label="What it does">
-                      The third logo strategy: swap it for a different file.
-                      Two images inside <code>.admin-brand</code> -
-                      <code>.admin-logo-full</code> (wordmark, wide sidebar)
-                      and <code>.admin-logo-mark</code> (logomark,
-                      <code>-md</code>/<code>-sm</code> and mobile). A wordmark
-                      scaled down to 32px is unreadable, and a logomark is a
-                      separate asset, not a smaller rendering of the same one.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Class"><code class="fw-bold">.fade-bottom</code></td>
-                    <td data-label="What it does">
-                      Opt-in on <code>.admin-sidebar</code> or
-                      <code>.admin-main</code> - a fade gradient at the
-                      bottom of the scrollable area instead of a hard cutoff.
-                      The full variable list is in the
-                      <a href="docs-variables.en">variable reference</a>.
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+        <div class="overflow-auto">
+          <table class="table site-doc-table">
+            <thead>
+              <tr>
+                <th scope="col">Class</th>
+                <th scope="col">What it does</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>.admin-layout</code></th>
+                <td>
+                  A two-column grid. Below 768px the columns disappear -
+                  the sidebar becomes a horizontal bar at the bottom of
+                  the screen (Bottom Nav), and <code>.admin-main</code>
+                  takes up the full width.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.admin-sidebar</code></th>
+                <td>
+                  <code>position: sticky</code> on desktop,
+                  <code>position: fixed</code> (bottom of the screen) on
+                  mobile. The background is always dark, regardless of
+                  light/dark theme - see pitfall #1.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>--admin-main-padding</code></th>
+                <td>The inner padding of <code>.admin-main</code>, 32 px by default. Up to 768 px <code>--admin-main-padding-mobile</code> applies, 12 px by default. Set it on <code>:root</code>. The bottom padding stays larger because the mobile navigation bar sits over it.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.admin-main</code></th>
+                <td>The content column. It cuts off whatever is wider than itself (<code>overflow-x: clip</code>) but does not scroll on its own - the page does. That is what makes <code>.position-sticky</code> work inside the panel (since 1.7.54). Up to 1.7.53 this was <code>overflow-x: hidden</code>, which turned the column into a scroll container, so every sticky element scrolled away with the page.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.admin-rail</code></th>
+                <td>An optional SECOND column between the sidebar and the content: sub-navigation, filters, a list of records. <strong>Deliberately without a background</strong> - it sits on <code>--bg-body</code>, so in floating mode it reads as the ground between two cards rather than a third card. The grid track is added by a <code>:has()</code> rule only once the element exists: an empty track would generate a second <code>gap</code> in floating mode and shift the layout of every page without a rail. It sticks like the sidebar. Width: <code>--admin-rail-width</code> (240px). On mobile the grid collapses to one column anyway, so the rail stacks ABOVE the content - it is not hidden, because silently losing content is undiagnosable.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.admin-rail-hide-mobile</code></th>
+                <td>Opt-in: drops the rail below 768px. For rails that merely duplicate navigation available elsewhere - not for ones carrying content of their own.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.admin-main</code></th>
+                <td>The content column. <code>overflow-x: hidden</code> - wide tables need their own <code>.table-wrapper</code>.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.admin-brand</code></th>
+                <td>The sidebar logo - fits an image, SVG, or text, and never breaks the width.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.sidebar-md</code>  <code>.sidebar-sm</code></th>
+                <td>
+                  On <code>.admin-layout</code>. They narrow the sidebar:
+                  <code>-md</code>
+                  = icon above a small caption, <code>-sm</code> = icons
+                  only. Usually applied by the toggle's JS (section 2),
+                  but they also work as a fixed class in the markup.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.admin-layout-floating</code></th>
+                <td>Pulls the sidebar and content away from the window edges and rounds both corners. On mobile the gap disappears automatically.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.admin-logo-hide</code>  <code>.admin-logo-compact</code></th>
+                <td>
+                  Logo behavior in <code>-md</code>/<code>-sm</code> and
+                  on mobile: hide it entirely or collapse it to a
+                  32×32px square badge.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.admin-logo-swap</code></th>
+                <td>
+                  The third logo strategy: swap it for a different file.
+                  Two images inside <code>.admin-brand</code> -
+                  <code>.admin-logo-full</code> (wordmark, wide sidebar)
+                  and <code>.admin-logo-mark</code> (logomark,
+                  <code>-md</code>/<code>-sm</code> and mobile). A wordmark
+                  scaled down to 32px is unreadable, and a logomark is a
+                  separate asset, not a smaller rendering of the same one.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.fade-bottom</code></th>
+                <td>
+                  Opt-in on <code>.admin-sidebar</code> or
+                  <code>.admin-main</code> - a fade gradient at the
+                  bottom of the scrollable area instead of a hard cutoff.
+                  The full variable list is in the
+                  <a href="docs-variables.en">variable reference</a>.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
-            <h3 class="text-6 fw-bold mb-2 mt-4">The second column (<code>.admin-rail</code>)</h3>
-            <p class="text-muted mb-3">
-              An optional column between the sidebar and the content - for sub-navigation, filters or a list of records. It has no background of its own, so in floating mode it reads as the ground between two cards rather than a third card. The preview is squeezed to the height of the box; in production both side columns are screen-tall and stick while the page scrolls.
-            </p>
+        <h3>The second column (<code>.admin-rail</code>)</h3>
+        <p>
+          An optional column between the sidebar and the content - for sub-navigation, filters or a list of records. It has no background of its own, so in floating mode it reads as the ground between two cards rather than a third card. The preview is squeezed to the height of the box; in production both side columns are screen-tall and stick while the page scrolls.
+        </p>
 
-            <div class="component-showcase mb-4">
-              <div class="component-preview w-100">
-                <div
-                  class="admin-layout admin-layout-floating w-100"
-                  style="min-height: 0; --current-sidebar-width: 96px; --admin-rail-width: 140px"
-                >
-                  <aside class="admin-sidebar" style="position: static; height: auto">
-                    <span class="admin-brand text-center text-2">Logo</span>
-                  </aside>
-                  <div class="admin-rail" style="position: static; height: auto">
-                    <span class="text-2 fw-semibold">Filters</span>
-                    <span class="text-2 fw-semibold">All</span>
-                    <span class="text-2 text-muted">Active</span>
-                    <span class="text-2 text-muted">Finished</span>
-                  </div>
-                  <!-- Podgląd używa div zamiast znacznika main: strona ma już
-                       swój własny, a zagnieżdżony byłby nieprawidłowym HTML-em.
-                       W snippecie obok znacznik zostaje - tam jest poprawny. -->
-                  <div class="admin-main" style="padding: calc(var(--spacing-unit) * 3)">
-                    <span class="text-2 fw-semibold">Content</span>
-                  </div>
-                </div>
+        <div class="component-showcase">
+          <div class="component-preview w-100">
+            <div
+              class="admin-layout admin-layout-floating w-100"
+              style="min-height: 0; --current-sidebar-width: 96px; --admin-rail-width: 140px"
+            >
+              <aside class="admin-sidebar" style="position: static; height: auto">
+                <span class="admin-brand text-center text-2">Logo</span>
+              </aside>
+              <div class="admin-rail" style="position: static; height: auto">
+                <span class="text-2 fw-semibold">Filters</span>
+                <span class="text-2 fw-semibold">All</span>
+                <span class="text-2 text-muted">Active</span>
+                <span class="text-2 text-muted">Finished</span>
               </div>
-              <div class="component-code">
-                <button class="btn-copy">Copy</button>
-                <pre><code>&lt;div class="admin-layout admin-layout-floating"&gt;
+              <!-- Podgląd używa div zamiast znacznika main: strona ma już
+                   swój własny, a zagnieżdżony byłby nieprawidłowym HTML-em.
+                   W snippecie obok znacznik zostaje - tam jest poprawny. -->
+              <div class="admin-main" style="padding: calc(var(--spacing-unit) * 3)">
+                <span class="text-2 fw-semibold">Content</span>
+              </div>
+            </div>
+          </div>
+          <div class="component-code">
+            <button class="btn-copy">Copy</button>
+            <pre><code>&lt;div class="admin-layout admin-layout-floating"&gt;
   &lt;aside class="admin-sidebar"&gt;…&lt;/aside&gt;
 
   &lt;!-- No background: it sits on --bg-body --&gt;
@@ -199,36 +186,36 @@
 
   &lt;main class="admin-main"&gt;…&lt;/main&gt;
 &lt;/div&gt;</code></pre>
-              </div>
-            </div>
+          </div>
+        </div>
 
-            <div class="component-code mb-4">
-              <button class="btn-copy">Copy</button>
-              <pre><code>&lt;!-- Wordmark in the wide sidebar, logomark in -md/-sm and on mobile --&gt;
+        <div class="component-code">
+          <button class="btn-copy">Copy</button>
+          <pre><code>&lt;!-- Wordmark in the wide sidebar, logomark in -md/-sm and on mobile --&gt;
 &lt;a href="#" class="admin-brand admin-logo-swap"&gt;
   &lt;img class="admin-logo-full" src="img/logo.svg" alt="Company name"&gt;
   &lt;img class="admin-logo-mark" src="img/logomark.svg" alt=""&gt;
 &lt;/a&gt;</code></pre>
-            </div>
+        </div>
 
-            <div class="p-4 bg-surface border rounded-2">
-              <h3 class="fw-bold text-5 mb-2">Controlled by variables, not just classes</h3>
-              <p class="text-4 text-muted m-0">
-                The sidebar's colors (<code>--sidebar-bg</code>,
-                <code>--sidebar-text</code>…), the floating variant's
-                radii, and the height of the <code>.fade-bottom</code>
-                gradient are all CSS variables - a full description of each
-                is in the
-                <a href="docs-variables.en">variable reference</a>, in
-                the "Admin panel" and "Admin panel sidebar" sections.
-              </p>
-            </div>
+        <div class="site-doc-note">
+          <h3>Controlled by variables, not just classes</h3>
+          <p>
+            The sidebar's colors (<code>--sidebar-bg</code>,
+            <code>--sidebar-text</code>…), the floating variant's
+            radii, and the height of the <code>.fade-bottom</code>
+            gradient are all CSS variables - a full description of each
+            is in the
+            <a href="docs-variables.en">variable reference</a>, in
+            the "Admin panel" and "Admin panel sidebar" sections.
+          </p>
+        </div>
 
-            <h3 class="text-6 fw-bold mb-2 mt-5">A bar above the whole panel: <code>.admin-topbar</code></h3>
-            <p class="text-muted mb-3">Since v1.8.5. The first child of <code>.admin-layout</code>, across all columns: logo, search and quick actions (notifications, account). It sticks to the top of the window, and the sidebar and the rail stick <strong>under it</strong>. It is the frame of the whole panel, the same on every page. The title of a given page and its buttons stay in <code>.dashboard-header</code> inside the content.</p>
-            <div class="component-code mb-4">
-              <button class="btn-copy">Copy</button>
-              <pre><code>&lt;div class="admin-layout"&gt;
+        <h3>A bar above the whole panel: <code>.admin-topbar</code></h3>
+        <p>Since v1.8.5. The first child of <code>.admin-layout</code>, across all columns: logo, search and quick actions (notifications, account). It sticks to the top of the window, and the sidebar and the rail stick <strong>under it</strong>. It is the frame of the whole panel, the same on every page. The title of a given page and its buttons stay in <code>.dashboard-header</code> inside the content.</p>
+        <div class="component-code">
+          <button class="btn-copy">Copy</button>
+          <pre><code>&lt;div class="admin-layout"&gt;
   &lt;header class="admin-topbar"&gt;
     &lt;button type="button" id="molique-sidebar-toggle" class="admin-nav-link" aria-label="Collapse menu"&gt;
       &lt;span class="sidebar-toggle-icon"&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt;
@@ -248,78 +235,76 @@
   &lt;aside class="admin-sidebar"&gt;...&lt;/aside&gt;
   &lt;main class="admin-main"&gt;...&lt;/main&gt;
 &lt;/div&gt;</code></pre>
-            </div>
-            <div class="table-wrapper mb-4">
-              <table class="table table-sm table-hover table-cards">
-                <thead class="thead-light">
-                  <tr>
-                    <th>Class</th>
-                    <th>What it does</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td data-label="Class"><code class="fw-bold">.admin-topbar</code></td>
-                    <td data-label="What it does">The bar: height <code>--admin-topbar-height</code> (3.5rem), background <code>--admin-topbar-bg</code> (<code>--bg-surface</code>), a line underneath. In <code>.admin-layout-floating</code> a card like the sidebar and the content.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Class"><code class="fw-bold">.admin-topbar-brand</code></td>
-                    <td data-label="What it does">Logo or name; an image fits the bar height, text does not wrap.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Class"><code class="fw-bold">.admin-topbar-search</code></td>
-                    <td data-label="What it does">Grows into the free space up to 28rem, and on a narrow screen gives way first.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Class"><code class="fw-bold">.admin-topbar-actions</code></td>
-                    <td data-label="What it does">Pushed to the end of the bar. The badge on the bell is <a href="docs-buttons">.indicator</a>.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Class"><code>#molique-sidebar-toggle</code></td>
-                    <td data-label="What it does">Can sit in the bar: it is then a 44 px square in the bar's colours, and on a phone it disappears (the sidebar is the bottom bar there).</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <div class="grid-md-cols-2 gap-3">
-              <div class="p-4 bg-surface border rounded-2">
-                <h4 class="fw-bold text-5 mb-2">The height is a token, not the content</h4>
-                <p class="text-4 text-muted m-0">The sidebar has to know where the bar ends, and CSS cannot measure one element for another. That is why the bar has a fixed height from <code>--admin-topbar-height</code>. A bigger logo or two rows in the bar: raise the token on <code>:root</code>, or the content gets cut off.</p>
-              </div>
-              <div class="p-4 bg-surface border rounded-2">
-                <h4 class="fw-bold text-5 mb-2">On a phone</h4>
-                <p class="text-4 text-muted m-0">The bar stays at the top, edge to edge, and the sidebar is the bottom bar as always. With a site navbar above the whole layout, the bar and the sidebar move down by <code>--navbar-h</code>.</p>
-              </div>
-            </div>
-          </section>
+        </div>
+        <div class="overflow-auto">
+          <table class="table site-doc-table">
+            <thead>
+              <tr>
+                <th scope="col">Class</th>
+                <th scope="col">What it does</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>.admin-topbar</code></th>
+                <td>The bar: height <code>--admin-topbar-height</code> (3.5rem), background <code>--admin-topbar-bg</code> (<code>--bg-surface</code>), a line underneath. In <code>.admin-layout-floating</code> a card like the sidebar and the content.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.admin-topbar-brand</code></th>
+                <td>Logo or name; an image fits the bar height, text does not wrap.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.admin-topbar-search</code></th>
+                <td>Grows into the free space up to 28rem, and on a narrow screen gives way first.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.admin-topbar-actions</code></th>
+                <td>Pushed to the end of the bar. The badge on the bell is <a href="docs-buttons">.indicator</a>.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>#molique-sidebar-toggle</code></th>
+                <td>Can sit in the bar: it is then a 44 px square in the bar's colours, and on a phone it disappears (the sidebar is the bottom bar there).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="grid-md-cols-2 gap-3">
+          <div class="site-doc-note">
+            <h4>The height is a token, not the content</h4>
+            <p>The sidebar has to know where the bar ends, and CSS cannot measure one element for another. That is why the bar has a fixed height from <code>--admin-topbar-height</code>. A bigger logo or two rows in the bar: raise the token on <code>:root</code>, or the content gets cut off.</p>
+          </div>
+          <div class="site-doc-note">
+            <h4>On a phone</h4>
+            <p>The bar stays at the top, edge to edge, and the sidebar is the bottom bar as always. With a site navbar above the whole layout, the bar and the sidebar move down by <code>--navbar-h</code>.</p>
+          </div>
+        </div>
+      </section>
 
-          <!-- ===================================================== -->
-          <!-- 2. WIDTH TOGGLE                                       -->
-          <!-- ===================================================== -->
-          <section>
-            <h2 class="text-8 fw-bold mb-3">2. Sidebar width toggle</h2>
-            <p class="text-muted mb-4">
-              A single button cyclically toggles the sidebar through three
-              widths: full → <code>.sidebar-md</code> →
-              <code>.sidebar-sm</code> → back to full. The hamburger icon
-              morphs into an arrow in step with the changes, and the choice
-              is remembered in <code>localStorage</code> between visits.
-            </p>
+      <!-- 2. WIDTH TOGGLE                                       -->
+      <section>
+        <h2>2. Sidebar width toggle</h2>
+        <p>
+          A single button cyclically toggles the sidebar through three
+          widths: full → <code>.sidebar-md</code> →
+          <code>.sidebar-sm</code> → back to full. The hamburger icon
+          morphs into an arrow in step with the changes, and the choice
+          is remembered in <code>localStorage</code> between visits.
+        </p>
 
-            <div class="p-4 bg-surface border rounded-2 mb-4">
-              <h3 class="fw-bold text-5 mb-2">The logic lives in the core, not the autoloader</h3>
-              <p class="text-4 text-muted m-0">
-                Unlike most interactive components, handling
-                <code>#molique-sidebar-toggle</code> isn't a separate,
-                lazily loaded module - it lives permanently in
-                <code>molique-script.js</code>. Just add a button with the
-                right ID to the markup, no registration needed.
-              </p>
-            </div>
+        <div class="site-doc-note">
+          <h3>The logic lives in the core, not the autoloader</h3>
+          <p>
+            Unlike most interactive components, handling
+            <code>#molique-sidebar-toggle</code> isn't a separate,
+            lazily loaded module - it lives permanently in
+            <code>molique-script.js</code>. Just add a button with the
+            right ID to the markup, no registration needed.
+          </p>
+        </div>
 
-            <div class="component-code mb-4">
-              <button class="btn-copy">Copy</button>
-              <pre><code>&lt;!-- Usually at the bottom of .admin-nav, in a separate block pinned to the bottom --&gt;
+        <div class="component-code">
+          <button class="btn-copy">Copy</button>
+          <pre><code>&lt;!-- Usually at the bottom of .admin-nav, in a separate block pinned to the bottom --&gt;
 &lt;ul class="admin-nav admin-nav-bottom"&gt;
   &lt;li&gt;
     &lt;button type="button" id="molique-sidebar-toggle" class="admin-nav-link"&gt;
@@ -330,197 +315,192 @@
     &lt;/button&gt;
   &lt;/li&gt;
 &lt;/ul&gt;</code></pre>
-            </div>
+        </div>
 
-            <div class="table-wrapper">
-              <table class="table table-sm table-hover table-cards">
-                <thead class="thead-light">
-                  <tr>
-                    <th>Class / attribute</th>
-                    <th>What it does</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td data-label="Class"><code class="fw-bold">#molique-sidebar-toggle</code></td>
-                    <td data-label="What it does">
-                      An ID, not a class -
-                      <code>molique-script.js</code> looks for it with a
-                      <code>getElementById</code>-style
-                      <code>querySelector</code>. It must be
-                      <strong>exactly this</strong> identifier and appear
-                      only once on the page.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Class"><code class="fw-bold">.sidebar-toggle-icon</code></td>
-                    <td data-label="What it does">
-                      Requires exactly <strong>three</strong> empty
-                      <code>&lt;span&gt;</code>s inside - CSS positions them
-                      via <code>:nth-child</code> to produce three different
-                      shapes (hamburger / asymmetric lines / arrow).
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+        <div class="overflow-auto">
+          <table class="table site-doc-table">
+            <thead>
+              <tr>
+                <th scope="col">Class / attribute</th>
+                <th scope="col">What it does</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>#molique-sidebar-toggle</code></th>
+                <td>
+                  An ID, not a class -
+                  <code>molique-script.js</code> looks for it with a
+                  <code>getElementById</code>-style
+                  <code>querySelector</code>. It must be
+                  <strong>exactly this</strong> identifier and appear
+                  only once on the page.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.sidebar-toggle-icon</code></th>
+                <td>
+                  Requires exactly <strong>three</strong> empty
+                  <code>&lt;span&gt;</code>s inside - CSS positions them
+                  via <code>:nth-child</code> to produce three different
+                  shapes (hamburger / asymmetric lines / arrow).
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
-            <div class="p-4 bg-surface border rounded-2">
-              <h3 class="fw-bold text-5 mb-2">Anti-FOUC: the script in &lt;head&gt; is mandatory</h3>
-              <p class="text-4 text-muted m-0">
-                The width choice is saved to <code>localStorage</code>, but
-                <code>molique-script.js</code> only reads it on
-                <code>DOMContentLoaded</code> - that is, AFTER the first
-                render. Without an extra step, a returning user with a
-                collapsed sidebar would see it full-width first, then narrow
-                a moment later. The fix: a small,
-                <strong>synchronous</strong> script (no
-                <code>defer</code>/<code>async</code>) right at the top of
-                <code>&lt;head&gt;</code>, which reads
-                <code>localStorage</code> and applies the
-                <code>sidebar-md</code>/<code>sidebar-sm</code> class
-                directly to <code>&lt;html&gt;</code> before the browser
-                draws anything - the same mechanism also sets
-                <code>data-theme</code> for the light/dark theme. In this
-                project the script lives in
-                <code>partials/head.html</code> and reaches every page
-                automatically; in a new deployment you must copy it by hand
-                along with the mirrored CSS rules
-                (<code>:root.sidebar-md</code> / <code>:root.sidebar-sm</code>
-                in <code>_admin-layout.scss</code>) - without them, saving
-                to <code>localStorage</code> alone does nothing.
-              </p>
-            </div>
-          </section>
+        <div class="site-doc-note">
+          <h3>Anti-FOUC: the script in &lt;head&gt; is mandatory</h3>
+          <p>
+            The width choice is saved to <code>localStorage</code>, but
+            <code>molique-script.js</code> only reads it on
+            <code>DOMContentLoaded</code> - that is, AFTER the first
+            render. Without an extra step, a returning user with a
+            collapsed sidebar would see it full-width first, then narrow
+            a moment later. The fix: a small,
+            <strong>synchronous</strong> script (no
+            <code>defer</code>/<code>async</code>) right at the top of
+            <code>&lt;head&gt;</code>, which reads
+            <code>localStorage</code> and applies the
+            <code>sidebar-md</code>/<code>sidebar-sm</code> class
+            directly to <code>&lt;html&gt;</code> before the browser
+            draws anything - the same mechanism also sets
+            <code>data-theme</code> for the light/dark theme. In this
+            project the script lives in
+            <code>partials/head.html</code> and reaches every page
+            automatically; in a new deployment you must copy it by hand
+            along with the mirrored CSS rules
+            (<code>:root.sidebar-md</code> / <code>:root.sidebar-sm</code>
+            in <code>_admin-layout.scss</code>) - without them, saving
+            to <code>localStorage</code> alone does nothing.
+          </p>
+        </div>
+      </section>
 
-          <!-- ===================================================== -->
-          <!-- 3. NAVIGATION - LINKS                                 -->
-          <!-- ===================================================== -->
-          <section>
-            <h2 class="text-8 fw-bold mb-3">3. Navigation - links</h2>
-            <p class="text-muted mb-4">
-              A flat list of links. On desktop a column, below 768px a
-              horizontal bar (Bottom Nav) - the same markup, zero
-              conditionals in the HTML.
-            </p>
+      <!-- 3. NAVIGATION - LINKS                                 -->
+      <section>
+        <h2>3. Navigation - links</h2>
+        <p>
+          A flat list of links. On desktop a column, below 768px a
+          horizontal bar (Bottom Nav) - the same markup, zero
+          conditionals in the HTML.
+        </p>
 
-            <div class="table-wrapper">
-              <table class="table table-sm table-hover table-cards">
-                <thead class="thead-light">
-                  <tr>
-                    <th>Class</th>
-                    <th>What it does</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td data-label="Class"><code class="fw-bold">.admin-nav</code></td>
-                    <td data-label="What it does">On a <code>&lt;ul&gt;</code>. A column on desktop, a horizontal bar on mobile.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Class"><code class="fw-bold">.admin-nav-link</code></td>
-                    <td data-label="What it does">
-                      On an <code>&lt;a&gt;</code> (or
-                      <code>&lt;button&gt;</code> for an action, as in
-                      section 2). The <code>.nav-text</code> child is
-                      optional, but required if you want the caption to hide
-                      in <code>.sidebar-sm</code>.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Class"><code class="fw-bold">.admin-nav-link.is-active</code></td>
-                    <td data-label="What it does">The current item - <code>--primary</code> background. Set it manually or hook up <code>molique-admin-nav-active.js</code> (below).</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Class"><code class="fw-bold">.admin-nav-divider</code></td>
-                    <td data-label="What it does">A horizontal line separating groups of links. Disappears on mobile.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Class"><code class="fw-bold">.admin-nav-bottom</code></td>
-                    <td data-label="What it does">
-                      On a separate <code>&lt;ul class="admin-nav"&gt;</code>
-                      - <code>margin-top: auto</code> pins it to the very
-                      bottom of the sidebar (e.g. a "Settings" link or the
-                      toggle from section 2). Hidden on mobile.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Class"><code class="fw-bold">.mobile-only-nav-item</code></td>
-                    <td data-label="What it does">An item visible ONLY in Bottom Nav - a duplicated link outside the five main icons (see section 5).</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+        <div class="overflow-auto">
+          <table class="table site-doc-table">
+            <thead>
+              <tr>
+                <th scope="col">Class</th>
+                <th scope="col">What it does</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>.admin-nav</code></th>
+                <td>On a <code>&lt;ul&gt;</code>. A column on desktop, a horizontal bar on mobile.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.admin-nav-link</code></th>
+                <td>
+                  On an <code>&lt;a&gt;</code> (or
+                  <code>&lt;button&gt;</code> for an action, as in
+                  section 2). The <code>.nav-text</code> child is
+                  optional, but required if you want the caption to hide
+                  in <code>.sidebar-sm</code>.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.admin-nav-link.is-active</code></th>
+                <td>The current item - <code>--primary</code> background. Set it manually or hook up <code>molique-admin-nav-active.js</code> (below).</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.admin-nav-divider</code></th>
+                <td>A horizontal line separating groups of links. Disappears on mobile.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.admin-nav-bottom</code></th>
+                <td>
+                  On a separate <code>&lt;ul class="admin-nav"&gt;</code>
+                  - <code>margin-top: auto</code> pins it to the very
+                  bottom of the sidebar (e.g. a "Settings" link or the
+                  toggle from section 2). Hidden on mobile.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.mobile-only-nav-item</code></th>
+                <td>An item visible ONLY in Bottom Nav - a duplicated link outside the five main icons (see section 5).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
-            <div class="p-4 bg-surface border rounded-2 mt-4">
-              <h3 class="fw-bold text-5 mb-2">Active item from the URL</h3>
-              <p class="text-4 text-muted m-0">
-                A sidebar with no submenu (like the one on the left of this
-                page) can use the
-                <code>js/modules/molique-admin-nav-active.js</code> module
-                instead of a manual <code>.is-active</code> (auto-loaded
-                whenever <code>.admin-nav</code> is present) - it applies
-                the class to whichever <code>.admin-nav-link</code> matches
-                the current URL, including its duplicate in the mobile bar.
-                Don't hard-code the active state into a shared partial -
-                the sidebar is often one file shared by many pages.
-              </p>
-              <p class="text-4 text-muted mt-3 mb-0">
-                <strong>A page deeper than the menu (since 1.7.54).</strong>
-                When no link points at the current address exactly, the one
-                whose path is the longest start of the address lights up,
-                counted in whole segments: <code>/stock/</code> on the card
-                <code>/stock/item/5/</code>, but not on
-                <code>/stockroom/</code>. The link to the nav's root
-                (<code>/</code>, or e.g. <code>/app/</code> for a panel in a
-                subfolder) only lights up on itself - otherwise it would be
-                lit on every unknown page. Full addresses
-                (<code>https://…</code>) on the same domain count the same as
-                relative ones - up to 1.7.53 the module skipped them.
-              </p>
-            </div>
-          </section>
+        <div class="site-doc-note">
+          <h3>Active item from the URL</h3>
+          <p>
+            A sidebar with no submenu can use the
+            <code>js/modules/molique-admin-nav-active.js</code> module
+            instead of a manual <code>.is-active</code> (auto-loaded
+            whenever <code>.admin-nav</code> is present) - it applies
+            the class to whichever <code>.admin-nav-link</code> matches
+            the current URL, including its duplicate in the mobile bar.
+            Don't hard-code the active state into a shared partial -
+            the sidebar is often one file shared by many pages.
+          </p>
+          <p>
+            <strong>A page deeper than the menu (since 1.7.54).</strong>
+            When no link points at the current address exactly, the one
+            whose path is the longest start of the address lights up,
+            counted in whole segments: <code>/stock/</code> on the card
+            <code>/stock/item/5/</code>, but not on
+            <code>/stockroom/</code>. The link to the nav's root
+            (<code>/</code>, or e.g. <code>/app/</code> for a panel in a
+            subfolder) only lights up on itself - otherwise it would be
+            lit on every unknown page. Full addresses
+            (<code>https://…</code>) on the same domain count the same as
+            relative ones - up to 1.7.53 the module skipped them.
+          </p>
+        </div>
+      </section>
 
-          <!-- ===================================================== -->
-          <!-- 4. SUBMENU - TREE / DRILL-DOWN                        -->
-          <!-- ===================================================== -->
-          <section>
-            <h2 class="text-8 fw-bold mb-3">4. Submenu - tree / drill-down</h2>
-            <p class="text-muted mb-4">
-              An expandable group of links built on native
-              <code>&lt;details&gt;</code>. The same markup renders three
-              different ways depending on the sidebar width - no variants
-              needed in the HTML.
-            </p>
+      <!-- 4. SUBMENU - TREE / DRILL-DOWN                        -->
+      <section>
+        <h2>4. Submenu - tree / drill-down</h2>
+        <p>
+          An expandable group of links built on native
+          <code>&lt;details&gt;</code>. The same markup renders three
+          different ways depending on the sidebar width - no variants
+          needed in the HTML.
+        </p>
 
-            <div class="table-wrapper mb-4">
-              <table class="table table-hover table-cards">
-                <thead class="thead-dark">
-                  <tr>
-                    <th>Context</th>
-                    <th>Behavior</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td data-label="Context">Full sidebar (no modifier)</td>
-                    <td data-label="Behavior">A classic tree - the list slides out below the item, pushing the rest of the sidebar down.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Context"><code>.sidebar-md</code> / <code>.sidebar-sm</code></td>
-                    <td data-label="Behavior">Drill-down: the submenu covers the ENTIRE sidebar (below the logo), and the <code>&lt;summary&gt;</code> turns into a "Back" bar.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Context">Mobile (Bottom Nav, &lt;768px)</td>
-                    <td data-label="Behavior">The same drill-down, but as a full-screen overlay sliding in from the bottom.</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+        <div class="overflow-auto">
+          <table class="table site-doc-table">
+            <thead>
+              <tr>
+                <th scope="col">Context</th>
+                <th scope="col">Behavior</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Full sidebar (no modifier)</th>
+                <td>A classic tree - the list slides out below the item, pushing the rest of the sidebar down.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.sidebar-md</code>  <code>.sidebar-sm</code></th>
+                <td>Drill-down: the submenu covers the ENTIRE sidebar (below the logo), and the <code>&lt;summary&gt;</code> turns into a "Back" bar.</td>
+              </tr>
+              <tr>
+                <th scope="row">Mobile (Bottom Nav, &lt;768px)</th>
+                <td>The same drill-down, but as a full-screen overlay sliding in from the bottom.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
-            <div class="component-code mb-4">
-              <button class="btn-copy">Copy</button>
-              <pre><code>&lt;details class="admin-nav-submenu"&gt;
+        <div class="component-code">
+          <button class="btn-copy">Copy</button>
+          <pre><code>&lt;details class="admin-nav-submenu"&gt;
   &lt;summary class="admin-nav-link"&gt;
     &lt;span class="nav-text"&gt;Finance&lt;/span&gt;
   &lt;/summary&gt;
@@ -529,105 +509,103 @@
     &lt;a href="#" class="admin-nav-submenu-link is-active"&gt;Payments&lt;/a&gt;
   &lt;/div&gt;
 &lt;/details&gt;</code></pre>
-            </div>
+        </div>
 
-            <div class="component-showcase mb-4">
-              <div class="component-preview justify-content-center" style="background-image: none; background-color: var(--bg-body);">
-                <nav style="width: 220px; background-color: var(--sidebar-bg); border-radius: var(--border-radius); padding: calc(var(--spacing-unit) * 2);">
-                  <ul class="admin-nav">
-                    <li><a href="#" class="admin-nav-link"><span class="nav-text">Dashboard</span></a></li>
-                    <li>
-                      <details class="admin-nav-submenu" open>
-                        <summary class="admin-nav-link is-active">
-                          <span class="nav-text">Finance</span>
-                        </summary>
-                        <div class="admin-nav-submenu-list">
-                          <a href="#" class="admin-nav-submenu-link">Invoices</a>
-                          <a href="#" class="admin-nav-submenu-link is-active">Payments</a>
-                        </div>
-                      </details>
-                    </li>
-                    <li><a href="#" class="admin-nav-link"><span class="nav-text">Clients</span></a></li>
-                  </ul>
-                </nav>
-              </div>
-              <div class="component-code">
-                <button class="btn-copy">Copy</button>
-                <pre><code>&lt;!-- Starting state: NO open attribute, see pitfall #3 --&gt;
+        <div class="component-showcase">
+          <div class="component-preview justify-content-center" style="background-image: none; background-color: var(--bg-body);">
+            <nav style="width: 220px; background-color: var(--sidebar-bg); border-radius: var(--border-radius); padding: calc(var(--spacing-unit) * 2);">
+              <ul class="admin-nav">
+                <li><a href="#" class="admin-nav-link"><span class="nav-text">Dashboard</span></a></li>
+                <li>
+                  <details class="admin-nav-submenu" open>
+                    <summary class="admin-nav-link is-active">
+                      <span class="nav-text">Finance</span>
+                    </summary>
+                    <div class="admin-nav-submenu-list">
+                      <a href="#" class="admin-nav-submenu-link">Invoices</a>
+                      <a href="#" class="admin-nav-submenu-link is-active">Payments</a>
+                    </div>
+                  </details>
+                </li>
+                <li><a href="#" class="admin-nav-link"><span class="nav-text">Clients</span></a></li>
+              </ul>
+            </nav>
+          </div>
+          <div class="component-code">
+            <button class="btn-copy">Copy</button>
+            <pre><code>&lt;!-- Starting state: NO open attribute, see pitfall #3 --&gt;
 &lt;details class="admin-nav-submenu"&gt;…&lt;/details&gt;</code></pre>
-              </div>
-            </div>
+          </div>
+        </div>
 
-            <div class="table-wrapper">
-              <table class="table table-sm table-hover table-cards">
-                <thead class="thead-light">
-                  <tr>
-                    <th>Class</th>
-                    <th>What it does</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td data-label="Class"><code class="fw-bold">.admin-nav-submenu</code></td>
-                    <td data-label="What it does">On a <code>&lt;details&gt;</code>. The native mechanism handles opening - CSS and JS only attach the visual style and animations.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Class"><code class="fw-bold">.admin-nav-submenu-list</code></td>
-                    <td data-label="What it does">A direct child of <code>&lt;details&gt;</code>, alongside <code>&lt;summary&gt;</code> - don't nest it deeper, the rules target <code>:scope &gt;</code>.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Class"><code class="fw-bold">.admin-nav-submenu-link</code></td>
-                    <td data-label="What it does">A single link inside the submenu. <code>.is-active</code> variant works the same as on top-level links.</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+        <div class="overflow-auto">
+          <table class="table site-doc-table">
+            <thead>
+              <tr>
+                <th scope="col">Class</th>
+                <th scope="col">What it does</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>.admin-nav-submenu</code></th>
+                <td>On a <code>&lt;details&gt;</code>. The native mechanism handles opening - CSS and JS only attach the visual style and animations.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.admin-nav-submenu-list</code></th>
+                <td>A direct child of <code>&lt;details&gt;</code>, alongside <code>&lt;summary&gt;</code> - don't nest it deeper, the rules target <code>:scope &gt;</code>.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.admin-nav-submenu-link</code></th>
+                <td>A single link inside the submenu. <code>.is-active</code> variant works the same as on top-level links.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
-            <div class="p-4 bg-surface border rounded-2 mt-4">
-              <h3 class="fw-bold text-5 mb-2">JS module: <code>molique-admin-nav.js</code></h3>
-              <p class="text-4 text-muted m-0">
-                Auto-loaded whenever <code>.admin-nav-submenu</code> is
-                present. It highlights the active branch from the URL, on
-                mobile it prevents that branch from auto-expanding on page
-                load, it animates the drill-down's exit (the native
-                <code>&lt;details&gt;</code> hides its content instantly, so
-                the module adds an <code>.is-closing</code> class for the
-                duration of the animation and only removes <code>open</code>
-                once it's finished), it closes on <kbd>Esc</kbd>, and -
-                <strong>on mobile devices only</strong> - opening one
-                submenu closes the others.
-              </p>
-              <p class="text-4 text-muted mt-3 mb-0">
-                A branch also lights up on pages deeper in its section that
-                none of its links point at (since 1.7.54). The section is the
-                common start of the branch's link addresses: for
-                <code>/rentals/contracts/</code> and
-                <code>/rentals/investors/</code> it is
-                <code>/rentals/</code>, so on the card
-                <code>/rentals/contract/12/</code> the branch name lights up,
-                with no item. A branch whose links share no common start
-                lights up only through its links.
-              </p>
-            </div>
-          </section>
+        <div class="site-doc-note">
+          <h3>JS module: <code>molique-admin-nav.js</code></h3>
+          <p>
+            Auto-loaded whenever <code>.admin-nav-submenu</code> is
+            present. It highlights the active branch from the URL, on
+            mobile it prevents that branch from auto-expanding on page
+            load, it animates the drill-down's exit (the native
+            <code>&lt;details&gt;</code> hides its content instantly, so
+            the module adds an <code>.is-closing</code> class for the
+            duration of the animation and only removes <code>open</code>
+            once it's finished), it closes on <kbd>Esc</kbd>, and -
+            <strong>on mobile devices only</strong> - opening one
+            submenu closes the others.
+          </p>
+          <p>
+            A branch also lights up on pages deeper in its section that
+            none of its links point at (since 1.7.54). The section is the
+            common start of the branch's link addresses: for
+            <code>/rentals/contracts/</code> and
+            <code>/rentals/investors/</code> it is
+            <code>/rentals/</code>, so on the card
+            <code>/rentals/contract/12/</code> the branch name lights up,
+            with no item. A branch whose links share no common start
+            lights up only through its links.
+          </p>
+        </div>
+      </section>
 
-          <!-- ===================================================== -->
-          <!-- 5. MOBILE: BOTTOM NAV AND "MORE"                      -->
-          <!-- ===================================================== -->
-          <section>
-            <h2 class="text-8 fw-bold mb-3">5. Mobile: Bottom Nav and "More"</h2>
-            <p class="text-muted mb-4">
-              Below 768px the sidebar disappears and <code>.admin-nav</code>
-              becomes a horizontal bar of icons at the bottom of the screen.
-              When there are more items than fit in the bar, the overflow
-              hides behind a separate "More" button - a checkbox hack, not
-              <code>&lt;details&gt;</code>, so it doesn't collide with the
-              submenu from section 4.
-            </p>
+      <!-- 5. MOBILE: BOTTOM NAV AND "MORE"                      -->
+      <section>
+        <h2>5. Mobile: Bottom Nav and "More"</h2>
+        <p>
+          Below 768px the sidebar disappears and <code>.admin-nav</code>
+          becomes a horizontal bar of icons at the bottom of the screen.
+          When there are more items than fit in the bar, the overflow
+          hides behind a separate "More" button - a checkbox hack, not
+          <code>&lt;details&gt;</code>, so it doesn't collide with the
+          submenu from section 4.
+        </p>
 
-            <div class="component-code mb-4">
-              <button class="btn-copy">Copy</button>
-              <pre><code>&lt;input type="checkbox" id="more-toggle" class="mobile-more-toggle"&gt;
+        <div class="component-code">
+          <button class="btn-copy">Copy</button>
+          <pre><code>&lt;input type="checkbox" id="more-toggle" class="mobile-more-toggle"&gt;
 &lt;label for="more-toggle" class="admin-nav-link mobile-more-label"&gt;
   &lt;span class="nav-text"&gt;More&lt;/span&gt;
 &lt;/label&gt;
@@ -636,54 +614,52 @@
   &lt;a href="#" class="admin-nav-link"&gt;Settings&lt;/a&gt;
   &lt;a href="#" class="admin-nav-link"&gt;Log out&lt;/a&gt;
 &lt;/div&gt;</code></pre>
-            </div>
+        </div>
 
-            <div class="table-wrapper">
-              <table class="table table-sm table-hover table-cards">
-                <thead class="thead-light">
-                  <tr>
-                    <th>Class</th>
-                    <th>What it does</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td data-label="Class"><code class="fw-bold">.mobile-more-toggle</code></td>
-                    <td data-label="What it does">A hidden checkbox - the browser holds the state, zero JS.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Class"><code class="fw-bold">.mobile-more-label</code></td>
-                    <td data-label="What it does">A <code>&lt;label for="…"&gt;</code> pointing to the checkbox. Visible EXCLUSIVELY on mobile - it hides on desktop.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Class"><code class="fw-bold">.admin-nav-dropdown-menu</code></td>
-                    <td data-label="What it does">
-                      On desktop: <code>display: contents</code> - the links
-                      inside behave as if they sat directly in
-                      <code>.admin-nav</code>. On mobile: a drawer sliding
-                      up from the bottom once the checkbox is checked.
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </section>
+        <div class="overflow-auto">
+          <table class="table site-doc-table">
+            <thead>
+              <tr>
+                <th scope="col">Class</th>
+                <th scope="col">What it does</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>.mobile-more-toggle</code></th>
+                <td>A hidden checkbox - the browser holds the state, zero JS.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.mobile-more-label</code></th>
+                <td>A <code>&lt;label for="…"&gt;</code> pointing to the checkbox. Visible EXCLUSIVELY on mobile - it hides on desktop.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.admin-nav-dropdown-menu</code></th>
+                <td>
+                  On desktop: <code>display: contents</code> - the links
+                  inside behave as if they sat directly in
+                  <code>.admin-nav</code>. On mobile: a drawer sliding
+                  up from the bottom once the checkbox is checked.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-          <!-- ===================================================== -->
-          <!-- 6. DASHBOARD HEADER                                   -->
-          <!-- ===================================================== -->
-          <section>
-            <h2 class="text-8 fw-bold mb-3">6. Faux Cutout header</h2>
-            <p class="text-muted mb-4">
-              A page header with the illusion of a cutout around the actions
-              block - the effect is achieved with two <code>radial-gradient</code>
-              corners, no SVG and no masks. A full, live example is on the
-              <a href="examples-admin-layout.en">Admin Layout</a> page.
-            </p>
+      <!-- 6. DASHBOARD HEADER                                   -->
+      <section>
+        <h2>6. Faux Cutout header</h2>
+        <p>
+          A page header with the illusion of a cutout around the actions
+          block - the effect is achieved with two <code>radial-gradient</code>
+          corners, no SVG and no masks. A full, live example is on the
+          <a href="examples-admin-layout.en">Admin Layout</a> page.
+        </p>
 
-            <div class="component-code mb-4">
-              <button class="btn-copy">Copy</button>
-              <pre><code>&lt;div class="dashboard-header"&gt;
+        <div class="component-code">
+          <button class="btn-copy">Copy</button>
+          <pre><code>&lt;div class="dashboard-header"&gt;
   &lt;div&gt;
     &lt;h1&gt;Welcome, Anna!&lt;/h1&gt;
     &lt;p&gt;Here's a summary of your day.&lt;/p&gt;
@@ -692,122 +668,120 @@
     &lt;button class="btn-primary"&gt;New order&lt;/button&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
-            </div>
+        </div>
 
-            <div class="table-wrapper">
-              <table class="table table-sm table-hover table-cards">
-                <thead class="thead-light">
-                  <tr>
-                    <th>Class</th>
-                    <th>What it does</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td data-label="Class"><code class="fw-bold">.dashboard-header</code></td>
-                    <td data-label="What it does">A row: title on the left, actions block on the right. On mobile: a column, the cutout disappears.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Class"><code class="fw-bold">.dashboard-header-actions</code></td>
-                    <td data-label="What it does">
-                      A block with an apparent cutout in the top-left and
-                      bottom-right corners. The cutout's color is the
-                      <code>--cutout-bg</code> variable - see pitfall #4.
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </section>
+        <div class="overflow-auto">
+          <table class="table site-doc-table">
+            <thead>
+              <tr>
+                <th scope="col">Class</th>
+                <th scope="col">What it does</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>.dashboard-header</code></th>
+                <td>A row: title on the left, actions block on the right. On mobile: a column, the cutout disappears.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.dashboard-header-actions</code></th>
+                <td>
+                  A block with an apparent cutout in the top-left and
+                  bottom-right corners. The cutout's color is the
+                  <code>--cutout-bg</code> variable - see pitfall #4.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-          <!-- ===================================================== -->
-          <!-- 7. SORTABLE LIST                                      -->
-          <!-- ===================================================== -->
-          <section id="7-sortable-list">
-            <h2 class="text-8 fw-bold mb-3">7. Sortable List</h2>
-            <p class="text-muted mb-4">
-              Reorder items via two equal, parallel paths at once: dragging
-              a handle (mouse/touch/pen, via Pointer Events - not native
-              HTML5 Drag&amp;Drop, which doesn't work on touch) and up/down
-              buttons, the only path for keyboard and screen-reader users.
-              Zero JS config - <code>data-sortable</code> on the container
-              is enough, <code>js/modules/molique-sortable.js</code> loads
-              itself.
-            </p>
+      <!-- 7. SORTABLE LIST                                      -->
+      <section id="7-sortable-list">
+        <h2>7. Sortable List</h2>
+        <p>
+          Reorder items via two equal, parallel paths at once: dragging
+          a handle (mouse/touch/pen, via Pointer Events - not native
+          HTML5 Drag&amp;Drop, which doesn't work on touch) and up/down
+          buttons, the only path for keyboard and screen-reader users.
+          Zero JS config - <code>data-sortable</code> on the container
+          is enough, <code>js/modules/molique-sortable.js</code> loads
+          itself.
+        </p>
 
-            <div class="component-showcase mb-4">
-              <div class="component-preview w-100">
-                <ul class="sortable-list" data-sortable style="max-width: 420px; width: 100%">
-                  <li class="sortable-item">
-                    <button class="sortable-handle" aria-label="Drag to reorder">
-                      <svg class="icon" aria-hidden="true"><use href="img/icons-sprite.svg#ph-dots-six-vertical"></use></svg>
-                    </button>
-                    <div class="sortable-content">Home</div>
-                    <div class="sortable-controls btn-action-group">
-                      <button class="btn-action" data-sortable-up aria-label="Move up">
-                        <svg class="icon" aria-hidden="true"><use href="img/icons-sprite.svg#ph-arrow-up"></use></svg>
-                      </button>
-                      <button class="btn-action" data-sortable-down aria-label="Move down">
-                        <svg class="icon" aria-hidden="true"><use href="img/icons-sprite.svg#ph-arrow-down"></use></svg>
-                      </button>
-                    </div>
-                  </li>
-                  <li class="sortable-item">
-                    <button class="sortable-handle" aria-label="Drag to reorder">
-                      <svg class="icon" aria-hidden="true"><use href="img/icons-sprite.svg#ph-dots-six-vertical"></use></svg>
-                    </button>
-                    <div class="sortable-content">About</div>
-                    <div class="sortable-controls btn-action-group">
-                      <button class="btn-action" data-sortable-up aria-label="Move up">
-                        <svg class="icon" aria-hidden="true"><use href="img/icons-sprite.svg#ph-arrow-up"></use></svg>
-                      </button>
-                      <button class="btn-action" data-sortable-down aria-label="Move down">
-                        <svg class="icon" aria-hidden="true"><use href="img/icons-sprite.svg#ph-arrow-down"></use></svg>
-                      </button>
-                    </div>
-                  </li>
-                  <li class="sortable-item">
-                    <button class="sortable-handle" aria-label="Drag to reorder">
-                      <svg class="icon" aria-hidden="true"><use href="img/icons-sprite.svg#ph-dots-six-vertical"></use></svg>
-                    </button>
-                    <div class="sortable-content">Services</div>
-                    <div class="sortable-controls btn-action-group">
-                      <button class="btn-action" data-sortable-up aria-label="Move up">
-                        <svg class="icon" aria-hidden="true"><use href="img/icons-sprite.svg#ph-arrow-up"></use></svg>
-                      </button>
-                      <button class="btn-action" data-sortable-down aria-label="Move down">
-                        <svg class="icon" aria-hidden="true"><use href="img/icons-sprite.svg#ph-arrow-down"></use></svg>
-                      </button>
-                    </div>
-                  </li>
-                  <li class="sortable-item">
-                    <button class="sortable-handle" aria-label="Drag to reorder">
-                      <svg class="icon" aria-hidden="true"><use href="img/icons-sprite.svg#ph-dots-six-vertical"></use></svg>
-                    </button>
-                    <div class="sortable-content">Contact</div>
-                    <div class="sortable-controls btn-action-group">
-                      <button class="btn-action" data-sortable-up aria-label="Move up">
-                        <svg class="icon" aria-hidden="true"><use href="img/icons-sprite.svg#ph-arrow-up"></use></svg>
-                      </button>
-                      <button class="btn-action" data-sortable-down aria-label="Move down">
-                        <svg class="icon" aria-hidden="true"><use href="img/icons-sprite.svg#ph-arrow-down"></use></svg>
-                      </button>
-                    </div>
-                  </li>
-                </ul>
-              </div>
-            </div>
+        <div class="component-showcase">
+          <div class="component-preview w-100">
+            <ul class="sortable-list" data-sortable style="max-width: 420px; width: 100%">
+              <li class="sortable-item">
+                <button class="sortable-handle" aria-label="Drag to reorder">
+                  <svg class="icon" aria-hidden="true"><use href="img/icons-sprite.svg#ph-dots-six-vertical"></use></svg>
+                </button>
+                <div class="sortable-content">Home</div>
+                <div class="sortable-controls btn-action-group">
+                  <button class="btn-action" data-sortable-up aria-label="Move up">
+                    <svg class="icon" aria-hidden="true"><use href="img/icons-sprite.svg#ph-arrow-up"></use></svg>
+                  </button>
+                  <button class="btn-action" data-sortable-down aria-label="Move down">
+                    <svg class="icon" aria-hidden="true"><use href="img/icons-sprite.svg#ph-arrow-down"></use></svg>
+                  </button>
+                </div>
+              </li>
+              <li class="sortable-item">
+                <button class="sortable-handle" aria-label="Drag to reorder">
+                  <svg class="icon" aria-hidden="true"><use href="img/icons-sprite.svg#ph-dots-six-vertical"></use></svg>
+                </button>
+                <div class="sortable-content">About</div>
+                <div class="sortable-controls btn-action-group">
+                  <button class="btn-action" data-sortable-up aria-label="Move up">
+                    <svg class="icon" aria-hidden="true"><use href="img/icons-sprite.svg#ph-arrow-up"></use></svg>
+                  </button>
+                  <button class="btn-action" data-sortable-down aria-label="Move down">
+                    <svg class="icon" aria-hidden="true"><use href="img/icons-sprite.svg#ph-arrow-down"></use></svg>
+                  </button>
+                </div>
+              </li>
+              <li class="sortable-item">
+                <button class="sortable-handle" aria-label="Drag to reorder">
+                  <svg class="icon" aria-hidden="true"><use href="img/icons-sprite.svg#ph-dots-six-vertical"></use></svg>
+                </button>
+                <div class="sortable-content">Services</div>
+                <div class="sortable-controls btn-action-group">
+                  <button class="btn-action" data-sortable-up aria-label="Move up">
+                    <svg class="icon" aria-hidden="true"><use href="img/icons-sprite.svg#ph-arrow-up"></use></svg>
+                  </button>
+                  <button class="btn-action" data-sortable-down aria-label="Move down">
+                    <svg class="icon" aria-hidden="true"><use href="img/icons-sprite.svg#ph-arrow-down"></use></svg>
+                  </button>
+                </div>
+              </li>
+              <li class="sortable-item">
+                <button class="sortable-handle" aria-label="Drag to reorder">
+                  <svg class="icon" aria-hidden="true"><use href="img/icons-sprite.svg#ph-dots-six-vertical"></use></svg>
+                </button>
+                <div class="sortable-content">Contact</div>
+                <div class="sortable-controls btn-action-group">
+                  <button class="btn-action" data-sortable-up aria-label="Move up">
+                    <svg class="icon" aria-hidden="true"><use href="img/icons-sprite.svg#ph-arrow-up"></use></svg>
+                  </button>
+                  <button class="btn-action" data-sortable-down aria-label="Move down">
+                    <svg class="icon" aria-hidden="true"><use href="img/icons-sprite.svg#ph-arrow-down"></use></svg>
+                  </button>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
 
-            <p class="text-muted mb-4">
-              Item content is anything - plain text like above, or
-              (recommended for denser admin lists) wrapped
-              <a href="docs-tables.en#data-row-compact"><code>.data-row-compact</code></a>
-              with an icon and details:
-            </p>
+        <p>
+          Item content is anything - plain text like above, or
+          (recommended for denser admin lists) wrapped
+          <a href="docs-tables.en#data-row-compact"><code>.data-row-compact</code></a>
+          with an icon and details:
+        </p>
 
-            <div class="component-code mb-4">
-              <button class="btn-copy">Copy</button>
-              <pre><code>&lt;ul class="sortable-list" data-sortable&gt;
+        <div class="component-code">
+          <button class="btn-copy">Copy</button>
+          <pre><code>&lt;ul class="sortable-list" data-sortable&gt;
   &lt;li class="sortable-item"&gt;
     &lt;button class="sortable-handle" aria-label="Drag to reorder"&gt;
       &lt;svg class="icon" aria-hidden="true"&gt;&lt;use href="img/icons-sprite.svg#ph-dots-six-vertical"&gt;&lt;/use&gt;&lt;/svg&gt;
@@ -838,240 +812,186 @@
     console.log(e.detail.order); // data-sortable-id values in the new order
   });
 &lt;/script&gt;</code></pre>
-            </div>
-
-            <div class="table-wrapper mb-4">
-              <table class="table table-sm table-hover table-cards">
-                <thead class="thead-light">
-                  <tr>
-                    <th>Class / attribute</th>
-                    <th>What it does</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td data-label="Class"><code class="fw-bold">data-sortable</code></td>
-                    <td data-label="What it does">
-                      On the container (<code>&lt;ul&gt;</code>, <code>&lt;div&gt;</code>...) -
-                      enables the module. Every direct child with the class
-                      <code>.sortable-item</code> counts as an item.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Class"><code class="fw-bold">.sortable-item</code></td>
-                    <td data-label="What it does">
-                      A single item. Optional
-                      <code>data-sortable-id="..."</code> - lands in
-                      <code>event.detail.order</code> after a change.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Class"><code class="fw-bold">.sortable-handle</code></td>
-                    <td data-label="What it does">
-                      The drag handle. Always with an <code>aria-label</code> -
-                      also responds to the up/down arrow keys while
-                      focused.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Class"><code class="fw-bold">.sortable-content</code></td>
-                    <td data-label="What it does">Any item content - text, a badge, <code>.data-row-compact</code>.</td>
-                  </tr>
-                  <tr>
-                    <td>
-                      <span class="class-name d-block"><code class="fw-bold">.sortable-controls</code></span>
-                      <span class="class-name d-block"><code class="fw-bold">data-sortable-up</code></span>
-                      <span class="class-name d-block"><code class="fw-bold">data-sortable-down</code></span>
-                    </td>
-                    <td data-label="What it does">
-                      The up/down button pair (reuses <code>.btn-action</code>).
-                      The first/last item automatically gets
-                      <code>disabled</code> on the relevant button.
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            <div class="p-4 bg-surface border rounded-2">
-              <h3 class="fw-bold text-5 mb-2">The <code>sortable:update</code> event</h3>
-              <p class="text-4 text-muted m-0">
-                After EVERY change (drag, button, or the arrow keys on the
-                handle) the container emits
-                <code>CustomEvent('sortable:update', &#123; detail: &#123; order, items &#125; &#125;)</code>.
-                Molique has no backend of its own (the same way the
-                carousel or lightbox make no requests) - persisting the new
-                order is your app's job, listening for this event. The
-                change is also announced through a hidden
-                <code>aria-live="polite"</code> region for screen readers.
-              </p>
-            </div>
-          </section>
-
-          <!-- ===================================================== -->
-          <!-- 8. PITFALLS                                           -->
-          <!-- ===================================================== -->
-          <section>
-            <h2 class="text-8 fw-bold mb-3">8. Pitfalls</h2>
-
-            <div class="accordion mb-4">
-              <details class="accordion-item" name="admin-pulapki" open>
-                <summary class="accordion-header">
-                  <span class="badge badge-danger">1</span>
-                  <span>The sidebar doesn't invert in dark mode</span>
-                </summary>
-                <div class="accordion-body">
-                  <p class="text-muted m-0">
-                    <code>--sidebar-bg</code>, <code>--sidebar-text</code>
-                    and <code>--sidebar-highlight-rgb</code> have a single,
-                    fixed value - the sidebar is always dark, regardless of
-                    the page's theme. This is deliberate (contrast with
-                    light content), but it means you can't lighten it via
-                    the light/dark toggle - only by overriding these
-                    variables directly.
-                  </p>
-                </div>
-              </details>
-
-              <details class="accordion-item" name="admin-pulapki">
-                <summary class="accordion-header">
-                  <span class="badge badge-warning">2</span>
-                  <span>Two <code>#molique-sidebar-toggle</code> elements on the page</span>
-                </summary>
-                <div class="accordion-body">
-                  <p class="text-muted m-0">
-                    The script takes the first element with this ID via
-                    <code>querySelector</code>. A second button with the
-                    same ID (invalid HTML, but the browser will still render
-                    it) ends up dead - nothing happens when it's clicked.
-                  </p>
-                </div>
-              </details>
-
-              <details class="accordion-item" name="admin-pulapki">
-                <summary class="accordion-header">
-                  <span class="badge badge-warning">3</span>
-                  <span>A submenu with a hard-coded <code>open</code> attribute in the markup</span>
-                </summary>
-                <div class="accordion-body">
-                  <p class="text-muted m-0">
-                    On desktop with a full sidebar it's just an expanded
-                    tree - harmless. But <code>molique-admin-nav.js</code>
-                    deliberately closes such an
-                    <code>&lt;details open&gt;</code> on startup if you
-                    happen to be on the mobile view: without that, visiting
-                    any subpage would open a full-screen drill-down instead
-                    of the content. Don't set <code>open</code> manually to
-                    mark "this is the active section" - that's what
-                    <code>.is-active</code> on the <code>&lt;summary&gt;</code>
-                    is for, not the <code>open</code> attribute.
-                  </p>
-                </div>
-              </details>
-
-              <details class="accordion-item" name="admin-pulapki">
-                <summary class="accordion-header">
-                  <span class="badge badge-warning">4</span>
-                  <span><code>--cutout-bg</code> mismatched with the background behind the header</span>
-                </summary>
-                <div class="accordion-body">
-                  <p class="text-muted m-0">
-                    The cutout in <code>.dashboard-header-actions</code> is a
-                    gradient from the <code>--cutout-bg</code> color to
-                    transparent - if it doesn't match the actual background
-                    underneath exactly (e.g. in the
-                    <code>.admin-layout-floating</code> variant, where the
-                    content background is <code>--bg-surface</code>, not
-                    <code>--bg-body</code>), you'll see a square smudge in
-                    the corner instead of an invisible cutout.
-                  </p>
-                </div>
-              </details>
-
-              <details class="accordion-item" name="admin-pulapki">
-                <summary class="accordion-header">
-                  <span class="badge badge-warning">5</span>
-                  <span>Funnels (<code>.chart-funnel</code>) also need this bundle</span>
-                </summary>
-                <div class="accordion-body">
-                  <p class="text-muted m-0">
-                    Even though it's a chart component, <code>.chart-funnel</code>,
-                    <code>.chart-pipeline</code> and
-                    <code>.chart-funnel-true</code> physically live in
-                    <code>molique-style-admin.css</code>, not in the core -
-                    the rest of the charts (<code>.chart-sparkline</code>,
-                    <code>.chart-radial</code>…) work without this file,
-                    funnels don't. The full funnel reference is in the
-                    <a href="docs-charts.en">charts documentation</a>.
-                  </p>
-                </div>
-              </details>
-
-              <details class="accordion-item" name="admin-pulapki">
-                <summary class="accordion-header">
-                  <span class="badge badge-warning">6</span>
-                  <span>You only copy the toggle button and the sidebar "jumps" on reload</span>
-                </summary>
-                <div class="accordion-body">
-                  <p class="text-muted m-0">
-                    <code>#molique-sidebar-toggle</code> saves its state to
-                    <code>localStorage</code>, but on its own it doesn't
-                    prevent flicker - that's the job of the synchronous
-                    inline script in <code>&lt;head&gt;</code> described in
-                    section 2 above. If you deploy the sidebar outside this
-                    project (without <code>partials/head.html</code>) and
-                    forget to move that script along with the mirrored
-                    <code>:root.sidebar-md</code>/<code>:root.sidebar-sm</code>
-                    rules in <code>_admin-layout.scss</code>, a returning
-                    user will see the full sidebar for a split second before
-                    it collapses to its remembered width.
-                  </p>
-                </div>
-              </details>
-            </div>
-          </section>
-
-          <!-- ===================================================== -->
-          <!-- 9. RELATED                                            -->
-          <!-- ===================================================== -->
-          <section class="mb-0">
-            <h2 class="text-8 fw-bold mb-3">9. Related pages</h2>
-            <div class="grid-md-cols-3 gap-3">
-              <a href="examples-admin-layout.en" class="card hover-shadow">
-                <div class="card-body">
-                  <h3 class="fw-bold text-5 mb-2">Examples: Admin Layout</h3>
-                  <p class="text-4 text-muted m-0">The full panel with the Faux Cutout header.</p>
-                </div>
-              </a>
-              <a href="docs-variables.en" class="card hover-shadow">
-                <div class="card-body">
-                  <h3 class="fw-bold text-5 mb-2">Variable reference</h3>
-                  <p class="text-4 text-muted m-0">The full API of sidebar and layout variables.</p>
-                </div>
-              </a>
-              <a href="docs-charts.en" class="card hover-shadow">
-                <div class="card-body">
-                  <h3 class="fw-bold text-5 mb-2">Charts</h3>
-                  <p class="text-4 text-muted m-0">Funnels, sparkline, radial and the other types.</p>
-                </div>
-              </a>
-            </div>
-          </section>
-
-          <!-- Bottom navigation -->
-          <div
-            class="d-flex justify-content-between align-items-center mt-5 pt-4 border-top"
-          >
-            <a href="docs-blog.en" class="btn-secondary"
-              ><svg class="icon" aria-hidden="true"><use href="img/icons-sprite.svg#ph-arrow-left"></use></svg> Back: Blog &amp; Articles</a
-            >
-            <a href="docs-purgecss.en" class="btn-primary fw-bold hover-spring"
-              >Next step: Purge / CSS Size <svg class="icon" aria-hidden="true"><use href="img/icons-sprite.svg#ph-arrow-right"></use></svg></a
-            >
-          </div>
         </div>
-      </main>
-    </div>
+
+        <div class="overflow-auto">
+          <table class="table site-doc-table">
+            <thead>
+              <tr>
+                <th scope="col">Class / attribute</th>
+                <th scope="col">What it does</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>data-sortable</code></th>
+                <td>
+                  On the container (<code>&lt;ul&gt;</code>, <code>&lt;div&gt;</code>...) -
+                  enables the module. Every direct child with the class
+                  <code>.sortable-item</code> counts as an item.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.sortable-item</code></th>
+                <td>
+                  A single item. Optional
+                  <code>data-sortable-id="..."</code> - lands in
+                  <code>event.detail.order</code> after a change.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.sortable-handle</code></th>
+                <td>
+                  The drag handle. Always with an <code>aria-label</code> -
+                  also responds to the up/down arrow keys while
+                  focused.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.sortable-content</code></th>
+                <td>Any item content - text, a badge, <code>.data-row-compact</code>.</td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <span class="class-name d-block"><code>.sortable-controls</code></span>
+                  <span class="class-name d-block"><code>data-sortable-up</code></span>
+                  <span class="class-name d-block"><code>data-sortable-down</code></span>
+                </th>
+                <td>
+                  The up/down button pair (reuses <code>.btn-action</code>).
+                  The first/last item automatically gets
+                  <code>disabled</code> on the relevant button.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="site-doc-note">
+          <h3>The <code>sortable:update</code> event</h3>
+          <p>
+            After EVERY change (drag, button, or the arrow keys on the
+            handle) the container emits
+            <code>CustomEvent('sortable:update', &#123; detail: &#123; order, items &#125; &#125;)</code>.
+            Molique has no backend of its own (the same way the
+            carousel or lightbox make no requests) - persisting the new
+            order is your app's job, listening for this event. The
+            change is also announced through a hidden
+            <code>aria-live="polite"</code> region for screen readers.
+          </p>
+        </div>
+      </section>
+
+      <!-- 8. PITFALLS                                           -->
+      <section>
+        <h2>8. Pitfalls</h2>
+
+        <ol class="site-doc-traps">
+          <li data-components="examples-admin-layout">
+            <h3>The sidebar doesn't invert in dark mode</h3>
+            <p>
+              <code>--sidebar-bg</code>, <code>--sidebar-text</code>
+              and <code>--sidebar-highlight-rgb</code> have a single,
+              fixed value - the sidebar is always dark, regardless of
+              the page's theme. This is deliberate (contrast with
+              light content), but it means you can't lighten it via
+              the light/dark toggle - only by overriding these
+              variables directly.
+            </p>
+          </li>
+
+          <li data-components="examples-admin-layout">
+            <h3>Two <code>#molique-sidebar-toggle</code> elements on the page</h3>
+            <p>
+              The script takes the first element with this ID via
+              <code>querySelector</code>. A second button with the
+              same ID (invalid HTML, but the browser will still render
+              it) ends up dead - nothing happens when it's clicked.
+            </p>
+          </li>
+
+          <li data-components="examples-admin-layout">
+            <h3>A submenu with a hard-coded <code>open</code> attribute in the markup</h3>
+            <p>
+              On desktop with a full sidebar it's just an expanded
+              tree - harmless. But <code>molique-admin-nav.js</code>
+              deliberately closes such an
+              <code>&lt;details open&gt;</code> on startup if you
+              happen to be on the mobile view: without that, visiting
+              any subpage would open a full-screen drill-down instead
+              of the content. Don't set <code>open</code> manually to
+              mark "this is the active section" - that's what
+              <code>.is-active</code> on the <code>&lt;summary&gt;</code>
+              is for, not the <code>open</code> attribute.
+            </p>
+          </li>
+
+          <li data-components="examples-admin-layout">
+            <h3><code>--cutout-bg</code> mismatched with the background behind the header</h3>
+            <p>
+              The cutout in <code>.dashboard-header-actions</code> is a
+              gradient from the <code>--cutout-bg</code> color to
+              transparent - if it doesn't match the actual background
+              underneath exactly (e.g. in the
+              <code>.admin-layout-floating</code> variant, where the
+              content background is <code>--bg-surface</code>, not
+              <code>--bg-body</code>), you'll see a square smudge in
+              the corner instead of an invisible cutout.
+            </p>
+          </li>
+
+          <li data-components="examples-funnels">
+            <h3>Funnels (<code>.chart-funnel</code>) also need this bundle</h3>
+            <p>
+              Even though it's a chart component, <code>.chart-funnel</code>,
+              <code>.chart-pipeline</code> and
+              <code>.chart-funnel-true</code> physically live in
+              <code>molique-style-admin.css</code>, not in the core -
+              the rest of the charts (<code>.chart-sparkline</code>,
+              <code>.chart-radial</code>…) work without this file,
+              funnels don't. The full funnel reference is in the
+              <a href="docs-charts.en">charts documentation</a>.
+            </p>
+          </li>
+
+          <li data-components="examples-admin-layout">
+            <h3>You only copy the toggle button and the sidebar "jumps" on reload</h3>
+            <p>
+              <code>#molique-sidebar-toggle</code> saves its state to
+              <code>localStorage</code>, but on its own it doesn't
+              prevent flicker - that's the job of the synchronous
+              inline script in <code>&lt;head&gt;</code> described in
+              <a href="docs-admin.en#2-sidebar-width-toggle">Sidebar width toggle</a>. If you deploy the sidebar outside this
+              project (without <code>partials/head.html</code>) and
+              forget to move that script along with the mirrored
+              <code>:root.sidebar-md</code>/<code>:root.sidebar-sm</code>
+              rules in <code>_admin-layout.scss</code>, a returning
+              user will see the full sidebar for a split second before
+              it collapses to its remembered width.
+            </p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- 9. RELATED                                            -->
+      <section>
+        <h2>9. Related pages</h2>
+        <ul class="site-doc-links">
+          <li>
+                <a href="examples-admin-layout.en">Examples: Admin Layout</a>
+                <p>The full panel with the Faux Cutout header.</p>
+              </li>
+          <li>
+                <a href="docs-variables.en">Variable reference</a>
+                <p>The full API of sidebar and layout variables.</p>
+              </li>
+          <li>
+                <a href="docs-charts.en">Charts</a>
+                <p>Funnels, sparkline, radial and the other types.</p>
+              </li>
+        </ul>
+      </section>
+    </main>
 
 <include src="partials/footer-slim.en.html"></include>
 

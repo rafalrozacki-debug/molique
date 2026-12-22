@@ -3,67 +3,54 @@
   <head>
     <include src="partials/head.html" locals='{"title":"Wykresy (Data Viz) - molique Docs","description":"Referencja wykresów molique: sparkline, radial bar, heatmap, area chart i pie chart w czystym CSS/SVG, lejki konwersji, karty statystyk i nawigacja zakresu. Tabele klas, mechanizmy i pułapki."}'></include>
     <link rel="stylesheet" href="css/molique-style-admin.css?v={{ __version }}" />
-    <link rel="stylesheet" href="css/molique-style-docs.css?v={{ __version }}" />
   </head>
   <body>
 <include src="partials/navbar.html"></include>
-    <div class="admin-layout admin-layout-floating">
-      <!-- PASEK BOCZNY -->
-      <include src="partials/docs-sidebar.html"></include>
+    <main class="site-doc">
+      <h1>Wykresy (Data Viz)</h1>
+      <p class="site-lead">
+        Wykresy budowane w czystym CSS i SVG - bez biblioteki, bez
+        JavaScriptu do samego rysowania. Dane wchodzą przez jedną
+        zmienną, <code>--val</code>. Gotowe zestawienia:
+        <a href="examples-charts-basic">przykłady</a>.
+      </p>
 
-      <!-- GŁÓWNA TREŚĆ -->
-      <main class="admin-main">
-        <div class="docs-content-wrapper">
-          <div class="mb-5 pb-4 border-bottom">
-            <h1 class="text-11 fw-black mb-3">Wykresy (Data Viz)</h1>
-            <p class="text-6 text-muted">
-              Wykresy budowane w czystym CSS i SVG - bez biblioteki, bez
-              JavaScriptu do samego rysowania. Dane wchodzą przez jedną
-              zmienną, <code>--val</code>. Gotowe zestawienia:
-              <a href="examples-charts-basic">przykłady</a>.
-            </p>
-          </div>
+      <!-- 1. JEDNA ZMIENNA, WSZĘDZIE                            -->
+      <section>
+        <h2>1. Jedna zmienna, wszędzie</h2>
+        <p>
+          Każdy wykres czyta wartość z <code>--val</code> - Ty ustawiasz
+          ją stylem inline, z szablonu po stronie backendu. Framework nie
+          zna Twoich danych; <strong>konwersja liczb na procenty i kąty
+          należy do Ciebie</strong>, CSS tylko to rysuje.
+        </p>
 
-          <!-- ===================================================== -->
-          <!-- 1. JEDNA ZMIENNA, WSZĘDZIE                            -->
-          <!-- ===================================================== -->
-          <section>
-            <h2 class="text-8 fw-bold mb-3">1. Jedna zmienna, wszędzie</h2>
-            <p class="text-muted mb-4">
-              Każdy wykres czyta wartość z <code>--val</code> - Ty ustawiasz
-              ją stylem inline, z szablonu po stronie backendu. Framework nie
-              zna Twoich danych; <strong>konwersja liczb na procenty i kąty
-              należy do Ciebie</strong>, CSS tylko to rysuje.
-            </p>
+        <div class="site-doc-note">
+          <h3>Dlaczego nie biblioteka JS</h3>
+          <p>
+            Wykres w czystym CSS renderuje się <strong>w tej samej
+            klatce co reszta strony</strong> - nie ma migotania „najpierw
+            pusty kontener, potem wykres doładowany skryptem" (CLS).
+            Jeśli projekt potrzebuje interaktywnych wykresów z
+            tooltipami i zoomem, te klasy są dobrym fallbackiem na czas
+            ładowania biblioteki, nie jej zamiennikiem.
+          </p>
+        </div>
+      </section>
 
-            <div class="p-4 bg-surface border rounded-2">
-              <h3 class="fw-bold text-5 mb-2">Dlaczego nie biblioteka JS</h3>
-              <p class="text-4 text-muted m-0">
-                Wykres w czystym CSS renderuje się <strong>w tej samej
-                klatce co reszta strony</strong> - nie ma migotania „najpierw
-                pusty kontener, potem wykres doładowany skryptem" (CLS).
-                Jeśli projekt potrzebuje interaktywnych wykresów z
-                tooltipami i zoomem, te klasy są dobrym fallbackiem na czas
-                ładowania biblioteki, nie jej zamiennikiem.
-              </p>
-            </div>
-          </section>
+      <!-- 2. SPARKLINE I RADIAL                                 -->
+      <section>
+        <h2>2. Sparkline i radial bar</h2>
 
-          <!-- ===================================================== -->
-          <!-- 2. SPARKLINE I RADIAL                                 -->
-          <!-- ===================================================== -->
-          <section>
-            <h2 class="text-8 fw-bold mb-3">2. Sparkline i radial bar</h2>
-
-            <h3 class="text-6 fw-bold mb-2 mt-4">Sparkline</h3>
-            <p class="text-muted mb-3">
-              Słupki w rzędzie - trend przy liczbie w karcie statystyk.
-              Każdy słupek to osobny element z własnym <code>--val</code> w
-              procentach wysokości.
-            </p>
-            <div class="component-code mb-4">
-              <button class="btn-copy">Kopiuj</button>
-              <pre><code>&lt;div class="r-chart-wrapper chart-micro"&gt;
+        <h3>Sparkline</h3>
+        <p>
+          Słupki w rzędzie - trend przy liczbie w karcie statystyk.
+          Każdy słupek to osobny element z własnym <code>--val</code> w
+          procentach wysokości.
+        </p>
+        <div class="component-code">
+          <button class="btn-copy">Kopiuj</button>
+          <pre><code>&lt;div class="r-chart-wrapper chart-micro"&gt;
   &lt;div class="chart-sparkline"&gt;
     &lt;div class="sparkline-bar" style="--val: 40%"&gt;&lt;/div&gt;
     &lt;div class="sparkline-bar" style="--val: 65%"&gt;&lt;/div&gt;
@@ -71,117 +58,115 @@
     &lt;div class="sparkline-bar" style="--val: 90%"&gt;&lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
-            </div>
+        </div>
 
-            <h3 class="text-6 fw-bold mb-2 mt-4">Radial bar</h3>
-            <p class="text-muted mb-3">
-              Pierścień wypełniający się do zadanego procentu - jeden
-              wskaźnik KPI. Płynna animacja wypełniania wymaga rejestracji
-              zmiennej w CSS Houdini (<code>@property</code>); bez tego
-              przeglądarka nie umie animować wartości procentowej w
-              gradiencie.
-            </p>
-            <div class="component-code mb-4">
-              <button class="btn-copy">Kopiuj</button>
-              <pre><code>&lt;div class="chart-radial" style="--val: 72%"&gt;
+        <h3>Radial bar</h3>
+        <p>
+          Pierścień wypełniający się do zadanego procentu - jeden
+          wskaźnik KPI. Płynna animacja wypełniania wymaga rejestracji
+          zmiennej w CSS Houdini (<code>@property</code>); bez tego
+          przeglądarka nie umie animować wartości procentowej w
+          gradiencie.
+        </p>
+        <div class="component-code">
+          <button class="btn-copy">Kopiuj</button>
+          <pre><code>&lt;div class="chart-radial" style="--val: 72%"&gt;
   &lt;span class="radial-value"&gt;72%&lt;/span&gt;
 &lt;/div&gt;</code></pre>
-            </div>
+        </div>
 
-            <div class="table-wrapper">
-              <table class="table table-sm table-hover table-cards">
-                <thead class="thead-light">
-                  <tr>
-                    <th>Klasa</th>
-                    <th>Komponent</th>
-                    <th>Co robi</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td data-label="Klasa"><code class="fw-bold">.r-chart-wrapper</code></td>
-                    <td data-label="Komponent">Baza</td>
-                    <td data-label="Co robi">
-                      Kontener wysokości 200px. Wariant
-                      <code>.chart-micro</code> daje sztywne 80×40px do kart
-                      i tabel.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasa"><code class="fw-bold">.chart-sparkline</code></td>
-                    <td data-label="Komponent">Sparkline</td>
-                    <td data-label="Co robi">Rząd słupków.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasa"><code class="fw-bold">.sparkline-bar</code></td>
-                    <td data-label="Komponent">Sparkline</td>
-                    <td data-label="Co robi">
-                      Pojedynczy słupek. Wysokość: <code>--val</code>
-                      w procentach.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasa"><code class="fw-bold">.chart-radial</code></td>
-                    <td data-label="Komponent">Radial bar</td>
-                    <td data-label="Co robi">
-                      Pierścień. Wypełnienie: <code>--val</code>
-                      w procentach.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasa"><code class="fw-bold">.radial-value</code></td>
-                    <td data-label="Komponent">Radial bar</td>
-                    <td data-label="Co robi">Liczba na środku pierścienia.</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </section>
+        <div class="overflow-auto">
+          <table class="table site-doc-table">
+            <thead>
+              <tr>
+                <th scope="col">Klasa</th>
+                <th scope="col">Komponent</th>
+                <th scope="col">Co robi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>.r-chart-wrapper</code></th>
+                <td data-label="Komponent">Baza</td>
+                <td data-label="Co robi">
+                  Kontener wysokości 200px. Wariant
+                  <code>.chart-micro</code> daje sztywne 80×40px do kart
+                  i tabel.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.chart-sparkline</code></th>
+                <td data-label="Komponent">Sparkline</td>
+                <td data-label="Co robi">Rząd słupków.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.sparkline-bar</code></th>
+                <td data-label="Komponent">Sparkline</td>
+                <td data-label="Co robi">
+                  Pojedynczy słupek. Wysokość: <code>--val</code>
+                  w procentach.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.chart-radial</code></th>
+                <td data-label="Komponent">Radial bar</td>
+                <td data-label="Co robi">
+                  Pierścień. Wypełnienie: <code>--val</code>
+                  w procentach.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.radial-value</code></th>
+                <td data-label="Komponent">Radial bar</td>
+                <td data-label="Co robi">Liczba na środku pierścienia.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-          <!-- ===================================================== -->
-          <!-- 3. HEATMAPA I WYKRES WARSTWOWY                        -->
-          <!-- ===================================================== -->
-          <section>
-            <h2 class="text-8 fw-bold mb-3">3. Heatmapa i wykres warstwowy</h2>
+      <!-- 3. HEATMAPA I WYKRES WARSTWOWY                        -->
+      <section>
+        <h2>3. Heatmapa i wykres warstwowy</h2>
 
-            <h3 class="text-6 fw-bold mb-2 mt-4">Heatmapa</h3>
-            <p class="text-muted mb-3">
-              Siatka komórek o zmiennym natężeniu koloru - mapa aktywności w
-              stylu GitHuba. Liczbę kolumn ustala <code>grid-template-columns</code>
-              na kontenerze; <code>.chart-heatmap</code> tego nie narzuca.
-            </p>
-            <div class="component-code mb-4">
-              <button class="btn-copy">Kopiuj</button>
-              <pre><code>&lt;div class="chart-heatmap" style="grid-template-columns: repeat(7, 1fr)"&gt;
+        <h3>Heatmapa</h3>
+        <p>
+          Siatka komórek o zmiennym natężeniu koloru - mapa aktywności w
+          stylu GitHuba. Liczbę kolumn ustala <code>grid-template-columns</code>
+          na kontenerze; <code>.chart-heatmap</code> tego nie narzuca.
+        </p>
+        <div class="component-code">
+          <button class="btn-copy">Kopiuj</button>
+          <pre><code>&lt;div class="chart-heatmap" style="grid-template-columns: repeat(7, 1fr)"&gt;
   &lt;div class="heatmap-cell" style="--val: 0.9"&gt;&lt;/div&gt;
   &lt;div class="heatmap-cell" style="--val: 0.3"&gt;&lt;/div&gt;
   &lt;div class="heatmap-cell" style="--val: 0.1"&gt;&lt;/div&gt;
 &lt;/div&gt;</code></pre>
-            </div>
+        </div>
 
-            <div class="p-4 bg-surface border rounded-2 mb-4">
-              <h3 class="fw-bold text-5 mb-2">
-                Tu <code>--val</code> to ułamek, nie procent
-              </h3>
-              <p class="text-4 text-muted m-0">
-                Jedyne miejsce w całej rodzinie wykresów, gdzie
-                <code>--val</code> działa inaczej: komórka bierze go jako
-                krycie koloru (<code>rgba(…, var(--val))</code>), więc zakres
-                to <strong>0-1</strong>, nie 0-100. Wpisanie <code>90</code>
-                zamiast <code>0.9</code> daje w pełni nasyconą komórkę
-                niezależnie od rzeczywistej wartości.
-              </p>
-            </div>
+        <div class="site-doc-note">
+          <h3>
+            Tu <code>--val</code> to ułamek, nie procent
+          </h3>
+          <p>
+            Jedyne miejsce w całej rodzinie wykresów, gdzie
+            <code>--val</code> działa inaczej: komórka bierze go jako
+            krycie koloru (<code>rgba(…, var(--val))</code>), więc zakres
+            to <strong>0-1</strong>, nie 0-100. Wpisanie <code>90</code>
+            zamiast <code>0.9</code> daje w pełni nasyconą komórkę
+            niezależnie od rzeczywistej wartości.
+          </p>
+        </div>
 
-            <h3 class="text-6 fw-bold mb-2 mt-4">Wykres warstwowy (SVG)</h3>
-            <p class="text-muted mb-3">
-              Krzywa z wypełnieniem pod spodem, rysowana ścieżką SVG - dane to
-              współrzędne <code>&lt;path&gt;</code>, nie CSS. Klasy dodają
-              tylko animację odsłaniania od lewej do prawej i styl linii.
-            </p>
-            <div class="component-code">
-              <button class="btn-copy">Kopiuj</button>
-              <pre><code>&lt;svg class="chart-area" viewBox="0 0 300 100"&gt;
+        <h3>Wykres warstwowy (SVG)</h3>
+        <p>
+          Krzywa z wypełnieniem pod spodem, rysowana ścieżką SVG - dane to
+          współrzędne <code>&lt;path&gt;</code>, nie CSS. Klasy dodają
+          tylko animację odsłaniania od lewej do prawej i styl linii.
+        </p>
+        <div class="component-code">
+          <button class="btn-copy">Kopiuj</button>
+          <pre><code>&lt;svg class="chart-area" viewBox="0 0 300 100"&gt;
   &lt;defs&gt;
     &lt;linearGradient id="areaGradient" x2="0" y2="1"&gt;
       &lt;stop offset="0%" stop-color="var(--primary)"&gt;&lt;/stop&gt;
@@ -191,68 +176,66 @@
   &lt;path class="area-fill" d="M0,80 L50,60 L100,70 L300,20 L300,100 L0,100 Z"&gt;&lt;/path&gt;
   &lt;path class="area-line" d="M0,80 L50,60 L100,70 L300,20"&gt;&lt;/path&gt;
 &lt;/svg&gt;</code></pre>
-            </div>
+        </div>
 
-            <div class="table-wrapper mt-4">
-              <table class="table table-sm table-hover table-cards">
-                <thead class="thead-light">
-                  <tr>
-                    <th>Klasa</th>
-                    <th>Komponent</th>
-                    <th>Co robi</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td data-label="Klasa"><code class="fw-bold">.chart-heatmap</code></td>
-                    <td data-label="Komponent">Heatmapa</td>
-                    <td data-label="Co robi">Siatka. Kolumny ustawiasz sam.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasa"><code class="fw-bold">.heatmap-cell</code></td>
-                    <td data-label="Komponent">Heatmapa</td>
-                    <td data-label="Co robi">
-                      Komórka. <code>--val</code> to krycie 0-1, nie procent.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasa"><code class="fw-bold">.chart-area</code></td>
-                    <td data-label="Komponent">Wykres warstwowy</td>
-                    <td data-label="Co robi">Obudowa SVG z animacją odsłaniania.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasa"><code class="fw-bold">.area-fill</code></td>
-                    <td data-label="Komponent">Wykres warstwowy</td>
-                    <td data-label="Co robi">Wypełnienie pod krzywą.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasa"><code class="fw-bold">.area-line</code></td>
-                    <td data-label="Komponent">Wykres warstwowy</td>
-                    <td data-label="Co robi">Sama krzywa.</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </section>
+        <div class="overflow-auto">
+          <table class="table site-doc-table">
+            <thead>
+              <tr>
+                <th scope="col">Klasa</th>
+                <th scope="col">Komponent</th>
+                <th scope="col">Co robi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>.chart-heatmap</code></th>
+                <td data-label="Komponent">Heatmapa</td>
+                <td data-label="Co robi">Siatka. Kolumny ustawiasz sam.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.heatmap-cell</code></th>
+                <td data-label="Komponent">Heatmapa</td>
+                <td data-label="Co robi">
+                  Komórka. <code>--val</code> to krycie 0-1, nie procent.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.chart-area</code></th>
+                <td data-label="Komponent">Wykres warstwowy</td>
+                <td data-label="Co robi">Obudowa SVG z animacją odsłaniania.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.area-fill</code></th>
+                <td data-label="Komponent">Wykres warstwowy</td>
+                <td data-label="Co robi">Wypełnienie pod krzywą.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.area-line</code></th>
+                <td data-label="Komponent">Wykres warstwowy</td>
+                <td data-label="Co robi">Sama krzywa.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-          <!-- ===================================================== -->
-          <!-- 4. WYKRES KOŁOWY                                      -->
-          <!-- ===================================================== -->
-          <section>
-            <h2 class="text-8 fw-bold mb-3">4. Wykres kołowy</h2>
-            <p class="text-muted mb-4">
-              Pierścień z <code>&lt;circle&gt;</code> pociętych przez
-              <code>stroke-dasharray</code>. Każdy segment potrzebuje dwóch
-              liczb: swojego udziału procentowego (<code>--val</code>) i
-              punktu startu (<code>--offset</code>) - sumy udziałów
-              wszystkich segmentów <strong>przed</strong> nim. Bez tego
-              wszystkie zaczynałyby się w tym samym miejscu i nachodziły na
-              siebie.
-            </p>
+      <!-- 4. WYKRES KOŁOWY                                      -->
+      <section>
+        <h2>4. Wykres kołowy</h2>
+        <p>
+          Pierścień z <code>&lt;circle&gt;</code> pociętych przez
+          <code>stroke-dasharray</code>. Każdy segment potrzebuje dwóch
+          liczb: swojego udziału procentowego (<code>--val</code>) i
+          punktu startu (<code>--offset</code>) - sumy udziałów
+          wszystkich segmentów <strong>przed</strong> nim. Bez tego
+          wszystkie zaczynałyby się w tym samym miejscu i nachodziły na
+          siebie.
+        </p>
 
-            <div class="component-code mb-4">
-              <button class="btn-copy">Kopiuj</button>
-              <pre><code>&lt;!-- viewBox 0 0 36 36 jest WYMAGANY - promień 15.9155 daje obwód 100,
+        <div class="component-code">
+          <button class="btn-copy">Kopiuj</button>
+          <pre><code>&lt;!-- viewBox 0 0 36 36 jest WYMAGANY - promień 15.9155 daje obwód 100,
      wiec --val w procentach dziala bez przeliczania --&gt;
 &lt;svg viewBox="0 0 36 36" class="chart-pie"&gt;
   &lt;circle cx="18" cy="18" r="15.9155" class="pie-bg"&gt;&lt;/circle&gt;
@@ -265,102 +248,100 @@
   &lt;circle cx="18" cy="18" r="15.9155" class="pie-segment text-success"
           style="--val: 30; --offset: 45"&gt;&lt;/circle&gt;
 &lt;/svg&gt;</code></pre>
-            </div>
+        </div>
 
-            <div class="table-wrapper mb-4">
-              <table class="table table-sm table-hover table-cards">
-                <thead class="thead-light">
-                  <tr>
-                    <th>Klasa</th>
-                    <th>Co robi</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td data-label="Klasa"><code class="fw-bold">.chart-pie</code></td>
-                    <td data-label="Co robi">
-                      Na <code>&lt;svg&gt;</code>. Obraca układ o −90°, żeby
-                      pierwszy segment zaczynał się na godzinie 12.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasa"><code class="fw-bold">.pie-bg</code></td>
-                    <td data-label="Co robi">Szary pierścień tła, widoczny pod segmentami.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasa"><code class="fw-bold">.pie-segment</code></td>
-                    <td data-label="Co robi">
-                      Segment. Kolor bierze z <code>currentColor</code> - nadaj
-                      go klasą tekstową (<code>.text-primary</code>), nie
-                      atrybutem <code>fill</code>.
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+        <div class="overflow-auto">
+          <table class="table site-doc-table">
+            <thead>
+              <tr>
+                <th scope="col">Klasa</th>
+                <th scope="col">Co robi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>.chart-pie</code></th>
+                <td>
+                  Na <code>&lt;svg&gt;</code>. Obraca układ o −90°, żeby
+                  pierwszy segment zaczynał się na godzinie 12.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.pie-bg</code></th>
+                <td>Szary pierścień tła, widoczny pod segmentami.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.pie-segment</code></th>
+                <td>
+                  Segment. Kolor bierze z <code>currentColor</code> - nadaj
+                  go klasą tekstową (<code>.text-primary</code>), nie
+                  atrybutem <code>fill</code>.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
-            <div class="p-4 bg-surface border rounded-2">
-              <h3 class="fw-bold text-5 mb-2">
-                Grubość pierścienia w kodzie, nie w klasie
-              </h3>
-              <p class="text-4 text-muted m-0">
-                Nie ma modyfikatora „Pie" ani „Donut" - grubość to
-                <code>stroke-width</code> na <code>circle</code> w SCSS
-                (domyślnie 6). Pełne koło zamiast pierścienia wymaga edycji
-                źródła frameworka, nie da się tego ustawić z poziomu markupu.
-              </p>
-            </div>
-          </section>
+        <div class="site-doc-note">
+          <h3>
+            Grubość pierścienia w kodzie, nie w klasie
+          </h3>
+          <p>
+            Nie ma modyfikatora „Pie" ani „Donut" - grubość to
+            <code>stroke-width</code> na <code>circle</code> w SCSS
+            (domyślnie 6). Pełne koło zamiast pierścienia wymaga edycji
+            źródła frameworka, nie da się tego ustawić z poziomu markupu.
+          </p>
+        </div>
+      </section>
 
-          <!-- ===================================================== -->
-          <!-- 5. LEJKI                                              -->
-          <!-- ===================================================== -->
-          <section>
-            <h2 class="text-8 fw-bold mb-3">5. Lejki</h2>
-            <p class="text-muted mb-4">
-              Trzy kształty tego samego pomysłu - malejąca szerokość
-              odzwierciedla spadek liczby na kolejnym etapie. Wybór zależy od
-              tego, ile miejsca masz w pionie i jak dosłowny ma być kształt
-              lejka.
-            </p>
+      <!-- 5. LEJKI                                              -->
+      <section>
+        <h2>5. Lejki</h2>
+        <p>
+          Trzy kształty tego samego pomysłu - malejąca szerokość
+          odzwierciedla spadek liczby na kolejnym etapie. Wybór zależy od
+          tego, ile miejsca masz w pionie i jak dosłowny ma być kształt
+          lejka.
+        </p>
 
-            <div class="table-wrapper mb-4">
-              <table class="table table-sm table-hover table-cards">
-                <thead class="thead-light">
-                  <tr>
-                    <th>Klasa</th>
-                    <th>Układ</th>
-                    <th>Kiedy</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td data-label="Klasa"><code class="fw-bold">.chart-funnel</code></td>
-                    <td data-label="Układ">Pionowy, prostokątne paski</td>
-                    <td data-label="Kiedy">Wąska kolumna, dashboard.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasa"><code class="fw-bold">.chart-pipeline</code></td>
-                    <td data-label="Układ">Poziomy, strzałki (chevron)</td>
-                    <td data-label="Kiedy">
-                      Etapy procesu CRM: „Kontakt → Oferta → Umowa".
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasa"><code class="fw-bold">.chart-funnel-true</code></td>
-                    <td data-label="Układ">Trapez z „nóżką"</td>
-                    <td data-label="Kiedy">
-                      Slajd prezentacji, raport - najbardziej dosłowny
-                      kształt lejka.
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+        <div class="overflow-auto">
+          <table class="table site-doc-table">
+            <thead>
+              <tr>
+                <th scope="col">Klasa</th>
+                <th scope="col">Układ</th>
+                <th scope="col">Kiedy</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>.chart-funnel</code></th>
+                <td data-label="Układ">Pionowy, prostokątne paski</td>
+                <td data-label="Kiedy">Wąska kolumna, dashboard.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.chart-pipeline</code></th>
+                <td data-label="Układ">Poziomy, strzałki (chevron)</td>
+                <td data-label="Kiedy">
+                  Etapy procesu CRM: „Kontakt → Oferta → Umowa".
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.chart-funnel-true</code></th>
+                <td data-label="Układ">Trapez z „nóżką"</td>
+                <td data-label="Kiedy">
+                  Slajd prezentacji, raport - najbardziej dosłowny
+                  kształt lejka.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
-            <div class="component-code mb-4">
-              <button class="btn-copy">Kopiuj</button>
-              <pre><code>&lt;div class="chart-funnel"&gt;
+        <div class="component-code">
+          <button class="btn-copy">Kopiuj</button>
+          <pre><code>&lt;div class="chart-funnel"&gt;
   &lt;div class="funnel-stage" style="--val: 100%"&gt;Odwiedziny: 1000&lt;/div&gt;
   &lt;div class="funnel-stage" style="--val: 60%"&gt;Koszyk: 600&lt;/div&gt;
   &lt;div class="funnel-stage" style="--val: 25%"&gt;Zakup: 250&lt;/div&gt;
@@ -371,319 +352,262 @@
   &lt;div class="pipeline-stage"&gt;Oferta&lt;/div&gt;
   &lt;div class="pipeline-stage"&gt;Umowa&lt;/div&gt;
 &lt;/div&gt;</code></pre>
-            </div>
+        </div>
 
-            <div class="table-wrapper">
-              <table class="table table-sm table-hover table-cards">
-                <thead class="thead-light">
-                  <tr>
-                    <th>Klasa</th>
-                    <th>Wariant</th>
-                    <th>Co robi</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td data-label="Klasa"><code class="fw-bold">.funnel-stage</code></td>
-                    <td data-label="Wariant">Pionowy</td>
-                    <td data-label="Co robi">
-                      Pasek. Szerokość: <code>--val</code> w procentach.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasa"><code class="fw-bold">.pipeline-stage</code></td>
-                    <td data-label="Wariant">Poziomy</td>
-                    <td data-label="Co robi">
-                      Segment strzałki. Kolor przez
-                      <code>--stage-bg</code> / <code>--stage-text</code>.
-                      Bieżący etap: <code>.is-active</code>.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasa"><code class="fw-bold">.funnel-true-stage</code></td>
-                    <td data-label="Wariant">Trapez</td>
-                    <td data-label="Co robi">
-                      Warstwa lejka. Wysokość: <code>--val</code> jako
-                      proporcja (<code>flex</code>), nie procent.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasa"><code class="fw-bold">.stage-label</code></td>
-                    <td data-label="Wariant">Trapez</td>
-                    <td data-label="Co robi">Nazwa etapu.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasa"><code class="fw-bold">.stage-value</code></td>
-                    <td data-label="Wariant">Trapez</td>
-                    <td data-label="Co robi">Liczba przy etapie.</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </section>
+        <div class="overflow-auto">
+          <table class="table site-doc-table">
+            <thead>
+              <tr>
+                <th scope="col">Klasa</th>
+                <th scope="col">Wariant</th>
+                <th scope="col">Co robi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>.funnel-stage</code></th>
+                <td data-label="Wariant">Pionowy</td>
+                <td data-label="Co robi">
+                  Pasek. Szerokość: <code>--val</code> w procentach.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.pipeline-stage</code></th>
+                <td data-label="Wariant">Poziomy</td>
+                <td data-label="Co robi">
+                  Segment strzałki. Kolor przez
+                  <code>--stage-bg</code> / <code>--stage-text</code>.
+                  Bieżący etap: <code>.is-active</code>.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.funnel-true-stage</code></th>
+                <td data-label="Wariant">Trapez</td>
+                <td data-label="Co robi">
+                  Warstwa lejka. Wysokość: <code>--val</code> jako
+                  proporcja (<code>flex</code>), nie procent.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.stage-label</code></th>
+                <td data-label="Wariant">Trapez</td>
+                <td data-label="Co robi">Nazwa etapu.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.stage-value</code></th>
+                <td data-label="Wariant">Trapez</td>
+                <td data-label="Co robi">Liczba przy etapie.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-          <!-- ===================================================== -->
-          <!-- 6. KARTY STATYSTYK, PUSTE STANY, NAWIGACJA            -->
-          <!-- ===================================================== -->
-          <section>
-            <h2 class="text-8 fw-bold mb-3">6. Karty statystyk, puste stany, nawigacja</h2>
+      <!-- 6. KARTY STATYSTYK, PUSTE STANY, NAWIGACJA            -->
+      <section>
+        <h2>6. Karty statystyk, puste stany, nawigacja</h2>
 
-            <h3 class="text-6 fw-bold mb-2 mt-4">Karty statystyk</h3>
-            <div class="component-code mb-4">
-              <button class="btn-copy">Kopiuj</button>
-              <pre><code>&lt;div class="stat-card"&gt;
+        <h3>Karty statystyk</h3>
+        <div class="component-code">
+          <button class="btn-copy">Kopiuj</button>
+          <pre><code>&lt;div class="stat-card"&gt;
   &lt;div class="stat-title"&gt;Przychód&lt;/div&gt;
   &lt;div class="stat-value"&gt;124 500 zł&lt;/div&gt;
   &lt;div class="stat-trend is-positive"&gt;&lt;svg class="icon" aria-hidden="true"&gt;&lt;use href="img/icons-sprite.svg#ph-trend-up"&gt;&lt;/use&gt;&lt;/svg&gt; 12%&lt;/div&gt;
 &lt;/div&gt;</code></pre>
-            </div>
+        </div>
 
-            <h3 class="text-6 fw-bold mb-2 mt-4">Pusty stan</h3>
-            <p class="text-muted mb-3">
-              Miejsce wykresu, zanim są dane - filtr bez wyników, świeże
-              konto. Bez tego pusty kontener wygląda jak błąd ładowania.
-            </p>
-            <div class="component-code mb-4">
-              <button class="btn-copy">Kopiuj</button>
-              <pre><code>&lt;div class="empty-state"&gt;
+        <h3>Pusty stan</h3>
+        <p>
+          Miejsce wykresu, zanim są dane - filtr bez wyników, świeże
+          konto. Bez tego pusty kontener wygląda jak błąd ładowania.
+        </p>
+        <div class="component-code">
+          <button class="btn-copy">Kopiuj</button>
+          <pre><code>&lt;div class="empty-state"&gt;
   &lt;div class="empty-state-icon"&gt;&lt;svg class="icon" aria-hidden="true"&gt;&lt;use href="img/icons-sprite.svg#ph-chart-bar"&gt;&lt;/use&gt;&lt;/svg&gt;&lt;/div&gt;
   &lt;p class="fw-bold m-0"&gt;Brak danych w tym okresie&lt;/p&gt;
 &lt;/div&gt;</code></pre>
+        </div>
+
+        <h3>Nawigacja zakresu</h3>
+        <p>
+          Segmentowy przełącznik nad wykresem - „Q1 / Q2 / Q3". Stan
+          trzyma ukryte pole radio, więc przełączanie działa bez
+          linijki JavaScriptu.
+        </p>
+        <div class="component-showcase">
+          <div class="component-preview w-100">
+            <div class="chart-nav">
+              <label class="chart-nav-item">
+                <input type="radio" name="docs-chart-range" checked />
+                <span class="nav-label">Q1</span>
+              </label>
+              <label class="chart-nav-item">
+                <input type="radio" name="docs-chart-range" />
+                <span class="nav-label">Q2</span>
+              </label>
+              <label class="chart-nav-item">
+                <input type="radio" name="docs-chart-range" />
+                <span class="nav-label">Q3</span>
+              </label>
             </div>
-
-            <h3 class="text-6 fw-bold mb-2 mt-4">Nawigacja zakresu</h3>
-            <p class="text-muted mb-3">
-              Segmentowy przełącznik nad wykresem - „Q1 / Q2 / Q3". Stan
-              trzyma ukryte pole radio, więc przełączanie działa bez
-              linijki JavaScriptu.
-            </p>
-            <div class="component-showcase mb-4">
-              <div class="component-preview w-100">
-                <div class="chart-nav">
-                  <label class="chart-nav-item">
-                    <input type="radio" name="docs-chart-range" checked />
-                    <span class="nav-label">Q1</span>
-                  </label>
-                  <label class="chart-nav-item">
-                    <input type="radio" name="docs-chart-range" />
-                    <span class="nav-label">Q2</span>
-                  </label>
-                  <label class="chart-nav-item">
-                    <input type="radio" name="docs-chart-range" />
-                    <span class="nav-label">Q3</span>
-                  </label>
-                </div>
-              </div>
-            </div>
-
-            <div class="table-wrapper mb-4">
-              <table class="table table-sm table-hover table-cards">
-                <thead class="thead-light">
-                  <tr>
-                    <th>Klasa</th>
-                    <th>Komponent</th>
-                    <th>Co robi</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td data-label="Klasa"><code class="fw-bold">.stat-card</code></td>
-                    <td data-label="Komponent">Karta statystyk</td>
-                    <td data-label="Co robi">Obudowa.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasa"><code class="fw-bold">.stat-title</code></td>
-                    <td data-label="Komponent">Karta statystyk</td>
-                    <td data-label="Co robi">Etykieta metryki.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasa"><code class="fw-bold">.stat-value</code></td>
-                    <td data-label="Komponent">Karta statystyk</td>
-                    <td data-label="Co robi">Duża liczba.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasa"><code class="fw-bold">.stat-trend</code></td>
-                    <td data-label="Komponent">Karta statystyk</td>
-                    <td data-label="Co robi">
-                      Zmiana. <code>.is-positive</code> (zielony) albo
-                      <code>.is-negative</code> (czerwony).
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasa"><code class="fw-bold">.empty-state</code></td>
-                    <td data-label="Komponent">Pusty stan</td>
-                    <td data-label="Co robi">Obudowa z przerywaną ramką.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasa"><code class="fw-bold">.empty-state-icon</code></td>
-                    <td data-label="Komponent">Pusty stan</td>
-                    <td data-label="Co robi">Duża ikona lub emoji.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasa"><code class="fw-bold">.chart-nav</code></td>
-                    <td data-label="Komponent">Nawigacja</td>
-                    <td data-label="Co robi">Obudowa przełącznika.</td>
-                  </tr>
-                  <tr>
-                    <td data-label="Klasa"><code class="fw-bold">.chart-nav-item</code></td>
-                    <td data-label="Komponent">Nawigacja</td>
-                    <td data-label="Co robi">
-                      Na <code>&lt;label&gt;</code>. W środku ukryty
-                      <code>input[type="radio"]</code> (wspólny
-                      <code>name</code>) i <code>.nav-label</code>.
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </section>
-
-          <!-- ===================================================== -->
-          <!-- 7. PUŁAPKI                                            -->
-          <!-- ===================================================== -->
-          <section>
-            <h2 class="text-8 fw-bold mb-3">7. Pułapki</h2>
-
-            <div class="accordion mb-4">
-              <details class="accordion-item" name="chart-pulapki" open>
-                <summary class="accordion-header">
-                  <span class="badge badge-danger">1</span>
-                  <span><code>--offset</code> policzony źle w wykresie kołowym</span>
-                </summary>
-                <div class="accordion-body">
-                  <p class="text-muted mb-3">
-                    Każdy segment potrzebuje sumy udziałów
-                    <strong>wszystkich segmentów przed nim</strong>, nie
-                    swojej własnej pozycji w kolejności. Trzeci segment z
-                    udziałami 45/30/25 ma <code>--offset: 75</code>
-                    (45+30), nie <code>--offset: 2</code>. Błąd objawia się
-                    nachodzącymi na siebie segmentami - dokładnie tak, jakby
-                    <code>--offset</code> w ogóle nie było ustawione.
-                  </p>
-                </div>
-              </details>
-
-              <details class="accordion-item" name="chart-pulapki">
-                <summary class="accordion-header">
-                  <span class="badge badge-danger">2</span>
-                  <span>Zmiana <code>viewBox</code> wykresu kołowego</span>
-                </summary>
-                <div class="accordion-body">
-                  <p class="text-muted mb-3">
-                    <code>viewBox="0 0 36 36"</code> i
-                    <code>r="15.9155"</code> nie są przypadkowe - promień
-                    15,9155 daje obwód okręgu równy dokładnie 100. Dzięki temu
-                    <code>--val: 45</code> w <code>stroke-dasharray</code>
-                    oznacza wprost 45% obwodu, bez przeliczania. Zmiana
-                    jednej liczby bez drugiej psuje tę zależność i segmenty
-                    przestają odpowiadać zadanym procentom.
-                  </p>
-                </div>
-              </details>
-
-              <details class="accordion-item" name="chart-pulapki">
-                <summary class="accordion-header">
-                  <span class="badge badge-danger">3</span>
-                  <span><code>--val</code> jako procent tam, gdzie to ułamek</span>
-                </summary>
-                <div class="accordion-body">
-                  <p class="text-muted mb-3">
-                    W heatmapie <code>--val</code> to bezpośrednio krycie
-                    koloru (0-1), nie procent jak wszędzie indziej w tej
-                    rodzinie komponentów. Wpisanie <code>--val: 70</code>
-                    zamiast <code>--val: 0.7</code> nie daje błędu - po
-                    prostu każda taka komórka wychodzi maksymalnie nasycona,
-                    niezależnie od rzeczywistej różnicy między wartościami.
-                  </p>
-                </div>
-              </details>
-
-              <details class="accordion-item" name="chart-pulapki">
-                <summary class="accordion-header">
-                  <span class="badge badge-danger">4</span>
-                  <span>Kolor segmentu przez <code>fill</code> zamiast klasy tekstu</span>
-                </summary>
-                <div class="accordion-body">
-                  <p class="text-muted mb-3">
-                    <code>.pie-segment</code> bierze kolor z
-                    <code>currentColor</code>, czyli z koloru tekstu
-                    elementu. Atrybut <code>fill="…"</code> wpisany wprost na
-                    <code>&lt;circle&gt;</code> nic nie zrobi - trzeba dodać
-                    klasę w rodzaju <code>.text-primary</code>.
-                  </p>
-                </div>
-              </details>
-
-              <details class="accordion-item" name="chart-pulapki">
-                <summary class="accordion-header">
-                  <span class="badge badge-warning">5</span>
-                  <span>Znany wyjątek od reguły GPU: <code>.funnel-stage</code></span>
-                </summary>
-                <div class="accordion-body">
-                  <p class="text-muted mb-3">
-                    Lejek pionowy animuje zmianę <code>--val</code> przejściem
-                    na <code>width</code> - właściwości, której reszta
-                    frameworka celowo unika, bo wymusza przeliczenie układu
-                    (patrz <a href="docs-animations">Animacje</a>,
-                    sekcja 1). W praktyce dotyczy pojedynczego elementu, który
-                    zmienia się rzadko i nie w odpowiedzi na przewijanie, więc
-                    koszt jest pomijalny - ale jeśli budujesz lejek z
-                    dziesiątek pasków animowanych jednocześnie, rozważ zamianę
-                    na <code>.chart-funnel-true</code> lub własną animację
-                    przez <code>transform: scaleX()</code>.
-                  </p>
-                </div>
-              </details>
-            </div>
-          </section>
-
-          <!-- ===================================================== -->
-          <!-- 8. POWIĄZANE                                          -->
-          <!-- ===================================================== -->
-          <section class="mb-0">
-            <h2 class="text-8 fw-bold mb-3">8. Powiązane strony</h2>
-            <div class="grid-md-cols-3 gap-3">
-              <a href="examples-charts-basic" class="card hover-shadow">
-                <div class="card-body">
-                  <h3 class="fw-bold text-5 mb-2">Przykłady: wykresy</h3>
-                  <p class="text-4 text-muted m-0">
-                    Gotowe zestawy w komplecie kolorów.
-                  </p>
-                </div>
-              </a>
-              <a href="examples-funnels" class="card hover-shadow">
-                <div class="card-body">
-                  <h3 class="fw-bold text-5 mb-2">Przykłady: lejki</h3>
-                  <p class="text-4 text-muted m-0">
-                    Wszystkie trzy kształty z nawigacją zakresu.
-                  </p>
-                </div>
-              </a>
-              <a href="examples-empty-states" class="card hover-shadow">
-                <div class="card-body">
-                  <h3 class="fw-bold text-5 mb-2">Przykłady: puste stany</h3>
-                  <p class="text-4 text-muted m-0">
-                    Warianty dla różnych sytuacji braku danych.
-                  </p>
-                </div>
-              </a>
-            </div>
-          </section>
-
-          <!-- Nawigacja dół -->
-          <div
-            class="d-flex justify-content-between align-items-center mt-5 pt-4 border-top"
-          >
-            <a href="docs-components-extra" class="btn-secondary"
-              ><svg class="icon" aria-hidden="true"><use href="img/icons-sprite.svg#ph-arrow-left"></use></svg> Wstecz: Karuzele &amp; Lightbox</a
-            >
-            <a href="docs-forms" class="btn-primary fw-bold hover-spring"
-              >Następny krok: Formularze &amp; Walidacja <svg class="icon" aria-hidden="true"><use href="img/icons-sprite.svg#ph-arrow-right"></use></svg></a
-            >
           </div>
         </div>
-      </main>
-    </div>
+
+        <div class="overflow-auto">
+          <table class="table site-doc-table">
+            <thead>
+              <tr>
+                <th scope="col">Klasa</th>
+                <th scope="col">Komponent</th>
+                <th scope="col">Co robi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>.stat-card</code></th>
+                <td data-label="Komponent">Karta statystyk</td>
+                <td data-label="Co robi">Obudowa.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.stat-title</code></th>
+                <td data-label="Komponent">Karta statystyk</td>
+                <td data-label="Co robi">Etykieta metryki.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.stat-value</code></th>
+                <td data-label="Komponent">Karta statystyk</td>
+                <td data-label="Co robi">Duża liczba.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.stat-trend</code></th>
+                <td data-label="Komponent">Karta statystyk</td>
+                <td data-label="Co robi">
+                  Zmiana. <code>.is-positive</code> (zielony) albo
+                  <code>.is-negative</code> (czerwony).
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.empty-state</code></th>
+                <td data-label="Komponent">Pusty stan</td>
+                <td data-label="Co robi">Obudowa z przerywaną ramką.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.empty-state-icon</code></th>
+                <td data-label="Komponent">Pusty stan</td>
+                <td data-label="Co robi">Duża ikona lub emoji.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.chart-nav</code></th>
+                <td data-label="Komponent">Nawigacja</td>
+                <td data-label="Co robi">Obudowa przełącznika.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.chart-nav-item</code></th>
+                <td data-label="Komponent">Nawigacja</td>
+                <td data-label="Co robi">
+                  Na <code>&lt;label&gt;</code>. W środku ukryty
+                  <code>input[type="radio"]</code> (wspólny
+                  <code>name</code>) i <code>.nav-label</code>.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 7. PUŁAPKI                                            -->
+      <section>
+        <h2>7. Pułapki</h2>
+
+        <ol class="site-doc-traps">
+          <li data-components="examples-charts-basic">
+            <h3><code>--offset</code> policzony źle w wykresie kołowym</h3>
+            <p>
+              Każdy segment potrzebuje sumy udziałów
+              <strong>wszystkich segmentów przed nim</strong>, nie
+              swojej własnej pozycji w kolejności. Trzeci segment z
+              udziałami 45/30/25 ma <code>--offset: 75</code>
+              (45+30), nie <code>--offset: 2</code>. Błąd objawia się
+              nachodzącymi na siebie segmentami - dokładnie tak, jakby
+              <code>--offset</code> w ogóle nie było ustawione.
+            </p>
+          </li>
+
+          <li data-components="examples-charts-basic">
+            <h3>Zmiana <code>viewBox</code> wykresu kołowego</h3>
+            <p>
+              <code>viewBox="0 0 36 36"</code> i
+              <code>r="15.9155"</code> nie są przypadkowe - promień
+              15,9155 daje obwód okręgu równy dokładnie 100. Dzięki temu
+              <code>--val: 45</code> w <code>stroke-dasharray</code>
+              oznacza wprost 45% obwodu, bez przeliczania. Zmiana
+              jednej liczby bez drugiej psuje tę zależność i segmenty
+              przestają odpowiadać zadanym procentom.
+            </p>
+          </li>
+
+          <li data-components="examples-charts-basic">
+            <h3><code>--val</code> jako procent tam, gdzie to ułamek</h3>
+            <p>
+              W heatmapie <code>--val</code> to bezpośrednio krycie
+              koloru (0-1), nie procent jak wszędzie indziej w tej
+              rodzinie komponentów. Wpisanie <code>--val: 70</code>
+              zamiast <code>--val: 0.7</code> nie daje błędu - po
+              prostu każda taka komórka wychodzi maksymalnie nasycona,
+              niezależnie od rzeczywistej różnicy między wartościami.
+            </p>
+          </li>
+
+          <li data-components="examples-charts-basic">
+            <h3>Kolor segmentu przez <code>fill</code> zamiast klasy tekstu</h3>
+            <p>
+              <code>.pie-segment</code> bierze kolor z
+              <code>currentColor</code>, czyli z koloru tekstu
+              elementu. Atrybut <code>fill="…"</code> wpisany wprost na
+              <code>&lt;circle&gt;</code> nic nie zrobi - trzeba dodać
+              klasę w rodzaju <code>.text-primary</code>.
+            </p>
+          </li>
+
+          <li data-components="examples-funnels">
+            <h3>Znany wyjątek od reguły GPU: <code>.funnel-stage</code></h3>
+            <p>
+              Lejek pionowy animuje zmianę <code>--val</code> przejściem
+              na <code>width</code> - właściwości, której reszta
+              frameworka celowo unika, bo wymusza przeliczenie układu
+              (patrz <a href="docs-animations">Animacje</a>,
+              sekcja 1). W praktyce dotyczy pojedynczego elementu, który
+              zmienia się rzadko i nie w odpowiedzi na przewijanie, więc
+              koszt jest pomijalny - ale jeśli budujesz lejek z
+              dziesiątek pasków animowanych jednocześnie, rozważ zamianę
+              na <code>.chart-funnel-true</code> lub własną animację
+              przez <code>transform: scaleX()</code>.
+            </p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- 8. POWIĄZANE                                          -->
+      <section>
+        <h2>8. Powiązane strony</h2>
+        <ul class="site-doc-links">
+          <li>
+                <a href="examples-charts-basic">Przykłady: wykresy</a>
+                <p>Gotowe zestawy w komplecie kolorów.</p>
+              </li>
+          <li>
+                <a href="examples-funnels">Przykłady: lejki</a>
+                <p>Wszystkie trzy kształty z nawigacją zakresu.</p>
+              </li>
+          <li>
+                <a href="examples-empty-states">Przykłady: puste stany</a>
+                <p>Warianty dla różnych sytuacji braku danych.</p>
+              </li>
+        </ul>
+      </section>
+    </main>
 
 <include src="partials/footer-slim.html"></include>
 

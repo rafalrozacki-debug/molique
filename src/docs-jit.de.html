@@ -2,212 +2,174 @@
 <html lang="de">
   <head>
     <include src="partials/head.html" locals='{"title":"molique JIT - molique Docs","description":"Eine Just-in-Time-Engine für molique: erzeugt nur das CSS für tatsächlich verwendete Klassen - ohne PurgeCSS, ohne Safelist, ohne Raten."}'></include>
-    <link rel="stylesheet" href="css/molique-style-admin.css?v={{ __version }}" />
-    <link rel="stylesheet" href="css/molique-style-docs.css?v={{ __version }}" />
   </head>
   <body>
 <include src="partials/navbar.de.html"></include>
-    <div class="admin-layout admin-layout-floating">
-      <!-- SEITENLEISTE -->
-      <include src="partials/docs-sidebar.de.html"></include>
+    <main class="site-doc">
+      <h1>molique JIT</h1>
+      <p class="site-lead">
+        Eine Engine, die <strong>nur das CSS erzeugt, das Sie
+        tatsächlich verwenden</strong> - ohne PurgeCSS, ohne Safelist,
+        ohne Raten. Bedient über die Kommandozeile - siehe
+        <a href="docs-cli.de">CLI molique-jit</a>.
+      </p>
 
-      <!-- HAUPTINHALT -->
-      <main class="admin-main">
-        <div class="docs-content-wrapper">
-          <div class="mb-5 pb-4 border-bottom">
-            <span class="badge badge-success mb-3">Auf npm</span>
-            <h1 class="text-11 fw-black mb-3">molique JIT</h1>
-            <p class="text-6 text-muted">
-              Eine Engine, die <strong>nur das CSS erzeugt, das Sie
-              tatsächlich verwenden</strong> - ohne PurgeCSS, ohne Safelist,
-              ohne Raten. Bedient über die Kommandozeile - siehe
-              <a href="docs-cli.de">CLI molique-jit</a>.
-            </p>
-          </div>
-
-          <!-- ===================================================== -->
-          <!-- SCHNELLSTART                                          -->
-          <!-- ===================================================== -->
-          <div class="p-4 bg-surface border rounded-2 mb-5" style="border-color: var(--success)">
-            <h3 class="fw-bold text-5 mb-2 d-flex align-items-center gap-2">
-              <svg class="icon" aria-hidden="true"><use href="img/icons-sprite.svg#ph-package"></use></svg>
-              Das Paket <code>molique-jit</code> ist auf npm veröffentlicht
-            </h3>
-            <div class="component-code m-0">
-              <button class="btn-copy">Kopieren</button>
-              <pre><code>npm install --save-dev molique-jit
+      <!-- SCHNELLSTART                                          -->
+      <div class="site-doc-note">
+        <h3>
+          <svg class="icon" aria-hidden="true"><use href="img/icons-sprite.svg#ph-package"></use></svg>
+          Das Paket <code>molique-jit</code> ist auf npm veröffentlicht
+        </h3>
+        <div class="component-code">
+          <button class="btn-copy">Kopieren</button>
+          <pre><code>npm install --save-dev molique-jit
 npx molique-jit init
 npx molique-jit build</code></pre>
-            </div>
-            <p class="text-4 text-muted mt-2 m-0">
-              Vollständige Installation, Konfiguration und die komplette
-              Befehlsübersicht stehen auf der Seite
-              <a href="docs-cli.de">CLI molique-jit</a>. Paketseite:
-              <a href="https://www.npmjs.com/package/molique-jit"
-                target="_blank" rel="noopener">npmjs.com/package/molique-jit</a>.
+        </div>
+        <p>
+          Vollständige Installation, Konfiguration und die komplette
+          Befehlsübersicht stehen auf der Seite
+          <a href="docs-cli.de">CLI molique-jit</a>. Paketseite:
+          <a href="https://www.npmjs.com/package/molique-jit"
+            target="_blank" rel="noopener">npmjs.com/package/molique-jit</a>.
+        </p>
+      </div>
+
+      <!-- 1. WARUM JIT                                          -->
+      <section>
+        <h2>1. Der Unterschied zu PurgeCSS</h2>
+        <p>
+          Die Seite <a href="docs-purgecss.de">PurgeCSS &amp; Safelist</a>
+          beschreibt einen Ansatz „von groß nach klein" - Sie nehmen das
+          komplette, kompilierte molique-CSS und schneiden alles heraus,
+          was in Ihren Dateien nicht gefunden wird. Das funktioniert,
+          erfordert aber eine Safelist (weil manche Klassen erst durch
+          JavaScript hinzugefügt werden) und birgt ein Risiko: Übersieht
+          PurgeCSS etwas und Sie vergessen die Safelist, hört eine
+          Komponente lautlos auf zu funktionieren.
+        </p>
+        <p>
+          <strong>molique-jit</strong> geht den umgekehrten Weg: Es
+          startet bei null und <strong>fügt</strong> nur die Klassen
+          hinzu, die es tatsächlich als literalen Text in Ihren
+          HTML-/JS-Dateien gefunden hat. Es löscht nie etwas, daher gibt
+          es nichts, was man in einer Safelist „vergessen" könnte -
+          Klassen, die von JavaScript ausgelöst werden (Toasts, Lightbox,
+          <code>.is-*</code>-Zustände), sind fest in die Engine
+          eingebaut, genau wie in der fertigen PurgeCSS-Safelist.
+        </p>
+
+        <div class="overflow-auto">
+          <table class="table site-doc-table">
+            <thead>
+              <tr>
+                <th scope="col"></th>
+                <th scope="col">PurgeCSS (heute verfügbar)</th>
+                <th scope="col">molique-jit (Vorschau)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Startpunkt</th>
+                <td data-label="PurgeCSS (heute verfügbar)">Das komplette kompilierte <code>molique-style.css</code></td>
+                <td data-label="molique-jit (Vorschau)">Nichts - fügt nur passende Klassen hinzu</td>
+              </tr>
+              <tr>
+                <th scope="row">Braucht eine Safelist</th>
+                <td data-label="PurgeCSS (heute verfügbar)">Ja, manuell eingebunden (<code>purgecss.safelist.cjs</code>)</td>
+                <td data-label="molique-jit (Vorschau)">Nein - Runtime-Klassen sind in die Engine eingebaut</td>
+              </tr>
+              <tr>
+                <th scope="row">Live-Watch-Modus</th>
+                <td data-label="PurgeCSS (heute verfügbar)">Muss separat verdrahtet werden (z. B. PostCSS-Plugin)</td>
+                <td data-label="molique-jit (Vorschau)">Eingebaut: <code>watch</code></td>
+              </tr>
+              <tr>
+                <th scope="row">HTML-Komponenten-Generator</th>
+                <td data-label="PurgeCSS (heute verfügbar)">Keiner</td>
+                <td data-label="molique-jit (Vorschau)">8 <code>make:*</code>-Generatoren (siehe <a href="docs-cli.de#generator">CLI</a>)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="site-doc-note">
+          <h3>Sie müssen sich nicht für immer entscheiden</h3>
+          <p>
+            Beide Wege lösen dasselbe Problem (eine kleinere
+            Produktions-CSS-Datei) auf unterschiedliche Weise.
+            <code>molique-jit</code> ist eine einfachere,
+            konfigurationsfreie Alternative zu PurgeCSS für neue
+            Projekte - die PurgeCSS-Seite bleibt für alle, die es lieber
+            in eine bestehende Build-Pipeline einbinden.
+          </p>
+        </div>
+      </section>
+
+      <!-- 2. FUNKTIONSWEISE                                     -->
+      <section>
+        <h2>2. Funktionsweise (kurz erklärt)</h2>
+        <p>
+          Die Utility-Klassen von molique (<code>.pb-md-4</code>,
+          <code>.text-hover-primary</code> usw.) sind nicht beliebig -
+          sie bilden eine endliche, vollständig bekannte Menge, die einmal
+          beim Kompilieren des Frameworks berechnet wird. Deshalb
+          <strong>berechnet die JIT-Engine niemals CSS zur Laufzeit</strong> -
+          stattdessen arbeitet sie wie ein Wörterbuch:
+        </p>
+
+        <div class="grid-md-cols-3 gap-3">
+          <div class="site-doc-note">
+            <h3>1. Scannt</h3>
+            <p>
+              Liest Ihre Dateien (HTML, JS, PHP - was auch immer Sie über
+              <code>content</code> angeben) und extrahiert jedes Token,
+              das wie ein Klassenname aussieht.
             </p>
           </div>
-
-          <!-- ===================================================== -->
-          <!-- 1. WARUM JIT                                          -->
-          <!-- ===================================================== -->
-          <section>
-            <h2 class="text-8 fw-bold mb-3">1. Der Unterschied zu PurgeCSS</h2>
-            <p class="text-muted mb-4">
-              Die Seite <a href="docs-purgecss.de">PurgeCSS &amp; Safelist</a>
-              beschreibt einen Ansatz „von groß nach klein" - Sie nehmen das
-              komplette, kompilierte molique-CSS und schneiden alles heraus,
-              was in Ihren Dateien nicht gefunden wird. Das funktioniert,
-              erfordert aber eine Safelist (weil manche Klassen erst durch
-              JavaScript hinzugefügt werden) und birgt ein Risiko: Übersieht
-              PurgeCSS etwas und Sie vergessen die Safelist, hört eine
-              Komponente lautlos auf zu funktionieren.
+          <div class="site-doc-note">
+            <h3>2. Gleicht ab</h3>
+            <p>
+              Prüft jedes Token gegen ein fertiges Wörterbuch von
+              molique-Klassen (ein Nachschlagen, keine Berechnung). Ein
+              Token außerhalb des Wörterbuchs ist einfach Ihre eigene
+              Klasse - kein Fehler.
             </p>
-            <p class="text-muted mb-4">
-              <strong>molique-jit</strong> geht den umgekehrten Weg: Es
-              startet bei null und <strong>fügt</strong> nur die Klassen
-              hinzu, die es tatsächlich als literalen Text in Ihren
-              HTML-/JS-Dateien gefunden hat. Es löscht nie etwas, daher gibt
-              es nichts, was man in einer Safelist „vergessen" könnte -
-              Klassen, die von JavaScript ausgelöst werden (Toasts, Lightbox,
-              <code>.is-*</code>-Zustände), sind fest in die Engine
-              eingebaut, genau wie in der fertigen PurgeCSS-Safelist.
-            </p>
-
-            <div class="table-wrapper mb-4">
-              <table class="table table-hover">
-                <thead class="thead-light">
-                  <tr>
-                    <th></th>
-                    <th>PurgeCSS (heute verfügbar)</th>
-                    <th>molique-jit (Vorschau)</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>Startpunkt</td>
-                    <td>Das komplette kompilierte <code>molique-style.css</code></td>
-                    <td>Nichts - fügt nur passende Klassen hinzu</td>
-                  </tr>
-                  <tr>
-                    <td>Braucht eine Safelist</td>
-                    <td>Ja, manuell eingebunden (<code>purgecss.safelist.cjs</code>)</td>
-                    <td>Nein - Runtime-Klassen sind in die Engine eingebaut</td>
-                  </tr>
-                  <tr>
-                    <td>Live-Watch-Modus</td>
-                    <td>Muss separat verdrahtet werden (z. B. PostCSS-Plugin)</td>
-                    <td>Eingebaut: <code>watch</code></td>
-                  </tr>
-                  <tr>
-                    <td>HTML-Komponenten-Generator</td>
-                    <td>Keiner</td>
-                    <td>8 <code>make:*</code>-Generatoren (siehe <a href="docs-cli.de#generator">CLI</a>)</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            <div class="p-4 bg-surface border rounded-2">
-              <h3 class="fw-bold text-5 mb-2">Sie müssen sich nicht für immer entscheiden</h3>
-              <p class="text-4 text-muted m-0">
-                Beide Wege lösen dasselbe Problem (eine kleinere
-                Produktions-CSS-Datei) auf unterschiedliche Weise.
-                <code>molique-jit</code> ist eine einfachere,
-                konfigurationsfreie Alternative zu PurgeCSS für neue
-                Projekte - die PurgeCSS-Seite bleibt für alle, die es lieber
-                in eine bestehende Build-Pipeline einbinden.
-              </p>
-            </div>
-          </section>
-
-          <!-- ===================================================== -->
-          <!-- 2. FUNKTIONSWEISE                                     -->
-          <!-- ===================================================== -->
-          <section>
-            <h2 class="text-8 fw-bold mb-3">2. Funktionsweise (kurz erklärt)</h2>
-            <p class="text-muted mb-4">
-              Die Utility-Klassen von molique (<code>.pb-md-4</code>,
-              <code>.text-hover-primary</code> usw.) sind nicht beliebig -
-              sie bilden eine endliche, vollständig bekannte Menge, die einmal
-              beim Kompilieren des Frameworks berechnet wird. Deshalb
-              <strong>berechnet die JIT-Engine niemals CSS zur Laufzeit</strong> -
-              stattdessen arbeitet sie wie ein Wörterbuch:
-            </p>
-
-            <div class="grid grid-cols-1 grid-md-cols-3 gap-4 mb-4">
-              <div class="card p-4">
-                <span class="badge badge-primary mb-2">1</span>
-                <h3 class="fw-bold text-5 mb-2">Scannt</h3>
-                <p class="text-4 text-muted m-0">
-                  Liest Ihre Dateien (HTML, JS, PHP - was auch immer Sie über
-                  <code>content</code> angeben) und extrahiert jedes Token,
-                  das wie ein Klassenname aussieht.
-                </p>
-              </div>
-              <div class="card p-4">
-                <span class="badge badge-primary mb-2">2</span>
-                <h3 class="fw-bold text-5 mb-2">Gleicht ab</h3>
-                <p class="text-4 text-muted m-0">
-                  Prüft jedes Token gegen ein fertiges Wörterbuch von
-                  molique-Klassen (ein Nachschlagen, keine Berechnung). Ein
-                  Token außerhalb des Wörterbuchs ist einfach Ihre eigene
-                  Klasse - kein Fehler.
-                </p>
-              </div>
-              <div class="card p-4">
-                <span class="badge badge-primary mb-2">3</span>
-                <h3 class="fw-bold text-5 mb-2">Kopiert</h3>
-                <p class="text-4 text-muted m-0">
-                  Gibt fertige CSS-Regeln 1:1 aus dem echten, kompilierten
-                  Framework aus und erhält dabei die
-                  <code>@layer</code>-Reihenfolge.
-                </p>
-              </div>
-            </div>
-
-            <p class="text-muted m-0">
-              Ergebnis: Die Ausgabedatei ist Byte für Byte identisch mit dem,
-              was das vollständige <code>molique-style.css</code> für
-              dieselben Klassen liefern würde - die Engine erfindet oder
-              berechnet nichts selbst.
-            </p>
-          </section>
-
-          <!-- CTA: ZUR CLI -->
-          <div
-            class="card p-4 mb-5 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3"
-          >
-            <div>
-              <h2 class="text-5 fw-bold m-0 mb-1">
-                <svg class="icon" aria-hidden="true"><use href="img/icons-sprite.svg#ph-terminal-window"></use></svg>
-                Wie verwendet man das?
-              </h2>
-              <p class="text-muted m-0">
-                Sie steuern die Engine mit <code>init</code>/<code>build</code>/<code>watch</code>
-                über die Kommandozeile - Installation, die Konfigurationsdatei,
-                die vollständige Befehlsübersicht (mit polnischen und
-                deutschen Aliassen) und der HTML-Komponenten-Generator stehen
-                auf einer eigenen CLI-Seite.
-              </p>
-            </div>
-            <a href="docs-cli.de" class="btn btn-primary fw-bold hover-spring flex-shrink-0">
-              CLI-Dokumentation öffnen <svg class="icon" aria-hidden="true"><use href="img/icons-sprite.svg#ph-arrow-right"></use></svg>
-            </a>
           </div>
-
-          <!-- NAVIGATION -->
-          <div class="d-flex justify-content-between align-items-center pt-4 border-top">
-            <a href="docs-purgecss.de" class="btn btn-secondary">
-              <svg class="icon" aria-hidden="true"><use href="img/icons-sprite.svg#ph-arrow-left"></use></svg> Zurück: PurgeCSS &amp; Safelist
-            </a>
-            <a href="docs-cli.de" class="btn btn-primary fw-bold hover-spring">
-              CLI molique-jit <svg class="icon" aria-hidden="true"><use href="img/icons-sprite.svg#ph-arrow-right"></use></svg>
-            </a>
+          <div class="site-doc-note">
+            <h3>3. Kopiert</h3>
+            <p>
+              Gibt fertige CSS-Regeln 1:1 aus dem echten, kompilierten
+              Framework aus und erhält dabei die
+              <code>@layer</code>-Reihenfolge.
+            </p>
           </div>
         </div>
-      </main>
-    </div>
+
+        <p>
+          Ergebnis: Die Ausgabedatei ist Byte für Byte identisch mit dem,
+          was das vollständige <code>molique-style.css</code> für
+          dieselben Klassen liefern würde - die Engine erfindet oder
+          berechnet nichts selbst.
+        </p>
+      </section>
+
+      <!-- CTA: ZUR CLI -->
+      <section>
+        <h2>
+          <svg class="icon" aria-hidden="true"><use href="img/icons-sprite.svg#ph-terminal-window"></use></svg>
+          Wie verwendet man das?
+        </h2>
+        <p>
+          Sie steuern die Engine mit <code>init</code>/<code>build</code>/<code>watch</code>
+          über die Kommandozeile - Installation, die Konfigurationsdatei,
+          die vollständige Befehlsübersicht (mit polnischen und
+          deutschen Aliassen) und der HTML-Komponenten-Generator stehen
+          auf einer eigenen CLI-Seite.
+        </p>
+        <p><a href="docs-cli.de" class="btn-primary">CLI-Dokumentation öffnen <svg class="icon" aria-hidden="true"><use href="img/icons-sprite.svg#ph-arrow-right"></use></svg></a></p>
+      </section>
+    </main>
 
 <include src="partials/footer-slim.de.html"></include>
 
