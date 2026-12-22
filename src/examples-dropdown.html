@@ -2,65 +2,55 @@
 <html lang="pl">
   <head>
     <include src="partials/head.html" locals='{"title":"Dropdown - molique Przykłady","description":"Menu rozwijane bez JavaScriptu, które zamyka się po kliknięciu obok. Dwa warianty: na tagu details do paska nawigacji i jako popover."}'></include>
-    <link rel="stylesheet" href="css/molique-style-admin.css?v={{ __version }}" />
-    <link rel="stylesheet" href="css/molique-style-docs.css?v={{ __version }}" />
   </head>
   <body>
 <include src="partials/navbar.html"></include>
-    <div class="admin-layout">
-      <!-- PASEK BOCZNY -->
-      <include src="partials/examples-sidebar.html"></include>
+    <main class="site-doc">
+      <h1>Dropdown</h1>
+      <p class="site-lead">
+        Zwykłe menu rozwijane - zero JavaScriptu, zamyka się
+        automatycznie po kliknięciu poza obszarem. Dwa warianty:
+        klasyczny na <code>&lt;details&gt;</code> (navbar) oraz
+        popover w top layer (wszędzie tam, gdzie kontener przycina
+        zawartość - tabele, karty, modale).
+      </p>
 
-      <!-- GŁÓWNA TREŚĆ -->
-      <main class="admin-main">
-        <div class="docs-content-wrapper">
-          <div class="mb-5 pb-4 border-bottom">
-            <h1 class="text-11 fw-black mb-3">Dropdown</h1>
-            <p class="text-6 text-muted">
-              Zwykłe menu rozwijane - zero JavaScriptu, zamyka się
-              automatycznie po kliknięciu poza obszarem. Dwa warianty:
-              klasyczny na <code>&lt;details&gt;</code> (navbar) oraz
-              popover w top layer (wszędzie tam, gdzie kontener przycina
-              zawartość - tabele, karty, modale).
-            </p>
-          </div>
+      <section>
+        <h2>Podstawowy Dropdown</h2>
+        <p>
+          <code>&lt;details class="dropdown"&gt;</code> +
+          <code>&lt;summary class="dropdown-toggle"&gt;</code> jako
+          wyzwalacz, <code>.dropdown-menu</code> z linkami
+          <code>.dropdown-item</code> jako zawartość.
+        </p>
 
-          <section>
-            <h2 class="text-7 fw-bold mb-3">Podstawowy Dropdown</h2>
-            <p class="text-muted mb-4">
-              <code>&lt;details class="dropdown"&gt;</code> +
-              <code>&lt;summary class="dropdown-toggle"&gt;</code> jako
-              wyzwalacz, <code>.dropdown-menu</code> z linkami
-              <code>.dropdown-item</code> jako zawartość.
-            </p>
-
-            <div class="component-showcase">
-              <div class="component-preview w-100 gap-4">
-                <details class="dropdown">
-                  <summary class="dropdown-toggle btn btn-outline-dark">
-                    Opcje
-                  </summary>
-                  <div class="dropdown-menu">
-                    <a href="#" class="dropdown-item">Edytuj</a>
-                    <a href="#" class="dropdown-item">Duplikuj</a>
-                    <a href="#" class="dropdown-item">Archiwizuj</a>
-                  </div>
-                </details>
-
-                <details class="dropdown">
-                  <summary class="dropdown-toggle btn btn-primary">
-                    Akcje
-                  </summary>
-                  <div class="dropdown-menu">
-                    <a href="#" class="dropdown-item">Pobierz raport</a>
-                    <a href="#" class="dropdown-item">Wyślij e-mailem</a>
-                    <a href="#" class="dropdown-item">Usuń</a>
-                  </div>
-                </details>
+        <div class="component-showcase">
+          <div class="component-preview w-100 gap-4">
+            <details class="dropdown">
+              <summary class="dropdown-toggle btn btn-outline-dark">
+                Opcje
+              </summary>
+              <div class="dropdown-menu">
+                <a href="#" class="dropdown-item">Edytuj</a>
+                <a href="#" class="dropdown-item">Duplikuj</a>
+                <a href="#" class="dropdown-item">Archiwizuj</a>
               </div>
-              <div class="component-code">
-                <button class="btn-copy">Kopiuj</button>
-                <pre><code>&lt;details class="dropdown"&gt;
+            </details>
+
+            <details class="dropdown">
+              <summary class="dropdown-toggle btn btn-primary">
+                Akcje
+              </summary>
+              <div class="dropdown-menu">
+                <a href="#" class="dropdown-item">Pobierz raport</a>
+                <a href="#" class="dropdown-item">Wyślij e-mailem</a>
+                <a href="#" class="dropdown-item">Usuń</a>
+              </div>
+            </details>
+          </div>
+          <div class="component-code">
+            <button class="btn-copy">Kopiuj</button>
+            <pre><code>&lt;details class="dropdown"&gt;
   &lt;summary class="dropdown-toggle btn btn-outline-dark"&gt;
     Opcje
   &lt;/summary&gt;
@@ -70,54 +60,54 @@
     &lt;a href="#" class="dropdown-item"&gt;Archiwizuj&lt;/a&gt;
   &lt;/div&gt;
 &lt;/details&gt;</code></pre>
-              </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Dropdown jako popover (Top Layer) -->
+      <section>
+        <h2>
+          Dropdown jako popover (top layer)
+        </h2>
+        <p>
+          Zalecany wariant poza navbarem: dodaj
+          <code>popovertarget="ID"</code> do <strong>dowolnego
+          istniejącego przycisku</strong> i atrybut
+          <code>popover</code> + to samo <code>id</code> do
+          <code>.dropdown-menu</code>. Menu renderuje się w top layer
+          (nie jest przycinane przez <code>overflow</code> - np. w
+          <code>.table-wrapper</code> czy modalu) i automatycznie
+          kotwiczy się do swojego przycisku - bez wrappera
+          <code>.dropdown</code>.
+        </p>
+
+        <div class="component-showcase">
+          <div class="component-preview w-100 gap-4">
+            <button class="btn btn-outline-dark" popovertarget="demo-pop-menu">
+              Opcje ▾
+            </button>
+            <div class="dropdown-menu" popover id="demo-pop-menu">
+              <a href="#" class="dropdown-item">Edytuj</a>
+              <a href="#" class="dropdown-item">Duplikuj</a>
+              <a href="#" class="dropdown-item">Archiwizuj</a>
             </div>
-          </section>
 
-          <!-- Dropdown jako popover (Top Layer) -->
-          <section>
-            <h2 class="text-7 fw-bold mb-3">
-              Dropdown jako popover (top layer)
-            </h2>
-            <p class="text-muted mb-4">
-              Zalecany wariant poza navbarem: dodaj
-              <code>popovertarget="ID"</code> do <strong>dowolnego
-              istniejącego przycisku</strong> i atrybut
-              <code>popover</code> + to samo <code>id</code> do
-              <code>.dropdown-menu</code>. Menu renderuje się w top layer
-              (nie jest przycinane przez <code>overflow</code> - np. w
-              <code>.table-wrapper</code> czy modalu) i automatycznie
-              kotwiczy się do swojego przycisku - bez wrappera
-              <code>.dropdown</code>.
-            </p>
-
-            <div class="component-showcase">
-              <div class="component-preview w-100 gap-4">
-                <button class="btn btn-outline-dark" popovertarget="demo-pop-menu">
-                  Opcje ▾
-                </button>
-                <div class="dropdown-menu" popover id="demo-pop-menu">
-                  <a href="#" class="dropdown-item">Edytuj</a>
-                  <a href="#" class="dropdown-item">Duplikuj</a>
-                  <a href="#" class="dropdown-item">Archiwizuj</a>
-                </div>
-
-                <button class="btn btn-primary" popovertarget="demo-pop-menu-end">
-                  Akcje (do prawej) ▾
-                </button>
-                <div
-                  class="dropdown-menu dropdown-menu-end"
-                  popover
-                  id="demo-pop-menu-end"
-                >
-                  <a href="#" class="dropdown-item">Pobierz raport</a>
-                  <a href="#" class="dropdown-item">Wyślij e-mailem</a>
-                  <a href="#" class="dropdown-item text-danger">Usuń</a>
-                </div>
-              </div>
-              <div class="component-code">
-                <button class="btn-copy">Kopiuj</button>
-                <pre><code>&lt;!-- Dowolny istniejący przycisk + popovertarget --&gt;
+            <button class="btn btn-primary" popovertarget="demo-pop-menu-end">
+              Akcje (do prawej) ▾
+            </button>
+            <div
+              class="dropdown-menu dropdown-menu-end"
+              popover
+              id="demo-pop-menu-end"
+            >
+              <a href="#" class="dropdown-item">Pobierz raport</a>
+              <a href="#" class="dropdown-item">Wyślij e-mailem</a>
+              <a href="#" class="dropdown-item text-danger">Usuń</a>
+            </div>
+          </div>
+          <div class="component-code">
+            <button class="btn-copy">Kopiuj</button>
+            <pre><code>&lt;!-- Dowolny istniejący przycisk + popovertarget --&gt;
 &lt;button class="btn btn-outline-dark" popovertarget="pop-menu"&gt;Opcje ▾&lt;/button&gt;
 
 &lt;!-- [popover] = top layer: menu nie jest przycinane przez overflow --&gt;
@@ -129,26 +119,10 @@
 
 &lt;!-- Wyrównanie do prawej krawędzi przycisku --&gt;
 &lt;div class="dropdown-menu dropdown-menu-end" popover id="pop-menu-2"&gt;...&lt;/div&gt;</code></pre>
-              </div>
-            </div>
-          </section>
-
-          <!-- Nawigacja dół -->
-          <div
-            class="d-flex justify-content-between align-items-center mt-5 pt-4 border-top"
-          >
-            <a href="examples-pagination" class="btn btn-secondary"
-              ><svg class="icon" aria-hidden="true"><use href="img/icons-sprite.svg#ph-arrow-left"></use></svg> Wstecz: Paginacja</a
-            >
-            <a
-              href="examples-language-switch"
-              class="btn btn-primary fw-bold hover-spring"
-              >Następny krok: Language Switch <svg class="icon" aria-hidden="true"><use href="img/icons-sprite.svg#ph-arrow-right"></use></svg></a
-            >
           </div>
         </div>
-      </main>
-    </div>
+      </section>
+    </main>
 
 <include src="partials/footer-slim.html"></include>
 
