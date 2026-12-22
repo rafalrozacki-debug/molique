@@ -1,8 +1,9 @@
 /**
  * molique.dev - the built site (_site/): what search engines read, the shared
  * frame of the pages, the component index and the class list with their search,
- * the home page with its demos and the weight of the CSS it shows,
- * links that lead somewhere, and no content pushed off a phone screen.
+ * the home page with its demos and the weight of the CSS it shows, the changelog,
+ * the download page and the package builder, links that lead somewhere, and no
+ * content pushed off a phone screen.
  *
  * Run `npm run build` first. The search and the overflow need Playwright (see
  * interactions.test.js); without it only the parts that read the files run.
@@ -106,8 +107,8 @@ check('the top bar marks the current section',
     return count(bar, / aria-current="/g) !== (SECTION.test(file) ? 1 : 0);
   }).map(({ file }) => file));
 
-// These two stand in the same frame, but with a list of groups instead of a tree. Their own checks are below.
-const isIndex = ({ file }) => /^(components|docs-classes)\./.test(file);
+// These three stand in the same frame, but with a list of groups instead of a tree. Their own checks are below.
+const isIndex = ({ file }) => /^(components|docs-classes|changelog)\./.test(file);
 const framed = pages.filter((page) => markup.get(page.file).includes('class="site-doc-layout') && !isIndex(page));
 check(`${framed.length} pages in the documentation frame: one h1, one open group with this page in it, neighbours, code bars, a table of classes`,
   framed.flatMap(({ file, h1 }) => {
@@ -249,10 +250,27 @@ const heavy = Object.entries(SHEETS).flatMap(([key, name]) => {
   return Math.abs(now - weight[key]) > 3 ? [`molique-style${name}.css is ${now.toFixed(1)} KB, not ${weight[key]}: run node tools/measure-css-weight.mjs`] : [];
 });
 const WEIGHT_TEXT = `${weight.core} KB → ${weight.purged} KB`;
-for (const file of ['README.md', 'README.pl.md', 'README.de.md', 'llms.txt', 'docs-llms.html', 'docs-llms.en.html', 'docs-llms.de.html', 'download.html', 'download.en.html', 'download.de.html']) {
+for (const file of ['README.md', 'README.pl.md', 'README.de.md', 'llms.txt', 'docs-llms.html', 'docs-llms.en.html', 'docs-llms.de.html']) {
   if (!fs.readFileSync(path.join(SITE, file), 'utf8').includes(WEIGHT_TEXT)) heavy.push(`${file} does not say ${WEIGHT_TEXT}`);
 }
 check('the pages, the READMEs and llms.txt give the current weight of the CSS', heavy);
+
+/* ---------- the changelog: what the files say ---------- */
+
+/** The versions of a changelog in the order of the page: "1.8.7 Fix ... 4" (kinds, the number of points). */
+const releases = (lang) => [...(markup.get(`${pageHref('changelog', lang)}.html`) || '').matchAll(/<article class="site-release" id="v([^"]+)">([\s\S]*?)<\/article>/g)]
+  .map(([, version, body]) => `${version}: ${count(body, /class="site-change"/g)} changes, ${count(body, /class="site-kind site-kind-new"/g)} new, ${count(body, /<li>/g)} points`);
+const VERSION = JSON.parse(fs.readFileSync(path.join(REPO, 'package.json'), 'utf8')).version;
+check('the changelog: starts with the current version, and each version says the same in every language',
+  LANGS.flatMap((lang) => {
+    const [own, polish] = [releases(lang), releases('pl')];
+    return [
+      !own.length && `${lang}: no versions`,
+      own.length && !own[0].startsWith(`${VERSION}:`) && `${lang}: the first version is ${own[0]}, package.json says ${VERSION}`,
+      own.length !== polish.length && `${lang}: ${own.length} versions, not ${polish.length}`,
+      ...own.map((line, i) => line !== polish[i] && `${lang}: ${line}, and in Polish ${polish[i]}`),
+    ].filter(Boolean);
+  }));
 
 /* ---------- in a browser ---------- */
 
@@ -260,7 +278,7 @@ let chromium;
 try {
   ({ chromium } = createRequire(import.meta.url)('playwright'));
 } catch {
-  console.log('SKIP  component search, class search, home page and overflow: Playwright is not installed');
+  console.log('SKIP  component search, class search, home page, changelog, download, builder and overflow: Playwright is not installed');
   process.exit(failed ? 1 : 0);
 }
 
@@ -463,6 +481,113 @@ for (const { lang, file } of homes) {
 }
 check('the home page: every choice does what it says, and the demos work', unchosen);
 
+/* ---------- the changelog, the download page and the builder ---------- */
+
+/** A page with everything but our own server cut off, or null when the build does not have it. */
+async function openPage(name, lang, hash = '') {
+  const file = `${pageHref(name, lang)}.html`;
+  if (!markup.has(file)) return null;
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  await page.route((url) => url.hostname !== '127.0.0.1', (route) => route.abort());
+  await page.goto(`http://127.0.0.1:${server.address().port}/${file}${hash}`, { waitUntil: 'load' });
+  return page;
+}
+
+const unread = [];
+for (const lang of LANGS) {
+  // An address with a version is what people send each other. The search opens there too.
+  const page = await openPage('changelog', lang, '#v1.7.33');
+  if (!(await page?.$('#changelog-list'))) {
+    unread.push(`${lang}: no changelog in this build`);
+    await page?.close();
+    continue;
+  }
+  // The page scrolls there smoothly, past fifty versions.
+  const seen = await page.waitForFunction(() => {
+    const { top } = document.getElementById('v1.7.33').getBoundingClientRect();
+    return top > 0 && top < innerHeight / 2;
+  }, null, { timeout: 8000 }).catch(() => null);
+  if (!seen) unread.push(`${lang}: #v1.7.33 does not open at that version`);
+  await page.waitForFunction(() => window.MoliqueTableSearch);
+  const state = () => page.evaluate(() => ({
+    versions: [...document.querySelectorAll('.site-release')].filter((el) => el.checkVisibility()).map((el) => el.id),
+    changes: document.querySelectorAll('.site-change:not([hidden])').length,
+    counted: [...document.querySelectorAll('.site-rail a:not([hidden]) span')].reduce((sum, span) => sum + Number(span.textContent), 0),
+  }));
+  const field = page.locator('.site-index-search input');
+  const all = await state();
+  if (all.counted !== all.changes) unread.push(`${lang}: the list of months counts ${all.counted} changes, not ${all.changes}`);
+  for (const [query, wanted, most] of [['1.7.33', 'v1.7.33', 12], ['.stat-tile', 'v1.7.11', 12], ['zzz', '', 0]]) {
+    await field.fill(query);
+    const { versions, changes, counted } = await state();
+    if ((wanted && !versions.includes(wanted)) || versions.length > most) unread.push(`${lang} "${query}": ${versions.join(', ') || 'nothing'}`);
+    if (counted !== changes) unread.push(`${lang} "${query}": the list of months counts ${counted}, not ${changes}`);
+  }
+  await field.press('Escape');
+  if ((await state()).versions.length !== all.versions.length) unread.push(`${lang}: Esc does not bring all the versions back`);
+  await page.close();
+}
+check('the changelog finds a version and a class, and opens at a version', unread);
+
+const SIZES = JSON.parse(fs.readFileSync(path.join(REPO, 'dist', 'package-sizes.json'), 'utf8').replace('\uFEFF', ''));
+const undelivered = [];
+for (const lang of LANGS) {
+  const page = await openPage('download', lang);
+  const cards = page ? await page.locator('[data-download-card]').all() : [];
+  if (cards.length !== 2) undelivered.push(`${lang}: ${cards.length} packages to download`);
+  for (const card of cards) {
+    const source = (await card.getAttribute('data-tier')) === 'source';
+    for (const format of source ? ['src'] : ['min', 'full']) {
+      for (const fonts of [true, false]) {
+        // Clicked as people do: the inputs lie under their labels.
+        if (!source) await card.locator(`label:has([data-format-input][value="${format}"])`).click();
+        await card.locator(`label:has([name$="-fonts"][value="${fonts ? 'poppins' : 'none'}"])`).click();
+        const variant = (format === 'min' ? '' : `-${format}`) + (fonts ? '-fonts' : '');
+        const [href, size] = [await card.locator('[data-download-link]').getAttribute('href'), await card.locator('[data-download-size]').innerText()];
+        if (href !== `dist/molique-${VERSION}${lang === 'pl' ? '' : `-${lang}`}${variant}.zip` || size !== `${SIZES[lang][variant]} KB`) undelivered.push(`${lang} "${format}", fonts ${fonts}: ${href}, ${size}`);
+      }
+    }
+  }
+  await page?.close();
+}
+check('the download page: every choice leads to its own package and shows its size', undelivered);
+
+const { chunks: MODULES } = JSON.parse(fs.readFileSync(path.join(SITE, 'dist', 'chunks', 'manifest.json'), 'utf8'));
+const unbuilt = [];
+for (const lang of LANGS) {
+  const page = await openPage('builder', lang);
+  const ready = await page?.waitForSelector('#builder-list li', { timeout: 5000 }).catch(() => null);
+  if (!ready) {
+    unbuilt.push(`${lang}: the list of modules does not appear`);
+    await page?.close();
+    continue;
+  }
+  const picked = () => page.locator('#builder-list input:checked').evaluateAll((boxes) => boxes.map((box) => box.dataset.id));
+  // A tag named in a description would become a real element: <details> did.
+  const strange = await page.locator('#builder-list li *').evaluateAll((all) => [...new Set(all.map((el) => el.localName))].filter((tag) => !['label', 'input', 'span', 'p'].includes(tag)));
+  if (strange.length) unbuilt.push(`${lang}: a description of a module makes ${strange.join(', ')}`);
+  const mute = await page.locator('#builder-list li').evaluateAll((items) => items.filter((li) => !li.querySelector('p')?.textContent.trim()).map((li) => li.querySelector('input').dataset.id));
+  if (mute.length || (await page.locator('#builder-list li').count()) !== MODULES.length) unbuilt.push(`${lang}: ${await page.locator('#builder-list li').count()} modules, not ${MODULES.length}, without a description: ${mute.join(', ') || 'none'}`);
+  const amounts = [];
+  for (const preset of ['nano', 'landing', 'admin', 'shop', 'all']) {
+    await page.locator(`[data-preset="${preset}"]`).click();
+    const [ids, pressed] = [await picked(), await page.locator('[data-preset][aria-pressed="true"]').evaluateAll((all) => all.map((el) => el.dataset.preset).join())];
+    amounts.push(ids.length);
+    const lone = MODULES.filter(({ id, deps }) => ids.includes(id) && deps.some((dep) => !ids.includes(dep)));
+    if (pressed !== preset || lone.length) unbuilt.push(`${lang} "${preset}": pressed ${pressed || 'nothing'}, without what they need: ${lone.map(({ id }) => id).join() || 'none'}`);
+    if ((await page.locator('#sum-count').innerText()) !== `${ids.length} / ${MODULES.length}`) unbuilt.push(`${lang} "${preset}": the summary does not say ${ids.length} modules`);
+  }
+  if (new Set(amounts).size !== amounts.length || Math.max(...amounts) !== amounts.at(-1)) unbuilt.push(`${lang}: the sets have ${amounts.join(', ')} modules`);
+  await page.locator('#btn-clear').click();
+  await page.locator('label:has([data-id="modal-confirm"])').click();
+  const ids = await picked();
+  const [download] = await Promise.all([page.waitForEvent('download', { timeout: 8000 }).catch(() => null), page.locator('#btn-download').click()]);
+  const css = download ? fs.readFileSync(await download.path(), 'utf8') : '';
+  if (!ids.includes('cards') || !css.includes('.modal-confirm') || !css.includes('.card-body') || count(css, /@layer reset, ?base, ?layout/g) !== 1) unbuilt.push(`${lang}: the file for "${ids.join(', ')}" is not complete (${css.length} characters)`);
+  await page.close();
+}
+check('the package builder: every module with its description, the sets, the modules they need and the file', unbuilt);
+
 /* ---------- overflow on phones ---------- */
 
 // The page clips its overflow (overflow-x: clip), so there is no scrollbar to
@@ -483,6 +608,24 @@ const measure = () => {
     const style = getComputedStyle(el);
     if (style.position === 'fixed' || style.visibility === 'hidden' || handled(el)) continue;
     return `${Math.round(box.right - width)} px: <${el.tagName.toLowerCase()} class="${el.getAttribute('class') || ''}">`;
+  }
+  // A long word leaves its box without making the box any wider: "zusammenstellen" lost its last letter.
+  const range = document.createRange();
+  for (const el of document.body.querySelectorAll('h1, h2, h3, h4, a, button, label, legend')) {
+    if (!el.checkVisibility({ visibilityProperty: true })) continue;
+    for (const node of el.childNodes) {
+      if (node.nodeType !== Node.TEXT_NODE || !node.data.trim()) continue;
+      range.selectNodeContents(node);
+      const { right } = range.getBoundingClientRect();
+      if (right > width + 1 && getComputedStyle(el).overflowX === 'visible' && !handled(el)) return `${Math.round(right - width)} px of text: "${node.data.trim().slice(0, 40)}"`;
+    }
+  }
+  // The bar of the theme editor once stood on the title of its page.
+  const title = document.querySelector('h1');
+  const box = title?.getBoundingClientRect();
+  if (box && box.width > 1 && box.bottom < innerHeight) {
+    const on = document.elementFromPoint(box.left + 8, box.top + box.height / 2);
+    if (!title.contains(on)) return `the title is under <${on?.tagName.toLowerCase()} class="${on?.getAttribute('class') || ''}">`;
   }
   return null;
 };
@@ -518,7 +661,7 @@ const worker = async () => {
   await context.close();
 };
 await Promise.all(Array.from({ length: 12 }, worker));
-check(`${total} views at 360 and 390 px: nothing sticks out of the screen`, wide.sort());
+check(`${total} views at 360 and 390 px: nothing sticks out of the screen or stands on the title`, wide.sort());
 
 console.log(failed ? `\n${failed} check(s) failed` : '\nall checks passed');
 await Promise.race([browser.close(), new Promise((resolve) => setTimeout(resolve, 3000))]);

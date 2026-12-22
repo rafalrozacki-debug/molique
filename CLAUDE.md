@@ -21,7 +21,7 @@ sugestia - przed uznaniem zmiany za skończoną, przejdź ją całą.
 | # | Miejsce | Kiedy dotyczy |
 |---|---|---|
 | 1 | SCSS komponentu + rejestracja w `_components.scss` (lub właściwym aggregatorze) | zawsze |
-| 2 | `tools/builder-i18n.data.js` - wpis EN/DE dla nowego pliku komponentu | zawsze (nowy plik `.scss` w `components/`) - **build się nie zbuduje bez tego**, to pierwsza z TRZECH bramek na liście (pozostałe: punkty 4 i 4a) |
+| 2 | `tools/builder-i18n.data.js` - opis PL/EN/DE dla nowego pliku komponentu, prostym językiem, bo czyta go odwiedzający konfigurator (nagłówek SCSS już tam nie trafia) | zawsze (nowy plik `.scss` w `components/`) - **build się nie zbuduje bez tego**, to pierwsza z TRZECH bramek na liście (pozostałe: punkty 4 i 4a) |
 | 3 | `src/docs-*.html` (PL/EN/DE) - żywy przykład + tabela klas na właściwej stronie referencyjnej | zawsze (nowa klasa publiczna) |
 | 4 | `tools/cheatsheet.data.js` - wpis w spisie klas (PL/EN/DE naraz) | zawsze (nowa klasa publiczna) - **drugi punkt-bramka na liście**: `tools/gen-cheatsheet.js` przerywa build, gdy w skompilowanym CSS jest klasa bez wpisu ALBO gdy wpis wskazuje klasę, której już nie ma. `src/docs-classes.*.html` NIE edytujesz - to `<include>` partiala generowanego do `.gitignore`. Bramka sprawdza też klasy użyte w `demo`: `.status-dot` miało podgląd z nieistniejącą `.status-success` i był niewidoczny. Klasa będąca wyłącznie hakiem dla JS (bez reguły CSS, jak `.btn-magnetic`) dostaje `cssless: true`. `tags` to NIE dowolne słowa, tylko klucze ze słownika `TAGS` na górze tego pliku - nieznany klucz wywala build; nowy problem do wyszukania = najpierw nowy klucz z rdzeniami PL/EN/DE |
 | 4b | `tools/component-classes.data.js` - do której strony `examples-*` należy wiersz ze spisu klas | gdy klasa ma swoją stronę komponentu: z tych `id` build składa tabelę „Klasy” pod przykładami w trzech językach. **Bramka:** nieznane `id` albo strona komponentu bez wpisu i bez własnej tabeli przerywa build |
@@ -29,8 +29,8 @@ sugestia - przed uznaniem zmiany za skończoną, przejdź ją całą.
 | 5 | `llms.txt` (jeden plik, PL) | zawsze (nowa klasa publiczna) - `docs-llms.html` regeneruje się z niego automatycznie, nic więcej nie trzeba ręcznie edytować |
 | 6 | `~/.claude/molique.md` (globalny słownik użytkownika, poza tym repo) | zawsze (nowa klasa publiczna) - inaczej Claude pracujący nad projektem klienckim nie wie, że klasa istnieje |
 | 7 | `src/examples-*.html` | TYLKO gdy komponent wchodzi w skład większej, realistycznej kompozycji (dashboard, strona ofertowa). Pojedyncze atomy (jak `.stat-tile`) NIE dostają własnej strony examples. |
-| 8 | `src/docs-roadmap.html` (PL/EN/DE) | gdy zmiana zamyka istniejący punkt roadmapy (usuń go, zaktualizuj liczniki sekcji i sumę na górze) LUB rodzi nowy pomysł na przyszłość (dopisz) |
-| 9 | `src/changelog.html` (PL/EN/DE) | zawsze - patrz zasada wersjonowania niżej |
+| 8 | `src/docs-roadmap.html` (PL/EN/DE) | gdy zmiana zamyka istniejący punkt roadmapy (usuń jego `<li>`, a pustą sekcję razem z nagłówkiem) LUB rodzi nowy pomysł na przyszłość (dopisz `<li><h3>…</h3><p>…</p></li>`). Liczników już tam nie ma |
+| 9 | `src/changelog.html` (PL/EN/DE) | zawsze - patrz zasada wersjonowania niżej i „Changelog” w „Pozostałe strony” |
 | 10 | `src/index.html` (PL/EN/DE) | TYLKO dla zmian "na afiszu" (nowa strona, duży nowy moduł jak JIT/CLI). Pojedynczy komponent tego nie dostaje. |
 | 11 | `tools/site-nav.data.js` (PL/EN/DE naraz) | TYLKO przy nowej stronie (nie przy dopisce do istniejącej). **Bramka:** `tools/gen-site-nav.js` przerywa build, gdy strony z `src/` nie ma w nawigacji albo nawigacja wskazuje plik, którego brakuje w którymś języku. Z tych danych powstaje indeks palety `Ctrl K`. Nowa strona komponentu potrzebuje też rysunku i klas do szukania, patrz „Spis komponentów” niżej |
 
@@ -134,6 +134,29 @@ Kafelki grup, kratki wagi, tarcze Lighthouse, próbki koloru i blok `:root` dok�
 - Warstwy tła przycina `overflow: hidden` na `.site-layers`, nie na sekcji. `clip` Lighthouse
   pomija i zgłasza zły kontrast tekstu pod spodem, a `hidden` na sekcji zatrzymuje animację
   tarcz: `view()` liczy się wtedy od niej, a nie od strony.
+
+## Pozostałe strony (changelog, pobieranie, konfigurator, edytor, polityka, blog, 404)
+
+- **Changelog.** Nowa wersja to `<article class="site-release" id="vX.Y.Z">` na początku sekcji
+  bieżącego miesiąca, wzór stoi w nagłówku `tools/site-changelog.js`. Miesiąc zaczyna się od
+  `<section id="RRRR-MM">` z `<h2>`. Listę miesięcy, liczniki, link na numerze i szukanie po
+  numerze dokłada build, a zły albo powtórzony `id` go zatrzymuje. `test:site` pilnuje, że
+  na górze jest wersja z `package.json` i że trzy języki mają tyle samo zmian i punktów.
+- Adresy `#vX.Y.Z` w changelogu i `#nawigacja`, `#formularze` itd. w roadmapie są publiczne.
+- **Strona bez ramy dokumentacji** to `<main class="site-page">`: `.site-page-head` z tytułem,
+  dalej sekcje `.site-space`. Kolumna tekstu to `.site-prose`, dwa albo trzy teksty obok
+  siebie `.site-cols`, wybór rysowany jak przyciski `.site-chips`. Pasek nad kodem dokłada
+  build, tak jak w dokumentacji.
+- **Pobieranie:** wybory to pola radio, adres ZIP-a i rozmiar ustawia `src/download.js`.
+- **Konfigurator:** listę rysuje `src/builder.js` z `dist/chunks/manifest.json`. Opisy trafiają
+  do `innerHTML`, więc `<` jest tam zamieniane: `<details>` z opisu robił się kiedyś elementem.
+- **Edytor motywu** to komponent frameworka, a wygląd strony dają reguły `.te-page` w arkuszu
+  strony. Na telefonie `.theme-editor` i `.te-controls` muszą mieć `overflow: visible`, inaczej
+  przyklejony pasek zjeżdża na tytuł.
+- **Blog** to przykład w ramce `.site-sample`, zbudowany tylko z klas molique.
+- **404** ma `<base href="/">` i `noindex`, a stoi na samych klasach molique, bez `site-`.
+- **Długie niemieckie słowa w tytułach** potrzebują `&shy;` („Datenschutz&shy;erklärung”).
+  Tekst wychodzi wtedy z pudełka, a pudełko się mieści, więc `test:site` mierzy też sam tekst.
 
 ## Kiedy wersjonować, a kiedy batchować
 

@@ -1,277 +1,131 @@
 <!doctype html>
 <html lang="de">
   <head>
-    <include src="partials/head.html" locals='{"title":"Herunterladen - molique","description":"Laden Sie molique {{ __version }} herunter - das Production-Paket (einsatzbereit) oder das Source-Paket (mit Sass-Quellen für Ihre eigene Kompilierung)."}'></include>
+    <include src="partials/head.html" locals='{"title":"Herunterladen - molique","description":"Laden Sie molique {{ __version }} herunter: das einsatzbereite Paket Production oder Source mit den Sass-Dateien. Dazu npm und drei Wege zu einer kleineren CSS-Datei."}'></include>
   </head>
   <body>
 <include src="partials/navbar.de.html"></include>
 
-    <main class="container py-5">
-      <div class="mb-5 pb-4 border-bottom">
-        <span class="badge badge-primary mb-3">molique {{ __version }}</span>
-        <h1 class="text-9 fw-black mb-3">molique herunterladen</h1>
-        <p class="text-5 text-muted mw-100" style="max-width: 640px">
-          Null Abhängigkeiten, null jQuery. Wählen Sie ein Paket:
-          einsatzbereit (Production) oder mit Sass-Quellen für Ihre
-          eigene Kompilierung (Source).
-        </p>
+    <main class="site-page">
+      <div class="site-wrap site-page-head">
+        <h1 class="site-title">molique herunterladen</h1>
+        <p class="site-lead">Version {{ __version }}. Ohne Abhängigkeiten und ohne jQuery. Production kommt direkt auf Ihre Website, Source enthält auch die Sass-Dateien für die eigene Kompilierung.</p>
       </div>
 
-      <div class="grid-cols-1 grid-md-cols-2 gap-4 mb-5">
-        <!-- PRODUCTION -->
-        <div class="card h-100" data-download-card data-tier="production">
-          <div class="card-header d-flex align-items-center justify-content-between">
-            <span class="fw-bold text-5">Production</span>
-            <div class="d-flex align-items-center gap-3">
-              <span class="badge badge-success">Empfohlen</span>
-              <label class="form-switch form-switch-square m-0">
-                <input type="checkbox" class="form-switch-input" data-fonts-input />
-                <span class="form-switch-label text-2 d-flex align-items-center gap-1">
-                  Schriftarten
-                  <span
-                    class="tooltip-element tooltip-element-bottom tooltip-element-end"
-                    data-tooltip="Google Fonts: Poppins, +117 KB"
-                    >ⓘ</span
-                  >
-                </span>
-              </label>
-            </div>
+      <!-- Bez JavaScriptu odnośniki prowadzą do domyślnych paczek. Resztę wybiera download.js. -->
+      <div class="site-wrap site-packs">
+        <section class="site-pack site-pack-plane" data-download-card data-tier="production" aria-labelledby="pack-production">
+          <div>
+            <h2 id="pack-production">Production</h2>
+            <p>Bereit für Ihre Website. Für die meisten Projekte die richtige Wahl.</p>
           </div>
-          <div class="card-body d-flex flex-column gap-3">
-            <p class="text-muted m-0">
-              Einsatzbereit. Kompiliertes CSS, JS mit Autoloader, Flaggen
-              und eine Starter-Vorlage. CSS-Format wählen Sie unten,
-              Schriftarten über den Schalter im Kopfbereich.
-            </p>
-            <ul class="list-icons list-icons-check list-icons-success m-0">
-              <li><code>css/</code> - CSS-Bundle (Format unten wählbar)</li>
-              <li><code>js/</code> - Kern + Module (<code>js/modules/</code>)</li>
-              <li><code>img/flags/</code>, <code>starter.html</code>, README, LICENSE</li>
-            </ul>
+          <ul>
+            <li><code>css/</code> das ganze Framework und einzelne Module</li>
+            <li><code>js/</code> Skript und Module, die sich selbst laden</li>
+            <li><code>starter.html</code>, Sprachflaggen, README und Lizenz</li>
+          </ul>
+          <fieldset class="site-chips">
+            <legend>CSS-Datei</legend>
+            <label class="site-chip"><input type="radio" name="prod-format" value="min" data-format-input checked /> Minifiziert</label>
+            <label class="site-chip"><input type="radio" name="prod-format" value="full" data-format-input /> Vollständig</label>
+          </fieldset>
+          <fieldset class="site-chips">
+            <legend>Schriftart Poppins</legend>
+            <label class="site-chip"><input type="radio" name="prod-fonts" value="none" checked /> Ohne Schrift</label>
+            <label class="site-chip"><input type="radio" name="prod-fonts" value="poppins" data-fonts-input /> Mit Schrift, +120&nbsp;KB</label>
+          </fieldset>
+          <a href="dist/molique-{{ __version }}-de.zip" class="site-btn-solid" download data-download-link>Production herunterladen <span class="site-pack-size" data-download-size>{{ __prodSizeKb }} KB</span></a>
+        </section>
 
-            <div class="tabs tabs-pill">
-              <input
-                type="radio"
-                name="prod-format"
-                id="prod-format-min"
-                class="tab-input"
-                value="min"
-                data-format-input
-                checked
-              />
-              <input
-                type="radio"
-                name="prod-format"
-                id="prod-format-full"
-                class="tab-input"
-                value="full"
-                data-format-input
-              />
-              <div class="tabs-header">
-                <div class="tabs-pill-indicator"></div>
-                <label for="prod-format-min" class="tab-label">Minifiziert</label>
-                <label for="prod-format-full" class="tab-label">Vollständig</label>
-              </div>
-            </div>
-
-            <a
-              href="dist/molique-{{ __version }}-de.zip"
-              class="btn btn-primary fw-bold hover-spring mt-auto"
-              download
-              data-download-link
-              data-label="Production herunterladen"
-              >Production herunterladen (~{{ __prodSizeKb }} KB) <svg class="icon" aria-hidden="true"><use href="img/icons-sprite.svg#ph-download-simple"></use></svg></a
-            >
+        <section class="site-pack" data-download-card data-tier="source" aria-labelledby="pack-source">
+          <div>
+            <h2 id="pack-source">Source</h2>
+            <p>Alles aus Production und die vollständigen Sass-Dateien.</p>
           </div>
-        </div>
-
-        <!-- SOURCE -->
-        <div class="card h-100" data-download-card data-tier="source">
-          <div class="card-header d-flex align-items-center justify-content-between">
-            <span class="fw-bold text-5">Source / Dev</span>
-            <label class="form-switch form-switch-square m-0">
-              <input type="checkbox" class="form-switch-input" data-fonts-input />
-              <span class="form-switch-label text-2 d-flex align-items-center gap-1">
-                Schriftarten
-                <span
-                  class="tooltip-element tooltip-element-bottom tooltip-element-end"
-                  data-tooltip="Google Fonts: Poppins, +117 KB"
-                  >ⓘ</span
-                >
-              </span>
-            </label>
-          </div>
-          <div class="card-body d-flex flex-column gap-3">
-            <p class="text-muted m-0">
-              Alles aus Production <strong>plus</strong> die vollständigen
-              Sass-Quellen (<code>css/scss/</code>) zur Kompilierung mit
-              eigenen Motiv-Variablen. Immer vollständiges, lesbares CSS.
-            </p>
-            <ul class="list-icons list-icons-check m-0">
-              <li>Alles aus dem Production-Paket</li>
-              <li><code>css/scss/</code> - vollständige Quellen</li>
-              <li>Motiv-Variablen in <code>scss/_root.scss</code></li>
-              <li>Kompilierung: <code>sass ...scss ...css</code></li>
-            </ul>
-
-            <a
-              href="dist/molique-{{ __version }}-de-src.zip"
-              class="btn btn-outline-primary fw-bold hover-spring mt-auto"
-              download
-              data-download-link
-              data-label="Source herunterladen"
-              >Source herunterladen (~{{ __srcSizeKb }} KB) <svg class="icon" aria-hidden="true"><use href="img/icons-sprite.svg#ph-download-simple"></use></svg></a
-            >
-          </div>
-        </div>
+          <ul>
+            <li><code>css/scss/</code> vollständige Quellen</li>
+            <li><code>scss/_root.scss</code> Variablen des Themes</li>
+            <li>CSS immer in der vollen, lesbaren Fassung</li>
+          </ul>
+          <fieldset class="site-chips">
+            <legend>Schriftart Poppins</legend>
+            <label class="site-chip"><input type="radio" name="src-fonts" value="none" checked /> Ohne Schrift</label>
+            <label class="site-chip"><input type="radio" name="src-fonts" value="poppins" data-fonts-input /> Mit Schrift, +120&nbsp;KB</label>
+          </fieldset>
+          <a href="dist/molique-{{ __version }}-de-src.zip" class="btn btn-outline-primary btn-lg" download data-download-link>Source herunterladen <span class="site-pack-size" data-download-size>{{ __srcSizeKb }} KB</span></a>
+        </section>
       </div>
 
-      <!-- NPM -->
-      <section id="npm">
-        <h2 class="text-7 fw-bold mb-3">Oder über npm</h2>
-        <p class="text-muted mb-4" style="max-width: 640px">
-          Praktisch, wenn das Projekt ohnehin eine <code>package.json</code>
-          hat. Enthalten sind: die CSS-Bundles (normal und minifiziert),
-          Sass-Quellen, JS mit Autoloader, Flaggen und eine fertige
-          PurgeCSS-Safelist. Ohne <code>starter.html</code> und ohne
-          Schriften - die gibt es nur im ZIP.
-        </p>
-
-        <div class="component-code mb-4">
-          <button class="btn-copy">Kopieren</button>
-          <pre><code>npm install molique</code></pre>
+      <section class="site-wrap site-space site-split site-split-top">
+        <div class="site-prose">
+          <h2 class="site-title">Schnellstart</h2>
+          <p class="site-lead">Entpacken Sie das Paket, kopieren Sie <code>css/</code> und <code>js/</code> in Ihr Projekt und binden Sie zwei Dateien ein. Das ganze Beispiel steht in <code>starter.html</code>.</p>
+          <a class="site-link" href="theme-editor.de">Farben im Theme Editor wählen</a>
         </div>
+        <div class="site-prose">
+          <div class="component-code">
+            <button class="btn-copy">Kopieren</button>
+            <pre><code>&lt;!-- im &lt;head&gt; --&gt;
+&lt;link rel="stylesheet" href="css/molique-style.min.css"&gt;
 
-        <p class="text-muted mb-3">
-          Danach binden Sie dieselben zwei Dateien ein wie aus dem ZIP - nur
-          aus einem Pfad in <code>node_modules/</code> (oder dorthin, wohin Ihr
-          Bundler sie kopiert):
-        </p>
-        <div class="component-code mb-4">
-          <button class="btn-copy">Kopieren</button>
-          <pre><code>&lt;link rel="stylesheet" href="node_modules/molique/css/molique-style.min.css" /&gt;
-&lt;script defer src="node_modules/molique/js/molique-script.js"&gt;&lt;/script&gt;</code></pre>
-        </div>
-
-        <div class="alert alert-warning">
-          <strong>Zwei leicht zu übersehende Punkte.</strong>
-          <code>molique-script.js</code> <strong>ist kein ES-Modul</strong> -
-          binden Sie es mit einem einfachen <code>&lt;script defer&gt;</code>
-          ein, nicht per <code>import</code>. Es findet sein eigenes
-          <code>js/modules/</code> über <code>document.currentScript</code>,
-          gebündelt findet es die Module also nicht mehr. Zweitens:
-          <strong>Schriften liegen nicht im npm-Paket</strong> (nur im ZIP mit
-          aktivierter Schriften-Option) - ohne sie fällt molique auf
-          <code>system-ui</code> zurück. Poppins ergänzen Sie z. B. über
-          <code>@fontsource/poppins</code>.
-        </div>
-
-        <p class="text-muted m-0">
-          Paketseite:
-          <a href="https://www.npmjs.com/package/molique" target="_blank" rel="noopener"
-            >npmjs.com/package/molique</a>. Separat veröffentlicht:
-          <code>molique-jit</code> - erzeugt CSS genau für die Klassen, die Ihr
-          HTML verwendet, statt Module von Hand auszuwählen
-          (<a href="docs-jit">Dokumentation</a>, <a href="docs-cli">CLI</a>).
-        </p>
-      </section>
-
-      <!-- PAKET VERKLEINERN -->
-      <section>
-        <h2 class="text-7 fw-bold mb-3">Paket verkleinern</h2>
-        <p class="text-muted mb-4">
-          Der Kern ist ~{{ __cssWeight.core }} KB groß, aber kaum jemand nutzt alles davon.
-          Es gibt zwei Wege, das zu reduzieren -
-          <strong>beginnen Sie mit dem ersten</strong>, denn er birgt
-          überhaupt kein Risiko.
-        </p>
-
-        <div class="grid grid-cols-1 grid-md-cols-2 gap-4">
-          <div class="card h-100">
-            <div
-              class="card-header d-flex align-items-center justify-content-between"
-            >
-              <h3 class="text-5 m-0">1. Module auswählen</h3>
-              <span class="badge badge-success">Risikofrei</span>
-            </div>
-            <div class="card-body d-flex flex-column gap-3">
-              <p class="text-muted m-0">
-                Sie laden keinen Shop, Blog oder kein Admin-Panel? Binden
-                Sie diese Dateien einfach nicht ein. Jedes Modul ist ein
-                eigenes <code>css/molique-style-*.css</code>.
-              </p>
-              <ul class="list-icons list-icons-check list-icons-success m-0">
-                <li>{{ __moduleCount }} Module zur Auswahl, Abhängigkeiten automatisch ausgewählt</li>
-                <li>Größe live berechnet, null Konfiguration</li>
-              </ul>
-              <a
-                href="builder.de"
-                class="btn btn-primary fw-bold hover-spring mt-auto"
-                >Konfigurator öffnen <svg class="icon" aria-hidden="true"><use href="img/icons-sprite.svg#ph-arrow-right"></use></svg></a
-              >
-            </div>
-          </div>
-
-          <div class="card h-100">
-            <div class="card-header">
-              <h3 class="text-5 m-0">2. PurgeCSS</h3>
-            </div>
-            <div class="card-body d-flex flex-column gap-3">
-              <p class="text-muted m-0">
-                Schneidet ungenutzte Klassen aus dem heraus, was
-                übrigbleibt. Effektiv (<strong>{{ __cssWeight.core }} KB → {{ __cssWeight.purged }} KB</strong>),
-                erfordert aber eine <strong>Safelist</strong> - manche
-                Klassen werden von JS zur Laufzeit hinzugefügt, und
-                PurgeCSS sieht sie nicht.
-              </p>
-              <div class="d-flex flex-column flex-md-row gap-2 mt-auto">
-                <a
-                  href="docs-purgecss.de"
-                  class="btn btn-primary fw-bold hover-spring"
-                  >Schritt-für-Schritt-Anleitung</a
-                >
-                <a
-                  href="purgecss.safelist.cjs"
-                  class="btn btn-outline-primary"
-                  download
-                  >Safelist herunterladen (3,6 KB) <svg class="icon" aria-hidden="true"><use href="img/icons-sprite.svg#ph-download-simple"></use></svg></a
-                >
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SCHNELLSTART -->
-      <section>
-        <h2 class="text-7 fw-bold mb-3">Schnellstart</h2>
-        <p class="text-muted mb-3">
-          Entpacken, <code>css/</code> und <code>js/</code> in Ihr
-          Projekt kopieren und zwei Dateien einbinden. Vollständiges
-          Beispiel: <code>starter.html</code> im Paket.
-        </p>
-        <div class="p-4 bg-surface border rounded-2">
-          <pre class="m-0"><code>&lt;!-- im &lt;head&gt; --&gt;
-&lt;link rel="stylesheet" href="css/molique-style.min.css" /&gt;
-
-&lt;!-- am Ende von &lt;body&gt; (Modul-Autoloader) --&gt;
+&lt;!-- am Ende von &lt;body&gt;, Module laden sich selbst --&gt;
 &lt;script defer src="js/molique-script.js"&gt;&lt;/script&gt;</code></pre>
+          </div>
+          <p>Im Paket mit vollständigem CSS heißt die Datei <code>molique-style.css</code>.</p>
+          <p>Enthält das Paket die Schrift, kopieren Sie auch den Ordner <code>fonts/</code> neben <code>css/</code>. Ohne ihn nutzt molique eine Systemschrift, und Poppins gibt es bei Google Fonts (Schnitte 100-900, Subsets <code>latin</code> und <code>latin-ext</code>).</p>
         </div>
       </section>
 
-      <!-- INFO -->
-      <div class="alert alert-info">
-        <strong>Motiv:</strong> Farben, Typografie und andere Variablen
-        wählen Sie visuell im <a href="theme-editor.de">Theme
-        Editor</a>, und das Ergebnis fügen Sie als <code>:root</code>-Block
-        ein. <strong>Schriftarten:</strong> Wenn Sie beim Herunterladen
-        die Schriftarten-Option angehakt haben, kopieren Sie einfach den
-        Ordner <code>fonts/</code> neben <code>css/</code> - die
-        <code>@font-face</code>-Regeln in <code>molique-style.css</code>
-        zeigen bereits darauf. Ohne diese Option laden Sie Poppins
-        selbst von <code>fonts.google.com</code> herunter (Schriftstärken
-        100-900, die Subsets <code>latin</code> und <code>latin-ext</code>).
-      </div>
+      <section class="site-band" id="npm">
+        <div class="site-wrap site-space site-split site-split-top">
+          <div class="site-prose">
+            <h2 class="site-title">Oder über npm</h2>
+            <p class="site-lead">Praktisch, wenn das Projekt ohnehin eine <code>package.json</code> hat. Im Paket sind CSS-Dateien, Sass-Quellen, JavaScript, Flaggen und eine fertige Liste für PurgeCSS. Sie binden dieselben zwei Dateien ein, nur aus <code>node_modules/</code>.</p>
+            <a class="site-link" href="https://www.npmjs.com/package/molique">Paketseite bei npm</a>
+          </div>
+          <div class="site-prose">
+            <div class="component-code">
+              <button class="btn-copy">Kopieren</button>
+              <pre><code>npm install molique</code></pre>
+            </div>
+            <div class="component-code">
+              <button class="btn-copy">Kopieren</button>
+              <pre><code>&lt;link rel="stylesheet" href="node_modules/molique/css/molique-style.min.css"&gt;
+&lt;script defer src="node_modules/molique/js/molique-script.js"&gt;&lt;/script&gt;</code></pre>
+            </div>
+            <p><strong>Es ist kein ES-Modul.</strong> Binden Sie <code>molique-script.js</code> mit einem einfachen <code>&lt;script defer&gt;</code> ein, nicht per <code>import</code>. Es findet seinen Ordner <code>js/modules/</code> selbst, gebündelt gelingt das nicht mehr.</p>
+            <p><strong>Im npm-Paket ist keine Schrift.</strong> Ergänzen Sie sie zum Beispiel über <code>@fontsource/poppins</code>.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="site-wrap site-space">
+        <div class="site-head">
+          <div>
+            <h2 class="site-title">Eine kleinere CSS-Datei</h2>
+            <p class="site-lead">Das ganze Framework hat {{ __cssWeight.core }} KB, und kaum jemand nutzt alles davon. Beginnen Sie mit dem ersten Weg, denn er errät nichts.</p>
+          </div>
+        </div>
+        <div class="site-cols">
+          <div>
+            <h3>Module wählen</h3>
+            <p>Sie markieren unter {{ __moduleCount }} Modulen, was Sie nutzen. Abhängigkeiten kommen von selbst dazu, und die Größe sehen Sie sofort.</p>
+            <a class="site-link" href="builder.de">Konfigurator öffnen</a>
+          </div>
+          <div>
+            <h3>Den Rest entfernen</h3>
+            <p>PurgeCSS entfernt Klassen, die in Ihren Dateien nicht vorkommen: Aus {{ __cssWeight.core }} KB werden {{ __cssWeight.purged }} KB. Es braucht eine Liste mit Ausnahmen, denn manche Klassen setzt erst JavaScript.</p>
+            <a class="site-link" href="docs-purgecss.de">Anleitung Schritt für Schritt</a>
+            <a class="site-link" href="purgecss.safelist.cjs" download>Liste der Ausnahmen herunterladen</a>
+          </div>
+          <div>
+            <h3>Aus dem HTML bauen</h3>
+            <p><code>molique-jit</code> liest Ihre HTML-Dateien und erzeugt CSS genau für die Klassen, die darin stehen.</p>
+            <a class="site-link" href="docs-jit.de">So funktioniert molique-jit</a>
+            <a class="site-link" href="docs-cli.de">Befehle im Terminal</a>
+          </div>
+        </div>
+      </section>
     </main>
 
 <include src="partials/footer-slim.de.html"></include>

@@ -65,7 +65,8 @@ const builderT = (key, ...args) => {
 // label()/desc()/cat() czytaja odpowiednie pole z manifestu (patrz wyzej) -
 // domyslnie polskie, na PL nie ma nic do wyboru.
 const label = (c) => (BUILDER_LANG === 'en' ? c.labelEn : BUILDER_LANG === 'de' ? c.labelDe : c.label);
-const desc = (c) => (BUILDER_LANG === 'en' ? c.descEn : BUILDER_LANG === 'de' ? c.descDe : c.desc);
+// Opisy wymieniaja znaczniki po nazwie (<details>, <dialog>), a trafiaja do innerHTML.
+const desc = (c) => (BUILDER_LANG === 'en' ? c.descEn : BUILDER_LANG === 'de' ? c.descDe : c.desc).replaceAll('<', '&lt;');
 const catOf = (c) => (BUILDER_LANG === 'en' ? c.catEn : BUILDER_LANG === 'de' ? c.catDe : c.cat);
 
 const LAYER_DECL = /@layer\s+reset\s*,\s*base\s*,\s*layout\s*,\s*components\s*,\s*modules\s*,\s*utilities\s*;/g;
@@ -126,7 +127,10 @@ let manifest = null;
 let selected = new Set();
 
 const $ = (sel) => document.querySelector(sel);
-const kb = (n) => (n / 1024).toFixed(1) + ' KB';
+const kb = (n) => (n / 1024).toLocaleString(BUILDER_LANG, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' KB';
+
+/** Zaznaczenie, które daje zestaw. "Wszystko" nie ma listy: to każdy moduł poza optIn, które są ciężkie i rzadko potrzebne. */
+const presetIds = (name) => withDeps(PRESETS[name]?.ids ?? manifest.chunks.filter((c) => !c.optIn).map((c) => c.id));
 
 /* ---------- Zależności ---------- */
 
@@ -167,15 +171,13 @@ function renderOnce() {
 
   $('#builder-list').innerHTML = Object.entries(cats)
     .map(([cat, items]) => `
-      <div class="mb-4">
-        <div class="d-flex align-items-center justify-content-between mb-2">
-          <h3 class="text-5 fw-bold m-0">${cat}</h3>
-          <button type="button" class="btn-action" data-cat="${items[0].cat}">${builderT('toggleAll')}</button>
+      <section class="site-build-group">
+        <div>
+          <h2>${cat}</h2>
+          <button type="button" class="site-build-all" data-cat="${items[0].cat}" aria-label="${builderT('toggleAll')}: ${cat}">${builderT('toggleAll')}</button>
         </div>
-        <div class="grid grid-cols-1 grid-md-cols-2 gap-2">
-          ${items.map(itemHtml).join('')}
-        </div>
-      </div>`)
+        <ul>${items.map(itemHtml).join('')}</ul>
+      </section>`)
     .join('');
 
   syncUI();
@@ -185,42 +187,27 @@ function renderOnce() {
 // leżą poza <label>, żeby dało się je przeczytać (i zaznaczyć myszą) bez
 // przypadkowego przełączania modułu.
 function itemHtml(c) {
-  const deps = c.deps.length
-    ? `<span class="text-1 text-muted d-block">${builderT('requires')}${c.deps.join(', ')}</span>`
-    : '';
-  const note = c.mandatory
-    ? `<span class="text-1 text-primary d-block">${builderT('alwaysIncluded')}</span>`
-    : c.optIn
-      ? `<span class="text-1 text-warning d-block">${builderT('optInNote')}</span>`
-      : '';
+  const notes = [
+    desc(c),
+    c.deps.length && builderT('requires') + c.deps.join(', '),
+    c.mandatory ? builderT('alwaysIncluded') : c.optIn && builderT('optInNote'),
+  ].filter(Boolean);
   return `
-    <div class="p-2 border rounded-2" data-row="${c.id}">
-      <label class="d-flex align-items-center gap-2"
-             style="cursor: ${c.mandatory ? 'not-allowed' : 'pointer'}">
-        <input type="checkbox" class="form-check-input" data-id="${c.id}"
-               ${c.mandatory ? 'disabled' : ''} />
-        <span class="d-flex align-items-center justify-content-between gap-2 w-100">
-          <strong class="text-3">${label(c)}</strong>
-          <span class="badge badge-secondary text-1">${kb(c.gzip)}</span>
-        </span>
+    <li class="site-module">
+      <label>
+        <input type="checkbox" class="form-check-input" data-id="${c.id}" ${c.mandatory ? 'disabled' : ''} />
+        ${label(c)}
+        <span>${kb(c.gzip)}</span>
       </label>
-      <span class="text-2 text-muted d-block mt-1">${desc(c) || ''}</span>
-      ${deps}
-      ${note}
-    </div>`;
+      ${notes.map((note) => `<p>${note}</p>`).join('')}
+    </li>`;
 }
 
 // Nanosi aktualny stan na istniejący DOM - bez przebudowy listy.
 function syncUI() {
-  for (const c of manifest.chunks) {
-    const box = document.querySelector(`input[data-id="${c.id}"]`);
-    const row = document.querySelector(`[data-row="${c.id}"]`);
-    if (!box || !row) continue;
-    const on = selected.has(c.id);
-    box.checked = on;
-    row.classList.toggle('border-primary', on);
-    row.classList.toggle('bg-body', on);
-  }
+  for (const box of document.querySelectorAll('#builder-list input[data-id]')) box.checked = selected.has(box.dataset.id);
+  const same = (ids) => ids.size === selected.size && [...ids].every((id) => selected.has(id));
+  for (const btn of document.querySelectorAll('[data-preset]')) btn.setAttribute('aria-pressed', String(same(presetIds(btn.dataset.preset))));
   updateSummary();
 }
 
@@ -235,7 +222,32 @@ function updateSummary() {
   $('#sum-size').textContent = kb(bytes);
   $('#sum-gzip').textContent = kb(gz);
   $('#sum-saved').textContent = pct + '%';
+  drawWeight(bytes, manifest.chunks.reduce((s, c) => s + c.bytes, 0));
   $('#btn-download').disabled = chosen.length === 0;
+}
+
+/* ---------- Rysunek wagi: kratka na każdy kilobajt pliku ---------- */
+
+const PER_ROW = 24;
+const STEP = 12;
+
+/** Obrys pierwszych `count` kratek: pełne rzędy i zaczęty rząd pod nimi. */
+function squares(count) {
+  const [full, rest] = [Math.floor(count / PER_ROW) * STEP, (count % PER_ROW) * STEP];
+  return `M0 0H${PER_ROW * STEP}V${full}${rest ? `H${rest}V${full + STEP}` : ''}H0z`;
+}
+
+function drawWeight(bytes, allBytes) {
+  const svg = $('#sum-drawing');
+  const [count, all] = [bytes, allBytes].map((n) => Math.round(n / 1024));
+  if (!svg.firstElementChild) {
+    const pattern = (id) =>
+      `<pattern id="${id}" width="${STEP}" height="${STEP}" patternUnits="userSpaceOnUse"><rect class="${id}" x="1" y="1" width="${STEP - 3}" height="${STEP - 3}"></rect></pattern>`;
+    svg.setAttribute('viewBox', `0 0 ${PER_ROW * STEP - 1} ${Math.ceil(all / PER_ROW) * STEP}`);
+    svg.innerHTML = `<defs>${pattern('site-weight-off')}${pattern('site-build-on')}</defs>
+      <path d="${squares(all)}" fill="url(#site-weight-off)"></path><path fill="url(#site-build-on)"></path>`;
+  }
+  svg.lastElementChild.setAttribute('d', count ? squares(count) : '');
 }
 
 /* ---------- Sklejanie ---------- */
@@ -293,12 +305,7 @@ function bind() {
 
   document.querySelectorAll('[data-preset]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const p = PRESETS[btn.dataset.preset];
-      // Brak wpisu w PRESETS = przycisk "Wszystko". Moduły optIn zostają poza
-      // nim celowo - są ciężkie i potrzebne rzadko.
-      selected = p
-        ? withDeps(p.ids)
-        : withDeps(manifest.chunks.filter((c) => !c.optIn).map((c) => c.id));
+      selected = presetIds(btn.dataset.preset);
       syncUI();
     });
   });

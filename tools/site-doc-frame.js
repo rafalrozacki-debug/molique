@@ -249,12 +249,19 @@ function addHead(main, place, lang, t) {
   main.content = [breadcrumb(place, lang, t), ...main.content];
 }
 
+/** A page without the frame (<main class="site-page">) has the same code blocks. */
+function addPlainPage(tree, t) {
+  const main = [...elements(tree)].find((node) => node.tag === 'main' && hasClass(node, 'site-page'));
+  if (main) addCodeBars(main, t);
+  return tree;
+}
+
 /* ---------- 5. The plugin ---------- */
 
 export function addDocFrame({ __page: page, __lang: lang }) {
   return (tree) => {
     const main = [...elements(tree)].find((node) => node.tag === 'main' && hasClass(node, 'site-doc'));
-    if (!main) return tree;
+    if (!main) return addPlainPage(tree, TEXT[lang]);
 
     const t = TEXT[lang];
     const place = locate(page);

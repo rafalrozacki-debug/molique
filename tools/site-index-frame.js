@@ -1,8 +1,9 @@
 /**
- * molique.dev - the frame shared by the two index pages: the components
- * (tools/site-component-index.js) and the classes (tools/site-class-index.js).
+ * molique.dev - the frame shared by the index pages: the components
+ * (tools/site-component-index.js), the classes (tools/site-class-index.js) and
+ * the changelog (tools/site-changelog.js).
  *
- * Both write <main class="site-index"> with a head: h1, lead, search field.
+ * They write <main class="site-index"> with a head: h1, lead, search field.
  * Around it goes the list of groups, a column on a computer and a strip under
  * the top bar on a phone. site/molique-site.js marks the group being read and,
  * while searching, counts the hits in each.

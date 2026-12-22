@@ -98,21 +98,6 @@ const components = fs
 
 const chunks = core.concat(components);
 
-/* ---------- 2. Description from the file header (// molique - ...) ---------- */
-
-// The project uses two header conventions: the quiet "// molique - X"
-// (files after a split) and the loud "/** \n * molique - X". We handle both.
-function descOf(file) {
-  const p = path.join(scssDir, path.dirname(file), '_' + path.basename(file) + '.scss');
-  if (!fs.existsSync(p)) return '';
-  const head = fs.readFileSync(p, 'utf8').split(/\r?\n/).slice(0, 6);
-  for (const line of head) {
-    const m = line.match(/^\s*(?:\/\/|\*)\s*molique\s*[--]\s*(.+?)\s*$/);
-    if (m) return m[1];
-  }
-  return '';
-}
-
 /* ---------- 3. Compiling the chunks ---------- */
 
 fs.rmSync(tmpDir, { recursive: true, force: true });
@@ -150,7 +135,6 @@ for (const c of chunks) {
   const css = fs.readFileSync(path.join(outDir, fileOf(c.id)), 'utf8');
   c.bytes = Buffer.byteLength(css, 'utf8');
   c.gzip = gzip(css);
-  c.desc = descOf(c.file);
   c._css = css;
 }
 
@@ -201,15 +185,17 @@ for (const c of chunks) {
   delete c._css;
 }
 
-/* ---------- 5. EN/DE translations (package configurator, builder.html) ---------- */
+/* ---------- 5. PL/EN/DE texts (package configurator, builder.html) ---------- */
 // Component module labels (labelOf()) are auto-generated from the
 // English file names and need NO entry in CORE_LABELS - they read fine in
 // every language unchanged. The description (desc) and core.label always
-// need an entry - without it builder.js in English/German would show
-// Polish text.
+// need an entry - without it builder.js would show a text in the wrong
+// language.
 const missingI18n = [];
 for (const c of chunks) {
-  if (!DESCRIPTIONS[c.id]) missingI18n.push(`${c.id}: missing entry in DESCRIPTIONS`);
+  for (const lang of ['pl', 'en', 'de']) {
+    if (!DESCRIPTIONS[c.id]?.[lang]) missingI18n.push(`${c.id}: missing "${lang}" in DESCRIPTIONS`);
+  }
   if (core.some((k) => k.id === c.id) && !CORE_LABELS[c.id]) {
     missingI18n.push(`${c.id}: missing entry in CORE_LABELS`);
   }
@@ -233,7 +219,7 @@ const manifest = {
     label: c.label,
     labelEn: CORE_LABELS[c.id]?.en ?? c.label,
     labelDe: CORE_LABELS[c.id]?.de ?? c.label,
-    desc: c.desc,
+    desc: DESCRIPTIONS[c.id].pl,
     descEn: DESCRIPTIONS[c.id].en,
     descDe: DESCRIPTIONS[c.id].de,
     cat: c.cat,

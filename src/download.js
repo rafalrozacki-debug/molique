@@ -5,7 +5,7 @@
  * tools/build-packages.ps1 (bo reczne pisanie kontenera ZIP w przegladarce
  * to niepotrzebne ryzyko), a ten skrypt tylko przelacza, do ktorego pliku
  * wskazuje przycisk - na podstawie wybranego formatu CSS
- * (pelna/zminifikowana), checkboxa fontow ORAZ jezyka strony (<html lang>) -
+ * (pelna/zminifikowana), fontow ORAZ jezyka strony (<html lang>) -
  * paczka EN/DE ma komentarze w kodzie przetlumaczone (patrz
  * tools/i18n-comments/), zeby ktos z download.en.html/download.de.html nie
  * dostal po cichu kodu skomentowanego wylacznie po polsku.
@@ -34,33 +34,21 @@ const langSuffix = LANG_SUFFIX[lang];
 const sizesForLang = PACKAGE_SIZES[lang] || {};
 
 function initDownloadCard(card) {
-  const formatInputs = card.querySelectorAll('[data-format-input]');
-  const fontsInput = card.querySelector('[data-fonts-input]');
+  const full = card.querySelector('[data-format-input][value="full"]');
+  const fonts = card.querySelector('[data-fonts-input]');
   const link = card.querySelector('[data-download-link]');
-  if (!link) return;
-
-  const isSource = card.dataset.tier === 'source';
-  const label = link.dataset.label;
+  const size = card.querySelector('[data-download-size]');
+  const isSource = card.dataset.tier === 'source'; // zawsze pelny CSS, bez wyboru
 
   function update() {
-    const full = formatInputs.length
-      ? [...formatInputs].some((r) => r.checked && r.value === 'full')
-      : true; // karta Source: zawsze pelna CSS, bez przelacznika
-
-    const fonts = fontsInput ? fontsInput.checked : false;
-
-    const suffix = isSource
-      ? (fonts ? '-src-fonts' : '-src')
-      : (full ? '-full' : '') + (fonts ? '-fonts' : '');
-
-    const kb = sizesForLang[suffix];
-
+    const suffix = (isSource ? '-src' : full.checked ? '-full' : '') + (fonts.checked ? '-fonts' : '');
     link.href = `dist/molique-${DOWNLOAD_VERSION}${langSuffix}${suffix}.zip`;
-    link.textContent = `${label} (~${kb} KB) ⬇`;
+    if (sizesForLang[suffix]) size.textContent = `${sizesForLang[suffix]} KB`;
   }
 
-  formatInputs.forEach((input) => input.addEventListener('change', update));
-  if (fontsInput) fontsInput.addEventListener('change', update);
+  card.addEventListener('change', update);
+  // Po powrocie na strone przegladarka przywraca wybor, ale nie wysyla zdarzenia.
+  update();
 }
 
 document.querySelectorAll('[data-download-card]').forEach(initDownloadCard);

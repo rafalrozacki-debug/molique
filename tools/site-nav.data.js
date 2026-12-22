@@ -681,7 +681,7 @@ export const PAGES = {
       title: { pl: 'Pobierz molique', en: 'Download molique', de: 'molique herunterladen' },
       tags: { pl: 'zip npm instalacj', en: 'zip npm install', de: 'zip npm download installation' },
     },
-    { page: 'blog', title: same('Blog'), tags: { pl: 'artykul', en: 'articles', de: 'artikel' } },
+    { page: 'blog', title: { pl: 'Przykładowy blog', en: 'Sample blog', de: 'Beispiel-Blog' }, tags: { pl: 'artykul', en: 'articles', de: 'artikel' } },
     { page: 'index', title: { pl: 'Strona główna', en: 'Home page', de: 'Startseite' }, tags: same('molique') },
     {
       page: 'polityka-prywatnosci',
