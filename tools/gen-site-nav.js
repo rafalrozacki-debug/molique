@@ -18,7 +18,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CATEGORIES, TAGS } from './cheatsheet.data.js';
-import { COMPONENTS, DOCS, LANGS, PAGES, PALETTE_LABELS, pageHref } from './site-nav.data.js';
+import { COMPONENTS, DOCS, LANGS, PAGES, PALETTE_LABELS, pageHref, searchTags } from './site-nav.data.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const srcDir = path.join(root, 'src');
@@ -69,8 +69,8 @@ function plainText(html) {
 const localized = (value, lang) => (typeof value === 'string' ? value : value[lang]);
 
 /** [href, label, note on the right, search tags] */
-function pageRow(item, note, lang) {
-  return [pageHref(item.page, lang), item.title[lang], note, item.tags[lang]];
+function pageRow(item, group, note, lang) {
+  return [pageHref(item.page, lang), item.title[lang], note, searchTags(item, group, lang)];
 }
 
 /** [class names, description, search tags] */
@@ -93,15 +93,15 @@ function buildIndex(lang) {
       // hit. "Tabs" should open the component, not a chapter that mentions tabs.
       {
         label: PALETTE_LABELS.components[lang],
-        items: COMPONENTS.flatMap((group) => group.items.map((item) => pageRow(item, item.selector, lang))),
+        items: COMPONENTS.flatMap((group) => group.items.map((item) => pageRow(item, group, item.selector, lang))),
       },
       {
         label: PALETTE_LABELS.docs[lang],
-        items: DOCS.flatMap((group) => group.items.map((item) => pageRow(item, group.title[lang], lang))),
+        items: DOCS.flatMap((group) => group.items.map((item) => pageRow(item, group, group.title[lang], lang))),
       },
       {
         label: PAGES.title[lang],
-        items: PAGES.items.map((item) => pageRow(item, '', lang)),
+        items: PAGES.items.map((item) => pageRow(item, PAGES, '', lang)),
       },
     ],
     classes: {

@@ -6,8 +6,9 @@ import posthtml from 'posthtml';
 import posthtmlInclude from 'posthtml-include';
 import posthtmlExpressions from 'posthtml-expressions';
 import { viteStaticCopy } from 'vite-plugin-static-copy';
-import { sectionOf } from './tools/site-nav.data.js';
+import { componentCount, sectionOf } from './tools/site-nav.data.js';
 import { addDocFrame } from './tools/site-doc-frame.js';
+import { addComponentIndex } from './tools/site-component-index.js';
 
 // __dirname nie istnieje w ESM ("type": "module") - odtwarzamy z import.meta.url.
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -235,6 +236,8 @@ function computeI18nLocals(filename) {
     __isPl: locale === 'pl',
     __isEn: locale === 'en',
     __isDe: locale === 'de',
+    // "61 komponentow" - liczone z danych nawigacji, razem z odmiana.
+    __componentCount: componentCount(locale),
     __altPl: altPl,
     __altEn: hasEn ? altEnFile : altPl,
     __altDe: hasDe ? altDeFile : altPl,
@@ -331,6 +334,7 @@ function moliqueInclude() {
           posthtmlExpressions({ locals }),
           markActiveNav(locals),
           addDocFrame(locals),
+          addComponentIndex(locals),
           addMainAnchor(),
         ]).process(html, {
           from: ctx.filename,

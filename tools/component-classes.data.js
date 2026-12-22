@@ -10,6 +10,15 @@
  * a component without an entry here and without a table of its own.
  */
 
+/**
+ * Components whose page has a table of its own, so nothing is generated there.
+ * The component index still has to find them by class.
+ */
+export const OWN_TABLE = {
+  'examples-tabs': ['tabs', 'tabs-content', 'tabs-pill'],
+  'docs-command-palette': ['command-palette'],
+};
+
 export const COMPONENT_CLASSES = {
   /* Layout */
   'examples-layout': [

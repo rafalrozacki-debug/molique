@@ -3,8 +3,9 @@
  *
  * Everything that lists pages reads from here: the command palette, the active
  * item in the top bar, the sidebars with their counters, the breadcrumb and the
- * previous/next links (tools/site-doc-frame.js). A page added
- * to src/ and forgotten here FAILS THE BUILD, see tools/gen-site-nav.js.
+ * previous/next links (tools/site-doc-frame.js), the component index
+ * (tools/site-component-index.js). A page added to src/ and forgotten here
+ * FAILS THE BUILD, see tools/gen-site-nav.js.
  *
  * ITEM SHAPE
  *   page    file name in src/ without the language suffix and .html
@@ -14,6 +15,10 @@
  *           STEMS, not words, without diacritics: the matcher accepts a hit when
  *           the tag is a prefix of the typed word or the other way round (see
  *           TAGS in cheatsheet.data.js). A stem under 5 letters catches strangers.
+ *           Write down the problem too, not only other names: "wysrodk" for the
+ *           grid, "usun" for the dialog that asks before deleting.
+ *
+ * A group may have tags as well: words that are true of every page in it.
  */
 
 export const LANGS = ['pl', 'en', 'de'];
@@ -24,6 +29,11 @@ const same = (text) => ({ pl: text, en: text, de: text });
 export function pageHref(page, lang) {
   const file = lang === 'pl' ? page : `${page}.${lang}`;
   return file === 'index' ? './' : file;
+}
+
+/** Everything a page is found by besides its name: its own words and those of its group. */
+export function searchTags(item, group, lang) {
+  return [item.tags[lang], group.tags?.[lang]].filter(Boolean).join(' ');
 }
 
 /* =========================================
@@ -231,96 +241,98 @@ export const COMPONENTS = [
   {
     id: 'layout',
     title: { pl: 'Układ', en: 'Layout', de: 'Layout' },
+    tags: { pl: 'uklad', en: 'layout', de: 'layout' },
     items: [
       {
         page: 'examples-layout',
         selector: '.grid-auto',
         title: { pl: 'Grid i layout', en: 'Grid and layout', de: 'Grid und Layout' },
-        tags: { pl: 'siatk kolumn uklad', en: 'columns', de: 'spalten raster' },
+        tags: { pl: 'siatk kolumn odstep wyrown wysrodk kolejnos', en: 'columns spacing align center centre order', de: 'spalten raster abstand ausricht zentrier reihenfolge' },
       },
       {
         page: 'examples-hero-sections',
         selector: '.hero-with-cutout',
         title: { pl: 'Hero i sekcje specjalne', en: 'Hero and special sections', de: 'Hero und Sonderabschnitte' },
-        tags: { pl: 'naglowek uklad', en: 'header banner', de: 'header banner' },
+        tags: { pl: 'naglowek naglowk baner okladk parallax sekcj', en: 'header banner cover parallax', de: 'header banner titelbild parallax' },
       },
       {
         page: 'examples-typography',
         selector: '.text-9',
         title: { pl: 'Typografia i kolory', en: 'Typography and colors', de: 'Typografie und Farben' },
-        tags: { pl: 'tekst czcionk naglowk', en: 'text fonts headings', de: 'text schrift uberschrift' },
+        tags: { pl: 'tekst czcionk naglowk rozmiar typograf', en: 'text fonts headings size', de: 'text schrift uberschrift grosse' },
       },
       {
         page: 'examples-timeline',
         selector: '.timeline',
         title: { pl: 'Oś czasu', en: 'Timeline', de: 'Zeitleiste' },
-        tags: { pl: 'histori etapy', en: 'history stages', de: 'verlauf etappen' },
+        tags: { pl: 'histori etapy etapow daty osi', en: 'history stages dates', de: 'verlauf etappen datum' },
       },
       {
         page: 'examples-background-video',
         selector: '.bg-video-container',
         title: { pl: 'Wideo w tle', en: 'Background video', de: 'Hintergrundvideo' },
-        tags: same('film'),
+        tags: { pl: 'film tlo', en: 'film movie', de: 'film' },
       },
     ],
   },
   {
     id: 'navigation',
     title: { pl: 'Nawigacja', en: 'Navigation', de: 'Navigation' },
+    tags: { pl: 'nawigacj', en: 'navigation', de: 'navigation' },
     items: [
       {
         page: 'examples-navbar',
         selector: '.navbar',
         title: same('Navbar'),
-        tags: { pl: 'menu pasek', en: 'menu header', de: 'menu leiste' },
+        tags: { pl: 'menu pasek hamburger telefon mobil', en: 'menu header hamburger mobile', de: 'menu leiste hamburger mobil' },
       },
       {
         page: 'examples-mega-menu',
         selector: '.mega-menu',
         title: { pl: 'Mega menu', en: 'Mega menu', de: 'Mega Menu' },
-        tags: same('menu'),
+        tags: { pl: 'menu podmenu', en: 'menu submenu', de: 'menu untermenu' },
       },
       {
         page: 'examples-dropdown',
         selector: '.dropdown-menu',
         title: same('Dropdown'),
-        tags: { pl: 'lista rozwijan', en: 'menu', de: 'menu aufklapp' },
+        tags: { pl: 'lista rozwijan menu', en: 'menu', de: 'menu aufklapp' },
       },
       {
         page: 'examples-tabs',
         selector: '.tabs',
         title: { pl: 'Zakładki', en: 'Tabs', de: 'Tabs' },
-        tags: { pl: 'taby segmented', en: 'segmented', de: 'registerkarte segmented' },
+        tags: { pl: 'taby segmented widok zakladk', en: 'segmented views', de: 'registerkarte segmented ansicht reiter' },
       },
       {
         page: 'examples-accordions',
         selector: '.accordion-item',
         title: { pl: 'Akordeony', en: 'Accordions', de: 'Akkordeons' },
-        tags: { pl: 'faq rozwijan', en: 'faq collapse', de: 'faq aufklapp' },
+        tags: { pl: 'faq rozwijan zwijan pytani', en: 'faq collapse expand questions', de: 'faq aufklapp einklapp fragen' },
       },
       {
         page: 'examples-pagination',
         selector: '.pagination',
         title: { pl: 'Paginacja', en: 'Pagination', de: 'Paginierung' },
-        tags: { pl: 'strony', en: 'pages', de: 'seiten' },
+        tags: { pl: 'strony stronicow paginacj', en: 'pages paging', de: 'seiten blattern' },
       },
       {
         page: 'examples-stepper',
         selector: '.stepper',
         title: same('Stepper'),
-        tags: { pl: 'kroki etapy', en: 'steps wizard', de: 'schritt' },
+        tags: { pl: 'krok etapy etapow kreator', en: 'steps wizard', de: 'schritt assistent' },
       },
       {
         page: 'docs-command-palette',
         selector: '.command-palette',
         title: { pl: 'Paleta poleceń', en: 'Command palette', de: 'Befehlspalette' },
-        tags: { pl: 'wyszukiwark ctrl', en: 'search ctrl', de: 'suche ctrl' },
+        tags: { pl: 'wyszukiw szukaj skrot ctrl palet', en: 'search shortcut keyboard ctrl', de: 'suche tastenkurzel tastatur ctrl' },
       },
       {
         page: 'examples-language-switch',
         selector: '.language-switch',
         title: { pl: 'Language switch', en: 'Language switch', de: 'Sprachumschalter' },
-        tags: { pl: 'jezyk tlumaczen', en: 'translation', de: 'ubersetz' },
+        tags: { pl: 'jezyk tlumaczen flag', en: 'translation locale flag', de: 'ubersetz flagge sprache' },
       },
     ],
   },
@@ -332,139 +344,141 @@ export const COMPONENTS = [
         page: 'examples-buttons',
         selector: '.btn-primary',
         title: { pl: 'Przyciski', en: 'Buttons', de: 'Buttons' },
-        tags: { pl: 'cta', en: 'cta', de: 'cta schaltflache' },
+        tags: { pl: 'cta ikon ladow kopiow', en: 'cta icon loading copy', de: 'cta schaltflache icon laden kopier' },
       },
       {
         page: 'examples-badges',
         selector: '.badge',
         title: same('Badges'),
-        tags: { pl: 'plakietk etykiet', en: 'label', de: 'etikett' },
+        tags: { pl: 'plakietk etykiet licznik', en: 'label tag counter', de: 'etikett zahler' },
       },
       {
         page: 'examples-alerts',
         selector: '.alert',
         title: { pl: 'Alerty', en: 'Alerts', de: 'Alerts' },
-        tags: { pl: 'komunikat blad bledy', en: 'message error', de: 'meldung fehler' },
+        tags: { pl: 'komunikat blad bledy ostrzez', en: 'message error warning', de: 'meldung fehler warnung' },
       },
       {
         page: 'examples-cards',
         selector: '.card',
         title: { pl: 'Karty', en: 'Cards', de: 'Karten' },
-        tags: { pl: 'kafelek kafelk', en: 'tile', de: 'kachel' },
+        tags: { pl: 'kafelek kafelk obraz zdjec kart', en: 'tile image photo', de: 'kachel bild foto' },
       },
       {
         page: 'examples-testimonials',
         selector: '.testimonial',
         title: { pl: 'Referencje', en: 'Testimonials', de: 'Referenzen' },
-        tags: { pl: 'opinie', en: 'reviews quote', de: 'bewertung zitat' },
+        tags: { pl: 'opini cytat klient referencj', en: 'reviews quote customer', de: 'bewertung zitat kunden' },
       },
       {
         page: 'examples-pricing-tables',
         selector: '.pricing-table',
         title: { pl: 'Tabele cenowe', en: 'Pricing tables', de: 'Preistabellen' },
-        tags: { pl: 'cennik', en: 'price plans', de: 'preise tarif' },
+        tags: { pl: 'cennik cena ceny pakiet tabel', en: 'price plans packages', de: 'preise tarif paket' },
       },
     ],
   },
   {
     id: 'data',
     title: { pl: 'Dane', en: 'Data', de: 'Daten' },
+    tags: { pl: 'dane danych', en: 'data', de: 'daten' },
     items: [
       {
         page: 'examples-tables',
         selector: '.table',
         title: { pl: 'Tabele B2B', en: 'B2B tables', de: 'B2B-Tabellen' },
-        tags: { pl: 'sortowani lista', en: 'sorting list', de: 'sortier liste' },
+        tags: { pl: 'sortow lista wiersz kolumn tabel', en: 'sorting list rows columns', de: 'sortier liste zeilen spalten' },
       },
       {
         page: 'examples-data-rows',
         selector: '.data-row',
         title: { pl: 'Data rows', en: 'Data rows', de: 'Datenzeilen' },
-        tags: { pl: 'wiersz crm', en: 'crm list', de: 'crm liste' },
+        tags: { pl: 'wiersz crm lista', en: 'crm list', de: 'crm liste' },
       },
       {
         page: 'examples-sortable-list',
         selector: 'data-sortable',
         title: { pl: 'Sortowalna lista', en: 'Sortable list', de: 'Sortierbare Liste' },
-        tags: { pl: 'przeciagani kolejnosc drag', en: 'drag drop order', de: 'ziehen reihenfolge drag' },
+        tags: { pl: 'przeciag kolejnos drag', en: 'drag drop order reorder', de: 'ziehen reihenfolge drag' },
       },
       {
         page: 'examples-stats-cards',
         selector: '.stat-card',
         title: { pl: 'Karty statystyk', en: 'Stat cards', de: 'Statistikkarten' },
-        tags: { pl: 'kpi licznik', en: 'kpi counter', de: 'kpi zahler' },
+        tags: { pl: 'kpi licznik liczby wskaznik trend kart statystyk', en: 'kpi counter numbers metrics trend', de: 'kpi zahler kennzahl trend' },
       },
       {
         page: 'examples-charts-basic',
         selector: '.chart-area',
         title: { pl: 'Wykresy podstawowe', en: 'Basic charts', de: 'Einfache Diagramme' },
-        tags: { pl: 'dataviz slupk', en: 'dataviz graph bars', de: 'dataviz balken' },
+        tags: { pl: 'dataviz slupk kolow diagram', en: 'dataviz graph bars pie', de: 'dataviz balken kreis' },
       },
       {
         page: 'examples-funnels',
         selector: '.chart-funnel',
         title: { pl: 'Lejki', en: 'Funnels', de: 'Trichter' },
-        tags: { pl: 'funnel sprzedaz', en: 'sales pipeline', de: 'funnel vertrieb' },
+        tags: { pl: 'funnel sprzedaz konwersj etapy etapow lejek', en: 'sales pipeline conversion', de: 'funnel vertrieb konversion conversion' },
       },
       {
         page: 'examples-progress-bars',
         selector: '.progress',
         title: { pl: 'Paski postępu', en: 'Progress bars', de: 'Fortschrittsbalken' },
-        tags: { pl: 'ladowani procent', en: 'loading percent', de: 'laden prozent' },
+        tags: { pl: 'ladow procent pasek postep', en: 'loading percent', de: 'laden ladevorgang prozent' },
       },
       {
         page: 'examples-status-dots',
         selector: '.status-dot',
         title: { pl: 'Kropki statusu', en: 'Status dots', de: 'Statuspunkte' },
-        tags: { pl: 'stany', en: 'state', de: 'zustand' },
+        tags: { pl: 'stany dostepn zapas magazyn kropk', en: 'state online stock', de: 'zustand online lagerbestand' },
       },
       {
         page: 'examples-empty-states',
         selector: '.empty-state',
         title: { pl: 'Puste stany', en: 'Empty states', de: 'Leere Zustände' },
-        tags: { pl: 'brak wynikow', en: 'no results', de: 'keine ergebnisse' },
+        tags: { pl: 'brak pusta pusty wynik stan lista', en: 'no results nothing list', de: 'keine ergebnis liste' },
       },
     ],
   },
   {
     id: 'forms',
     title: { pl: 'Formularze', en: 'Forms', de: 'Formulare' },
+    tags: { pl: 'formularz', en: 'forms', de: 'formular' },
     items: [
       {
         page: 'examples-forms-basics',
         selector: '.form-floating',
         title: { pl: 'Podstawy formularzy', en: 'Form basics', de: 'Formular-Grundlagen' },
-        tags: { pl: 'input pole walidacj', en: 'input field validation', de: 'input feld validierung' },
+        tags: { pl: 'input pole pola walidacj blad bledy maska', en: 'input field validation error mask', de: 'input feld validierung fehler maske' },
       },
       {
         page: 'examples-checkboxes-radio',
         selector: '.form-check',
         title: { pl: 'Checkboxy i radio', en: 'Checkboxes and radio', de: 'Checkboxen und Radio' },
-        tags: { pl: 'zaznaczani', en: 'select options', de: 'auswahl' },
+        tags: { pl: 'zaznacz zgod opcj', en: 'select options consent tick', de: 'auswahl optionen ankreuz' },
       },
       {
         page: 'examples-input-groups',
         selector: '.input-group',
         title: { pl: 'Input groups', en: 'Input groups', de: 'Input Groups' },
-        tags: { pl: 'pole przycisk', en: 'field button', de: 'feld button' },
+        tags: { pl: 'pole pola przycisk suwak kolor', en: 'field button range slider', de: 'feld button schieberegler farbe' },
       },
       {
         page: 'examples-file-upload',
         selector: '.file-upload',
         title: { pl: 'File upload', en: 'File upload', de: 'Datei-Upload' },
-        tags: { pl: 'pliki zalacznik', en: 'attachment', de: 'anhang' },
+        tags: { pl: 'plik zalacznik przesyl wgra wgryw', en: 'attachment', de: 'anhang hochlad' },
       },
       {
         page: 'examples-select',
         selector: '.select-search',
         title: { pl: 'Searchable select', en: 'Searchable select', de: 'Durchsuchbares Select' },
-        tags: { pl: 'wybor lista', en: 'choice list', de: 'auswahl liste' },
+        tags: { pl: 'wybor lista wielokrotn wyszukiw szukaj szukan', en: 'choice list multiselect search', de: 'auswahl liste mehrfach suche' },
       },
       {
         page: 'examples-switches',
         selector: '.form-switch',
         title: { pl: 'Przełączniki', en: 'Switches', de: 'Schalter' },
-        tags: { pl: 'switch toggle', en: 'toggle', de: 'switch toggle' },
+        tags: { pl: 'switch toggle wlacz wylacz', en: 'toggle on off', de: 'switch toggle umschalt' },
       },
     ],
   },
@@ -476,37 +490,37 @@ export const COMPONENTS = [
         page: 'examples-modals',
         selector: '.modal-dialog',
         title: { pl: 'Modale', en: 'Modals', de: 'Modale' },
-        tags: { pl: 'dialog popup okno', en: 'dialog popup window', de: 'dialog popup fenster' },
+        tags: { pl: 'dialog popup okno okna potwierdz usun usuwani', en: 'dialog popup window confirm delete', de: 'dialog popup fenster bestatig losch' },
       },
       {
         page: 'examples-toasts',
         selector: '.toast',
         title: { pl: 'Powiadomienia', en: 'Toasts', de: 'Toasts' },
-        tags: { pl: 'toast komunikat', en: 'notification message', de: 'benachrichtigung meldung' },
+        tags: { pl: 'toast komunikat zapisan sukces dzwiek powiadomien', en: 'notification message saved success sound', de: 'benachrichtigung meldung gespeichert erfolg' },
       },
       {
         page: 'examples-tooltips',
         selector: '.tooltip-element',
         title: { pl: 'Tooltipy', en: 'Tooltips', de: 'Tooltips' },
-        tags: { pl: 'dymek dymki podpowiedz', en: 'hint', de: 'hinweis' },
+        tags: { pl: 'dymek dymki podpowiedz pomoc', en: 'hint help', de: 'hinweis hilfe' },
       },
       {
         page: 'examples-context-menu',
         selector: '.popover-context',
         title: { pl: 'Menu kontekstowe', en: 'Context menu', de: 'Kontextmenü' },
-        tags: { pl: 'prawy przycisk', en: 'right click', de: 'rechtsklick' },
+        tags: { pl: 'prawy przycisk akcje akcji', en: 'right click actions', de: 'rechtsklick aktionen' },
       },
       {
         page: 'examples-lightbox',
         selector: 'data-lightbox',
         title: same('Lightbox'),
-        tags: { pl: 'galeri zdjeci', en: 'gallery photos', de: 'galerie bilder' },
+        tags: { pl: 'galeri zdjec powieksz', en: 'gallery photos zoom', de: 'galerie bilder vergrosser' },
       },
       {
         page: 'examples-status-feedback',
         selector: '.status-icon-toggle',
         title: { pl: 'Statusy i feedback', en: 'Status and feedback', de: 'Status und Feedback' },
-        tags: { pl: 'potwierdzeni', en: 'confirmation', de: 'bestatigung' },
+        tags: { pl: 'potwierdz sukces blad bledy', en: 'confirmation success error', de: 'bestatig erfolg fehler' },
       },
     ],
   },
@@ -518,109 +532,110 @@ export const COMPONENTS = [
         page: 'examples-reveal-animations',
         selector: '.fade-in-up',
         title: { pl: 'Animacje wejścia', en: 'Entrance animations', de: 'Eintrittsanimationen' },
-        tags: same('reveal scroll'),
+        tags: { pl: 'reveal scroll przewij pojawi animacj', en: 'reveal scroll appear animation', de: 'reveal scroll einblend animation' },
       },
       {
         page: 'examples-hover-microinteractions',
         selector: '.hover-spring',
         title: { pl: 'Mikrointerakcje hover', en: 'Hover micro-interactions', de: 'Hover-Mikrointeraktionen' },
-        tags: { pl: 'najechani', en: 'pointer', de: 'mauszeiger' },
+        tags: { pl: 'najech najezdz kursor cien animacj', en: 'pointer cursor shadow animation', de: 'mauszeiger schatten animation' },
       },
       {
         page: 'examples-icon-anim',
         selector: '.icon-anim',
         title: { pl: 'Animowane ikony', en: 'Animated icons', de: 'Animierte Icons' },
-        tags: { pl: 'phosphor dzwonek', en: 'phosphor bell', de: 'phosphor glocke' },
+        tags: { pl: 'phosphor dzwonek ikon animacj', en: 'phosphor bell animation', de: 'phosphor glocke animation' },
       },
       {
         page: 'examples-text-effects',
         selector: '.word-rotator',
         title: { pl: 'Efekty tekstowe', en: 'Text effects', de: 'Texteffekte' },
-        tags: { pl: 'typewriter maszyn', en: 'typewriter', de: 'typewriter schreibmaschine' },
+        tags: { pl: 'typewriter maszyn gradient podkresl animacj', en: 'typewriter gradient underline animation', de: 'typewriter schreibmaschine gradient unterstreich animation' },
       },
       {
         page: 'examples-border-effects',
         selector: '.hover-border-draw',
         title: { pl: 'Animacje ramek', en: 'Border animations', de: 'Rahmenanimationen' },
-        tags: { pl: 'obramowani', en: 'outline', de: 'border' },
+        tags: { pl: 'obramowani ramka ramki animacj', en: 'outline frame animation', de: 'border animation' },
       },
       {
         page: 'examples-blobs-glassmorphism',
         selector: '.bg-glass',
         title: { pl: 'Blobs i glassmorphism', en: 'Blobs and glassmorphism', de: 'Blobs und Glassmorphism' },
-        tags: { pl: 'rozmyci szklo', en: 'blur', de: 'unscharf' },
+        tags: { pl: 'rozmyci szklo szklan tlo', en: 'blur glass background', de: 'unscharf glas hintergrund' },
       },
       {
         page: 'examples-carousel',
         selector: '.carousel',
         title: { pl: 'Karuzela', en: 'Carousel', de: 'Karussell' },
-        tags: same('slider'),
+        tags: { pl: 'slider slajd zdjec karuzel', en: 'slider slides photos', de: 'slider slide bilder' },
       },
       {
         page: 'examples-before-after',
         selector: '.before-after-slider',
         title: { pl: 'Przed i po', en: 'Before and after', de: 'Vorher und nachher' },
-        tags: { pl: 'porownani zdjec', en: 'compare photos', de: 'vergleich bilder' },
+        tags: { pl: 'porown zdjec', en: 'compare comparison photos', de: 'vergleich bilder' },
       },
       {
         page: 'examples-speed-dial',
         selector: '.speed-dial',
         title: { pl: 'Speed dial', en: 'Speed dial', de: 'Speed Dial' },
-        tags: { pl: 'plywajac', en: 'floating', de: 'schweben' },
+        tags: { pl: 'plywajac szybk akcje akcji', en: 'floating quick actions', de: 'schweben schnell aktionen' },
       },
       {
         page: 'examples-share-widget',
         selector: '.share-bar',
         title: { pl: 'Udostępnianie', en: 'Sharing', de: 'Teilen' },
-        tags: same('social share'),
+        tags: { pl: 'social share udostepni facebook', en: 'social share facebook', de: 'social share facebook' },
       },
       {
         page: 'examples-misc-widgets',
         selector: '.scroll-to-top',
         title: { pl: 'Magnetic i scroll to top', en: 'Magnetic and scroll to top', de: 'Magnetic und nach oben' },
-        tags: { pl: 'gory powrot', en: 'back', de: 'zuruck' },
+        tags: { pl: 'gora gory gore powrot do na wroc', en: 'back magnet', de: 'zuruck magnet' },
       },
     ],
   },
   {
     id: 'modules',
     title: { pl: 'Gotowe moduły', en: 'Ready-made modules', de: 'Fertige Module' },
+    tags: { pl: 'modul', en: 'modules', de: 'module' },
     items: [
       {
         page: 'examples-admin-layout',
         selector: '.admin-layout',
         title: { pl: 'Layout admina', en: 'Admin layout', de: 'Admin-Layout' },
-        tags: same('panel sidebar topbar'),
+        tags: { pl: 'panel sidebar topbar dashboard kokpit', en: 'panel sidebar topbar dashboard', de: 'panel sidebar topbar dashboard' },
       },
       {
         page: 'examples-product-cards',
         selector: '.product-card',
         title: { pl: 'Karta produktu', en: 'Product card', de: 'Produktkarte' },
-        tags: { pl: 'sklep', en: 'shop store', de: 'shop' },
+        tags: { pl: 'sklep cena ceny galeri kart', en: 'shop store price gallery', de: 'shop preis galerie' },
       },
       {
         page: 'examples-cart',
         selector: '.cart-item',
         title: { pl: 'Koszyk', en: 'Cart', de: 'Warenkorb' },
-        tags: { pl: 'sklep zakup', en: 'shop checkout', de: 'shop einkauf' },
+        tags: { pl: 'sklep zakup ilosc', en: 'shop checkout basket quantity', de: 'shop einkauf menge' },
       },
       {
         page: 'examples-selection-tiles',
         selector: '.selection-tile',
         title: { pl: 'Kafelki wyboru', en: 'Selection tiles', de: 'Auswahlkacheln' },
-        tags: { pl: 'wariant', en: 'variant', de: 'variante' },
+        tags: { pl: 'wariant wybor platnosc dostaw kafelek kafelk', en: 'variant choice payment delivery', de: 'variante auswahl zahlung versand' },
       },
       {
         page: 'examples-ratings-swatches',
         selector: '.star-rating',
         title: { pl: 'Oceny i kolory', en: 'Ratings and colors', de: 'Bewertungen und Farben' },
-        tags: { pl: 'gwiazdk probki', en: 'stars swatches', de: 'sterne farbmuster' },
+        tags: { pl: 'gwiazdk ocena probki', en: 'stars swatches', de: 'sterne farbmuster' },
       },
       {
         page: 'examples-portfolio-filters',
         selector: '.nav-filters',
         title: { pl: 'Filtry portfolio', en: 'Portfolio filters', de: 'Portfolio-Filter' },
-        tags: { pl: 'galeri', en: 'gallery', de: 'galerie' },
+        tags: { pl: 'galeri kategori filtr', en: 'gallery categories', de: 'galerie kategorie' },
       },
       {
         page: 'examples-blog-posts',
@@ -652,6 +667,11 @@ export const PAGES = {
   title: { pl: 'Strony', en: 'Pages', de: 'Seiten' },
   items: [
     {
+      page: 'components',
+      title: { pl: 'Spis komponentów', en: 'Component index', de: 'Komponentenübersicht' },
+      tags: { pl: 'komponent przyklad', en: 'components examples', de: 'komponenten beispiel' },
+    },
+    {
       page: 'docs-classes',
       title: { pl: 'Spis klas', en: 'Class reference', de: 'Klassenübersicht' },
       tags: same('cheatsheet'),
@@ -678,11 +698,20 @@ export const PALETTE_LABELS = {
   classes: { pl: 'Klasy', en: 'Classes', de: 'Klassen' },
 };
 
-/**
- * Where the first link of the breadcrumb leads. The component index does not
- * exist yet: until it does, the same page as "Components" in the top bar.
- */
-export const SECTION_HOME = { docs: 'docs', components: 'examples-layout' };
+/** Where the first link of the breadcrumb leads. */
+export const SECTION_HOME = { docs: 'docs', components: 'components' };
+
+const COMPONENT_FORMS = {
+  pl: { one: 'komponent', few: 'komponenty', many: 'komponentów' },
+  en: { one: 'component', other: 'components' },
+  de: { one: 'Komponente', other: 'Komponenten' },
+};
+
+/** "61 komponentów": counted, never typed into a page. In pages as {{ __componentCount }}. */
+export function componentCount(lang) {
+  const count = COMPONENTS.reduce((sum, group) => sum + group.items.length, 0);
+  return `${count} ${COMPONENT_FORMS[lang][new Intl.PluralRules(lang).select(count)]}`;
+}
 
 /* =========================================
    TOP BAR

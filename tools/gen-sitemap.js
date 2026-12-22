@@ -47,7 +47,7 @@ function toPrettyUrl(base, locale) {
 // lower (many of them, secondary), blog/changelog lowest.
 function priorityFor(base) {
   if (base === 'index') return '1.0';
-  if (['docs', 'docs-classes', 'theme-editor', 'download'].includes(base)) return '0.9';
+  if (['docs', 'components', 'docs-classes', 'theme-editor', 'download'].includes(base)) return '0.9';
   if (base.startsWith('docs-')) return '0.8';
   if (base === 'blog') return '0.7';
   if (base.startsWith('examples-')) return '0.6';

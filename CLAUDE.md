@@ -32,7 +32,7 @@ sugestia - przed uznaniem zmiany za skończoną, przejdź ją całą.
 | 8 | `src/docs-roadmap.html` (PL/EN/DE) | gdy zmiana zamyka istniejący punkt roadmapy (usuń go, zaktualizuj liczniki sekcji i sumę na górze) LUB rodzi nowy pomysł na przyszłość (dopisz) |
 | 9 | `src/changelog.html` (PL/EN/DE) | zawsze - patrz zasada wersjonowania niżej |
 | 10 | `src/index.html` (PL/EN/DE) | TYLKO dla zmian "na afiszu" (nowa strona, duży nowy moduł jak JIT/CLI). Pojedynczy komponent tego nie dostaje. |
-| 11 | `tools/site-nav.data.js` (PL/EN/DE naraz) i link w `partials/docs-sidebar.html` / `partials/examples-sidebar.html` | TYLKO przy nowej stronie (nie przy dopisce do istniejącej). **Bramka:** `tools/gen-site-nav.js` przerywa build, gdy strony z `src/` nie ma w nawigacji albo nawigacja wskazuje plik, którego brakuje w którymś języku. Z tych danych powstaje indeks palety `Ctrl K` |
+| 11 | `tools/site-nav.data.js` (PL/EN/DE naraz) i link w `partials/docs-sidebar.html` / `partials/examples-sidebar.html` | TYLKO przy nowej stronie (nie przy dopisce do istniejącej). **Bramka:** `tools/gen-site-nav.js` przerywa build, gdy strony z `src/` nie ma w nawigacji albo nawigacja wskazuje plik, którego brakuje w którymś języku. Z tych danych powstaje indeks palety `Ctrl K`. Nowa strona komponentu potrzebuje też rysunku i klas do szukania, patrz „Spis komponentów” niżej |
 
 ## Rama strony dokumentacji i komponentu (`<main class="site-doc">`)
 
@@ -70,6 +70,26 @@ Wstecz/Dalej i pasek nad kodem z `.btn-copy`. Wygląd siedzi w `site/molique-sit
 - Starą ramę mają już tylko `docs-classes`, `docs-roadmap` i strony spoza
   dokumentacji. Partiale sidebarów i skrypt sidebara w `head.html` usuń dopiero,
   gdy ostatnia z nich przejdzie na nową.
+
+## Spis komponentów (`src/components.html`)
+
+Strona zapisuje nagłówek, lead i pole szukania. Grupy, kafelki i listę grup dokłada
+w buildzie `tools/site-component-index.js`.
+
+- **Nowy komponent to wpis w trzech plikach**, każdy brak przerywa build:
+  `tools/site-nav.data.js` (nazwa, klasa, słowa), `tools/component-classes.data.js`
+  (klasy do tabeli, a gdy strona ma własną tabelę, to w `OWN_TABLE`)
+  i `tools/component-thumbs.data.js` (dwie ścieżki SVG, 120×64: szare otoczenie
+  i element w kolorze marki).
+- **Słowa do szukania sprawdź w obu liczbach.** Kafelek „Tabele B2B” nie znajdował
+  się po wpisaniu „tabela”, bo tekst kafelka to podciąg, a nie odmiana. Rdzeń
+  (`tabel`) idzie do `tags`. Dopisuj też problem („usun” przy modalach), ale tylko
+  to, co strona komponentu naprawdę pokazuje. Te same słowa czyta paleta i sidebar.
+- Szukanie po klasie bierze klasy z tabeli komponentu, więc `.row-title` znajduje
+  „Data rows”. Atrybuty `data-*` są pominięte, bo „data” łapało je wszystkie.
+- Liczba komponentów w tekście: `{{ __componentCount }}` (z odmianą), nigdy z ręki.
+- Pilnuje tego `npm run test:site`: kolejność kafelków, okruszki
+  `components#<grupa>` i lista haseł `SEARCHES`. Nowe hasło dopisz tam.
 
 ## Kiedy wersjonować, a kiedy batchować
 

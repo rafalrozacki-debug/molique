@@ -17,7 +17,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import posthtml from 'posthtml';
 import { CATEGORIES, CONNECTOR } from './cheatsheet.data.js';
-import { COMPONENT_CLASSES } from './component-classes.data.js';
+import { COMPONENT_CLASSES, OWN_TABLE } from './component-classes.data.js';
 import { el, elements, escapeText } from './site-doc-tree.js';
 
 const srcDir = resolve(dirname(fileURLToPath(import.meta.url)), '../src');
@@ -31,6 +31,19 @@ const TEXT = {
 /* ---------- 1. Classes ---------- */
 
 const ROWS = new Map(CATEGORIES.flatMap((category) => category.rows.map((row) => [row.id, row])));
+
+function rowOf(id, page) {
+  const row = ROWS.get(id);
+  if (!row) throw new Error(`[site-doc-reference] "${page}" asks for the row "${id}", which is not in tools/cheatsheet.data.js`);
+  return row;
+}
+
+/** Names only, without what stands between them in a row: "..", "/", "-". */
+export function classNames(page) {
+  const ids = COMPONENT_CLASSES[page] ?? OWN_TABLE[page];
+  if (!ids) throw new Error(`[site-doc-reference] "${page}" has no classes listed in tools/component-classes.data.js`);
+  return ids.flatMap((id) => rowOf(id, page).classes.flat()).filter((token) => /[a-z]/.test(token));
+}
 
 const code = (name) => el('code', {}, escapeText(name));
 
@@ -48,8 +61,7 @@ export function classesSection(page, lang) {
   if (!ids) return null;
   const t = TEXT[lang];
   const rows = ids.map((id) => {
-    const row = ROWS.get(id);
-    if (!row) throw new Error(`[site-doc-reference] "${page}" asks for the row "${id}", which is not in tools/cheatsheet.data.js`);
+    const row = rowOf(id, page);
     return el(
       'tr',
       {},

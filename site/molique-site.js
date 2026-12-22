@@ -180,22 +180,40 @@
     input.addEventListener('keyup', sync);
   }
 
-  /** Marks the part of the page being read in "On this page". */
-  function initSpy() {
-    const pairs = [...document.querySelectorAll('.site-doc-toc a')]
+  /** Links of a list beside the text, each with the place on the page it leads to. */
+  function pairsOf(selector) {
+    return [...document.querySelectorAll(selector)]
       .map((link) => [link, document.getElementById(decodeURIComponent(link.hash.slice(1)))])
-      .filter(([, heading]) => heading);
-    if (!pairs.length) return;
+      .filter(([, place]) => place);
+  }
+
+  /** On a phone the groups stand in a strip that scrolls sideways: keep the current one in view. */
+  function revealInRail(link) {
+    const rail = link.closest('.site-rail');
+    if (rail && rail.scrollWidth > rail.clientWidth) rail.scrollLeft = link.offsetLeft - 16;
+  }
+
+  /**
+   * Marks the part of the page being read in "On this page" or in the list of
+   * groups. Returns a function for the moment the page changes without scrolling.
+   */
+  function initSpy() {
+    const pairs = pairsOf('.site-doc-toc a, .site-rail a');
+    if (!pairs.length) return () => {};
+    let current = null;
 
     const update = () => {
       const line = innerHeight * 0.3;
       const atEnd = scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
-      const passed = pairs.filter(([, heading]) => heading.getBoundingClientRect().top <= line);
-      const active = (atEnd ? pairs : passed).at(-1) ?? pairs[0];
-      for (const pair of pairs) {
-        if (pair === active) pair[0].setAttribute('aria-current', 'true');
-        else pair[0].removeAttribute('aria-current');
-      }
+      // A search hides whole groups.
+      const visible = pairs.filter(([, place]) => place.getClientRects().length);
+      const passed = visible.filter(([, place]) => place.getBoundingClientRect().top <= line);
+      const [active] = (atEnd ? visible : passed).at(-1) ?? visible[0] ?? [null];
+      if (active === current) return;
+      current?.removeAttribute('aria-current');
+      active?.setAttribute('aria-current', 'true');
+      current = active;
+      if (active) revealInRail(active);
     };
 
     let queued = false;
@@ -210,6 +228,37 @@
     addEventListener('scroll', schedule, { passive: true });
     addEventListener('resize', schedule, { passive: true });
     update();
+    return schedule;
+  }
+
+  /* =========================================
+     COMPONENT INDEX
+     Markup from tools/site-component-index.js. The search itself is
+     molique-table-search.js.
+     ========================================= */
+
+  /**
+   * While searching, the list of groups counts the hits and drops the groups
+   * without any, and the link to the class list takes the typed words along.
+   */
+  function initIndex(refreshSpy) {
+    const index = document.getElementById('component-index');
+    if (!index) return;
+    const input = document.querySelector('.site-index-search input');
+    const classes = document.querySelector('.site-index-more a');
+    const classList = classes.getAttribute('href');
+    const pairs = pairsOf('.site-rail a');
+    // Watching the result, not the field: a query can also come from the address (?q=).
+    new MutationObserver(() => {
+      for (const [link, group] of pairs) {
+        const hits = group.querySelectorAll('li:not([hidden])').length;
+        link.hidden = hits === 0;
+        link.querySelector('span').textContent = hits;
+      }
+      const query = input.value.trim();
+      classes.setAttribute('href', query ? `${classList}?q=${encodeURIComponent(query)}` : classList);
+      refreshSpy();
+    }).observe(index, { attributes: true, attributeFilter: ['hidden'], subtree: true });
   }
 
   initPalette();
@@ -217,5 +266,5 @@
   initWhere();
   revealCurrent();
   initTreeFilter();
-  initSpy();
+  initIndex(initSpy());
 })();

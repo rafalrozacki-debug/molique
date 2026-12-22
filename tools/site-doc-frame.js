@@ -30,7 +30,7 @@
  * that goes wrong, write it: <div class="component-code" data-lang="CSS">.
  */
 
-import { COMPONENTS, DOCS, SECTION_HOME, pageHref, sectionOf } from './site-nav.data.js';
+import { COMPONENTS, DOCS, SECTION_HOME, pageHref, searchTags, sectionOf } from './site-nav.data.js';
 import { classesSection, pitfallsSection } from './site-doc-reference.js';
 import { el, elements, escapeText, hasClass, textOf } from './site-doc-tree.js';
 
@@ -102,11 +102,11 @@ function whereButton({ item, group }, lang, t) {
   );
 }
 
-function treeLink(item, page, lang) {
+function treeLink(item, group, page, lang) {
   const attrs = { href: pageHref(item.page, lang) };
   if (item.page === page) attrs['aria-current'] = 'page';
   // The class name finds the component too.
-  const tags = [item.tags[lang], item.selector?.replace(/^\./, '')].filter(Boolean).join(' ');
+  const tags = [searchTags(item, group, lang), item.selector?.replace(/^\./, '')].filter(Boolean).join(' ');
   if (tags) attrs['data-tags'] = tags;
   return el('a', attrs, escapeText(item.title[lang]));
 }
@@ -131,23 +131,25 @@ function sidebar({ isComponent, groups, group: current }, page, lang, t) {
           'details',
           group === current ? { open: '' } : {},
           el('summary', {}, escapeText(group.title[lang]), ' ', el('span', {}, String(group.items.length))),
-          el('div', {}, ...group.items.map((item) => treeLink(item, page, lang)))
+          el('div', {}, ...group.items.map((item) => treeLink(item, group, page, lang)))
         )
       )
     )
   );
 }
 
+/** A group of components has its place in the component index, a group of documentation pages has none. */
 function breadcrumb({ isComponent, group }, lang, t) {
-  const home = isComponent ? SECTION_HOME.components : SECTION_HOME.docs;
+  const home = pageHref(isComponent ? SECTION_HOME.components : SECTION_HOME.docs, lang);
+  const title = escapeText(group.title[lang]);
   return el(
     'nav',
     { class: 'site-doc-breadcrumb', 'aria-label': t.breadcrumb },
     el(
       'ol',
       { class: 'breadcrumb' },
-      el('li', { class: 'breadcrumb-item' }, el('a', { href: pageHref(home, lang) }, isComponent ? t.components : t.docs)),
-      el('li', { class: 'breadcrumb-item' }, escapeText(group.title[lang]))
+      el('li', { class: 'breadcrumb-item' }, el('a', { href: home }, isComponent ? t.components : t.docs)),
+      el('li', { class: 'breadcrumb-item' }, isComponent ? el('a', { href: `${home}#${group.id}` }, title) : title)
     )
   );
 }

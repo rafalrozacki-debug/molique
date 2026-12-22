@@ -1,10 +1,10 @@
 /**
  * molique.dev - the built site (_site/): what search engines read, the shared
- * frame of the pages, links that lead somewhere, and no content pushed off
- * a phone screen.
+ * frame of the pages, the component index and its search, links that lead
+ * somewhere, and no content pushed off a phone screen.
  *
- * Run `npm run build` first. The overflow part needs Playwright (see
- * interactions.test.js); without it only the SEO part runs.
+ * Run `npm run build` first. The search and the overflow need Playwright (see
+ * interactions.test.js); without it only the parts that read the files run.
  *
  * NEGATIVE CONTROL: MOLIQUE_TEST_SITE=<dir> checks another build.
  * npm run test:site
@@ -15,6 +15,7 @@ import http from 'node:http';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { COMPONENTS, LANGS, pageHref } from '../site-nav.data.js';
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const SITE = path.resolve(process.env.MOLIQUE_TEST_SITE || path.join(REPO, '_site'));
@@ -103,7 +104,9 @@ check('the top bar marks the current section',
     return count(bar, / aria-current="/g) !== (SECTION.test(file) ? 1 : 0);
   }).map(({ file }) => file));
 
-const framed = pages.filter(({ file }) => markup.get(file).includes('class="site-doc-layout'));
+// The component index stands in the same frame, but it has groups instead of a tree. It has checks of its own below.
+const isIndex = ({ file }) => /^components\./.test(file);
+const framed = pages.filter((page) => markup.get(page.file).includes('class="site-doc-layout') && !isIndex(page));
 check(`${framed.length} pages in the documentation frame: one h1, one open group with this page in it, neighbours, code bars, a table of classes`,
   framed.flatMap(({ file, h1 }) => {
     const html = markup.get(file);
@@ -124,6 +127,37 @@ check(`${framed.length} pages in the documentation frame: one h1, one open group
     ].filter(Boolean);
     return problems.map((problem) => `${file}: ${problem}`);
   }));
+
+check('the component index: every group and every component in the order of the navigation, each with a drawing',
+  LANGS.flatMap((lang) => {
+    const file = `${pageHref('components', lang)}.html`;
+    const html = markup.get(file) || '';
+    const rail = [...html.matchAll(/<a href="#([a-z]+)"[^>]*>[^<]*<span>(\d+)<\/span>/g)].map(([, id, n]) => `${id} ${n}`);
+    const sections = [...html.matchAll(/<section id="([a-z]+)"[\s\S]*?<\/section>/g)];
+    const problems = [
+      count(html, /<h1[\s>]/g) !== 1 && 'not one h1',
+      rail.join() !== COMPONENTS.map((group) => `${group.id} ${group.items.length}`).join() && `list of groups: ${rail.join()}`,
+      sections.map(([, id]) => id).join() !== COMPONENTS.map((group) => group.id).join() && 'sections',
+      ...COMPONENTS.map((group, i) => {
+        const [section = ''] = sections[i] || [];
+        const links = [...section.matchAll(/<a class="site-tile" href="([^"]+)"/g)].map(([, href]) => href);
+        const same = links.join() === group.items.map((item) => pageHref(item.page, lang)).join();
+        return !(same && count(section, /<path d="M[^"]+"/g) === links.length * 2) && `tiles in "${group.id}"`;
+      }),
+    ].filter(Boolean);
+    return problems.map((problem) => `${file}: ${problem}`);
+  }));
+
+check('the breadcrumb of a component leads to its group in the component index',
+  LANGS.flatMap((lang) => COMPONENTS.flatMap((group) => group.items
+    // The command palette has its page in the documentation.
+    .filter((item) => item.page.startsWith('examples-'))
+    .map((item) => `${pageHref(item.page, lang)}.html`)
+    .filter((file) => {
+      const [trail] = markup.get(file).match(/<nav class="site-doc-breadcrumb"[\s\S]*?<\/nav>/) || [''];
+      const home = pageHref('components', lang);
+      return !trail.includes(`href="${home}"`) || !trail.includes(`href="${home}#${group.id}"`);
+    }))));
 
 // dist/*.zip are built for a release only, so a missing one is not a dead link.
 const leadsNowhere = (href) => {
@@ -152,13 +186,13 @@ check('the command palette index lists existing pages only',
       .map((href) => `${lang}: ${href}`);
   }));
 
-/* ---------- overflow on phones ---------- */
+/* ---------- in a browser ---------- */
 
 let chromium;
 try {
   ({ chromium } = createRequire(import.meta.url)('playwright'));
 } catch {
-  console.log('SKIP  overflow: Playwright is not installed');
+  console.log('SKIP  component search and overflow: Playwright is not installed');
   process.exit(failed ? 1 : 0);
 }
 
@@ -175,6 +209,67 @@ const server = http.createServer((req, res) => {
 });
 await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
 const browser = await chromium.launch();
+
+/* ---------- searching the component index ---------- */
+
+// What people type, and the component it has to find: by name (in another form
+// than on the tile), by a problem, by a class that no tile shows.
+const SEARCHES = {
+  pl: {
+    'zakładka': 'examples-tabs', tabela: 'examples-tables', karta: 'examples-cards', animacja: 'examples-icon-anim',
+    'usunąć': 'examples-modals', 'wysrodkowac': 'examples-layout', 'przeciągnij': 'examples-sortable-list', 'brak danych': 'examples-empty-states',
+    'do góry': 'examples-misc-widgets', formularze: 'examples-switches',
+    '.row-title': 'examples-data-rows', 'tab-pane': 'examples-tabs', '.grid-cols-4': 'examples-layout', '.command-palette-item': 'docs-command-palette',
+  },
+  en: {
+    tab: 'examples-tabs', tables: 'examples-tables', delete: 'examples-modals', centering: 'examples-layout', 'no results': 'examples-empty-states',
+    loading: 'examples-progress-bars', forms: 'examples-switches', '.btn-outline-primary': 'examples-buttons',
+  },
+  de: {
+    Tabelle: 'examples-tables', 'löschen': 'examples-modals', zentrieren: 'examples-layout', Sprache: 'examples-language-switch',
+    'Übersetzung': 'examples-language-switch', Formular: 'examples-switches', '.swatch': 'examples-ratings-swatches',
+  },
+};
+const ALL = COMPONENTS.reduce((sum, group) => sum + group.items.length, 0);
+const missed = [];
+for (const lang of LANGS) {
+  // An older build, see NEGATIVE CONTROL.
+  if (!markup.has(`${pageHref('components', lang)}.html`)) {
+    missed.push(`${lang}: no component index in this build`);
+    continue;
+  }
+  const page = await browser.newPage();
+  await page.route((url) => url.hostname !== '127.0.0.1', (route) => route.abort());
+  const address = `http://127.0.0.1:${server.address().port}/${pageHref('components', lang)}.html`;
+  const state = () => page.evaluate(() => ({
+    hits: [...document.querySelectorAll('.site-tiles li:not([hidden]) a')].map((a) => a.getAttribute('href')),
+    counted: [...document.querySelectorAll('.site-rail a:not([hidden]) span')].reduce((sum, span) => sum + Number(span.textContent), 0),
+    more: document.querySelector('.site-index-more a').getAttribute('href'),
+  }));
+  await page.goto(address, { waitUntil: 'load' });
+  await page.waitForFunction(() => window.MoliqueTableSearch);
+  const field = page.locator('.site-index-search input');
+  for (const [query, wanted] of Object.entries(SEARCHES[lang])) {
+    await field.fill(query);
+    const { hits, counted } = await state();
+    if (!hits.includes(pageHref(wanted, lang)) || hits.length > 12) missed.push(`${lang} "${query}": ${hits.join(', ') || 'nothing'}`);
+    if (counted !== hits.length) missed.push(`${lang} "${query}": the list of groups counts ${counted}, not ${hits.length}`);
+  }
+  await field.fill('zzz');
+  const none = await state();
+  if (none.hits.length || !none.more.endsWith('?q=zzz')) missed.push(`${lang}: a search without hits leads to ${none.more}`);
+  await field.press('Escape');
+  const all = await state();
+  if (all.hits.length !== ALL || all.counted !== ALL) missed.push(`${lang}: ${all.hits.length} tiles after Esc, not ${ALL}`);
+  await page.goto(`${address}?q=modal`, { waitUntil: 'load' });
+  await page.waitForFunction(() => window.MoliqueTableSearch);
+  const linked = await state();
+  if (linked.hits.length !== 1 || linked.counted !== 1) missed.push(`${lang}: ?q=modal shows ${linked.hits.length} tiles`);
+  await page.close();
+}
+check('the component index finds a component by its name, a problem and a class', missed);
+
+/* ---------- overflow on phones ---------- */
 
 // The page clips its overflow (overflow-x: clip), so there is no scrollbar to
 // look for: content is simply cut off. Measured on the elements instead,
