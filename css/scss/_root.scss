@@ -65,21 +65,16 @@
   --info: #006FEE;
   --info-hover: #0062D1;
 
-  /* "-text" variants - IDENTICAL to the base in this palette (see the
-     comment above: the new success/warning/danger/info already pass
-     4.5:1 as plain text, so a separately darkened version is no longer
-     needed). The variable names stay - dozens of places in the code
-     (.text-success, .bg-warning-subtle, .stat-tile-icon-danger, etc.)
-     already use them, so aliasing to the base is a zero-risk change that
-     doesn't touch those files. In dark mode this alias already existed
-     (see below) - now both themes work the same way for the same reason. */
-  --success-text: var(--success);
-  --warning-text: var(--warning);
-  /* The exception since 1.8.6: --danger itself gives 4.35:1 on --bg-body and
-     3.72:1 on .bg-danger-subtle. Mixed, not a literal, so that it follows a
-     project's own --danger. */
+  /* "-text" variants: the same color as the color OF text (.text-success,
+     .bg-warning-subtle, .btn-outline-info and so on). The base passes 4.5:1 on
+     white, but not on its own 10% tint: 3.78:1 for info, 4.08:1 for warning
+     and 4.45:1 for success on --bg-body. Hence a little black, since 1.8.6 in
+     danger and since 1.8.9 in all four. Mixed, not a literal, so that it
+     follows a project's own --success, --warning, --danger and --info. */
+  --success-text: color-mix(in srgb, var(--success) 90%, black);
+  --warning-text: color-mix(in srgb, var(--warning) 90%, black);
   --danger-text: color-mix(in srgb, var(--danger) 85%, black);
-  --info-text: var(--info);
+  --info-text: color-mix(in srgb, var(--info) 85%, black);
 
   /* Background and text colors */
   --bg-body: #F5F6FC; /* Cool neutral behind panels */
@@ -323,12 +318,12 @@
   --info: #338EF7;
   --info-hover: #58A2F8;
 
-  /* In dark mode --success/--warning/--danger already have 10+:1 on the
-     dark --bg-body, so the "-text" variants stay identical to the base -
-     see the comment at the definition in :root. */
+  /* In dark mode the base colors are light enough to be text, also on their
+     own 10% tint. Only danger needs a little white: 4.43:1 on a card
+     (.bg-danger-subtle). See the definition in :root. */
   --success-text: var(--success);
   --warning-text: var(--warning);
-  --danger-text: var(--danger);
+  --danger-text: color-mix(in srgb, var(--danger) 90%, white);
   --info-text: var(--info);
 
   /* Semantic variables inverted - light in dark mode = bg-surface (the

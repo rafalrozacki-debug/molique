@@ -1067,7 +1067,7 @@ export const CATEGORIES = [
           en: 'Opacity: 0, 25, 50, 75, 100. <code>.hover-opacity-100</code> restores full opacity on hover (dimmed thumbnails, logos).',
           de: 'Deckkraft: 0, 25, 50, 75, 100. <code>.hover-opacity-100</code> stellt beim Hover volle Deckkraft wieder her (gedimmte Thumbnails, Logos).',
         },
-        demo: '<span class="opacity-50">50%</span>',
+        demo: '<div class="d-inline-flex gap-2"><span class="bg-primary rounded-1 p-2"></span> <span class="bg-primary rounded-1 p-2 opacity-75"></span> <span class="bg-primary rounded-1 p-2 opacity-50"></span> <span class="bg-primary rounded-1 p-2 opacity-25"></span></div>',
         tags: ['visibility', 'state'],
       },
     ],

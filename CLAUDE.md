@@ -281,6 +281,10 @@ naraz (ten sam katalog roboczy). Konsekwencje:
   `--warning-text`, `--danger-text`, `--info-text`) dla tekstu/ikon na
   jasnym tle, nigdy gołe `--success`/`--warning` itd. - te drugie są
   dobrane pod tła, nie pod kontrast tekstu.
+  Tekst na 10% tle z WŁASNEGO koloru (`.bg-*-subtle`, `.btn-outline-soft` pod
+  kursorem) ma mniejszy kontrast niż na białym: niebieski spadał tam do 3,78.
+  Od v1.8.9 wszystkie cztery `-text` są liczone przez `color-mix` z bazy,
+  a `npm run test:interactions` mierzy je na stronie i na karcie, w obu motywach.
 - **ŻADEN plik częściowy nie owija się we własny `@layer` - stan od
   v1.7.32, egzekwuj to przy każdym nowym pliku.** Warstwę nadaje
   WYŁĄCZNIE entry point (`molique-style*.scss`), owijając cały import.

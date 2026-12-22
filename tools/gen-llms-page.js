@@ -16,6 +16,8 @@
  *   - **Label:** text   -> <li>, with inline **bold** and `code`
  *     - text            -> nested <li> (one level, as in the E-commerce
  *                          section)
+ *   [name](address)      -> a link, also inside any of the above; an address on
+ *                          molique.dev becomes relative
  *   blank line          -> closes the current list
  *
  * Run with:  node tools/gen-llms-page.js
@@ -62,6 +64,7 @@ function inline(s) {
   out = out.replace(/``\s?(.+?)\s?``/g, (_, code) => stash(code));
   out = out.replace(/`([^`]+)`/g, (_, code) => stash(code));
   out = out.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  out = out.replace(/\[([^\]]+)\]\((https:[^)\s]+)\)/g, (_, name, href) => `<a href="${href.replace('https://molique.dev/', '')}">${name}</a>`);
   out = out.replace(/\x00(\d+)\x00/g, (_, idx) => `<code>${codes[Number(idx)]}</code>`);
   return out;
 }

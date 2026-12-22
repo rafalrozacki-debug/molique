@@ -11,7 +11,8 @@
  *   - tour: tooltip left on the wrong element, position: fixed targets dropped;
  *   - onboarding: icon address relative to the page;
  *   - counters: "1 250" counted to 1; reduced motion ignored;
- *   - contrast: muted and danger text, white text on --primary in dark mode.
+ *   - contrast: muted and danger text, white text on --primary in dark mode,
+ *     every .bg-*-subtle on the page and on a card, the hint in an empty field.
  *
  * NEGATIVE CONTROL: MOLIQUE_TEST_ROOT=<dir with css/ and js/> serves another
  * copy of the framework, e.g. the one from before a change.
@@ -63,13 +64,18 @@ const gallery = [1, 2, 3].map((n) => `<a href="${picture}" data-lightbox data-ga
 
 const qty = (id, attrs) => `<div class="qty-input" id="${id}"><button class="qty-btn">-</button><input type="number" class="qty-val" ${attrs}><button class="qty-btn">+</button></div>`;
 const row = (n) => `<li class="sortable-item" data-sortable-id="${n}"><button type="button" class="sortable-handle" id="h${n}">::</button><span class="sortable-content">Pozycja ${n}</span><span class="sortable-controls"><button type="button" data-sortable-up id="u${n}">g</button><button type="button" data-sortable-down id="d${n}">d</button></span></li>`;
+const TINTS = ['primary', 'secondary', 'success', 'danger', 'warning', 'info'];
 const colours = `<p class="text-muted" id="muted">x</p><p class="text-secondary" id="secondary">x</p>
 <span class="badge badge-warning" id="warning">x</span>
 <div class="post-date"><span class="day">1</span><span class="month" id="month">Gru</span></div>
 <p class="text-danger" id="danger">x</p><span class="badge bg-danger-subtle" id="dangerSubtle">x</span>
 <ul class="pagination"><li class="page-item is-active"><a class="page-link" id="page">1</a></li></ul>
 <div class="nav-filters"><button class="is-active" id="filter">x</button></div>
-<div class="progress"><div class="progress-bar" id="progress" style="width:50%">50%</div></div>`;
+<div class="progress"><div class="progress-bar" id="progress" style="width:50%">50%</div></div>
+<input class="input" id="field" placeholder="x">
+${TINTS.map((color) => `<span class="badge bg-${color}-subtle" id="tint-${color}">x</span>
+<div class="card"><span class="badge bg-${color}-subtle" id="tint-${color}-card">x</span></div>
+<button class="btn btn-outline-${color} btn-outline-soft" id="soft-${color}">x</button>`).join('')}`;
 const counters = `<div id="near">
 <b class="counter-value" id="space">1 250</b> <b class="counter-value" id="nbsp">12\u00a0345\u00a0678</b>
 <b class="counter-value" id="comma">12,5</b> <b class="counter-value" id="zero">4.90</b>
@@ -366,27 +372,43 @@ const scenarios = {
   },
 };
 
+/** Runs in the page: window.contrastOf(id, pseudo) is the ratio of an element's text to what lies under it. */
+const CONTRAST = () => {
+  // color-mix() computes to "color(srgb ...)" - rewrite it as rgb().
+  const norm = (c) => (c.startsWith('color(srgb') ? 'rgb(' + c.match(/[\d.]+/g).map((v, i) => (i < 3 ? v * 255 : v)).join(',') + ')' : c);
+  const rgb = (c) => norm(c).match(/[\d.]+/g).slice(0, 3).map(Number);
+  const lum = (c) => rgb(c).map((v) => v / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((s, v, i) => s + v * [0.2126, 0.7152, 0.0722][i], 0);
+  const over = (top, under, opacity = 1) => {
+    const [r, g, b, a = 1] = norm(top).match(/[\d.]+/g).map(Number);
+    return 'rgb(' + rgb(under).map((v, i) => v * (1 - a * opacity) + [r, g, b][i] * a * opacity).join(',') + ')';
+  };
+  const bg = (el) => (el ? over(getComputedStyle(el).backgroundColor, bg(el.parentElement)) : 'rgb(255,255,255)');
+  window.contrastOf = (id, pseudo) => {
+    const el = document.getElementById(id);
+    const text = getComputedStyle(el, pseudo);
+    const [a, b] = [lum(over(text.color, bg(el), Number(text.opacity))), lum(bg(el))].sort((x, y) => y - x);
+    return Math.round(((a + 0.05) / (b + 0.05)) * 100) / 100;
+  };
+};
+
 const contrast = (theme) => async (p) => {
   await p.addInitScript((t) => localStorage.setItem('molique-theme', t), theme);
+  await p.addInitScript(CONTRAST);
   await open(p, '/' + theme);
   await p.waitForTimeout(settled);
-  const ratios = await p.evaluate(() => {
-    // color-mix() computes to "color(srgb ...)" - rewrite it as rgb().
-    const norm = (c) => (c.startsWith('color(srgb') ? 'rgb(' + c.match(/[\d.]+/g).map((v, i) => (i < 3 ? v * 255 : v)).join(',') + ')' : c);
-    const rgb = (c) => norm(c).match(/[\d.]+/g).slice(0, 3).map(Number);
-    const lum = (c) => rgb(c).map((v) => v / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((s, v, i) => s + v * [0.2126, 0.7152, 0.0722][i], 0);
-    const over = (top, under) => {
-      const [r, g, b, a = 1] = norm(top).match(/[\d.]+/g).map(Number);
-      return 'rgb(' + rgb(under).map((v, i) => v * (1 - a) + [r, g, b][i] * a).join(',') + ')';
-    };
-    const bg = (el) => (el ? over(getComputedStyle(el).backgroundColor, bg(el.parentElement)) : 'rgb(255,255,255)');
-    return ['muted', 'secondary', 'warning', 'month', 'danger', 'dangerSubtle', 'page', 'filter', 'progress'].map((id) => {
-      const el = document.getElementById(id);
-      const [a, b] = [lum(getComputedStyle(el).color), lum(bg(el))].sort((x, y) => y - x);
-      return [id, Math.round(((a + 0.05) / (b + 0.05)) * 100) / 100];
-    });
-  });
-  ratios.forEach(([id, ratio]) => check(`contrast, ${theme}: ${id} >= 4.5`, ratio >= 4.5, String(ratio)));
+  const enough = async (id, name = id, pseudo = null) => {
+    const ratio = await p.evaluate(([target, part]) => window.contrastOf(target, part), [id, pseudo]);
+    check(`contrast, ${theme}: ${name} >= 4.5`, ratio >= 4.5, String(ratio));
+  };
+  for (const id of ['muted', 'secondary', 'warning', 'month', 'danger', 'dangerSubtle', 'page', 'filter', 'progress']) await enough(id);
+  await enough('field', 'the hint in an empty field', '::placeholder');
+  for (const color of TINTS) {
+    await enough(`tint-${color}`, `.bg-${color}-subtle on the page`);
+    await enough(`tint-${color}-card`, `.bg-${color}-subtle on a card`);
+    await p.hover(`#soft-${color}`);
+    await p.waitForTimeout(settled);
+    await enough(`soft-${color}`, `.btn-outline-${color}.btn-outline-soft under the mouse`);
+  }
 };
 scenarios.contrastLight = contrast('light');
 scenarios.contrastDark = contrast('dark');

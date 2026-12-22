@@ -159,7 +159,14 @@ $btn-base-selectors: ".btn";
         background-color: rgba(var(--#{$name}-rgb), 0.1);
         /* The border becomes slightly more defined (50% opacity), but still soft */
         border-color: rgba(var(--#{$name}-rgb), 0.5);
-        color: #{$color};
+        // Text on a tint of its own color, as in .bg-*-subtle.
+        @if $text-safe {
+          color: var(--#{$name}-text);
+        } @else if $name == "secondary" {
+          color: color-mix(in srgb, #{$color} 90%, var(--text-main));
+        } @else {
+          color: #{$color};
+        }
       }
     }
   }
