@@ -7,9 +7,10 @@
  *     <div class="site-index-head"> h1, lead, search field </div>
  *   </main>
  *
- * Added here: the list of groups on the left and, under the head, a section per
- * group with a tile for every component. A tile is its drawing
- * (tools/component-thumbs.data.js), its name and the class it is known by.
+ * Added here: the list of groups on the left (tools/site-index-frame.js) and,
+ * under the head, a section per group with a tile for every component. A tile is
+ * its drawing (tools/component-thumbs.data.js), its name and the class it is
+ * known by.
  *
  * SEARCHING is the framework's own molique-table-search.js: it reads the text of
  * a tile and its data-tags. The tags hold the words from the navigation and the
@@ -20,7 +21,8 @@
 import { COMPONENTS, pageHref, searchTags } from './site-nav.data.js';
 import { COMPONENT_THUMBS } from './component-thumbs.data.js';
 import { classNames } from './site-doc-reference.js';
-import { el, elements, escapeText, hasClass } from './site-doc-tree.js';
+import { el, escapeText } from './site-doc-tree.js';
+import { findIndex, frameIndex } from './site-index-frame.js';
 
 const TEXT = {
   pl: { groups: 'Grupy komponentów', more: ['Wszystkie klasy, także te bez własnej strony, znajdziesz w ', 'spisie klas'] },
@@ -100,13 +102,6 @@ function section(group, lang) {
   );
 }
 
-function rail(lang) {
-  const links = COMPONENTS.map((group) =>
-    el('a', { href: `#${group.id}` }, escapeText(group.title[lang]), ' ', el('span', {}, String(group.items.length)))
-  );
-  return el('div', { class: 'site-doc-side site-rail' }, el('nav', { 'aria-label': TEXT[lang].groups }, ...links));
-}
-
 /** Not everything has a tile. The site script carries the typed words over in the link. */
 function classesLink(lang) {
   const [text, link] = TEXT[lang].more;
@@ -115,24 +110,18 @@ function classesLink(lang) {
 
 /* ---------- 4. The plugin ---------- */
 
-/** Runs after addDocFrame(): from here on the page is a .site-doc too, for the look of its text. */
-export function addComponentIndex({ __lang: lang }) {
+export function addComponentIndex({ __page: page, __lang: lang }) {
   return (tree) => {
-    const main = [...elements(tree)].find((node) => node.tag === 'main' && hasClass(node, 'site-index'));
+    const main = page === 'components' && findIndex(tree);
     if (!main) return tree;
-
-    const inner = {
-      ...main,
-      attrs: { ...main.attrs, class: 'site-doc site-index' },
+    frameIndex(main, {
+      groups: COMPONENTS.map((group) => ({ id: group.id, title: group.title[lang], count: group.items.length })),
+      label: TEXT[lang].groups,
       content: [
-        ...main.content,
         el('div', { id: 'component-index' }, ...COMPONENTS.map((group) => section(group, lang))),
         classesLink(lang),
       ],
-    };
-    main.tag = 'div';
-    main.attrs = { class: 'site-doc-layout' };
-    main.content = [rail(lang), inner];
+    });
     return tree;
   };
 }

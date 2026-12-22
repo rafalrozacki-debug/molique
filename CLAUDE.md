@@ -23,7 +23,7 @@ sugestia - przed uznaniem zmiany za skończoną, przejdź ją całą.
 | 1 | SCSS komponentu + rejestracja w `_components.scss` (lub właściwym aggregatorze) | zawsze |
 | 2 | `tools/builder-i18n.data.js` - wpis EN/DE dla nowego pliku komponentu | zawsze (nowy plik `.scss` w `components/`) - **build się nie zbuduje bez tego**, to pierwsza z TRZECH bramek na liście (pozostałe: punkty 4 i 4a) |
 | 3 | `src/docs-*.html` (PL/EN/DE) - żywy przykład + tabela klas na właściwej stronie referencyjnej | zawsze (nowa klasa publiczna) |
-| 4 | `tools/cheatsheet.data.js` - wpis w spisie klas (PL/EN/DE naraz) | zawsze (nowa klasa publiczna) - **drugi punkt-bramka na liście**: `tools/gen-cheatsheet.js` przerywa build, gdy w skompilowanym CSS jest klasa bez wpisu ALBO gdy wpis wskazuje klasę, której już nie ma. `src/docs-classes.*.html` NIE edytujesz - to `<include>` partiala generowanego do `.gitignore`. Klasa będąca wyłącznie hakiem dla JS (bez reguły CSS, jak `.btn-magnetic`) dostaje `cssless: true`. `tags` to NIE dowolne słowa, tylko klucze ze słownika `TAGS` na górze tego pliku - nieznany klucz wywala build; nowy problem do wyszukania = najpierw nowy klucz z rdzeniami PL/EN/DE |
+| 4 | `tools/cheatsheet.data.js` - wpis w spisie klas (PL/EN/DE naraz) | zawsze (nowa klasa publiczna) - **drugi punkt-bramka na liście**: `tools/gen-cheatsheet.js` przerywa build, gdy w skompilowanym CSS jest klasa bez wpisu ALBO gdy wpis wskazuje klasę, której już nie ma. `src/docs-classes.*.html` NIE edytujesz - to `<include>` partiala generowanego do `.gitignore`. Bramka sprawdza też klasy użyte w `demo`: `.status-dot` miało podgląd z nieistniejącą `.status-success` i był niewidoczny. Klasa będąca wyłącznie hakiem dla JS (bez reguły CSS, jak `.btn-magnetic`) dostaje `cssless: true`. `tags` to NIE dowolne słowa, tylko klucze ze słownika `TAGS` na górze tego pliku - nieznany klucz wywala build; nowy problem do wyszukania = najpierw nowy klucz z rdzeniami PL/EN/DE |
 | 4b | `tools/component-classes.data.js` - do której strony `examples-*` należy wiersz ze spisu klas | gdy klasa ma swoją stronę komponentu: z tych `id` build składa tabelę „Klasy” pod przykładami w trzech językach. **Bramka:** nieznane `id` albo strona komponentu bez wpisu i bez własnej tabeli przerywa build |
 | 4a | `tools/variables-doc.data.js` - opis każdej nowej zmiennej CSS | zawsze (nowa `--zmienna` w SCSS) - **trzecia bramka**, odkryta 2026-11-25 przy spinnerach (lista mówiła wtedy o dwóch): `tools/gen-variables-doc.js` przerywa build, gdy w SCSS jest zmienna bez opisu. Dwie mapy: `COMPONENT` dla prywatnych `--_nazwa` (format `['Grupa', 'internal', 'opis']`), `INPUT` dla tokenów, które ustawia integrator (`['Grupa', 'opis']`). Grupa to dowolna etykieta tekstowa - `GROUPS` na górze pliku dotyczy wyłącznie zmiennych globalnych z `:root` |
 | 5 | `llms.txt` (jeden plik, PL) | zawsze (nowa klasa publiczna) - `docs-llms.html` regeneruje się z niego automatycznie, nic więcej nie trzeba ręcznie edytować |
@@ -67,8 +67,7 @@ Wstecz/Dalej i pasek nad kodem z `.btn-copy`. Wygląd siedzi w `site/molique-sit
 - Demo potrzebujące całego okna (panel admina) stoi w `iframe srcdoc`:
   `src/partials/demo-admin-layout.html`. Drugi `h1` w demie zamień na `h2`
   z tym samym wyglądem, `test:site` liczy je na stronie.
-- Starą ramę mają już tylko `docs-classes`, `docs-roadmap` i strony spoza
-  dokumentacji. Partiale sidebarów i skrypt sidebara w `head.html` usuń dopiero,
+- Starą ramę mają już tylko `docs-roadmap` i strony spoza dokumentacji. Partiale sidebarów i skrypt sidebara w `head.html` usuń dopiero,
   gdy ostatnia z nich przejdzie na nową.
 
 ## Spis komponentów (`src/components.html`)
@@ -90,6 +89,24 @@ w buildzie `tools/site-component-index.js`.
 - Liczba komponentów w tekście: `{{ __componentCount }}` (z odmianą), nigdy z ręki.
 - Pilnuje tego `npm run test:site`: kolejność kafelków, okruszki
   `components#<grupa>` i lista haseł `SEARCHES`. Nowe hasło dopisz tam.
+
+## Spis klas (`src/docs-classes.html`)
+
+Tabele robi `tools/gen-cheatsheet.js` z `tools/cheatsheet.data.js` (sekcja na każdą
+kategorię), a listę kategorii dokłada w buildzie `tools/site-class-index.js`.
+
+- **Adresy `#cat-<id>` są publiczne.** Zmiana `id` kategorii psuje cudze linki.
+- `demo` stoi pod opisem, wyrównane do lewej, w polu 280 px. `'-'` znaczy, że nie ma
+  czego pokazać. Styl tekstu strony tam nie sięga (granica `@scope` w arkuszu).
+- Pole szukania musi być pierwszym `data-search-target` na stronie, bo paleta i spis
+  komponentów linkują tu z `?q=`.
+- Oba spisy mają wspólną ramę: `tools/site-index-frame.js` i `initIndex`
+  w `site/molique-site.js` (liczniki grup, zaznaczanie bieżącej).
+- Pilnuje tego `test:site` (adresy, wiersze, podglądy, hasła, każdy link z palety)
+  i `test:cheatsheet` (słownik rdzeni).
+- **`ERR_ADDRESS_IN_USE` w teście z przeglądarką to brak wolnych portów**, a nie
+  usterka strony: nowe okno na każdy widok otwiera nowe połączenia i po kilku
+  uruchomieniach strony wczytują się bez CSS. Używaj tych samych okien wielokrotnie.
 
 ## Kiedy wersjonować, a kiedy batchować
 

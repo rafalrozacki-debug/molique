@@ -1,7 +1,7 @@
 /**
  * molique.dev - the built site (_site/): what search engines read, the shared
- * frame of the pages, the component index and its search, links that lead
- * somewhere, and no content pushed off a phone screen.
+ * frame of the pages, the component index and the class list with their search,
+ * links that lead somewhere, and no content pushed off a phone screen.
  *
  * Run `npm run build` first. The search and the overflow need Playwright (see
  * interactions.test.js); without it only the parts that read the files run.
@@ -15,6 +15,7 @@ import http from 'node:http';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { CATEGORIES } from '../cheatsheet.data.js';
 import { COMPONENTS, LANGS, pageHref } from '../site-nav.data.js';
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -104,8 +105,8 @@ check('the top bar marks the current section',
     return count(bar, / aria-current="/g) !== (SECTION.test(file) ? 1 : 0);
   }).map(({ file }) => file));
 
-// The component index stands in the same frame, but it has groups instead of a tree. It has checks of its own below.
-const isIndex = ({ file }) => /^components\./.test(file);
+// These two stand in the same frame, but with a list of groups instead of a tree. Their own checks are below.
+const isIndex = ({ file }) => /^(components|docs-classes)\./.test(file);
 const framed = pages.filter((page) => markup.get(page.file).includes('class="site-doc-layout') && !isIndex(page));
 check(`${framed.length} pages in the documentation frame: one h1, one open group with this page in it, neighbours, code bars, a table of classes`,
   framed.flatMap(({ file, h1 }) => {
@@ -128,21 +129,43 @@ check(`${framed.length} pages in the documentation frame: one h1, one open group
     return problems.map((problem) => `${file}: ${problem}`);
   }));
 
+/** The list of groups of an index page as "id count". */
+const railOf = (html) => [...html.matchAll(/<a href="#([a-z-]+)"[^>]*>[^<]*<span>(\d+)<\/span>/g)].map(([, id, n]) => `${id} ${n}`).join();
+
 check('the component index: every group and every component in the order of the navigation, each with a drawing',
   LANGS.flatMap((lang) => {
     const file = `${pageHref('components', lang)}.html`;
     const html = markup.get(file) || '';
-    const rail = [...html.matchAll(/<a href="#([a-z]+)"[^>]*>[^<]*<span>(\d+)<\/span>/g)].map(([, id, n]) => `${id} ${n}`);
     const sections = [...html.matchAll(/<section id="([a-z]+)"[\s\S]*?<\/section>/g)];
     const problems = [
       count(html, /<h1[\s>]/g) !== 1 && 'not one h1',
-      rail.join() !== COMPONENTS.map((group) => `${group.id} ${group.items.length}`).join() && `list of groups: ${rail.join()}`,
+      railOf(html) !== COMPONENTS.map((group) => `${group.id} ${group.items.length}`).join() && `list of groups: ${railOf(html)}`,
       sections.map(([, id]) => id).join() !== COMPONENTS.map((group) => group.id).join() && 'sections',
       ...COMPONENTS.map((group, i) => {
         const [section = ''] = sections[i] || [];
         const links = [...section.matchAll(/<a class="site-tile" href="([^"]+)"/g)].map(([, href]) => href);
         const same = links.join() === group.items.map((item) => pageHref(item.page, lang)).join();
         return !(same && count(section, /<path d="M[^"]+"/g) === links.length * 2) && `tiles in "${group.id}"`;
+      }),
+    ].filter(Boolean);
+    return problems.map((problem) => `${file}: ${problem}`);
+  }));
+
+// The addresses #cat-... are older than this look of the page, and people have links to them.
+check('the class list: every category at its old address with all its rows and examples',
+  LANGS.flatMap((lang) => {
+    const file = `${pageHref('docs-classes', lang)}.html`;
+    const html = markup.get(file) || '';
+    const sections = new Map([...html.matchAll(/<section id="cat-([a-z-]+)"[\s\S]*?<\/section>/g)].map(([section, id]) => [id, section]));
+    const hasDemo = (row) => (typeof row.demo === 'string' ? row.demo : row.demo[lang]).trim() !== '-';
+    const problems = [
+      count(html, /<h1[\s>]/g) !== 1 && 'not one h1',
+      railOf(html) !== CATEGORIES.map((category) => `cat-${category.id} ${category.rows.length}`).join() && `list of categories: ${railOf(html)}`,
+      [...sections.keys()].join() !== CATEGORIES.map(({ id }) => id).join() && 'sections',
+      ...CATEGORIES.map(({ id, rows }) => {
+        const section = sections.get(id) || '';
+        const same = count(section, /<th scope="row">/g) === rows.length && count(section, /class="site-class-demo"/g) === rows.filter(hasDemo).length;
+        return !same && `rows in "${id}"`;
       }),
     ].filter(Boolean);
     return problems.map((problem) => `${file}: ${problem}`);
@@ -192,7 +215,7 @@ let chromium;
 try {
   ({ chromium } = createRequire(import.meta.url)('playwright'));
 } catch {
-  console.log('SKIP  component search and overflow: Playwright is not installed');
+  console.log('SKIP  component search, class search and overflow: Playwright is not installed');
   process.exit(failed ? 1 : 0);
 }
 
@@ -209,6 +232,17 @@ const server = http.createServer((req, res) => {
 });
 await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
 const browser = await chromium.launch();
+
+/** An index page with its search ready, or null when the build does not have it (see NEGATIVE CONTROL). */
+async function openIndex(name, lang, query = '') {
+  const file = `${pageHref(name, lang)}.html`;
+  if (!markup.has(file)) return null;
+  const page = await browser.newPage();
+  await page.route((url) => url.hostname !== '127.0.0.1', (route) => route.abort());
+  await page.goto(`http://127.0.0.1:${server.address().port}/${file}${query}`, { waitUntil: 'load' });
+  await page.waitForFunction(() => window.MoliqueTableSearch);
+  return page;
+}
 
 /* ---------- searching the component index ---------- */
 
@@ -233,21 +267,16 @@ const SEARCHES = {
 const ALL = COMPONENTS.reduce((sum, group) => sum + group.items.length, 0);
 const missed = [];
 for (const lang of LANGS) {
-  // An older build, see NEGATIVE CONTROL.
-  if (!markup.has(`${pageHref('components', lang)}.html`)) {
+  const page = await openIndex('components', lang);
+  if (!page) {
     missed.push(`${lang}: no component index in this build`);
     continue;
   }
-  const page = await browser.newPage();
-  await page.route((url) => url.hostname !== '127.0.0.1', (route) => route.abort());
-  const address = `http://127.0.0.1:${server.address().port}/${pageHref('components', lang)}.html`;
   const state = () => page.evaluate(() => ({
     hits: [...document.querySelectorAll('.site-tiles li:not([hidden]) a')].map((a) => a.getAttribute('href')),
     counted: [...document.querySelectorAll('.site-rail a:not([hidden]) span')].reduce((sum, span) => sum + Number(span.textContent), 0),
     more: document.querySelector('.site-index-more a').getAttribute('href'),
   }));
-  await page.goto(address, { waitUntil: 'load' });
-  await page.waitForFunction(() => window.MoliqueTableSearch);
   const field = page.locator('.site-index-search input');
   for (const [query, wanted] of Object.entries(SEARCHES[lang])) {
     await field.fill(query);
@@ -261,13 +290,68 @@ for (const lang of LANGS) {
   await field.press('Escape');
   const all = await state();
   if (all.hits.length !== ALL || all.counted !== ALL) missed.push(`${lang}: ${all.hits.length} tiles after Esc, not ${ALL}`);
-  await page.goto(`${address}?q=modal`, { waitUntil: 'load' });
+  await page.goto(`${page.url()}?q=modal`, { waitUntil: 'load' });
   await page.waitForFunction(() => window.MoliqueTableSearch);
   const linked = await state();
   if (linked.hits.length !== 1 || linked.counted !== 1) missed.push(`${lang}: ?q=modal shows ${linked.hits.length} tiles`);
   await page.close();
 }
 check('the component index finds a component by its name, a problem and a class', missed);
+
+/* ---------- searching the class list ---------- */
+
+const CLASS_SEARCHES = {
+  pl: { 'wyśrodkować': '.mx-auto', wysrodkowac: '.text-center', 'przycinanie': '.card', 'ładowanie': '.spinner', '.otp': '.otp', 'btn-glass': '.btn-glass' },
+  en: { center: '.mx-auto', loading: '.spinner', accessibility: '.sr-only', '.stat-tile': '.stat-tile' },
+  de: { zentrieren: '.mx-auto', laden: '.spinner', 'Barrierefreiheit': '.sr-only', '.timeline': '.timeline' },
+};
+const ROWS = CATEGORIES.reduce((sum, { rows }) => sum + rows.length, 0);
+const lost = [];
+for (const lang of LANGS) {
+  const page = await openIndex('docs-classes', lang);
+  if (!page || !(await page.$('#class-list'))) {
+    lost.push(`${lang}: no class list in this build`);
+    await page?.close();
+    continue;
+  }
+  const state = () => page.evaluate(() => ({
+    hits: [...document.querySelectorAll('#class-list tbody tr:not([hidden])')].map((row) => [...row.querySelectorAll('th code')].map((name) => name.textContent)),
+    counted: [...document.querySelectorAll('.site-rail a:not([hidden]) span')].reduce((sum, span) => sum + Number(span.textContent), 0),
+    empty: [...document.querySelectorAll('#class-list section')].filter((section) => section.checkVisibility() && !section.querySelector('tbody tr:not([hidden])')).length,
+  }));
+  const field = page.locator('.site-index-search input');
+  for (const [query, wanted] of Object.entries(CLASS_SEARCHES[lang])) {
+    await field.fill(query);
+    const { hits, counted, empty } = await state();
+    if (!hits.flat().includes(wanted) || hits.length > 40) lost.push(`${lang} "${query}": ${hits.length} rows, ${wanted} among them: ${hits.flat().includes(wanted)}`);
+    if (counted !== hits.length || empty) lost.push(`${lang} "${query}": the list of categories counts ${counted}, not ${hits.length}, ${empty} empty categories`);
+  }
+  await field.press('Escape');
+  const all = await state();
+  if (all.hits.length !== ROWS || all.counted !== ROWS) lost.push(`${lang}: ${all.hits.length} rows after Esc, not ${ROWS}`);
+  // The palette opens this page with all the names of a row typed in. That row has to be there.
+  const { classes } = JSON.parse(fs.readFileSync(path.join(SITE, 'site', `palette.${lang}.json`), 'utf8'));
+  const gone = await page.evaluate((queries) => {
+    const input = document.querySelector('.site-index-search input');
+    const rows = [...document.querySelectorAll('#class-list tbody tr')];
+    return queries.filter((query, i) => {
+      input.value = query;
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      return rows[i].hidden;
+    });
+  }, classes.items.map(([names]) => names));
+  lost.push(...gone.map((names) => `${lang}: ?q=${names} from the palette does not show its row`));
+  await page.close();
+
+  const linked = await openIndex('docs-classes', lang, '#cat-formularze');
+  const seen = await linked.waitForFunction(() => {
+    const top = document.querySelector('#cat-formularze h2').getBoundingClientRect().top;
+    return top > 0 && top < innerHeight / 2 && document.querySelector('.site-rail [aria-current]')?.hash === '#cat-formularze';
+  }, null, { timeout: 5000 }).catch(() => null);
+  if (!seen) lost.push(`${lang}: #cat-formularze does not open that category`);
+  await linked.close();
+}
+check('the class list finds a class by its name and a problem, and opens from the palette and at a category', lost);
 
 /* ---------- overflow on phones ---------- */
 
@@ -296,21 +380,32 @@ const measure = () => {
 const queue = files.flatMap((file) => [360, 390].map((width) => ({ file, width })));
 const total = queue.length;
 const wide = [];
+// Twelve windows used again and again. A new one for every view meant new
+// connections every time, and after a few runs in a row Windows had no free
+// port left (ERR_ADDRESS_IN_USE): pages came without their CSS.
 const worker = async () => {
+  const context = await browser.newContext();
+  await context.route((url) => url.hostname !== '127.0.0.1', (route) => route.abort());
+  const page = await context.newPage();
+  let unstyled = '';
+  const isSheet = (request) => request.resourceType() === 'stylesheet';
+  page.on('requestfailed', (request) => { if (isSheet(request)) unstyled = `${request.url()} ${request.failure().errorText}`; });
+  page.on('response', (response) => { if (isSheet(response.request()) && !response.ok()) unstyled = `${response.url()} ${response.status()}`; });
   for (let job = queue.shift(); job; job = queue.shift()) {
-    const context = await browser.newContext({ viewport: { width: job.width, height: 800 } });
-    await context.route((url) => url.hostname !== '127.0.0.1', (route) => route.abort());
-    const page = await context.newPage();
+    unstyled = '';
     try {
+      await page.setViewportSize({ width: job.width, height: 800 });
       await page.goto(`http://127.0.0.1:${server.address().port}/${job.file}`, { waitUntil: 'load' });
       await page.waitForTimeout(150);
-      const found = await page.evaluate(measure);
+      const found = unstyled ? `not measured - ${unstyled}` : await page.evaluate(measure);
       if (found) wide.push(`${job.file} @${job.width}: ${found}`);
+      // Nothing one page remembers may change the next one.
+      await page.evaluate(() => { localStorage.clear(); sessionStorage.clear(); });
     } catch (error) {
       wide.push(`${job.file} @${job.width}: not measured - ${error.message.split('\n')[0]}`);
     }
-    await context.close();
   }
+  await context.close();
 };
 await Promise.all(Array.from({ length: 12 }, worker));
 check(`${total} views at 360 and 390 px: nothing sticks out of the screen`, wide.sort());

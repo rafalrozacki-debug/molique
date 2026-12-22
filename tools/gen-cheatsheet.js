@@ -1,8 +1,10 @@
 /**
- * molique - cheat-sheet table generator for docs-classes.{html,en.html,de.html}
+ * molique - class list generator for docs-classes.{html,en.html,de.html}
  *
  * Reads tools/cheatsheet.data.js (one entry per row, all three languages)
- * and writes src/partials/cheatsheet.html / .en.html / .de.html.
+ * and writes src/partials/cheatsheet.html / .en.html / .de.html: a <section>
+ * with a table for every category. The list of categories beside them is added
+ * by tools/site-class-index.js.
  *
  * Run with:  node tools/gen-cheatsheet.js
  * Output:    src/partials/cheatsheet.html
@@ -24,6 +26,9 @@
  * what caught `.form-pill-group` and `.h1`-`.h6`: documented in three
  * languages, present in no bundle.
  *
+ * The demos are checked too: .status-dot carried a .status-success nobody ever
+ * wrote, so for months its example was an invisible dot.
+ *
  * Set CHEATSHEET_GATE=warn to downgrade it to a warning while working.
  */
 
@@ -43,7 +48,7 @@ const LANGS = [
 
 /* ---------- 1. Rendering ---------- */
 
-const chip = (name) => `<span class="class-name">${name}</span>`;
+const chip = (name) => `<code>${name}</code>`;
 
 /**
  * One line of the first cell. Tokens: a class name, '..' for the localised
@@ -56,7 +61,7 @@ function renderLine(tokens, lang) {
 }
 
 function renderClasses(lines, lang) {
-  return lines.map((l) => renderLine(l, lang)).join('<br />');
+  return lines.map((l) => `<span>${renderLine(l, lang)}</span>`).join(' ');
 }
 
 function pick(value, lang) {
@@ -79,54 +84,48 @@ function renderTags(row, lang) {
   return ' data-tags="' + [...new Set(stems)].join(' ') + '"';
 }
 
+/** Most classes have nothing to show, so the demo stands under the text instead of in a column of its own. */
+function renderDemo(row, lang) {
+  const demo = pick(row.demo, lang).trim();
+  return demo === '-' ? '' : ' <div class="site-class-demo">' + demo + '</div>';
+}
+
 function renderRow(row, lang) {
-  const demoAttrs = row.demoAttrs ? ' ' + row.demoAttrs : '';
   return [
-    '                <tr' + renderTags(row, lang) + '>',
-    '                  <td>' + renderClasses(row.classes, lang) + '</td>',
-    '                  <td class="text-muted">' + pick(row.desc, lang) + '</td>',
-    '                  <td' + demoAttrs + '>' + pick(row.demo, lang) + '</td>',
-    '                </tr>',
+    '        <tr' + renderTags(row, lang) + '>',
+    '          <th scope="row">' + renderClasses(row.classes, lang) + '</th>',
+    '          <td>' + pick(row.desc, lang) + renderDemo(row, lang) + '</td>',
+    '        </tr>',
   ].join('\n');
 }
 
-function renderCategory(cat, index, lang) {
-  // The number is added HERE, not stored in the title - it used to be typed
-  // into three files by hand, so inserting a section renumbered nothing.
+/** The address of a category (#cat-...) is public: people keep links to it. */
+function renderCategory(cat, lang) {
+  const id = 'cat-' + cat.id;
+  const [name, purpose] = HEAD[lang];
   return [
-    '                <tr id="cat-' + cat.id + '">',
-    '                  <td colspan="3" class="cheat-sheet-category">',
-    '                    ' + (index + 1) + '. ' + cat.title[lang],
-    '                  </td>',
-    '                </tr>',
+    `  <section id="${id}" aria-labelledby="${id}-title">`,
+    `    <h2 id="${id}-title">${cat.title[lang]}</h2>`,
+    `    <table class="table site-doc-table site-class-table" aria-labelledby="${id}-title">`,
+    `      <thead><tr><th scope="col">${name}</th><th scope="col">${purpose}</th></tr></thead>`,
+    '      <tbody>',
+    ...cat.rows.map((row) => renderRow(row, lang)),
+    '      </tbody>',
+    '    </table>',
+    '  </section>',
   ].join('\n');
 }
 
-function renderTable(lang) {
-  const head = HEAD[lang];
-  const out = [
+function renderList(lang) {
+  return [
     '<!-- GENERATED FILE - do not edit by hand.',
     '     Content source:  tools/cheatsheet.data.js',
     '     Regenerate with: node tools/gen-cheatsheet.js -->',
-    '<div class="table-wrapper shadow-sm border-0">',
-    '  <table class="table table-lg table-hover cheat-sheet-table">',
-    '    <thead>',
-    '      <tr>',
-    `        <th style="width: 30%">${head[0]}</th>`,
-    `        <th style="width: 40%">${head[1]}</th>`,
-    `        <th style="width: 30%">${head[2]}</th>`,
-    '      </tr>',
-    '    </thead>',
-    '    <tbody id="cheatSheetBody">',
-  ];
-  CATEGORIES.forEach((cat, i) => {
-    out.push(renderCategory(cat, i, lang));
-    for (const row of cat.rows) out.push(renderRow(row, lang));
-  });
-  out.push('    </tbody>');
-  out.push('  </table>');
-  out.push('</div>');
-  return out.join('\n') + '\n';
+    '<div id="class-list">',
+    ...CATEGORIES.map((cat) => renderCategory(cat, lang)),
+    '</div>',
+    '',
+  ].join('\n');
 }
 
 /* ---------- 2. Coverage gate ---------- */
@@ -224,6 +223,19 @@ function compiledClasses() {
   return found;
 }
 
+/** "row: class" for every class a demo uses and no bundle has. */
+function unknownInDemos(compiled) {
+  const unknown = new Set();
+  for (const row of CATEGORIES.flatMap((cat) => cat.rows)) {
+    for (const { code } of LANGS) {
+      for (const [, names] of pick(row.demo, code).matchAll(/class="([^"]*)"/g)) {
+        for (const name of names.split(/\s+/)) if (name && !compiled.has(name)) unknown.add(`${row.id}: ${name}`);
+      }
+    }
+  }
+  return [...unknown];
+}
+
 function runGate() {
   const compiled = compiledClasses();
   if (!compiled) {
@@ -263,6 +275,9 @@ function runGate() {
         (missing.length > 20 ? ', …' : '')
     );
 
+  const unknown = unknownInDemos(compiled);
+  if (unknown.length) problems.push(`class(es) in a demo that no bundle has: ${unknown.join(', ')}`);
+
   if (!problems.length) {
     console.log(`[cheatsheet] coverage complete: ${compiled.size}/${compiled.size} classes`);
     return;
@@ -279,7 +294,7 @@ function runGate() {
 
 fs.mkdirSync(partialsDir, { recursive: true });
 for (const { code, file } of LANGS) {
-  fs.writeFileSync(path.join(partialsDir, file), renderTable(code), 'utf8');
+  fs.writeFileSync(path.join(partialsDir, file), renderList(code), 'utf8');
 }
 
 const rowCount = CATEGORIES.reduce((s, c) => s + c.rows.length, 0);

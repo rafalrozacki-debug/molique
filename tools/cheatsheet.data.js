@@ -18,20 +18,20 @@
  *   classes  lines of tokens. A token is either a class name ('.card'),
  *            '..' for the localised range word (do / through / bis) or '/'
  *            for a literal slash. Each line renders as its own <br />-separated
- *            row of .class-name chips. LANGUAGE-INDEPENDENT ON PURPOSE:
+ *            line of names. LANGUAGE-INDEPENDENT ON PURPOSE:
  *            class names must never differ between translations.
  *   desc     localised description (inline HTML allowed)
- *   demo     the third column. A plain string when all three languages share
- *            it (the usual case), or {pl,en,de} when the demo contains a label
- *   demoAttrs optional attributes for the third <td>
+ *   demo     a live example under the description, '-' when there is nothing to
+ *            show. A plain string when all three languages share it (the usual
+ *            case), or {pl,en,de} when the demo contains a label
  */
 
 export const CONNECTOR = { pl: 'do', en: 'through', de: 'bis' };
 
 export const HEAD = {
-  pl: ['Klasa CSS', 'Opis i zastosowanie', 'Przykład wizualny'],
-  en: ['CSS Class', 'Description &amp; Usage', 'Visual Example'],
-  de: ['CSS-Klasse', 'Beschreibung &amp; Verwendung', 'Visuelles Beispiel'],
+  pl: ['Klasa', 'Do czego'],
+  en: ['Class', 'What it does'],
+  de: ['Klasse', 'Wofür'],
 };
 
 /**
@@ -151,9 +151,29 @@ export const TAGS = {
     de: 'reihenfolge'
   },
   visibility: {
-    pl: 'widoczn',
-    en: 'visib',
-    de: 'sichtbar'
+    pl: ['widoczn', 'ukry', 'schowa'],
+    en: ['visib', 'hid'],
+    de: ['sichtbar', 'ausblend', 'versteck']
+  },
+  font: {
+    pl: 'czcionk',
+    en: 'font',
+    de: 'schrift'
+  },
+  weight: {
+    pl: ['pogrub', 'grubosc'],
+    en: ['bold', 'weight'],
+    de: ['fett', 'schriftstark']
+  },
+  border: {
+    pl: ['ramk', 'obramow'],
+    en: ['border', 'frame'],
+    de: 'rahmen'
+  },
+  button: {
+    pl: 'przycisk',
+    en: 'button',
+    de: ['button', 'schaltflach']
   },
   shadow: {
     pl: 'cien',
@@ -373,6 +393,7 @@ export const CATEGORIES = [
         },
         demo: '-',
         source: 'docs-layout',
+        tags: ['visibility', 'responsive'],
       },
       {
         id: 'page-header',
@@ -774,7 +795,7 @@ export const CATEGORIES = [
           en: '<span class="text-4 fw-bold">Text 4</span>',
           de: '<span class="text-4 fw-bold">Text 4</span>',
         },
-        tags: ['width'],
+        tags: ['width', 'font'],
       },
       {
         id: 'text-sm',
@@ -789,6 +810,7 @@ export const CATEGORIES = [
           en: '<span class="text-sm">Text sm</span>',
           de: '<span class="text-sm">Text sm</span>',
         },
+        tags: ['font'],
       },
       {
         id: 'fw-light',
@@ -803,6 +825,7 @@ export const CATEGORIES = [
           en: '<span class="fw-semibold">Semibold</span> <span class="fw-black">Black</span>',
           de: '<span class="fw-semibold">Halbfett</span> <span class="fw-black">Fett</span>',
         },
+        tags: ['font', 'weight'],
       },
       {
         id: 'text-start',
@@ -917,6 +940,7 @@ export const CATEGORIES = [
         },
         demo: '-',
         source: 'docs-typography',
+        tags: ['font'],
       },
       {
         id: 'fw-normal',
@@ -928,6 +952,7 @@ export const CATEGORIES = [
         },
         demo: '-',
         source: 'docs-typography',
+        tags: ['font', 'weight'],
       },
       {
         id: 'fw-medium',
@@ -939,6 +964,7 @@ export const CATEGORIES = [
         },
         demo: '-',
         source: 'docs-typography',
+        tags: ['font', 'weight'],
       },
       {
         id: 'fw-semibold',
@@ -950,6 +976,7 @@ export const CATEGORIES = [
         },
         demo: '-',
         source: 'docs-typography',
+        tags: ['font', 'weight'],
       },
       {
         id: 'fw-bold',
@@ -961,6 +988,7 @@ export const CATEGORIES = [
         },
         demo: '-',
         source: 'docs-typography',
+        tags: ['font', 'weight'],
       },
       {
         id: 'text-knockout-dark',
@@ -1025,9 +1053,9 @@ export const CATEGORIES = [
           de: 'Ändert die Hintergrund-, Text- oder Rahmenfarbe bei Hover - die vollständige Palette (primary, success, danger, warning, info, dark, light, secondary, surface, body). Z. B. <code>.bg-hover-success</code>.',
         },
         demo: {
-          pl: '<span class="badge bg-surface bg-hover-success border cursor-pointer" >Najedź</span >',
-          en: '<span class="badge bg-surface bg-hover-success border cursor-pointer" >Hover me</span >',
-          de: '<span class="badge bg-surface bg-hover-success border cursor-pointer" >Hovern</span >',
+          pl: '<span class="badge bg-surface text-main bg-hover-success border cursor-pointer" >Najedź</span >',
+          en: '<span class="badge bg-surface text-main bg-hover-success border cursor-pointer" >Hover me</span >',
+          de: '<span class="badge bg-surface text-main bg-hover-success border cursor-pointer" >Hovern</span >',
         },
         tags: ['color', 'state'],
       },
@@ -1065,6 +1093,7 @@ export const CATEGORIES = [
           en: '<div class="border p-1 text-center text-4">Border</div>',
           de: '<div class="border p-1 text-center text-4">Rahmen</div>',
         },
+        tags: ['border'],
       },
       {
         id: 'border-top',
@@ -1075,6 +1104,7 @@ export const CATEGORIES = [
           de: 'Ein Rahmen an einer einzelnen Kante; die <code>-0</code>-Variante entfernt ihn dort. <code>start</code>/<code>end</code> sind die logischen Namen, <code>left</code>/<code>right</code> ihre physischen Aliase.',
         },
         demo: '-',
+        tags: ['border'],
       },
       {
         id: 'border-primary',
@@ -1089,7 +1119,7 @@ export const CATEGORIES = [
           en: '<div class="border border-danger rounded-2 p-1 text-center text-4 text-danger">Error</div>',
           de: '<div class="border border-danger rounded-2 p-1 text-center text-4 text-danger">Fehler</div>',
         },
-        tags: ['color'],
+        tags: ['color', 'border'],
       },
       {
         id: 'rounded-0',
@@ -1099,7 +1129,7 @@ export const CATEGORIES = [
           en: 'The corner-radius scale, from square to very soft. <code>.border-radius-N</code> is an alias of <code>.rounded-N</code> - one rule, two names.',
           de: 'Die Skala für Eckenrundungen, von kantig bis sehr weich. <code>.border-radius-N</code> ist ein Alias von <code>.rounded-N</code> - eine Regel, zwei Namen.',
         },
-        demo: '<div class="bg-dark rounded-5" style="width: 20px; height: 20px; margin: 0 auto" ></div>',
+        demo: '<div class="bg-dark rounded-5" style="width: 20px; height: 20px" ></div>',
         tags: ['radius'],
       },
       {
@@ -1132,7 +1162,7 @@ export const CATEGORIES = [
           en: 'A perfect circle (50%) or a pill shape. Always a true arc, even with the default squircle.',
           de: 'Ein perfekter Kreis (50 %) oder eine Pillenform. Immer ein echter Bogen, auch beim Standard-Squircle.',
         },
-        demo: '<div class="bg-primary rounded-circle" style="width: 20px; height: 20px; margin: 0 auto" ></div>',
+        demo: '<div class="bg-primary rounded-circle" style="width: 20px; height: 20px" ></div>',
         tags: ['radius'],
       },
       {
@@ -1143,7 +1173,7 @@ export const CATEGORIES = [
           en: 'Drop shadow: small, medium (<code>.shadow</code>), large. <code>.shadow-none</code> removes one, e.g. from a card. Values come from the <code>--shadow-sm/-md/-lg</code> tokens.',
           de: 'Schlagschatten: klein, mittel (<code>.shadow</code>), groß. <code>.shadow-none</code> entfernt ihn, z. B. von einer Karte. Die Werte stammen aus <code>--shadow-sm/-md/-lg</code>.',
         },
-        demo: '<div class="bg-surface shadow rounded-2" style="width: 28px; height: 20px; margin: 0 auto"></div>',
+        demo: '<div class="bg-surface shadow rounded-2" style="width: 28px; height: 20px"></div>',
         tags: ['shadow'],
       },
       {
@@ -1165,7 +1195,7 @@ export const CATEGORIES = [
           en: 'The shape of the existing rounding (native <code>corner-shape</code>): arc, squircle, bevel, stepped notch, curved scoop. Since 1.7.56 the squircle is the framework-wide default (the <code>--corner-shape</code> token), so <code>.corner-shape-round</code> brings the arc back on one element. Only works with a <code>border-radius</code> - the radius sets the depth, so use <code>.rounded-2</code>/<code>-3</code> for subtle corners. Border and shadow follow the shape. Without support (outside Chromium) the ordinary rounding stays; when the cut must exist everywhere, use <code>.corner-cut-*</code>.',
           de: 'Die Form der vorhandenen Rundung (natives <code>corner-shape</code>): Bogen, Squircle, Abschrägung, Stufenkerbe, Bogenkerbe. Seit 1.7.56 ist der Squircle im ganzen Framework Standard (Token <code>--corner-shape</code>), daher holt <code>.corner-shape-round</code> den Bogen für ein einzelnes Element zurück. Wirkt nur mit <code>border-radius</code> - der Radius bestimmt die Tiefe, für dezente Ecken also <code>.rounded-2</code>/<code>-3</code>. Rahmen und Schatten folgen der Form. Ohne Unterstützung (außerhalb von Chromium) bleibt die normale Rundung; muss der Schnitt überall existieren, <code>.corner-cut-*</code>.',
         },
-        demo: '<div class="bg-dark rounded-3 corner-shape-bevel" style="width: 20px; height: 20px; margin: 0 auto" ></div>',
+        demo: '<div class="bg-dark rounded-3 corner-shape-bevel" style="width: 20px; height: 20px" ></div>',
         tags: ['radius'],
       },
     ],
@@ -1191,7 +1221,7 @@ export const CATEGORIES = [
           en: '<button class="btn btn-primary btn-sm">Button</button>',
           de: '<button class="btn btn-primary btn-sm">Button</button>',
         },
-        tags: ['color'],
+        tags: ['color', 'button'],
       },
       {
         id: 'btn-xs',
@@ -1202,7 +1232,7 @@ export const CATEGORIES = [
           de: 'Größenvarianten des Buttons. Reines <code>.btn</code> (ohne Modifikator) ist die mittlere Variante (<code>.btn-md</code>).',
         },
         demo: '<div class="d-flex align-items-center gap-2"> <button class="btn btn-primary btn-xs">xs</button> <button class="btn btn-primary btn-lg">lg</button> </div>',
-        tags: ['width'],
+        tags: ['width', 'button'],
       },
       {
         id: 'btn-group',
@@ -1213,7 +1243,7 @@ export const CATEGORIES = [
           de: 'Gruppiert Buttons zu einem zusammenhängenden Block (gemeinsame, überlappende Rahmen, keine doppelten Linien an den Nahtstellen).',
         },
         demo: '<div class="btn-group"> <button class="btn btn-secondary btn-sm">A</button> <button class="btn btn-secondary btn-sm">B</button> <button class="btn btn-secondary btn-sm">C</button> </div>',
-        tags: ['state'],
+        tags: ['state', 'button'],
       },
       {
         id: 'btn-outline-primary',
@@ -1224,7 +1254,7 @@ export const CATEGORIES = [
           de: 'Die Umriss-Variante für jede Farbe: transparenter Hintergrund, farbiger Rahmen und Text, gefüllt beim Hover. <code>.btn-outline-soft</code> mildert den Umriss (Rahmen 30 %, Hover-Hintergrund 10 %) und wird zur Farbvariante ergänzt.',
         },
         demo: '<button class="btn btn-outline-primary btn-sm"> Outline </button>',
-        tags: ['color'],
+        tags: ['color', 'button'],
       },
       {
         id: 'btn-icon',
@@ -1239,7 +1269,7 @@ export const CATEGORIES = [
           en: '<button class="btn btn-outline-primary btn-icon" aria-label="Play"> <svg class="icon" aria-hidden="true"><use href="img/icons-sprite.svg#ph-play"></use></svg> </button>',
           de: '<button class="btn btn-outline-primary btn-icon" aria-label="Abspielen"> <svg class="icon" aria-hidden="true"><use href="img/icons-sprite.svg#ph-play"></use></svg> </button>',
         },
-        tags: ['icon', 'a11y'],
+        tags: ['icon', 'a11y', 'button'],
       },
       {
         id: 'btn-action',
@@ -1250,11 +1280,11 @@ export const CATEGORIES = [
           de: 'Ein Ghost Button (ohne Hintergrund und Rahmen). Ideal für Tabellen und Werkzeugleisten.',
         },
         demo: {
-          pl: '<button class="btn-action"> <i class="icon-edit"></i> Edytuj </button>',
-          en: '<button class="btn-action"> <i class="icon-edit"></i> Edit </button>',
-          de: '<button class="btn-action"> <i class="icon-edit"></i> Bearbeiten </button>',
+          pl: '<button class="btn-action"> <svg class="icon" aria-hidden="true"><use href="img/icons-sprite.svg#ph-pencil-simple"></use></svg> Edytuj </button>',
+          en: '<button class="btn-action"> <svg class="icon" aria-hidden="true"><use href="img/icons-sprite.svg#ph-pencil-simple"></use></svg> Edit </button>',
+          de: '<button class="btn-action"> <svg class="icon" aria-hidden="true"><use href="img/icons-sprite.svg#ph-pencil-simple"></use></svg> Bearbeiten </button>',
         },
-        tags: ['table', 'icon'],
+        tags: ['table', 'icon', 'button'],
       },
       {
         id: 'btn-action-group',
@@ -1265,7 +1295,7 @@ export const CATEGORIES = [
           de: 'Gruppiert Aktions-Buttons und fügt vertikale Trennstriche zwischen ihnen ein.',
         },
         demo: '<div class="btn-action-group with-dividers"> <button class="btn-action px-2 py-1">A</button> <button class="btn-action px-2 py-1">B</button> </div>',
-        tags: ['table', 'form'],
+        tags: ['table', 'form', 'button'],
       },
       {
         id: 'badge',
@@ -1335,7 +1365,7 @@ export const CATEGORIES = [
           de: 'Fügt bei Hover ein Neon-Leuchten (box-shadow) hinzu.',
         },
         demo: '<button class="btn btn-primary btn-sm btn-glow"> Glow </button>',
-        tags: ['animation'],
+        tags: ['animation', 'button'],
       },
       {
         id: 'btn-glass',
@@ -1345,9 +1375,8 @@ export const CATEGORIES = [
           en: 'A glass effect (glassmorphism). Perfect on dark backgrounds and video.',
           de: 'Ein Glaseffekt (Glassmorphism). Ideal auf dunklen Hintergründen und Video.',
         },
-        demo: '<button class="btn btn-glass btn-sm">Glass</button>',
-        demoAttrs: 'class="bg-dark p-2 rounded"',
-        tags: ['overlay'],
+        demo: '<div class="bg-dark p-2 rounded-2 d-inline-block"><button class="btn btn-glass btn-sm">Glass</button></div>',
+        tags: ['overlay', 'button'],
       },
       {
         id: 'btn-3d',
@@ -1358,6 +1387,7 @@ export const CATEGORIES = [
           de: 'Ein physischer Button, der sich beim Klicken "hineindrückt". Erfordert die Variable <code>--btn-3d-shadow</code>.',
         },
         demo: '<button class="btn btn-primary btn-sm btn-3d"> Push Me </button>',
+        tags: ['button'],
       },
       {
         id: 'btn-shine',
@@ -1368,7 +1398,7 @@ export const CATEGORIES = [
           de: 'Ein über den Button laufender Lichtreflex.',
         },
         demo: '<button class="btn btn-dark btn-sm btn-shine">Shine</button>',
-        tags: ['animation'],
+        tags: ['animation', 'button'],
       },
       {
         id: 'btn-gradient',
@@ -1379,7 +1409,7 @@ export const CATEGORIES = [
           de: 'Ein fließender, animierter Hintergrundverlauf.',
         },
         demo: '<button class="btn btn-gradient btn-sm">Gradient</button>',
-        tags: ['color'],
+        tags: ['color', 'button'],
       },
       {
         id: 'btn-secondary',
@@ -1391,6 +1421,7 @@ export const CATEGORIES = [
         },
         demo: '-',
         source: 'docs-buttons',
+        tags: ['button'],
       },
       {
         id: 'btn-success',
@@ -1402,6 +1433,7 @@ export const CATEGORIES = [
         },
         demo: '-',
         source: 'docs-buttons',
+        tags: ['button'],
       },
       {
         id: 'btn-warning',
@@ -1413,6 +1445,7 @@ export const CATEGORIES = [
         },
         demo: '-',
         source: 'docs-buttons',
+        tags: ['button'],
       },
       {
         id: 'btn-info',
@@ -1424,6 +1457,7 @@ export const CATEGORIES = [
         },
         demo: '-',
         source: 'docs-buttons',
+        tags: ['button'],
       },
       {
         id: 'btn-dark',
@@ -1435,6 +1469,7 @@ export const CATEGORIES = [
         },
         demo: '-',
         source: 'docs-buttons',
+        tags: ['button'],
       },
       {
         id: 'btn-light',
@@ -1446,6 +1481,7 @@ export const CATEGORIES = [
         },
         demo: '-',
         source: 'docs-buttons',
+        tags: ['button'],
       },
       {
         id: 'btn-md',
@@ -1457,6 +1493,7 @@ export const CATEGORIES = [
         },
         demo: '-',
         source: 'docs-buttons',
+        tags: ['button'],
       },
       {
         id: 'btn-hover-spring',
@@ -1468,6 +1505,7 @@ export const CATEGORIES = [
         },
         demo: '-',
         source: 'docs-buttons',
+        tags: ['button'],
       },
       {
         id: 'btn-hover-lift',
@@ -1479,6 +1517,7 @@ export const CATEGORIES = [
         },
         demo: '-',
         source: 'docs-buttons',
+        tags: ['button'],
       },
       {
         id: 'btn-hover-glow',
@@ -1490,6 +1529,7 @@ export const CATEGORIES = [
         },
         demo: '-',
         source: 'docs-buttons',
+        tags: ['button'],
       },
       {
         id: 'is-active',
@@ -1514,6 +1554,7 @@ export const CATEGORIES = [
         demo: '-',
         cssless: true,
         source: 'docs-widgets',
+        tags: ['button'],
       },
       {
         id: 'btn-stacked',
@@ -1524,7 +1565,7 @@ export const CATEGORIES = [
           de: 'Ein Button mit dem Symbol ÜBER der Beschriftung statt daneben. Die Beschriftung kommt in <code>.btn-text</code> - eine Beschriftung im Button, keine eigene Button-Variante.',
         },
         demo: '-',
-        tags: ['icon'],
+        tags: ['icon', 'button'],
       },
       {
         id: 'btn-is-loading',
@@ -3133,9 +3174,9 @@ export const CATEGORIES = [
           de: 'Filterpillen (z. B. für ein Portfolio/einen Blog). Der ausgewählte Filter erhält <code>.is-active</code>.',
         },
         demo: {
-          pl: '<ul class="nav-filters m-0 p-0"> <li><button class="is-active">Wszystkie</button></li> <li><button>Design</button></li> </ul>',
-          en: '<ul class="nav-filters m-0 p-0"> <li><button class="is-active">All</button></li> <li><button>Design</button></li> </ul>',
-          de: '<ul class="nav-filters m-0 p-0"> <li><button class="is-active">Alle</button></li> <li><button>Design</button></li> </ul>',
+          pl: '<ul class="nav-filters justify-content-start m-0 p-0"> <li><button class="is-active">Wszystkie</button></li> <li><button>Design</button></li> </ul>',
+          en: '<ul class="nav-filters justify-content-start m-0 p-0"> <li><button class="is-active">All</button></li> <li><button>Design</button></li> </ul>',
+          de: '<ul class="nav-filters justify-content-start m-0 p-0"> <li><button class="is-active">Alle</button></li> <li><button>Design</button></li> </ul>',
         },
         tags: ['nav', 'visibility'],
       },
@@ -4212,7 +4253,7 @@ export const CATEGORIES = [
           en: 'A status dot: <code>.status-draft</code>, <code>-pending</code>, <code>-done</code>, <code>-danger</code>. <code>.status-ping</code> adds the pulse.',
           de: 'Ein Statuspunkt: <code>.status-draft</code>, <code>-pending</code>, <code>-done</code>, <code>-danger</code>. <code>.status-ping</code> ergänzt das Pulsieren.',
         },
-        demo: '<span class="status-dot status-success status-ping"></span>',
+        demo: '<span class="status-dot status-done status-ping"></span>',
         tags: ['state', 'color'],
       },
       {
@@ -4682,7 +4723,7 @@ export const CATEGORIES = [
           en: 'An always-dark background in the colours of a film poster: cool blue in the top-left corner, amber in the bottom-right, a subtle grain. The glows breathe slowly. Colours, base, pace and grain via <code>--cinema-1</code>, <code>--cinema-2</code>, <code>--cinema-bg</code>, <code>--cinema-speed</code>, <code>--cinema-grain</code>.',
           de: 'Ein immer dunkler Hintergrund in den Farben eines Filmplakats: kühles Blau oben links, Bernstein unten rechts, ein dezentes Korn. Die Lichthöfe atmen langsam. Farben, Grund, Tempo und Korn über <code>--cinema-1</code>, <code>--cinema-2</code>, <code>--cinema-bg</code>, <code>--cinema-speed</code>, <code>--cinema-grain</code>.',
         },
-        demo: '<div class="bg-cinema rounded-2" style="width: 44px; height: 24px; margin: 0 auto" ></div>',
+        demo: '<div class="bg-cinema rounded-2" style="width: 44px; height: 24px" ></div>',
         tags: ['overlay', 'animation', 'color'],
       },
       {

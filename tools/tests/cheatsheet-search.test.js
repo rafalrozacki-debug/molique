@@ -145,22 +145,27 @@ const { normalizeTableSearch, tableSearchRowMatches } = api;
 if (typeof tableSearchRowMatches !== 'function' || typeof normalizeTableSearch !== 'function')
   throw new Error('molique-table-search.js no longer exposes its matcher - update this test');
 
-function loadRows(lang) {
+const plain = (html) => html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+
+/** The page as the generator writes it: a section per category, a row per entry. */
+function loadSections(lang) {
   const html = fs.readFileSync(PARTIAL(lang), 'utf8');
-  const body = html.slice(html.indexOf('<tbody'), html.indexOf('</tbody>'));
-  const rows = [];
-  const re = /<tr([^>]*)>([\s\S]*?)<\/tr>/g;
-  let m;
-  while ((m = re.exec(body))) {
-    if (m[2].includes('cheat-sheet-category')) continue;
-    const tagAttr = /data-tags="([^"]*)"/.exec(m[1]);
-    rows.push({
-      names: [...m[2].matchAll(/class="class-name"[^>]*>([^<]*)</g)].map((x) => x[1].trim()),
-      text: normalizeTableSearch(m[2].replace(/<[^>]*>/g, ' ')),
-      tags: normalizeTableSearch(tagAttr ? tagAttr[1] : '').split(/\s+/).filter(Boolean),
-    });
-  }
-  return rows;
+  return [...html.matchAll(/<section id="cat-[^"]+"[\s\S]*?<\/section>/g)].map(([section]) => ({
+    title: plain(/<h2[^>]*>([\s\S]*?)<\/h2>/.exec(section)[1]),
+    rows: [...section.matchAll(/<tr([^>]*)>\s*<th scope="row">([\s\S]*?)<\/th>\s*<td>([\s\S]*?)<\/td>\s*<\/tr>/g)].map(([, attrs, names, about]) => ({
+      names: [...names.matchAll(/<code>([^<]*)</g)].map((m) => m[1].trim()),
+      cells: [plain(names), plain(about)],
+      tags: (/data-tags="([^"]*)"/.exec(attrs) || [, ''])[1],
+    })),
+  }));
+}
+
+function loadRows(lang) {
+  return loadSections(lang).flatMap(({ rows }) => rows).map(({ names, cells, tags }) => ({
+    names,
+    text: normalizeTableSearch(cells.join(' ')),
+    tags: normalizeTableSearch(tags).split(/\s+/).filter(Boolean),
+  }));
 }
 
 function search(rows, query) {
@@ -183,6 +188,14 @@ const CASES = [
   { lang: 'pl', q: 'przycinanie', must: ['.card', '.data-row-compact-wrap'] },
   { lang: 'pl', q: 'zawijanie', must: ['.data-row-compact-wrap'] },
   { lang: 'pl', q: 'dostępność', must: ['.sr-only', '.tabs', '.btn-icon'] },
+  // these four found nothing until 2026-12-22
+  { lang: 'pl', q: 'ukryć', must: ['.d-none', '.d-md-none', '.sr-only'] },
+  { lang: 'pl', q: 'schować', must: ['.d-none'] },
+  { lang: 'pl', q: 'pogrubienie', must: ['.fw-bold'] },
+  { lang: 'pl', q: 'czcionka', must: ['.text-1', '.fw-bold'] },
+  { lang: 'en', q: 'hide', must: ['.d-none'] },
+  { lang: 'de', q: 'ausblenden', must: ['.d-none'] },
+  { lang: 'pl', q: 'przyciski', must: ['.btn', '.btn-icon'] },
   { lang: 'pl', q: 'zero-js', must: ['.accordion', '.mega-menu', '.form-switch'] },
   // an ordinary class search still works
   { lang: 'pl', q: 'btn-glass', must: ['.btn-glass'] },
@@ -210,28 +223,21 @@ for (const c of CASES) {
 
 console.log('\n--- widget behaviour ---');
 
-const partial = fs.readFileSync(PARTIAL('pl'), 'utf8');
-const bodyHtml = partial.slice(partial.indexOf('<tbody'), partial.indexOf('</tbody>'));
-
+// The same entries in one long table with a header row per section: the markup
+// from docs-tables. The class list itself has a table per section, and that one
+// is tried out in a browser by site.test.js.
 const tbody = new El('table').appendChild(new El('tbody'));
-let dataRows = 0;
-let categories = 0;
-{
-  const re = /<tr([^>]*)>([\s\S]*?)<\/tr>/g;
-  let m;
-  while ((m = re.exec(bodyHtml))) {
-    const tr = new El('tr');
-    const tagAttr = /data-tags="([^"]*)"/.exec(m[1]);
-    if (tagAttr) tr.dataset.tags = tagAttr[1];
-    const isCategory = m[2].includes('cheat-sheet-category');
-    for (const c of m[2].matchAll(/<td([^>]*)>([\s\S]*?)<\/td>/g)) {
-      const td = new El('td');
-      if (/cheat-sheet-category/.test(c[1])) td.className = 'cheat-sheet-category';
-      td.textContent = c[2].replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
-      tr.appendChild(td);
-    }
-    tbody.appendChild(tr);
-    isCategory ? categories++ : dataRows++;
+const sections = loadSections('pl');
+const categories = sections.length;
+const dataRows = sections.reduce((sum, { rows }) => sum + rows.length, 0);
+for (const { title, rows } of sections) {
+  const header = tbody.appendChild(new El('tr')).appendChild(new El('td'));
+  header.className = 'cheat-sheet-category';
+  header.textContent = title;
+  for (const { cells, tags } of rows) {
+    const tr = tbody.appendChild(new El('tr'));
+    if (tags) tr.dataset.tags = tags;
+    for (const text of cells) tr.appendChild(new El('td')).textContent = text;
   }
 }
 
@@ -256,7 +262,7 @@ const visibleData = () =>
   tbody.children.filter((r) => !r.hidden && !r._class.has('table-search-empty') && !isCategoryRow(r)).length;
 const visibleCategories = () => tbody.children.filter((r) => !r.hidden && isCategoryRow(r)).length;
 
-check('table parsed', dataRows > 100 && categories > 5, `${dataRows} rows / ${categories} categories`);
+check('table parsed', dataRows > 400 && categories > 20, `${dataRows} rows / ${categories} categories`);
 
 input.value = 'wyśrodkować';
 input.dispatch('input');

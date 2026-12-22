@@ -187,10 +187,17 @@
       .filter(([, place]) => place);
   }
 
-  /** On a phone the groups stand in a strip that scrolls sideways: keep the current one in view. */
+  /**
+   * Keeps the current group in view: on a phone the groups stand in a strip that
+   * scrolls sideways, and 21 categories are taller than a laptop screen.
+   */
   function revealInRail(link) {
     const rail = link.closest('.site-rail');
-    if (rail && rail.scrollWidth > rail.clientWidth) rail.scrollLeft = link.offsetLeft - 16;
+    if (!rail) return;
+    if (rail.scrollWidth > rail.clientWidth) rail.scrollLeft = link.offsetLeft - 16;
+    if (rail.scrollHeight <= rail.clientHeight) return;
+    const [box, own] = [rail.getBoundingClientRect(), link.getBoundingClientRect()];
+    if (own.top < box.top || own.bottom > box.bottom) rail.scrollTop += own.top - box.top - rail.clientHeight / 2;
   }
 
   /**
@@ -232,33 +239,34 @@
   }
 
   /* =========================================
-     COMPONENT INDEX
-     Markup from tools/site-component-index.js. The search itself is
-     molique-table-search.js.
+     COMPONENT INDEX AND CLASS LIST
+     Markup from tools/site-component-index.js and tools/gen-cheatsheet.js. The
+     search itself is molique-table-search.js.
      ========================================= */
 
   /**
    * While searching, the list of groups counts the hits and drops the groups
-   * without any, and the link to the class list takes the typed words along.
+   * without any. The link from the components to the class list takes the typed
+   * words along.
    */
   function initIndex(refreshSpy) {
-    const index = document.getElementById('component-index');
-    if (!index) return;
     const input = document.querySelector('.site-index-search input');
+    if (!input) return;
+    const { searchTarget, searchItem } = input.dataset;
     const classes = document.querySelector('.site-index-more a');
-    const classList = classes.getAttribute('href');
+    const classList = classes?.getAttribute('href');
     const pairs = pairsOf('.site-rail a');
     // Watching the result, not the field: a query can also come from the address (?q=).
     new MutationObserver(() => {
       for (const [link, group] of pairs) {
-        const hits = group.querySelectorAll('li:not([hidden])').length;
+        const hits = group.querySelectorAll(`${searchItem}:not([hidden])`).length;
         link.hidden = hits === 0;
         link.querySelector('span').textContent = hits;
       }
       const query = input.value.trim();
-      classes.setAttribute('href', query ? `${classList}?q=${encodeURIComponent(query)}` : classList);
+      classes?.setAttribute('href', query ? `${classList}?q=${encodeURIComponent(query)}` : classList);
       refreshSpy();
-    }).observe(index, { attributes: true, attributeFilter: ['hidden'], subtree: true });
+    }).observe(document.querySelector(searchTarget), { attributes: true, attributeFilter: ['hidden'], subtree: true });
   }
 
   initPalette();

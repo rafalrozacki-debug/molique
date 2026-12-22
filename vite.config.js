@@ -9,6 +9,7 @@ import { viteStaticCopy } from 'vite-plugin-static-copy';
 import { componentCount, sectionOf } from './tools/site-nav.data.js';
 import { addDocFrame } from './tools/site-doc-frame.js';
 import { addComponentIndex } from './tools/site-component-index.js';
+import { addClassIndex } from './tools/site-class-index.js';
 
 // __dirname nie istnieje w ESM ("type": "module") - odtwarzamy z import.meta.url.
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -335,6 +336,7 @@ function moliqueInclude() {
           markActiveNav(locals),
           addDocFrame(locals),
           addComponentIndex(locals),
+          addClassIndex(locals),
           addMainAnchor(),
         ]).process(html, {
           from: ctx.filename,

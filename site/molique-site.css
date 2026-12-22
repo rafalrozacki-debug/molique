@@ -17,7 +17,7 @@
  *  5. Documentation frame
  *  6. Tree and table of contents
  *  7. Component page and code
- *  8. Component index
+ *  8. Component index and class list
  *  9. Footer
  */
 
@@ -67,6 +67,11 @@
 
     &:hover { scale: 1.03; }
     &:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  }
+
+  /* The framework scrolls smoothly for everyone. */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
   }
 
   /* A search has no right answer, so not the green frame the framework gives to
@@ -296,7 +301,7 @@
 
   /* The look of the text stops at the edge of every demo: a heading or a
      paragraph inside .component-preview shows what the framework does. */
-  @scope (.site-doc) to (.component-preview, dialog) {
+  @scope (.site-doc) to (.component-preview, .site-class-demo, dialog) {
     h1 {
       margin: 0;
       font-size: clamp(2.125rem, 1.35rem + 3.2vw, 3.75rem);
@@ -523,6 +528,8 @@
   /* The groups of an index page, with the number of things in each. */
   .site-rail a {
     gap: 12px;
+    padding-block: 6px;
+    line-height: 1.35;
     &:not([aria-current], :hover) { color: var(--text-main); }
     span { margin-left: auto; color: var(--text-muted); font-size: 0.8125rem; font-weight: 400; font-variant-numeric: tabular-nums; }
     &[aria-current] span { color: inherit; }
@@ -725,8 +732,8 @@
   }
 
   /* =========================================
-     8. COMPONENT INDEX
-     Markup from tools/site-component-index.js.
+     8. COMPONENT INDEX AND CLASS LIST
+     Markup from tools/site-component-index.js and tools/gen-cheatsheet.js.
      ========================================= */
   .site-index-head {
     display: flex;
@@ -738,7 +745,7 @@
     .site-lead { text-wrap: pretty; }
   }
   /* On the right side of the field: the key that opens it, and once something
-     is typed, how many components are left. */
+     is typed, how many entries are left. */
   .site-index-search {
     position: relative;
     flex: 0 1 380px;
@@ -762,9 +769,9 @@
     /* The section brings its own space above the heading. */
     scroll-margin-top: -24px;
     h2 { margin-bottom: 16px; }
-    /* While searching, a group without a hit goes away. The tiles themselves
-       are hidden by molique-table-search.js. */
-    &:not(:has(li:not([hidden]))) { display: none; }
+    /* While searching, a group without a hit goes away. The tiles and the rows
+       themselves are hidden by molique-table-search.js. */
+    &:not(:has(> .site-tiles > li:not([hidden]), > table > tbody > tr:not([hidden]))) { display: none; }
   }
 
   .site-index .site-index-more { margin: 52px 0 0; }
@@ -824,6 +831,24 @@
     path:first-child { stroke: color-mix(in srgb, var(--text-main) 40%, var(--bg-surface)); stroke-width: 1.5; }
     path:last-child { stroke: var(--primary); stroke-width: 2.6; }
   }
+  /* Almost 40 000 px on a phone: a smooth jump to a category flies past all the
+     others for over a second. */
+  :root:has(.site-class-table) { scroll-behavior: auto; }
+  .site-class-table {
+    thead th:first-child { width: 38%; }
+    /* As many names in a line as fit, and a new line where the data has one. */
+    tbody th > span {
+      display: block;
+      code { display: inline-block; margin-right: 10px; }
+    }
+    td { color: var(--text-muted); line-height: 1.6; }
+  }
+  .site-class-demo {
+    max-width: 280px;
+    margin-top: 12px;
+    color: var(--text-main);
+  }
+
   /* Two columns from 320 px up. */
   @media (max-width: 767px) {
     .site-tiles { grid-template-columns: repeat(auto-fill, minmax(136px, 1fr)); gap: 24px 12px; }
