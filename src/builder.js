@@ -37,6 +37,11 @@ const BUILDER_STRINGS = {
     de: (n, ids) => '/*! molique - mit dem Konfigurator zusammengestelltes Paket\n *  Module (' + n + '): ' + ids + '\n *  Layer-Reihenfolge wird unten deklariert - diese Zeile nicht entfernen.\n */\n',
   },
   requires: { pl: 'wymaga: ', en: 'requires: ', de: 'erfordert: ' },
+  missing: {
+    pl: (lack, users) => 'Brakuje: ' + lack + '. Potrzebne w: ' + users + '.',
+    en: (lack, users) => 'Missing: ' + lack + '. Needed by: ' + users + '.',
+    de: (lack, users) => 'Es fehlt: ' + lack + '. Benötigt von: ' + users + '.',
+  },
   alwaysIncluded: { pl: 'zawsze w paczce', en: 'always included', de: 'immer enthalten' },
   optInNote: {
     pl: 'dodatkowy - poza presetem „Wszystko"',
@@ -155,6 +160,13 @@ function withDeps(ids) {
   return out;
 }
 
+/** Odznaczyć wolno wszystko, więc paczka może stracić coś, na czym stoi inny jej moduł. */
+function findMissing() {
+  const users = manifest.chunks.filter((c) => selected.has(c.id) && c.deps.some((d) => !selected.has(d)));
+  const lack = manifest.chunks.filter((c) => !selected.has(c.id) && users.some((u) => u.deps.includes(c.id)));
+  return { users, lack };
+}
+
 /* ---------- Render ---------- */
 
 // Lista budowana JEDEN RAZ. Przebudowywanie jej przy każdym kliknięciu
@@ -189,7 +201,7 @@ function renderOnce() {
 function itemHtml(c) {
   const notes = [
     desc(c),
-    c.deps.length && builderT('requires') + c.deps.join(', '),
+    c.deps.length && builderT('requires') + manifest.chunks.filter((d) => c.deps.includes(d.id)).map(label).join(', '),
     c.mandatory ? builderT('alwaysIncluded') : c.optIn && builderT('optInNote'),
   ].filter(Boolean);
   return `
@@ -213,17 +225,59 @@ function syncUI() {
 
 function updateSummary() {
   const chosen = manifest.chunks.filter((c) => selected.has(c.id));
-  const bytes = chosen.reduce((s, c) => s + c.bytes, 0);
-  const gz = chosen.reduce((s, c) => s + c.gzip, 0);
-  const all = manifest.chunks.reduce((s, c) => s + c.gzip, 0);
-  const pct = all ? Math.round((1 - gz / all) * 100) : 0;
-
   $('#sum-count').textContent = chosen.length + ' / ' + manifest.chunks.length;
-  $('#sum-size').textContent = kb(bytes);
-  $('#sum-gzip').textContent = kb(gz);
-  $('#sum-saved').textContent = pct + '%';
-  drawWeight(bytes, manifest.chunks.reduce((s, c) => s + c.bytes, 0));
   $('#btn-download').disabled = chosen.length === 0;
+
+  const { users, lack } = findMissing();
+  const names = (modules) => modules.map(label).join(', ');
+  $('#sum-missing').textContent = lack.length ? builderT('missing', names(lack), names(users)) : '';
+  $('#btn-missing').hidden = !lack.length;
+
+  moveWeight({ gzip: sum(chosen, 'gzip'), bytes: sum(chosen, 'bytes') });
+}
+
+/* ---------- Waga: liczby i rysunek dochodzą do nowej wartości ---------- */
+
+const sum = (modules, key) => modules.reduce((total, c) => total + c[key], 0);
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+let shown = null; // to, co widać teraz, także w połowie ruchu
+let frame = 0;
+
+function showWeight(weight) {
+  shown = weight;
+  $('#sum-gzip').textContent = kb(weight.gzip);
+  $('#sum-size').textContent = kb(weight.bytes);
+  $('#sum-saved').textContent = Math.round((1 - weight.gzip / sum(manifest.chunks, 'gzip')) * 100) + '%';
+  drawWeight(weight.bytes, sum(manifest.chunks, 'bytes'));
+}
+
+// Kolejny klik zaczyna od tego, co akurat widać, więc szybkie klikanie nie szarpie.
+function moveWeight(target) {
+  cancelAnimationFrame(frame);
+  const from = shown;
+  if (!from || from.gzip === target.gzip) return showWeight(target);
+  showChange(target.gzip - from.gzip);
+  if (calm.matches) return showWeight(target);
+  const start = performance.now();
+  const step = (now) => {
+    const t = Math.min(Math.max(now - start, 0) / 450, 1);
+    const at = (key) => from[key] + (target[key] - from[key]) * (1 - (1 - t) ** 3);
+    showWeight(t === 1 ? target : { gzip: at('gzip'), bytes: at('bytes') });
+    if (t < 1) frame = requestAnimationFrame(step);
+  };
+  frame = requestAnimationFrame(step);
+}
+
+/** Obok liczby na chwilę staje różnica: na telefonie lista zasłania rysunek, a 0,3 KB łatwo przeoczyć. */
+function showChange(diff) {
+  const el = $('#sum-change');
+  el.textContent = (diff > 0 ? '+' : '−') + kb(Math.abs(diff));
+  el.getAnimations().forEach((animation) => animation.cancel());
+  const rise = calm.matches ? '0 0' : diff > 0 ? '0 8px' : '0 -8px';
+  el.animate(
+    [{ opacity: 0, translate: rise }, { opacity: 1, translate: '0 0', offset: 0.12 }, { opacity: 1, offset: 0.75 }, { opacity: 0 }],
+    { duration: 1800, easing: 'ease-out' }
+  );
 }
 
 /* ---------- Rysunek wagi: kratka na każdy kilobajt pliku ---------- */
@@ -313,6 +367,12 @@ function bind() {
   $('#btn-clear').addEventListener('click', () => {
     selected = withDeps([]);
     syncUI();
+  });
+
+  $('#btn-missing').addEventListener('click', () => {
+    selected = withDeps(selected);
+    syncUI();
+    $('#btn-download').focus(); // ten przycisk właśnie zniknął
   });
 
   $('#btn-download').addEventListener('click', async () => {

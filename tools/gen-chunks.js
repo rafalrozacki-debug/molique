@@ -149,11 +149,30 @@ const IDENT = '(-?[_a-zA-Z][\\w-]*)';
 const firstOf = (css) => [...css.matchAll(new RegExp('(?:^|[,{}])\\s*\\.' + IDENT, 'g'))].map((m) => m[1]);
 const allOf = (css) => [...css.matchAll(new RegExp('\\.' + IDENT, 'g'))].map((m) => m[1]);
 
+/** The CSS without :not(...). A class in there is one the rule keeps away from, so the rule does not need it. */
+function withoutNot(css) {
+  let out = '';
+  let depth = 0; // of the brackets open since the outermost :not(
+  for (let i = 0; i < css.length; i++) {
+    if (!depth && css.startsWith(':not(', i)) {
+      depth = 1;
+      i += ':not('.length - 1;
+    } else if (!depth) out += css[i];
+    else if (css[i] === '(') depth++;
+    else if (css[i] === ')') depth--;
+  }
+  return out;
+}
+
+/** The names a chunk gives to its classes: "cards" has .card and .card-body, "buttons" has .btn. */
+const namesOf = (id) => [id, id.replace(/s$/, ''), ...(id === 'buttons' ? ['btn'] : [])];
+const isNamedAfter = (cls, id) => namesOf(id).some((name) => cls === name || cls.startsWith(name + '-'));
+
 // Class owner: the chunk whose id matches the class name (e.g.
 // .dropdown-menu -> chunk "dropdown"). Without this, ownership would go to
 // whichever chunk got processed first - e.g. _eink has a print rule for
-// .dropdown-menu and would "steal" it from the real module. When the name
-// doesn't match - the occurrence count decides.
+// .dropdown-menu and would "steal" it from the real module, and .btn went to
+// "form-groups". When the name doesn't match - the occurrence count decides.
 const counts = new Map(); // class -> Map(chunkId -> count)
 for (const c of chunks) {
   for (const cls of firstOf(c._css)) {
@@ -166,7 +185,7 @@ for (const c of chunks) {
 const defines = new Map();
 for (const [cls, m] of counts) {
   const byName = [...m.keys()]
-    .filter((id) => cls === id || cls.startsWith(id + '-'))
+    .filter((id) => isNamedAfter(cls, id))
     .sort((a, b) => b.length - a.length)[0];
   defines.set(cls, byName || [...m.entries()].sort((a, b) => b[1] - a[1])[0][0]);
 }
@@ -174,7 +193,7 @@ for (const [cls, m] of counts) {
 for (const c of chunks) {
   const own = new Set(firstOf(c._css));
   const deps = new Set();
-  for (const cls of new Set(allOf(c._css))) {
+  for (const cls of new Set(allOf(withoutNot(c._css)))) {
     // .is-* is a state convention shared across many components, not a
     // separate module - it doesn't create a dependency.
     if (cls.startsWith('is-') || own.has(cls)) continue;
@@ -298,4 +317,3 @@ console.log('Chunks: ' + chunks.length);
 console.log('Total (min): ' + kb(chunks.reduce((s, c) => s + c.bytes, 0)) +
             '  | gzip: ' + kb(chunks.reduce((s, c) => s + c.gzip, 0)));
 console.log('With dependencies: ' + chunks.filter((c) => c.deps.length).length);
-console.log('Without a description: ' + chunks.filter((c) => !c.desc).map((c) => c.id).join(', '));

@@ -583,10 +583,22 @@ for (const lang of LANGS) {
   const ids = await picked();
   const [download] = await Promise.all([page.waitForEvent('download', { timeout: 8000 }).catch(() => null), page.locator('#btn-download').click()]);
   const css = download ? fs.readFileSync(await download.path(), 'utf8') : '';
-  if (!ids.includes('cards') || !css.includes('.modal-confirm') || !css.includes('.card-body') || count(css, /@layer reset, ?base, ?layout/g) !== 1) unbuilt.push(`${lang}: the file for "${ids.join(', ')}" is not complete (${css.length} characters)`);
+  if (!ids.includes('cards') || !ids.includes('buttons') || !css.includes('.modal-confirm') || !css.includes('.card-body') || count(css, /@layer reset, ?base, ?layout/g) !== 1) unbuilt.push(`${lang}: the file for "${ids.join(', ')}" is not complete (${css.length} characters)`);
+  // Anything may be unticked, but not in silence.
+  const warning = page.locator('#sum-missing');
+  await page.locator('label:has([data-id="cards"])').click();
+  const warned = await warning.innerText();
+  await page.locator('#btn-missing').click();
+  if (!warned.includes('Cards') || !warned.includes('Modal confirm') || (await warning.innerText()) || (await picked()).join() !== ids.join()) unbuilt.push(`${lang}: without the cards the warning says "${warned}", and after its button "${await warning.innerText()}"`);
+  // The number moves to the new weight and has to stop exactly there.
+  const weight = (sizes) => `${(sizes.reduce((sum, { gzip }) => sum + gzip, 0) / 1024).toLocaleString(lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 })} KB`;
+  const settled = weight(MODULES.filter(({ id }) => ids.includes(id)));
+  if (!(await page.waitForFunction((text) => document.querySelector('#sum-gzip').textContent === text, settled, { timeout: 3000 }).catch(() => null))) unbuilt.push(`${lang}: the summary says ${await page.locator('#sum-gzip').innerText()}, not ${settled}`);
   await page.close();
 }
-check('the package builder: every module with its description, the sets, the modules they need and the file', unbuilt);
+// A rule that keeps away from a class (:not(.carousel-dot)) does not need its module: the reset once brought in the carousel.
+const heavyBase = MODULES.filter(({ mandatory, deps }) => mandatory && deps.length).map(({ id, deps }) => `"${id}" goes into every package and brings in ${deps.join(', ')}`);
+check('the package builder: every module with its description, the sets, the modules they need, the warning and the file', [...unbuilt, ...heavyBase]);
 
 /* ---------- overflow on phones ---------- */
 
