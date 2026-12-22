@@ -134,12 +134,26 @@ function ensureTourDialog() {
     spotlight.style.height = rect.height + TOUR_HOLE_PADDING * 2 + 'px';
   }
 
+  // Every activation gets a number and only the latest one may finish. A step
+  // left before its scroll ended used to finish anyway: two elements then
+  // carried the anchor name and the tooltip stayed on the wrong one.
+  let activation = 0;
+
   function activateStep() {
     return new Promise((resolve) => {
       const step = tourSteps[tourIndex];
+      const current = ++activation;
+      let finished = false;
       clearAnchor();
 
       const finishScroll = () => {
+        if (finished) return;
+        finished = true;
+        if (current !== activation || !tourDialog.open) {
+          resolve(false);
+          return;
+        }
+        clearAnchor();
         tourActiveTarget = step.target;
         // A named anchor - implicit (popovertarget+id) anchoring can't
         // work here, since the target is an arbitrary page element, not
@@ -147,7 +161,7 @@ function ensureTourDialog() {
         step.target.style.setProperty('anchor-name', TOUR_ANCHOR_NAME);
         tooltip.style.setProperty('position-anchor', TOUR_ANCHOR_NAME);
         positionSpotlight(step.target);
-        resolve();
+        resolve(true);
       };
 
       if ('scrollend' in window) {
@@ -191,7 +205,9 @@ function ensureTourDialog() {
 
   function goToStep(index) {
     tourIndex = index;
-    activateStep().then(renderStep);
+    activateStep().then((isCurrent) => {
+      if (isCurrent) renderStep();
+    });
   }
 
   function buildDots() {
@@ -266,8 +282,11 @@ function resolveTarget(target) {
   return typeof target === 'string' ? document.querySelector(target) : target;
 }
 
+// Not offsetParent: it is null for every position: fixed element, so a step
+// pointing at a floating button or a fixed bar was silently dropped.
 function isVisible(el) {
-  if (!el || !el.offsetParent) return false;
+  if (!el) return false;
+  if (el.checkVisibility && !el.checkVisibility({ visibilityProperty: true })) return false;
   const rect = el.getBoundingClientRect();
   return rect.width > 0 && rect.height > 0;
 }
@@ -342,7 +361,13 @@ if (tourTriggerGroups.size > 0) {
   // MoliqueTour.start('groupName') (e.g. from a "Replay tour" button).
   const firstGroup = tourTriggerGroups.values().next().value;
   const storageKey = 'molique-tour-path:' + location.pathname + ':' + firstGroup;
-  if (!localStorage.getItem(storageKey)) {
+  let seen = null;
+  try {
+    seen = localStorage.getItem(storageKey);
+  } catch (err) {
+    // Storage blocked: treated as a first visit, see markSeen below.
+  }
+  if (!seen) {
     const markSeen = () => {
       try {
         localStorage.setItem(storageKey, '1');

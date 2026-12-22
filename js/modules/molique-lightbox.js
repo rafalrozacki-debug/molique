@@ -127,16 +127,24 @@ if (lightboxTriggers.length > 0) {
       : (currentIndex - 1 + currentGallery.length) % currentGallery.length;
   }
 
+  // Puts the image back in the middle after a drag that changed nothing.
+  function settleImage() {
+    lightboxImg.style.transition = prefersReducedMotion() ? 'none' : `transform ${SLIDE_MS}ms ease`;
+    lightboxImg.style.transform = 'translateX(0)';
+  }
+
+  // Returns false when nothing changed, so a drag knows it has to settle.
   function changeSlide(direction) {
-    if (currentGallery.length <= 1) return;
+    if (currentGallery.length <= 1) return false;
     const now = Date.now();
-    if (now - lastChangeAt < SLIDE_MS) return;
+    if (now - lastChangeAt < SLIDE_MS) return false;
     lastChangeAt = now;
 
     if (prefersReducedMotion()) {
       advanceIndex(direction);
       updateLightbox();
-      return;
+      settleImage();
+      return true;
     }
 
     lightboxImg.style.transition = `transform ${SLIDE_MS}ms ease, opacity ${SLIDE_MS}ms ease`;
@@ -153,6 +161,7 @@ if (lightboxTriggers.length > 0) {
       lightboxImg.style.transform = 'translateX(0)';
       lightboxImg.style.opacity = '1';
     }, SLIDE_MS);
+    return true;
   }
 
   btnNext.addEventListener('click', (e) => { e.stopPropagation(); changeSlide(1); });
@@ -161,6 +170,9 @@ if (lightboxTriggers.length > 0) {
   const closeLightbox = () => lightboxOverlay.close();
   lightboxClose.addEventListener('click', closeLightbox);
   lightboxOverlay.addEventListener('click', (e) => {
+    // The click a mouse sends at the end of a drag is not a click on the
+    // background - it used to close the gallery instead of changing the image.
+    if (dragged) return;
     if (e.target === lightboxOverlay || e.target.classList.contains('lightbox-content')) closeLightbox();
   });
 
@@ -175,33 +187,68 @@ if (lightboxTriggers.length > 0) {
   let startX = 0;
   let currentX = 0;
   let isDragging = false;
+  let dragPointer = null;
+  let dragged = false; // the last press moved, so its click is not a click
+  const DRAG_CLICK_PX = 5;
+
+  // While the page is pinch-zoomed, one finger pans the zoomed view. CSS leaves
+  // the browser only vertical panning (touch-action on .lightbox-overlay), so
+  // for that time we hand it back everything and do not swipe.
+  const isZoomed = () => !!window.visualViewport && window.visualViewport.scale > 1.01;
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', () => {
+      lightboxOverlay.style.touchAction = isZoomed() ? 'auto' : '';
+    });
+  }
+
+  function endDrag() {
+    isDragging = false;
+    dragPointer = null;
+    currentX = 0;
+    lightboxOverlay.style.cursor = '';
+  }
 
   lightboxOverlay.addEventListener('pointerdown', e => {
+    if (!isDragging) dragged = false;
     if (e.target !== lightboxImg && e.target !== lightboxOverlay) return;
-    if (currentGallery.length <= 1) return;
+    if (currentGallery.length <= 1 || isDragging || isZoomed()) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
     isDragging = true;
+    dragPointer = e.pointerId;
     startX = e.clientX;
+    currentX = 0;
     lightboxImg.style.transition = 'none';
     lightboxOverlay.style.cursor = 'grabbing';
   });
 
   lightboxOverlay.addEventListener('pointermove', e => {
-    if (!isDragging) return;
+    if (!isDragging || e.pointerId !== dragPointer) return;
+    // The button was released outside the window, where no event reaches us.
+    if (e.pointerType === 'mouse' && e.buttons === 0) {
+      endDrag();
+      settleImage();
+      return;
+    }
     currentX = e.clientX - startX;
+    if (Math.abs(currentX) > DRAG_CLICK_PX) dragged = true;
     lightboxImg.style.transform = `translateX(${currentX * 0.8}px)`;
   });
 
-  lightboxOverlay.addEventListener('pointerup', () => {
-    if (!isDragging) return;
-    isDragging = false;
-    lightboxOverlay.style.cursor = '';
-    if (currentX < -50) changeSlide(1);
-    else if (currentX > 50) changeSlide(-1);
-    else {
-      lightboxImg.style.transition = `transform ${SLIDE_MS}ms ease`;
-      lightboxImg.style.transform = 'translateX(0)';
-    }
-    currentX = 0;
+  lightboxOverlay.addEventListener('pointerup', (e) => {
+    if (!isDragging || e.pointerId !== dragPointer) return;
+    const distance = currentX;
+    endDrag();
+    const changed = Math.abs(distance) > 50 && changeSlide(distance < 0 ? 1 : -1);
+    if (!changed) settleImage();
+  });
+
+  // The browser took the gesture over (a vertical pan, a pinch). No pointerup
+  // follows, so without this the image stayed shifted and kept following the
+  // pointer.
+  lightboxOverlay.addEventListener('pointercancel', (e) => {
+    if (!isDragging || e.pointerId !== dragPointer) return;
+    endDrag();
+    settleImage();
   });
 
   lightboxImg.addEventListener('dragstart', e => e.preventDefault());

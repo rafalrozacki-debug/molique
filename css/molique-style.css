@@ -50,8 +50,10 @@
        no fight with the cascade. */
     --bg-dark-fixed: #14162B;
     --text-on-dark-fixed: #F9F9F9;
-    --secondary: #71717A;
-    --secondary-hover: #63636B;
+    /* Darker than #71717A since 1.8.6: that one gave 4.48:1 on --bg-body as
+       .text-muted / .text-secondary, just under the required 4.5:1. */
+    --secondary: #6B6B74;
+    --secondary-hover: #5E5E66;
     --success: #0E793C;
     --success-hover: #0C6A35;
     --danger: #E11D48;
@@ -70,7 +72,10 @@
        (see below) - now both themes work the same way for the same reason. */
     --success-text: var(--success);
     --warning-text: var(--warning);
-    --danger-text: var(--danger);
+    /* The exception since 1.8.6: --danger itself gives 4.35:1 on --bg-body and
+       3.72:1 on .bg-danger-subtle. Mixed, not a literal, so that it follows a
+       project's own --danger. */
+    --danger-text: color-mix(in srgb, var(--danger) 85%, black);
     --info-text: var(--info);
     /* Background and text colors */
     --bg-body: #F5F6FC; /* Cool neutral behind panels */
@@ -105,7 +110,7 @@
     --sidebar-width-sm: 72px;
     /* RGB colors for transparency (must match the HEX colors above!) */
     --primary-rgb: 79, 70, 229; /* #4F46E5 */
-    --secondary-rgb: 113, 113, 122; /* #71717A */
+    --secondary-rgb: 107, 107, 116; /* #6B6B74 */
     --success-rgb: 14, 121, 60; /* #0E793C */
     --danger-rgb: 225, 29, 72; /* #E11D48 */
     --warning-rgb: 180, 83, 9; /* #B45309 */
@@ -5587,7 +5592,7 @@
   }
   .page-item.is-active .page-link {
     z-index: 1;
-    color: #fff;
+    color: var(--btn-text-light);
     background-color: var(--primary);
     border-color: var(--primary);
   }
@@ -5638,7 +5643,7 @@
   }
   .pagination-modern .page-item.is-active .page-link {
     background-color: var(--primary);
-    color: #fff;
+    color: var(--btn-text-light);
     border-color: var(--primary);
     box-shadow: 0 4px 10px rgba(var(--primary-rgb), 0.3);
   }
@@ -6579,6 +6584,10 @@
     z-index: 2000;
     align-items: center;
     justify-content: center;
+    /* A horizontal swipe belongs to the gallery. Without this the browser takes
+       the gesture for panning and cancels it (pointercancel) after a few pixels.
+       Pinch-zoom stays: people do enlarge photos. */
+    touch-action: pan-y pinch-zoom;
     /* IMPORTANT: display:none here must stay unconditional. Author rules
        always beat user-agent rules regardless of selector specificity - if
        "display: flex" were here (without :modal), it would ALWAYS win over
@@ -10137,7 +10146,7 @@
     top: 15px;
     right: -35px;
     background-color: var(--primary);
-    color: #fff;
+    color: var(--btn-text-light);
     font-size: 0.75rem;
     font-weight: var(--fw-bold);
     padding: 4px 40px;
@@ -10207,7 +10216,7 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    color: #fff;
+    color: var(--btn-text-light);
     text-align: center;
     white-space: nowrap;
     background-color: var(--primary);
@@ -10330,7 +10339,7 @@
   .timeline-numbered .timeline-item:hover::after {
     border-color: var(--primary);
     background-color: var(--primary);
-    color: #fff;
+    color: var(--btn-text-light);
   }
   /* --- ADVANCED VERSION (grid / labels on the left) --- */
   .timeline-labeled {
@@ -10527,7 +10536,7 @@
   .stepper-numbered .step.is-active::after, .stepper-numbered .step.is-completed::after {
     background-color: var(--primary);
     border-color: var(--primary);
-    color: #fff;
+    color: var(--btn-text-light);
   }
   .stepper-numbered .step.is-completed .step-line {
     background-color: var(--primary);
@@ -10623,7 +10632,7 @@
     background-color: var(--card-bg-subtle);
   }
   .nav-filters button.is-active {
-    color: #fff;
+    color: var(--btn-text-light);
     background-color: var(--primary);
     border-color: var(--primary);
   }

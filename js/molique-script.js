@@ -47,6 +47,22 @@ const MOLIQUE_TEXT = {
 const moliqueText = () =>
   MOLIQUE_TEXT[String(document.documentElement.lang || '').split('-')[0]] || MOLIQUE_TEXT.en;
 
+// localStorage can THROW, not just come back empty: blocked site data, a
+// sandboxed iframe. Everything below runs in one handler, so a single
+// unguarded read used to take down the toasts and every module with it.
+// Without storage the choice simply lasts until the page is left.
+const moliqueStorage = {
+  get(key) {
+    try { return localStorage.getItem(key); } catch { return null; }
+  },
+  set(key, value) {
+    try { localStorage.setItem(key, value); } catch { /* storage unavailable */ }
+  },
+  remove(key) {
+    try { localStorage.removeItem(key); } catch { /* storage unavailable */ }
+  },
+};
+
 document.addEventListener('DOMContentLoaded', () => {
 
   // =========================================
@@ -54,7 +70,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // =========================================
   const themeToggle = document.getElementById('theme-toggle');
   const rootEl = document.documentElement;
-  const savedTheme = localStorage.getItem('molique-theme');
+  const savedTheme = moliqueStorage.get('molique-theme');
   const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
   const currentTheme = savedTheme ? savedTheme : (systemPrefersDark ? 'dark' : 'light');
 
@@ -89,7 +105,7 @@ document.addEventListener('DOMContentLoaded', () => {
         applyTheme();
       }
 
-      localStorage.setItem('molique-theme', newTheme);
+      moliqueStorage.set('molique-theme', newTheme);
     });
   }
 
@@ -544,7 +560,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const toggleBtn = document.querySelector('#molique-sidebar-toggle');
 
   if (layout) {
-    const savedState = localStorage.getItem('molique-sidebar-state');
+    const savedState = moliqueStorage.get('molique-sidebar-state');
     if (savedState === 'sidebar-md' || savedState === 'sidebar-sm') {
       layout.classList.add(savedState);
     }
@@ -555,16 +571,16 @@ document.addEventListener('DOMContentLoaded', () => {
         
         if (layout.classList.contains('sidebar-sm')) {
           layout.classList.remove('sidebar-sm');
-          localStorage.removeItem('molique-sidebar-state');
+          moliqueStorage.remove('molique-sidebar-state');
         } 
         else if (layout.classList.contains('sidebar-md')) {
           layout.classList.remove('sidebar-md');
           layout.classList.add('sidebar-sm');
-          localStorage.setItem('molique-sidebar-state', 'sidebar-sm');
+          moliqueStorage.set('molique-sidebar-state', 'sidebar-sm');
         } 
         else {
           layout.classList.add('sidebar-md');
-          localStorage.setItem('molique-sidebar-state', 'sidebar-md');
+          moliqueStorage.set('molique-sidebar-state', 'sidebar-md');
         }
       });
     }

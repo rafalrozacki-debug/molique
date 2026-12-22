@@ -25,9 +25,7 @@
  * <script defer src="js/modules/molique-onboarding.js"> yourself.
  *
  * Slide content (title/description) is inserted via .textContent, never
- * .innerHTML - a deliberately stricter choice than MoliqueToast.show()'s
- * `message` (which does use innerHTML today, a pre-existing gap not
- * repeated here).
+ * .innerHTML, the same as MoliqueToast.show()'s `message`.
  */
 // .split('-')[0]: document.documentElement.lang isn't always a bare
 // 2-letter code - WordPress (and BCP 47 generally) often renders the
@@ -61,6 +59,26 @@ const ONBOARDING_STRINGS = {
   },
 };
 const onboardingT = (key) => (ONBOARDING_STRINGS[ONBOARDING_LANG] || ONBOARDING_STRINGS.en)[key];
+
+// The sprite is looked up next to THIS FILE (js/modules/ -> img/), not next to
+// the page: a page-relative path worked on the home page only and gave a 404
+// on every nested address (/shop/course/). currentScript is set only while
+// the file runs, hence a constant. A sprite kept elsewhere: put its full
+// address in the icon itself, "/assets/sprite.svg#ph-bell".
+const ONBOARDING_SPRITE = document.currentScript && document.currentScript.src
+  ? new URL('../../img/icons-sprite.svg', document.currentScript.src).href
+  : 'img/icons-sprite.svg';
+const ONBOARDING_SVG_NS = 'http://www.w3.org/2000/svg';
+
+function onboardingIcon(icon) {
+  const svg = document.createElementNS(ONBOARDING_SVG_NS, 'svg');
+  svg.setAttribute('class', 'icon');
+  svg.setAttribute('aria-hidden', 'true');
+  const use = document.createElementNS(ONBOARDING_SVG_NS, 'use');
+  use.setAttribute('href', String(icon).includes('#') ? icon : ONBOARDING_SPRITE + '#' + icon);
+  svg.appendChild(use);
+  return svg;
+}
 
 let onboardingDialog = null;
 let onboardingSlides = [];
@@ -115,7 +133,7 @@ function ensureOnboardingDialog() {
     if (slide.icon) {
       const wrap = document.createElement('div');
       wrap.className = 'onboarding-slide-icon';
-      wrap.innerHTML = `<svg class="icon" aria-hidden="true"><use href="img/icons-sprite.svg#${slide.icon}"></use></svg>`;
+      wrap.appendChild(onboardingIcon(slide.icon));
       media.appendChild(wrap);
     } else if (slide.image) {
       const img = document.createElement('img');
@@ -240,7 +258,13 @@ const onboardingWrapper = document.querySelector('[data-onboarding]');
 if (onboardingWrapper) {
   const key = onboardingWrapper.getAttribute('data-onboarding-key') || 'path:' + location.pathname;
   const storageKey = 'molique-onboarding-' + key;
-  if (!localStorage.getItem(storageKey)) {
+  let seen = null;
+  try {
+    seen = localStorage.getItem(storageKey);
+  } catch (err) {
+    // Storage blocked: treated as a first visit, see markSeen below.
+  }
+  if (!seen) {
     const markSeen = () => {
       try {
         localStorage.setItem(storageKey, '1');

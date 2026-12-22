@@ -136,6 +136,17 @@ function initSortable(containerOrSelector) {
     el.style.transform = '';
   }
 
+  /* Moving a node in the DOM takes the focus away from anything inside it.
+     Without giving it back, a keyboard user landed at the top of the page
+     after every single press of an up/down button. */
+  function reorderKeepingFocus(item, reorder) {
+    const active = document.activeElement;
+    const focused = active && item.contains(active) ? active : null;
+    reorder();
+    if (focused && document.activeElement !== focused) focused.focus({ preventScroll: true });
+    return focused;
+  }
+
   function moveItem(item, direction) {
     const list = items();
     const index = list.indexOf(item);
@@ -148,12 +159,22 @@ function initSortable(containerOrSelector) {
     });
 
     const sibling = list[targetIndex];
-    if (direction < 0) container.insertBefore(item, sibling);
-    else container.insertBefore(item, sibling.nextSibling);
+    const focused = reorderKeepingFocus(item, () => {
+      if (direction < 0) container.insertBefore(item, sibling);
+      else container.insertBefore(item, sibling.nextSibling);
+    });
 
     firstRects.forEach((rect, el) => flipFrom(el, rect));
 
     updateButtonStates();
+    // At either end the pressed button is now disabled (and hidden), so the
+    // focus goes to its counterpart, or to the handle.
+    if (focused && focused.disabled) {
+      const next = item.querySelector(direction < 0 ? '[data-sortable-down]' : '[data-sortable-up]') ||
+        item.querySelector('.sortable-handle');
+      if (next) next.focus({ preventScroll: true });
+    }
+    if (focused) item.scrollIntoView({ block: 'nearest' });
     announceMove(item);
     emitUpdate();
   }
@@ -194,6 +215,7 @@ function initSortable(containerOrSelector) {
     const itemRect = item.getBoundingClientRect();
     drag = {
       pointerId: e.pointerId,
+      handle,
       item,
       // Where within the item (vertically) the pointer grabbed it - kept
       // constant for the whole drag so that exact point stays glued to
@@ -209,10 +231,21 @@ function initSortable(containerOrSelector) {
     document.body.style.userSelect = 'none';
   });
 
-  container.addEventListener(
+  /* Listening on DOCUMENT, not on the container. Moving the dragged item in
+     the DOM releases its pointer capture, so from the first swap on the events
+     go to whatever is under the pointer. Let go outside the list and the
+     container never heard about it: the item stayed "dragged" for good and no
+     text on the page could be selected. The capture is also taken again after
+     every swap (see below), which covers letting go outside the window. */
+  document.addEventListener(
     'pointermove',
     (e) => {
       if (!drag || e.pointerId !== drag.pointerId) return;
+      // The release happened where no event could reach us.
+      if (e.pointerType === 'mouse' && e.buttons === 0) {
+        endDrag();
+        return;
+      }
 
       const list = items();
       const firstRects = new Map();
@@ -223,8 +256,15 @@ function initSortable(containerOrSelector) {
       const afterElement = findItemAfter(list, drag.item, e.clientY);
       const currentNext = drag.item.nextElementSibling;
       if (afterElement !== drag.item && afterElement !== currentNext) {
-        if (afterElement == null) container.appendChild(drag.item);
-        else container.insertBefore(drag.item, afterElement);
+        reorderKeepingFocus(drag.item, () => {
+          if (afterElement == null) container.appendChild(drag.item);
+          else container.insertBefore(drag.item, afterElement);
+        });
+        try {
+          drag.handle.setPointerCapture(e.pointerId);
+        } catch {
+          // The pointer is already gone - its pointerup/cancel ends the drag.
+        }
         firstRects.forEach((rect, el) => flipFrom(el, rect));
       }
 
@@ -261,11 +301,11 @@ function initSortable(containerOrSelector) {
     emitUpdate();
   }
 
-  container.addEventListener('pointerup', (e) => {
+  document.addEventListener('pointerup', (e) => {
     if (!drag || e.pointerId !== drag.pointerId) return;
     endDrag();
   });
-  container.addEventListener('pointercancel', (e) => {
+  document.addEventListener('pointercancel', (e) => {
     if (!drag || e.pointerId !== drag.pointerId) return;
     endDrag();
   });
@@ -274,7 +314,9 @@ function initSortable(containerOrSelector) {
     if (e.key !== 'Escape' || !drag) return;
     e.preventDefault();
     const item = drag.item;
-    drag.originalOrder.forEach((el) => container.appendChild(el));
+    reorderKeepingFocus(item, () => {
+      drag.originalOrder.forEach((el) => container.appendChild(el));
+    });
     item.style.transition = 'none';
     item.style.transform = '';
     item.classList.remove('is-dragging');

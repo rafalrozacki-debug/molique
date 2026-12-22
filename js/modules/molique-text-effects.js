@@ -22,14 +22,19 @@ document.querySelectorAll('.word-rotator').forEach(rotator => {
 // 2. Typewriter
 document.querySelectorAll('.typewriter').forEach(el => {
   const text = el.getAttribute('data-text') || el.innerText;
-  el.innerText = ''; 
+  // Reduced motion: the whole text at once, nothing is typed.
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    el.textContent = text;
+    return;
+  }
+  el.innerText = '';
   const speed = parseInt(el.getAttribute('data-speed')) || 30;
   let i = 0;
   
   const typeWriter = () => {
     if (i < text.length) {
-      el.innerHTML += text.charAt(i);
       i++;
+      el.textContent = text.slice(0, i);
       setTimeout(typeWriter, speed);
     }
   };

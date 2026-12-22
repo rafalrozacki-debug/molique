@@ -110,7 +110,7 @@ export function renderFunnel(answers: FunnelAnswers): string {
   const stages = labels.map((LABEL, i) => {
     const VALUE = labels.length === 1 ? 100 : Math.round(100 - (i * (100 - floor)) / (labels.length - 1));
     const { bg, darkText } = FUNNEL_PALETTE[i % FUNNEL_PALETTE.length];
-    const STYLE_EXTRA = ` --stage-bg: var(--${bg});` + (darkText ? ' --stage-text: var(--btn-text-dark);' : '');
+    const STYLE_EXTRA = ` --stage-bg: var(--${bg});` + (darkText ? ' --stage-text: var(--semantic-fg);' : '');
     return { LABEL, VALUE: String(VALUE), STYLE_EXTRA };
   });
 

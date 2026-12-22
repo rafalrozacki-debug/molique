@@ -38,7 +38,13 @@ const LANG_SUGGEST_MESSAGES = {
 };
 
 function initLangSuggest() {
-  if (localStorage.getItem(LANG_SUGGEST_DISMISSED_KEY)) return;
+  // Blocked storage throws. "Stay" could not be remembered then, so the bar
+  // would come back on every page - better not to show it at all.
+  try {
+    if (localStorage.getItem(LANG_SUGGEST_DISMISSED_KEY)) return;
+  } catch {
+    return;
+  }
 
   const detected = detectLangSuggestLocale();
   if (!detected) return;
@@ -93,7 +99,11 @@ function showLangSuggestBar(messages, href) {
 }
 
 function dismissLangSuggest(bar) {
-  localStorage.setItem(LANG_SUGGEST_DISMISSED_KEY, "1");
+  try {
+    localStorage.setItem(LANG_SUGGEST_DISMISSED_KEY, "1");
+  } catch {
+    // storage unavailable or full - nothing to persist
+  }
   bar.classList.remove("is-visible");
   // setTimeout instead of transitionend - under prefers-reduced-motion the
   // CSS zeroes out the transition, so transitionend would never fire.

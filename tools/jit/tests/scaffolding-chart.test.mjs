@@ -34,7 +34,7 @@ test('make:chart - Funnel: width decreases evenly 100% -> 45%, colors cycle', ()
   assert.match(html, /--val: 73%.*B/s);
   assert.match(html, /--val: 45%.*C/s);
   assert.match(html, /--stage-bg: var\(--primary\)/);
-  assert.match(html, /--stage-bg: var\(--info\); --stage-text: var\(--btn-text-dark\)/);
+  assert.match(html, /--stage-bg: var\(--info\); --stage-text: var\(--semantic-fg\)/);
 });
 
 test('make:chart - Funnel: a single label = 100%, no division by zero', () => {

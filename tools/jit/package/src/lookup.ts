@@ -68,6 +68,12 @@ export interface ResolveResult {
  * token with no match at all is simply a class outside molique
  * (Bootstrap, a project's own BEM, etc.) - not an error.
  */
+// The dictionaries come from JSON.parse(), so they inherit from Object: a plain
+// lookup finds "constructor" or "toString" in them, and those words are common
+// in scanned scripts. The build then died with "function is not iterable".
+const has = (dictionary: object, key: string): boolean =>
+  Object.prototype.hasOwnProperty.call(dictionary, key);
+
 export function resolve(tokens: Set<string>, data: LoadedData, extraSafelist: string[] = []): ResolveResult {
   const effectiveTokens = new Set(tokens);
   for (const s of data.safelist.standard) effectiveTokens.add(s);
@@ -79,13 +85,12 @@ export function resolve(tokens: Set<string>, data: LoadedData, extraSafelist: st
 
   for (const token of effectiveTokens) {
     let found = false;
-    if (data.utilities.classes[token]) {
+    if (has(data.utilities.classes, token)) {
       matchedUtilityClasses.push(token);
       found = true;
     }
-    const componentId = data.classIndex.classes[token];
-    if (componentId) {
-      matchedComponentIds.add(componentId);
+    if (has(data.classIndex.classes, token)) {
+      matchedComponentIds.add(data.classIndex.classes[token]);
       found = true;
     }
     if (!found) unmatchedTokenCount++;
