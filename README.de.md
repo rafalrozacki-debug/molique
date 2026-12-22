@@ -161,8 +161,8 @@ module.exports = {
 
 Verfügbare Gruppen: `colors`, `grid`, `spacing`, `status`.
 
-**Effekt auf einer echten Seite** (Navbar + Karte + Buttons): `277 KB → 68 KB`
-(−75 %), unter Beibehaltung von allem, was JS hinzufügt.
+**Effekt auf einer echten Seite** (Navbar + Karte + Buttons): `255 KB → 52 KB`
+(−80 %), unter Beibehaltung von allem, was JS hinzufügt.
 
 > **Hinweis:** Bevor Sie zu PurgeCSS greifen, prüfen Sie, ob die richtige
 > Modulauswahl oben schon reicht - das ist eine Reduktion ohne jedes

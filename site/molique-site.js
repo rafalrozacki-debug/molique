@@ -122,6 +122,14 @@
     for (const hint of document.querySelectorAll('.site-search kbd')) hint.textContent = '⌘ K';
   }
 
+  /** "Tools" leads to a place on the home page: from there the phone menu would stay open over it. */
+  function initMenu() {
+    const toggle = document.getElementById('site-nav-toggle');
+    toggle?.parentElement.querySelector('.navbar-menu').addEventListener('click', ({ target }) => {
+      if (target.closest('a[href*="#"]')) toggle.checked = false;
+    });
+  }
+
   /* =========================================
      DOCUMENTATION FRAME
      Markup from tools/site-doc-frame.js.
@@ -269,10 +277,85 @@
     }).observe(document.querySelector(searchTarget), { attributes: true, attributeFilter: ['hidden'], subtree: true });
   }
 
+  /* =========================================
+     HOME PAGE
+     What can be chosen there (a part of the panel, an example, a color) works
+     without a script, see section 9 of molique-site.css.
+     ========================================= */
+
+  /** The planes behind the title follow the mouse a little. */
+  function initLayers() {
+    const hero = document.querySelector('.site-hero');
+    const calm = matchMedia('(prefers-reduced-motion: reduce)');
+    hero?.addEventListener('pointermove', ({ clientX, clientY, pointerType }) => {
+      if (calm.matches || pointerType !== 'mouse') return;
+      const box = hero.getBoundingClientRect();
+      const layers = hero.querySelector('.site-layers');
+      layers.style.setProperty('--dx', ((clientX - box.left) / box.width - 0.5).toFixed(3));
+      layers.style.setProperty('--dy', ((clientY - box.top) / box.height - 0.5).toFixed(3));
+    });
+  }
+
+  /** A click adds a notification, and the legend moves to the class that shows it. */
+  function initBell() {
+    const bell = document.querySelector('.site-bell');
+    let count = 3;
+    bell?.addEventListener('click', () => {
+      count += 1;
+      const old = bell.querySelector('.indicator');
+      const fresh = old.cloneNode();
+      fresh.textContent = count > 9 ? '9+' : count;
+      fresh.classList.add('indicator-pop');
+      old.replaceWith(fresh); // a new element, because only that one plays .indicator-pop
+      bell.setAttribute('aria-label', bell.dataset.label + count);
+      document.querySelector('[name="site-part"][value="indicator"]').checked = true;
+    });
+  }
+
+  /** .table-sort draws the arrow from aria-sort, the order of the rows is up to the page. */
+  function initSort() {
+    const table = document.getElementById('site-orders');
+    table?.tHead.addEventListener('click', ({ target }) => {
+      const head = target.closest('.table-sort')?.closest('th');
+      if (!head) return;
+      const down = head.getAttribute('aria-sort') === 'ascending';
+      for (const cell of head.parentElement.cells) cell.removeAttribute('aria-sort');
+      head.setAttribute('aria-sort', down ? 'descending' : 'ascending');
+      const value = (row) => row.cells[head.cellIndex].dataset.sort ?? row.cells[head.cellIndex].textContent;
+      const [body] = table.tBodies;
+      body.append(...[...body.rows].sort((a, b) => (down ? -1 : 1) * value(a).localeCompare(value(b), document.documentElement.lang)));
+    });
+  }
+
+  /** The skeleton and the content take turns, the sheet reads aria-busy. */
+  function initSkeleton() {
+    document.querySelector('.site-client-toggle')?.addEventListener('click', ({ currentTarget }) => {
+      const client = currentTarget.previousElementSibling;
+      client.setAttribute('aria-busy', String(client.getAttribute('aria-busy') !== 'true'));
+    });
+  }
+
+  /** Real notifications, with the words of the picture beside the button. */
+  function initToasts() {
+    const button = document.querySelector('.site-toast-show');
+    if (!button) return;
+    const messages = [...button.parentElement.querySelectorAll('.toast')].map((toast) => toast.textContent).reverse();
+    let next = 0;
+    button.addEventListener('click', () => {
+      window.MoliqueToast?.show({ message: messages[next++ % messages.length], type: 'success', position: 'bottom-right' });
+    });
+  }
+
   initPalette();
   initShortcutHint();
+  initMenu();
   initWhere();
   revealCurrent();
   initTreeFilter();
   initIndex(initSpy());
+  initLayers();
+  initBell();
+  initSort();
+  initSkeleton();
+  initToasts();
 })();

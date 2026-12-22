@@ -108,6 +108,28 @@ kategorię), a listę kategorii dokłada w buildzie `tools/site-class-index.js`.
   usterka strony: nowe okno na każdy widok otwiera nowe połączenia i po kilku
   uruchomieniach strony wczytują się bez CSS. Używaj tych samych okien wielokrotnie.
 
+## Strona główna (`src/index.html`)
+
+Kafelki grup, kratki wagi, próbki koloru i blok `:root` dokłada w buildzie
+`tools/site-home.js`. Reszta to zwykły HTML w trzech językach.
+
+- **Wybór działa bez JavaScriptu.** Część panelu, przykład i kolor to `<input type="radio">`,
+  a skutek robi `:has()` w sekcji 9 `site/molique-site.css`. Nowa pozycja to pole
+  w trzech plikach i dopisany selektor w arkuszu. Bez niego klik nic nie robi i nie ma błędu,
+  łapie to dopiero `test:site`.
+- Kolory próbek stoją w dwóch miejscach: `COLORS` w `site-home.js` (kod na ekranie)
+  i na końcu sekcji 9 (strona). Każdy ma jaśniejszą wersję na ciemny motyw.
+- **„Ostatnio doszło” aktualizuje się ręcznie** (cztery karty, trzy języki), gdy wchodzi
+  komponent, który warto pokazać. To jedyne takie miejsce, liczby liczą się same.
+- **Waga CSS** (`{{ __cssWeight.core }}` itd.) pochodzi z `tools/css-weight.data.json`. Gdy
+  `test:site` powie, że się zestarzała, uruchom po buildzie `node tools/measure-css-weight.mjs`,
+  a trzy README, `llms.txt` i `llms-content.en/de.html` popraw ręcznie: tam liczby są wpisane.
+- „Narzędzia” w pasku prowadzą do sekcji na tej stronie (`#narzedzia`, `#tools`).
+- `css/molique-style-icon-anim.css` build zostawia tylko na stronach, które mają
+  `.icon-anim*` w atrybucie `class` (`dropUnusedIconAnim` w `vite.config.js`).
+- Hero ma `overflow: hidden`, nie `clip`: Lighthouse nie zna `clip` i zgłasza zły kontrast
+  tekstu pod panelem.
+
 ## Kiedy wersjonować, a kiedy batchować
 
 Nie każda zmiana dostaje własny bump wersji + osobny deploy. Rozróżnienie:

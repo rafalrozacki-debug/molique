@@ -153,7 +153,7 @@ module.exports = {
 
 Available groups: `colors`, `grid`, `spacing`, `status`.
 
-**Effect on a real page** (navbar + card + buttons): `277 KB → 68 KB` (−75%),
+**Effect on a real page** (navbar + card + buttons): `255 KB → 52 KB` (−80%),
 while keeping everything JS adds.
 
 > **Note:** before reaching for PurgeCSS, check whether picking the right

@@ -68,7 +68,7 @@ function tagsOf(item, group, lang) {
 
 /* ---------- 3. Parts of the page ---------- */
 
-function thumb(page) {
+export function thumb(page) {
   const [surroundings, accent] = COMPONENT_THUMBS[page];
   return el(
     'svg',

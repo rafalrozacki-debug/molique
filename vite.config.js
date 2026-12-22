@@ -6,10 +6,11 @@ import posthtml from 'posthtml';
 import posthtmlInclude from 'posthtml-include';
 import posthtmlExpressions from 'posthtml-expressions';
 import { viteStaticCopy } from 'vite-plugin-static-copy';
-import { componentCount, sectionOf } from './tools/site-nav.data.js';
+import { COMPONENTS, componentCount, sectionOf } from './tools/site-nav.data.js';
 import { addDocFrame } from './tools/site-doc-frame.js';
 import { addComponentIndex } from './tools/site-component-index.js';
 import { addClassIndex } from './tools/site-class-index.js';
+import { CSS_WEIGHT, addHomeParts } from './tools/site-home.js';
 
 // __dirname nie istnieje w ESM ("type": "module") - odtwarzamy z import.meta.url.
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -239,6 +240,7 @@ function computeI18nLocals(filename) {
     __isDe: locale === 'de',
     // "61 komponentow" - liczone z danych nawigacji, razem z odmiana.
     __componentCount: componentCount(locale),
+    __groupCount: COMPONENTS.length,
     __altPl: altPl,
     __altEn: hasEn ? altEnFile : altPl,
     __altDe: hasDe ? altDeFile : altPl,
@@ -269,6 +271,9 @@ function markActiveNav({ __page: page }) {
   return (tree) =>
     tree.match({ attrs: { 'data-nav': true } }, (node) => {
       const { 'data-nav': item, ...attrs } = node.attrs;
+      // "Narzedzia" to miejsce na stronie glownej. Z niej samej sama kotwica:
+      // pelny adres modul wzialby za biezaca strone i podswietlil na stale.
+      if (item === 'tools' && page === 'index') attrs.href = attrs.href.slice(attrs.href.indexOf('#'));
       if (item === section) {
         attrs.class = `${attrs.class} is-active`;
         // "page" tylko wtedy, gdy link prowadzi dokladnie tutaj.
@@ -291,6 +296,14 @@ function addMainAnchor() {
     });
     return tree;
   };
+}
+
+// Animacje ikon to osobny arkusz (108 KB), a uzywa ich kilka stron z prawie
+// trzystu. Reszta go nie laduje: LCP strony glownej krotszy o 0,15 s. Na gotowym
+// HTML-u, bo przyklady w spisie klas sa w drzewie posthtml zwyklym tekstem.
+function dropUnusedIconAnim(html) {
+  if (/ class="[^"]*\bicon-anim/.test(html)) return html;
+  return html.replace(/ *<link rel="stylesheet" href="css\/molique-style-icon-anim\.css[^>]*>\n?/, '');
 }
 
 // Mini-plugin: rozwija <include src="partials/…"> w czasie builda (posthtml +
@@ -322,6 +335,8 @@ function moliqueInclude() {
           __componentVarsCount: VARS_COUNTS.component,
           __inputVarsCount: VARS_COUNTS.input,
           __darkOverrideCount: VARS_COUNTS.darkOverrides,
+          // Waga CSS przed i po PurgeCSS, patrz tools/measure-css-weight.mjs.
+          __cssWeight: CSS_WEIGHT,
           ...computeI18nLocals(ctx.filename),
         };
         const result = await posthtml([
@@ -337,11 +352,12 @@ function moliqueInclude() {
           addDocFrame(locals),
           addComponentIndex(locals),
           addClassIndex(locals),
+          addHomeParts(locals),
           addMainAnchor(),
         ]).process(html, {
           from: ctx.filename,
         });
-        return result.html;
+        return dropUnusedIconAnim(result.html);
       },
     },
   };

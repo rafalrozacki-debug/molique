@@ -1,6 +1,7 @@
 /**
  * molique.dev - the built site (_site/): what search engines read, the shared
  * frame of the pages, the component index and the class list with their search,
+ * the home page with its demos and the weight of the CSS it shows,
  * links that lead somewhere, and no content pushed off a phone screen.
  *
  * Run `npm run build` first. The search and the overflow need Playwright (see
@@ -209,13 +210,47 @@ check('the command palette index lists existing pages only',
       .map((href) => `${lang}: ${href}`);
   }));
 
+check('the sheet of icon animations is loaded where an icon is animated, and only there',
+  [...markup].flatMap(([file, html]) => {
+    const [animated, loaded] = [/ class="[^"]*\bicon-anim/.test(html), html.includes('css/molique-style-icon-anim.css')];
+    return animated === loaded ? [] : [`${file}: ${loaded ? 'loaded, not used' : 'used, not loaded'}`];
+  }));
+
+/* ---------- the home page: what the files say ---------- */
+
+const homes = LANGS.map((lang) => ({ lang, file: `index${lang === 'pl' ? '' : `.${lang}`}.html` }));
+
+const COUNTED = COMPONENTS.map(({ items }) => items.length).join();
+check(
+  'the home page shows every group of components with its number',
+  homes.flatMap(({ file }) => {
+    const [, list = ''] = markup.get(file).match(/<ul class="site-groups"[^>]*>([\s\S]*?)<\/ul>/) || [];
+    const shown = [...list.matchAll(/<strong>[^<]*<span>(\d+)<\/span>/g)].map(([, n]) => n).join();
+    return shown === COUNTED ? [] : [`${file}: ${shown || 'no groups'}, not ${COUNTED}`];
+  })
+);
+
+// Typed in once by measure-css-weight.mjs, so they grow old quietly: 277 KB stood
+// on the pages for a long time after the core had lost its icons.
+const weight = JSON.parse(fs.readFileSync(path.join(REPO, 'tools', 'css-weight.data.json'), 'utf8'));
+const SHEETS = { core: '', admin: '-admin', shop: '-shop', blog: '-blog', docs: '-docs' };
+const heavy = Object.entries(SHEETS).flatMap(([key, name]) => {
+  const now = fs.statSync(path.join(SITE, 'css', `molique-style${name}.css`)).size / 1000;
+  return Math.abs(now - weight[key]) > 3 ? [`molique-style${name}.css is ${now.toFixed(1)} KB, not ${weight[key]}: run node tools/measure-css-weight.mjs`] : [];
+});
+const WEIGHT_TEXT = `${weight.core} KB → ${weight.purged} KB`;
+for (const file of ['README.md', 'README.pl.md', 'README.de.md', 'llms.txt', 'docs-llms.html', 'docs-llms.en.html', 'docs-llms.de.html', 'download.html', 'download.en.html', 'download.de.html']) {
+  if (!fs.readFileSync(path.join(SITE, file), 'utf8').includes(WEIGHT_TEXT)) heavy.push(`${file} does not say ${WEIGHT_TEXT}`);
+}
+check('the pages, the READMEs and llms.txt give the current weight of the CSS', heavy);
+
 /* ---------- in a browser ---------- */
 
 let chromium;
 try {
   ({ chromium } = createRequire(import.meta.url)('playwright'));
 } catch {
-  console.log('SKIP  component search, class search and overflow: Playwright is not installed');
+  console.log('SKIP  component search, class search, home page and overflow: Playwright is not installed');
   process.exit(failed ? 1 : 0);
 }
 
@@ -352,6 +387,71 @@ for (const lang of LANGS) {
   await linked.close();
 }
 check('the class list finds a class by its name and a problem, and opens from the palette and at a category', lost);
+
+/* ---------- the home page: what can be chosen there ---------- */
+
+const unchosen = [];
+for (const { lang, file } of homes) {
+  const page = await browser.newPage({ viewport: { width: 360, height: 800 }, colorScheme: 'light' });
+  await page.route((url) => url.hostname !== '127.0.0.1', (route) => route.abort());
+  await page.goto(`http://127.0.0.1:${server.address().port}/${file}`, { waitUntil: 'load' });
+  if (!(await page.$('.site-home'))) {
+    unchosen.push(`${lang}: no home page in this build`);
+    await page.close();
+    continue;
+  }
+  // These choices are made of CSS alone. A class or a color that has its button but
+  // no rule in molique-site.css would do nothing, without any error.
+  const bad = await page.evaluate(() => {
+    const found = [];
+    const shown = (selector) => [...document.querySelectorAll(selector)].filter((el) => el.checkVisibility());
+    const each = (name, test) => document.getElementsByName(name).forEach((input) => {
+      input.checked = true;
+      const problem = test(input.value);
+      if (problem) found.push(`${name} "${input.value}": ${problem}`);
+    });
+    each('site-part', (value) => {
+      const about = shown('[data-about]').map((el) => el.dataset.about).join();
+      const framed = shown('[data-part]').filter((el) => getComputedStyle(el).outlineStyle === 'solid').map((el) => el.dataset.part);
+      return about !== value || !framed.length || framed.some((part) => part !== value) ? `describes ${about || 'nothing'}, frames ${framed.join() || 'nothing'}` : '';
+    });
+    each('site-demo', (value) => {
+      const demos = shown('[data-demo]').map((el) => el.dataset.demo).join();
+      return demos === `${value},${value}` ? '' : `shows ${demos || 'nothing'}`;
+    });
+    each('site-color', () => {
+      const code = shown('[data-color]').map((el) => el.textContent).join('');
+      const root = getComputedStyle(document.documentElement);
+      const wrong = ['--primary', '--primary-hover', '--primary-rgb'].filter((name) => !code.includes(`  ${name}: ${root.getPropertyValue(name).trim().toUpperCase()};`));
+      return wrong.length ? `${wrong.join()} on the page is not what the code says` : '';
+    });
+    const lit = document.querySelector('.navbar-menu .is-active');
+    if (lit) found.push(`the top bar marks "${lit.textContent.trim()}" as the current page`);
+    const table = document.querySelector('.site-show .table-wrapper');
+    if (table.scrollWidth > table.clientWidth) found.push(`the table is ${table.scrollWidth - table.clientWidth} px too wide for a phone`);
+    for (const label of shown('.site-show .stat-tile-label')) if (label.scrollWidth > label.clientWidth) found.push(`"${label.textContent}" is cut off on a phone`);
+    return found;
+  });
+  const bell = page.locator('.site-bell');
+  await bell.click();
+  if ((await bell.innerText()).trim() !== '4' || !(await bell.getAttribute('aria-label')).endsWith('4')) bad.push('the bell does not count');
+  await page.locator('#site-orders .table-sort').first().click();
+  const names = await page.locator('#site-orders tbody td:first-child').allInnerTexts();
+  if (names.join() !== [...names].sort((a, b) => a.localeCompare(b, lang)).join() || (await page.locator('#site-orders th').first().getAttribute('aria-sort')) !== 'ascending') bad.push(`the table does not sort: ${names.join(', ')}`);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const high = () => page.locator('.site-show-panel').evaluate((panel) => panel.offsetHeight);
+  const [full, word] = [await high(), names[2].split(' ')[0]];
+  await page.locator('.admin-topbar-search input').fill(word);
+  const left = await page.locator('#site-orders tr:visible').count();
+  if (left !== 2 || (await high()) !== full) bad.push(`searching the table for "${word}" leaves ${left} rows with the header, the panel is ${await high()} px high, not ${full}`);
+  await page.locator('.site-client-toggle').click();
+  if (await page.locator('.site-news .skeleton').first().isVisible()) bad.push('the skeleton stays when the content is there');
+  await page.locator('.site-toast-show').click();
+  if (!(await page.waitForSelector('.toast-container .toast', { timeout: 5000 }).catch(() => null))) bad.push('the button shows no notification');
+  unchosen.push(...bad.map((line) => `${lang}: ${line}`));
+  await page.close();
+}
+check('the home page: every choice does what it says, and the demos work', unchosen);
 
 /* ---------- overflow on phones ---------- */
 
