@@ -32,7 +32,7 @@ sugestia - przed uznaniem zmiany za skończoną, przejdź ją całą.
 | 8 | `src/docs-roadmap.html` (PL/EN/DE) | gdy zmiana zamyka istniejący punkt roadmapy (usuń go, zaktualizuj liczniki sekcji i sumę na górze) LUB rodzi nowy pomysł na przyszłość (dopisz) |
 | 9 | `src/changelog.html` (PL/EN/DE) | zawsze - patrz zasada wersjonowania niżej |
 | 10 | `src/index.html` (PL/EN/DE) | TYLKO dla zmian "na afiszu" (nowa strona, duży nowy moduł jak JIT/CLI). Pojedynczy komponent tego nie dostaje. |
-| 11 | `tools/site-nav.data.js` (PL/EN/DE naraz) i link w `partials/docs-sidebar.html` / `partials/examples-sidebar.html` | TYLKO przy nowej stronie (nie przy dopisce do istniejącej). **Bramka:** `tools/gen-site-nav.js` przerywa build, gdy strony z `src/` nie ma w nawigacji albo nawigacja wskazuje plik, którego brakuje w którymś języku. Z tych danych powstaje indeks palety `Ctrl K`. Nowa strona komponentu potrzebuje też rysunku i klas do szukania, patrz „Spis komponentów” niżej |
+| 11 | `tools/site-nav.data.js` (PL/EN/DE naraz) | TYLKO przy nowej stronie (nie przy dopisce do istniejącej). **Bramka:** `tools/gen-site-nav.js` przerywa build, gdy strony z `src/` nie ma w nawigacji albo nawigacja wskazuje plik, którego brakuje w którymś języku. Z tych danych powstaje indeks palety `Ctrl K`. Nowa strona komponentu potrzebuje też rysunku i klas do szukania, patrz „Spis komponentów” niżej |
 
 ## Rama strony dokumentacji i komponentu (`<main class="site-doc">`)
 
@@ -67,8 +67,8 @@ Wstecz/Dalej i pasek nad kodem z `.btn-copy`. Wygląd siedzi w `site/molique-sit
 - Demo potrzebujące całego okna (panel admina) stoi w `iframe srcdoc`:
   `src/partials/demo-admin-layout.html`. Drugi `h1` w demie zamień na `h2`
   z tym samym wyglądem, `test:site` liczy je na stronie.
-- Starą ramę mają już tylko `docs-roadmap` i strony spoza dokumentacji. Partiale sidebarów i skrypt sidebara w `head.html` usuń dopiero,
-  gdy ostatnia z nich przejdzie na nową.
+- Partiali `docs-sidebar` i `examples-sidebar` już nie ma: listę stron rysuje
+  rama z `tools/site-nav.data.js`.
 
 ## Spis komponentów (`src/components.html`)
 
