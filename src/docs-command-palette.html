@@ -24,7 +24,7 @@
           <section>
             <h2 class="text-8 fw-bold mb-3">1. Wypróbuj</h2>
             <p class="text-muted mb-4">
-              Otwórz przyciskiem albo przez <kbd>Ctrl</kbd> + <kbd>K</kbd>. Wpisz „kontrahent”, a znajdziesz stronę po tagu. Wpisz „ko”, a po chwili dojdą wyniki udające odpowiedź serwera.
+              Otwórz przyciskiem. Skrót <kbd>Ctrl</kbd> + <kbd>K</kbd> otwiera tu prawdziwą paletę, którą przeszukasz całe molique. W demo wpisz „kontrahent”, a znajdziesz stronę po tagu. Wpisz „ko”, a po chwili dojdą wyniki udające odpowiedź serwera.
             </p>
             <div class="component-showcase mb-4">
               <div class="component-preview w-100 justify-content-center py-5">
@@ -34,7 +34,7 @@
                 </button>
               </div>
             </div>
-            <dialog class="command-palette" id="demoPalette" aria-label="Szukaj" data-command-palette-hotkey="k">
+            <dialog class="command-palette" id="demoPalette" aria-label="Szukaj">
               <div class="command-palette-header">
                 <svg class="icon" aria-hidden="true"><use href="img/icons-sprite.svg#ph-magnifying-glass"></use></svg>
                 <input class="command-palette-input" placeholder="Szukaj strony, akcji albo klienta...">
@@ -323,6 +323,8 @@ document.addEventListener('command:search', (e) =&gt; {
     </div>
 
     <!-- Skrypty -->
+<include src="partials/footer-slim.html"></include>
+
     <script src="js/molique-script.js?v={{ __version }}"></script>
     <script>
       // Stands in for a server: in a real project this is a fetch().
@@ -331,14 +333,15 @@ document.addEventListener('command:search', (e) =&gt; {
         { label: 'Koral Instalacje', meta: 'NIP 765-432-10-98', group: 'Klienci', href: '#' },
         { label: 'FV 12/2026 Kowalski', meta: '4 920,00 zł', group: 'Faktury', href: '#' },
       ];
-      document.addEventListener('command:search', (e) => {
+      const demoPalette = document.getElementById('demoPalette');
+      demoPalette.addEventListener('command:search', (e) => {
         const { query, respond } = e.detail;
         const term = query.toLowerCase();
         respond(new Promise((resolve) => {
           setTimeout(() => resolve(demoClients.filter((c) => c.label.toLowerCase().includes(term))), 350);
         }));
       });
-      document.addEventListener('command:select', (e) => {
+      demoPalette.addEventListener('command:select', (e) => {
         if (e.detail.value === 'theme') document.getElementById('theme-toggle')?.click();
         if (e.detail.result) e.preventDefault();
       });

@@ -6,6 +6,7 @@ import posthtml from 'posthtml';
 import posthtmlInclude from 'posthtml-include';
 import posthtmlExpressions from 'posthtml-expressions';
 import { viteStaticCopy } from 'vite-plugin-static-copy';
+import { sectionOf } from './tools/site-nav.data.js';
 
 // __dirname nie istnieje w ESM ("type": "module") - odtwarzamy z import.meta.url.
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -82,7 +83,10 @@ const input = Object.fromEntries(
 // a kompilacja SCSS i tools/build-packages.ps1 nadal celują w root repo.
 // dist zawiera paczki wydania (molique-*.zip) - kopiujemy je do buildu, bo
 // download.html linkuje do dist/molique-<wersja>.zip.
-const assetDirs = ['css', 'js', 'fonts', 'img', 'dist'];
+//
+// site/ to wyglad i zachowanie SAMEJ strony molique.dev. Lezy poza css/ i js/,
+// bo tamte foldery trafiaja do paczki npm i do ZIP-ow.
+const assetDirs = ['css', 'js', 'fonts', 'img', 'dist', 'site'];
 
 // Zasoby frameworka celowo nie są w grafie modułów Vite (dowozi je static-copy),
 // więc Vite informuje o każdym z nich "resolved at runtime". To zachowanie
@@ -223,6 +227,7 @@ function computeI18nLocals(filename) {
   const hasDe = existsSync(resolve(srcDir, `${base}.de.html`));
 
   return {
+    __page: base,
     __lang: locale,
     __langLabel: LOCALE_META[locale].label,
     __langFlag: LOCALE_META[locale].flag,
@@ -247,6 +252,39 @@ function computeI18nLocals(filename) {
     // "~X KB" na download.html/.en/.de, zanim download.js w ogole sie odpali.
     __prodSizeKb: PACKAGE_SIZES[locale]?.[''] ?? 0,
     __srcSizeKb: PACKAGE_SIZES[locale]?.['-src'] ?? 0,
+  };
+}
+
+// Aktywna pozycja w pasku gornym, liczona z nazwy pliku. Modul
+// molique-navbar-active.js porownuje cale adresy, wiec na stronie komponentu
+// (examples-tabs) nie podswietlilby "Komponentow". Przy okazji nic nie
+// przeskakuje po zaladowaniu skryptow, a bez JS tez widac, gdzie sie jest.
+function markActiveNav({ __page: page }) {
+  const section = sectionOf(page);
+  return (tree) =>
+    tree.match({ attrs: { 'data-nav': true } }, (node) => {
+      const { 'data-nav': item, ...attrs } = node.attrs;
+      if (item === section) {
+        attrs.class = `${attrs.class} is-active`;
+        // "page" tylko wtedy, gdy link prowadzi dokladnie tutaj.
+        attrs['aria-current'] = attrs.href.replace(/\.(en|de)$/, '') === page ? 'page' : 'true';
+      }
+      return { ...node, attrs };
+    });
+}
+
+// Cel linku "Przejdz do tresci" z partials/navbar.html: pierwszy <main> strony.
+function addMainAnchor() {
+  return (tree) => {
+    let done = false;
+    tree.match({ tag: 'main' }, (node) => {
+      if (!done) {
+        done = true;
+        node.attrs = { ...node.attrs, id: node.attrs?.id ?? 'main' };
+      }
+      return node;
+    });
+    return tree;
   };
 }
 
@@ -290,6 +328,8 @@ function moliqueInclude() {
           // przebiegu {{ __version }} dzialaloby wylacznie w partialach
           // (np. footer.html), nie w index.html/download.html bezposrednio.
           posthtmlExpressions({ locals }),
+          markActiveNav(locals),
+          addMainAnchor(),
         ]).process(html, {
           from: ctx.filename,
         });

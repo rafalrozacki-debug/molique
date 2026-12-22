@@ -1,0 +1,291 @@
+/**
+ * molique.dev - the look of the website itself
+ *
+ * Only what the framework does not have. Components (navbar, tables, tabs,
+ * accordion, dropdown, toast, command palette...) come from molique unchanged.
+ *
+ * This file lives outside css/ ON PURPOSE: everything in css/ goes into the npm
+ * package, and the bundles into the ZIPs, so the look of our website would end
+ * up in other people's projects.
+ *
+ * It all sits in @layer modules, so utility classes still win.
+ *
+ *  1. Site variables
+ *  2. Shared
+ *  3. Top bar (on top of .navbar)
+ *  4. Command palette
+ *  5. Footer
+ */
+
+@layer reset, base, layout, components, modules, utilities;
+
+@layer modules {
+  /* =========================================
+     1. SITE VARIABLES
+     ========================================= */
+  :root {
+    /* A solid plane of the brand color. NOT --primary: that one gets lighter in
+       the dark theme and white text on it stops being readable. */
+    --site-plane: #4F46E5;
+    --site-soft: color-mix(in srgb, var(--primary) 13%, var(--bg-surface));
+    --site-gutter: clamp(24px, 5vw, 72px);
+    --site-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+
+  /* =========================================
+     2. SHARED
+     ========================================= */
+  .site-wrap {
+    box-sizing: border-box;
+    max-width: 1344px;
+    margin-inline: auto;
+    padding-inline: var(--site-gutter);
+  }
+
+  /* A button on the brand plane: literals, because the background stays the
+     same in both themes. */
+  .site-btn-solid {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 56px;
+    padding-inline: 28px;
+    border: 1.5px solid #fff;
+    border-radius: calc(12px * var(--corner-radius-scale));
+    corner-shape: var(--corner-shape);
+    background: #fff;
+    color: #14162B;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: scale var(--transition-speed);
+
+    &:hover { scale: 1.03; }
+    &:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  }
+
+  /* =========================================
+     3. TOP BAR
+     ========================================= */
+  /* Without .navbar-sticky: that one hides the bar on scroll, and the sidebar
+     and the table of contents are pinned right under it. */
+  .site-navbar {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-index-fixed);
+    padding: 10px 0;
+    background: var(--bg-body);
+
+    .navbar-container { flex-wrap: nowrap; gap: 16px; padding-inline: 24px; }
+    .navbar-brand { flex: none; min-width: 196px; img { height: 32px; } }
+    .navbar-menu { gap: 2px; }
+    .navbar-item {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding-inline: 13px;
+      border-radius: calc(8px * var(--corner-radius-scale));
+      corner-shape: var(--corner-shape);
+      font-size: 0.875rem;
+
+      &:hover, &.is-active { background: var(--site-soft); }
+      &.is-active { font-weight: 600; }
+    }
+  }
+  /* Everything pinned below the bar reads its height from here. */
+  :root:has(.site-navbar) { --navbar-h: 65px; scroll-padding-top: 89px; }
+
+  .site-actions {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 14px;
+    min-width: 0;
+  }
+
+  .site-search {
+    display: flex;
+    flex: 0 1 340px;
+    align-items: center;
+    gap: 10px;
+    min-width: 44px;
+    height: 44px;
+    padding-inline: 13px;
+    border: 1px solid var(--border-color);
+    border-radius: calc(8px * var(--corner-radius-scale));
+    corner-shape: var(--corner-shape);
+    background: var(--bg-surface);
+    color: var(--text-muted);
+    font: 400 0.875rem var(--font-family-base);
+    white-space: nowrap;
+    cursor: pointer;
+
+    &:hover { border-color: var(--primary); }
+    .icon { flex: none; width: 17px; height: 17px; }
+    span { overflow: hidden; text-overflow: ellipsis; }
+    kbd {
+      margin-left: auto;
+      padding: 2px 7px;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      background: none;
+      box-shadow: none;
+      color: inherit;
+      font: 500 0.75rem var(--font-family-base);
+    }
+  }
+
+  .site-version {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 4px 14px;
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+
+    &:hover { color: var(--primary); }
+    .indicator { top: 13px; right: 0; translate: none; --indicator-ring-color: var(--bg-body); }
+  }
+
+  .site-github {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-inline: -8px;
+    color: var(--text-muted);
+
+    &:hover { color: var(--primary); }
+    .icon { width: 22px; height: 22px; }
+  }
+
+  @media (max-width: 1240px) {
+    .site-search kbd, .site-version, .site-github { display: none; }
+    .site-navbar .navbar-brand { min-width: 0; }
+  }
+  @media (max-width: 1080px) {
+    .site-search { flex: 0 0 44px; justify-content: center; padding: 0; span { display: none; } }
+  }
+  /* Between the phone and the full bar: five items, in German the longest,
+     plus the controls. The logo shrinks to its mark in the markup (<picture>). */
+  @media (min-width: 768px) and (max-width: 1080px) {
+    .site-navbar {
+      .navbar-container { gap: 10px; padding-inline: 16px; }
+      .navbar-item { padding-inline: clamp(8px, 1.2vw, 13px); }
+    }
+    .site-actions { gap: 8px; }
+    .site-navbar .language-switch-trigger > span:last-child { display: none; }
+  }
+  @media (max-width: 767px) {
+    .site-navbar .navbar-container { gap: 8px; padding-inline: 16px 8px; }
+    .site-actions { gap: 8px; }
+    .site-navbar .language-switch-trigger > span:last-child { display: none; }
+
+    .site-navbar .navbar-menu-offcanvas {
+      align-items: stretch;
+      /* Closed, the panel waits just past the edge of the screen: without this
+         its links would still take focus from the keyboard. */
+      visibility: hidden;
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.3s;
+
+      .navbar-item { min-height: 48px; font-size: 1rem; }
+    }
+    .site-navbar .navbar-offcanvas-toggle:checked ~ .navbar-menu-offcanvas { visibility: visible; }
+    /* ...and its shadow would reach onto the screen. */
+    .site-navbar .navbar-offcanvas-toggle:not(:checked) ~ .navbar-menu-offcanvas { box-shadow: none; }
+
+    /* The framework hides the checkbox completely, so the menu opened with a
+       finger only. Clipped instead, it takes focus and answers to Space. */
+    .site-navbar .navbar-offcanvas-toggle {
+      position: absolute;
+      display: block;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+
+      &:focus-visible ~ .navbar-toggle {
+        outline: var(--focus-ring-width) solid var(--primary);
+        border-radius: calc(8px * var(--corner-radius-scale));
+      }
+    }
+  }
+
+  @media (max-width: 359px) {
+    .site-navbar .navbar-container, .site-actions { gap: 4px; }
+    .site-navbar .language-switch-trigger { padding-inline: 8px; }
+  }
+
+  /* The part of the menu shown on phones only. */
+  .site-menu-more {
+    display: grid;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-color);
+  }
+  @media (min-width: 768px) {
+    .site-menu-more { display: none; }
+  }
+
+  /* =========================================
+     4. COMMAND PALETTE
+     ========================================= */
+  .site-palette {
+    --command-palette-width: 660px;
+
+    /* Class rows are lists of names next to whole sentences: both shrink. */
+    .command-palette-item-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .command-palette-item-meta { font-size: 0.8125rem; }
+  }
+
+  /* =========================================
+     5. FOOTER
+     ========================================= */
+  .site-footer {
+    background: var(--site-plane);
+    color: #fff;
+    a:not([class]) { color: #fff; }
+    /* The button is --primary, so on this plane only its outline shows. */
+    ~ .scroll-to-top { box-shadow: 0 0 0 1.5px rgb(255 255 255 / 0.7); }
+  }
+  .site-footer-main {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 36px 72px;
+    padding-block: 112px 104px;
+    code { padding: 0; background: none; color: inherit; font: 400 clamp(1.5rem, 4.4vw, 3.5rem)/1.2 var(--site-mono); letter-spacing: -0.03em; }
+  }
+  .site-footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 48px;
+    padding-block: 28px 44px;
+    border-top: 1px solid rgb(255 255 255 / 0.6);
+    font-size: 0.9375rem;
+
+    p { margin: 0; line-height: 1.6; }
+    nav { display: flex; flex-wrap: wrap; gap: 0 28px; }
+    nav a { display: inline-flex; align-items: center; min-height: 44px; }
+  }
+  .site-footer-slim {
+    border-top: 1px solid var(--border-color);
+    color: var(--text-muted);
+    .site-footer-links { padding-block: 20px; border: 0; a { color: inherit; &:hover { color: var(--primary); } } }
+  }
+  @media (max-width: 767px) {
+    .site-footer-main { padding-block: 72px 64px; }
+    /* The old page frame (.admin-layout) turns its sidebar into a bar fixed to
+       the bottom of a phone screen. It would cover the last links. */
+    .admin-layout ~ .site-footer-slim { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+  }
+}

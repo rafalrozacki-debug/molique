@@ -1,6 +1,7 @@
 /**
- * molique.dev - the built site (_site/): what search engines read, and no
- * content pushed off a phone screen.
+ * molique.dev - the built site (_site/): what search engines read, the shared
+ * frame of the pages, links that lead somewhere, and no content pushed off
+ * a phone screen.
  *
  * Run `npm run build` first. The overflow part needs Playwright (see
  * interactions.test.js); without it only the SEO part runs.
@@ -77,6 +78,57 @@ check('robots.txt does not block css/...?v= and js/...?v=',
 const sitemap = [...fs.readFileSync(path.join(SITE, 'sitemap.xml'), 'utf8').matchAll(/<loc>([^<]*)/g)].map((m) => m[1]);
 check('sitemap.xml lists every page',
   pages.filter((p) => !sitemap.includes(p.url)).map((p) => p.file));
+
+/* ---------- the shared frame and the links ---------- */
+
+// Comments and scripts out: the docs show markup in both.
+const markup = new Map(files.map((file) => [
+  file,
+  fs.readFileSync(path.join(SITE, file), 'utf8').replace(/<!--[\s\S]*?-->|<script[\s\S]*?<\/script>/g, ''),
+]));
+const count = (html, re) => (html.match(re) || []).length;
+
+check('every page has one top bar, one command palette and one footer',
+  pages.flatMap(({ file }) => {
+    const html = markup.get(file);
+    const found = [/<nav class="navbar site-navbar"/g, /<dialog[^>]* id="site-palette"/g, /<footer class="site-footer(-slim)?"/g]
+      .map((re) => count(html, re));
+    return found.every((n) => n === 1) ? [] : [`${file}: ${found.join(', ')}`];
+  }));
+
+const SECTION = /^(docs|examples-|builder|theme-editor|download|changelog|components)/;
+check('the top bar marks the current section',
+  pages.filter(({ file }) => {
+    const [bar] = markup.get(file).match(/<nav class="navbar site-navbar"[\s\S]*?<\/nav>/) || [''];
+    return count(bar, / aria-current="/g) !== (SECTION.test(file) ? 1 : 0);
+  }).map(({ file }) => file));
+
+// dist/*.zip are built for a release only, so a missing one is not a dead link.
+const leadsNowhere = (href) => {
+  const file = href.split(/[?#]/)[0].replace(/^\.?\//, '');
+  if (!file || /^([a-z][a-z0-9+.-]*:|\/\/|dist\/)/i.test(href)) return false;
+  return !markup.has(file + '.html') && !fs.existsSync(path.join(SITE, file));
+};
+const missingAnchor = (file, href) => {
+  const [address, id] = href.split('#');
+  if (!id || /^([a-z][a-z0-9+.-]*:|\/\/)/i.test(href)) return false;
+  const name = address.split('?')[0].replace(/^\.?\//, '');
+  const target = markup.get(name ? name + '.html' : address ? 'index.html' : file);
+  return target ? !target.includes(` id="${id}"`) : false;
+};
+check('no internal link leads nowhere, to a page or to a place on it',
+  [...markup].flatMap(([file, html]) =>
+    [...html.matchAll(/<a\s[^>]*?href="([^"]*)"/g)]
+      .filter(([, href]) => leadsNowhere(href) || missingAnchor(file, href))
+      .map(([, href]) => `${file}: ${href}`)));
+
+check('the command palette index lists existing pages only',
+  ['pl', 'en', 'de'].flatMap((lang) => {
+    const index = JSON.parse(fs.readFileSync(path.join(SITE, 'site', `palette.${lang}.json`), 'utf8'));
+    return [...index.groups.flatMap((group) => group.items.map(([href]) => href)), index.classes.page]
+      .filter(leadsNowhere)
+      .map((href) => `${lang}: ${href}`);
+  }));
 
 /* ---------- overflow on phones ---------- */
 

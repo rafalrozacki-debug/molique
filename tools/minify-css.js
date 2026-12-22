@@ -42,4 +42,17 @@ execFileSync(
   { cwd: root, stdio: 'inherit' }
 );
 
-console.log('minify-css: bundles in _site/css/ minified (--style=compressed)');
+// The website's own sheet: plain CSS, copied 1:1 from site/ just like the bundles.
+execFileSync(
+  process.execPath,
+  [
+    sassJs,
+    path.join(root, 'site', 'molique-site.css') + ':' + path.join(root, '_site', 'site', 'molique-site.css'),
+    '--style=compressed',
+    '--no-source-map',
+    '--quiet',
+  ],
+  { cwd: root, stdio: 'inherit' }
+);
+
+console.log('minify-css: bundles in _site/css/ and _site/site/ minified (--style=compressed)');

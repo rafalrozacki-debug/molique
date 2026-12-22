@@ -31,7 +31,7 @@ sugestia - przed uznaniem zmiany za skończoną, przejdź ją całą.
 | 8 | `src/docs-roadmap.html` (PL/EN/DE) | gdy zmiana zamyka istniejący punkt roadmapy (usuń go, zaktualizuj liczniki sekcji i sumę na górze) LUB rodzi nowy pomysł na przyszłość (dopisz) |
 | 9 | `src/changelog.html` (PL/EN/DE) | zawsze - patrz zasada wersjonowania niżej |
 | 10 | `src/index.html` (PL/EN/DE) | TYLKO dla zmian "na afiszu" (nowa strona, duży nowy moduł jak JIT/CLI). Pojedynczy komponent tego nie dostaje. |
-| 11 | Link w `partials/navbar.html` / `partials/docs-sidebar.html` (PL/EN/DE) | TYLKO przy nowej stronie (nie przy dopisce do istniejącej) |
+| 11 | `tools/site-nav.data.js` (PL/EN/DE naraz) i link w `partials/docs-sidebar.html` / `partials/examples-sidebar.html` | TYLKO przy nowej stronie (nie przy dopisce do istniejącej). **Bramka:** `tools/gen-site-nav.js` przerywa build, gdy strony z `src/` nie ma w nawigacji albo nawigacja wskazuje plik, którego brakuje w którymś języku. Z tych danych powstaje indeks palety `Ctrl K` |
 
 ## Kiedy wersjonować, a kiedy batchować
 
