@@ -104,6 +104,54 @@
           </div>
         </div>
       </section>
+
+      <!-- Panel auf halbem Bildschirm -->
+      <section>
+        <h2 id="panel-auf-halbem-bildschirm">Panel auf halbem Bildschirm</h2>
+        <p>
+          Zum Bearbeiten eines Datensatzes, ohne die Liste zu verlassen: Die andere
+          Hälfte der Seite bleibt sichtbar. Kopf und Fuß bleiben stehen, nur die Mitte
+          scrollt. Auf dem Handy kommt das Panel von unten und nimmt fast den ganzen
+          Bildschirm ein. Alle Optionen stehen in der
+          <a href="docs-interactive.de#panel-auf-halbem-bildschirm">Dokumentation</a>.
+        </p>
+
+        <div class="component-showcase">
+          <div class="component-preview w-100">
+            <button
+              class="btn btn-primary hover-spring"
+              onclick="document.getElementById('halfModal').showModal()"
+            >
+              Von rechts öffnen
+            </button>
+            <button
+              class="btn btn-secondary hover-spring ml-md-2 mt-2 mt-md-0"
+              onclick="document.getElementById('halfBottomModal').showModal()"
+            >
+              Von unten öffnen
+            </button>
+          </div>
+          <div class="component-code">
+            <button class="btn-copy">Kopieren</button>
+            <pre><code>&lt;dialog id="client" class="modal-dialog modal-half" closedby="closerequest"&gt;
+  &lt;form method="post"&gt;
+    &lt;div class="card"&gt;
+      &lt;div class="card-header"&gt;Kunde bearbeiten&lt;/div&gt;
+      &lt;div class="card-body"&gt;…&lt;/div&gt;
+      &lt;div class="card-footer d-flex gap-2 justify-content-end"&gt;
+        &lt;!-- schließt das Fenster, sendet nichts --&gt;
+        &lt;button formmethod="dialog" formnovalidate class="btn btn-outline-dark"&gt;Abbrechen&lt;/button&gt;
+        &lt;button class="btn btn-primary"&gt;Speichern&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/form&gt;
+&lt;/dialog&gt;
+
+&lt;!-- auf der unteren Hälfte --&gt;
+&lt;dialog class="modal-dialog modal-half modal-half-bottom"&gt;…&lt;/dialog&gt;</code></pre>
+          </div>
+        </div>
+      </section>
     </main>
 
     <!-- Demo-Modale -->
@@ -112,7 +160,7 @@
         <div
           class="card-header d-flex justify-content-between align-items-center"
         >
-          <h2 class="h5 m-0">Standard-Modal</h2>
+          <h2 class="text-5 fw-bold m-0">Standard-Modal</h2>
           <form method="dialog">
             <button class="modal-close-btn">&times;</button>
           </form>
@@ -144,6 +192,69 @@
       </div>
     </dialog>
 
+    <dialog id="halfModal" class="modal-dialog modal-half" closedby="closerequest" aria-label="Kunde bearbeiten">
+      <form>
+        <div class="card">
+          <div class="card-header d-flex justify-content-between align-items-center">
+            <h2 class="text-5 fw-bold m-0">Kunde bearbeiten</h2>
+            <button type="submit" formmethod="dialog" formnovalidate class="modal-close-btn" aria-label="Schließen">&times;</button>
+          </div>
+          <div class="card-body">
+            <div class="form-floating m-0">
+              <input class="input" id="halfF0" placeholder=" " value="Studio Nord">
+              <label for="halfF0">Firmenname</label>
+            </div>
+            <div class="form-floating m-0">
+              <input class="input" id="halfF1" placeholder=" " value="DE000000000">
+              <label for="halfF1">USt-IdNr.</label>
+            </div>
+            <div class="form-floating m-0">
+              <input class="input" id="halfF2" placeholder=" " value="Anna Müller">
+              <label for="halfF2">Ansprechperson</label>
+            </div>
+            <div class="form-floating m-0">
+              <input class="input" id="halfF3" placeholder=" " value="030 000000">
+              <label for="halfF3">Telefon</label>
+            </div>
+            <div class="form-floating m-0">
+              <input class="input" id="halfF4" placeholder=" " value="Waldweg 4">
+              <label for="halfF4">Straße und Hausnummer</label>
+            </div>
+            <div class="form-floating m-0">
+              <input class="input" id="halfF5" placeholder=" " value="Leipzig">
+              <label for="halfF5">Ort</label>
+            </div>
+            <div class="form-floating m-0">
+              <textarea class="input" id="halfNote" placeholder=" " rows="4"></textarea>
+              <label for="halfNote">Notizen</label>
+            </div>
+          </div>
+          <div class="card-footer d-flex gap-2 justify-content-end">
+            <button type="submit" formmethod="dialog" formnovalidate class="btn btn-outline-dark">Abbrechen</button>
+            <button type="submit" formmethod="dialog" class="btn btn-primary">Speichern</button>
+          </div>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="halfBottomModal" class="modal-dialog modal-half modal-half-bottom" aria-label="Änderungsverlauf">
+      <form>
+        <div class="card">
+          <div class="card-header d-flex justify-content-between align-items-center">
+            <h2 class="text-5 fw-bold m-0">Änderungsverlauf</h2>
+            <button type="submit" formmethod="dialog" formnovalidate class="modal-close-btn" aria-label="Schließen">&times;</button>
+          </div>
+          <div class="card-body">
+            <ul class="list-unstyled m-0 d-flex flex-column gap-2">
+              <li>Heute, 10:12: Telefonnummer geändert</li>
+              <li>Gestern, 15:40: neue Adresse</li>
+              <li>18.12.2026: Kunde angelegt</li>
+            </ul>
+          </div>
+        </div>
+      </form>
+    </dialog>
+
     <dialog id="confirmModal" class="modal-dialog modal-confirm">
       <div class="card border-0">
         <div class="card-body">
@@ -167,7 +278,7 @@
         <div
           class="card-header d-flex justify-content-between align-items-center"
         >
-          <h2 class="h5 m-0">Kleines Modal</h2>
+          <h2 class="text-5 fw-bold m-0">Kleines Modal</h2>
           <form method="dialog">
             <button class="modal-close-btn">&times;</button>
           </form>

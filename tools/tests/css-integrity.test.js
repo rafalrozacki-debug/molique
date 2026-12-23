@@ -25,6 +25,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -124,3 +125,34 @@ if (dead) {
   process.exit(1);
 }
 console.log(`PASS  ${checked} stylesheets, every animation resolves to a @keyframes in the same file`);
+
+/* ---------- classes that only our scripts write ---------- */
+/* PurgeCSS never sees them in a project's templates, so it throws their rules
+   away and the component loses its look, with no error anywhere. .otp-slots and
+   .password-strength went that way unnoticed until 1.8.12. What a script adds
+   has to be in purgecss.safelist.cjs. */
+const { runtime } = createRequire(import.meta.url)(path.join(ROOT, 'purgecss.safelist.cjs'));
+const isSafe = (name) =>
+  runtime.standard.includes(name) || [...(runtime.greedy || []), ...(runtime.deep || [])].some((re) => re.test(name));
+const styled = new Set();
+for (const rel of sheets.filter((name) => name.startsWith('css')))
+  for (const [, name] of stripComments(fs.readFileSync(path.join(ROOT, rel), 'utf8')).matchAll(/\.(-?[_a-zA-Z][\w-]*)/g)) styled.add(name);
+
+const scripts = ['js/molique-script.js', ...fs.readdirSync(path.join(ROOT, 'js', 'modules')).filter((f) => f.endsWith('.js')).map((f) => 'js/modules/' + f)];
+const lost = [];
+for (const rel of scripts) {
+  const js = stripComments(fs.readFileSync(path.join(ROOT, rel), 'utf8')).replace(/^\s*\/\/.*$/gm, '');
+  const written = new Set();
+  const take = (text) => text.split(/\s+/).forEach((name) => written.add(name));
+  for (const [, text] of js.matchAll(/className\s*=\s*['"`]([^'"`]+)['"`]/g)) take(text);
+  for (const [, text] of js.matchAll(/class="([^"$]+)"/g)) take(text);
+  for (const [, list] of js.matchAll(/classList\.(?:add|toggle)\(([^)]*)\)/g)) for (const [, name] of list.matchAll(/['"]([\w-]+)['"]/g)) take(name);
+  // A class kept in a constant: const BOX = 'password-strength';
+  for (const [, name] of js.matchAll(/const [A-Z][A-Z_]* = '([a-z][\w-]*)';/g)) take(name);
+  for (const name of written) if (styled.has(name) && !isSafe(name)) lost.push(`${rel}: .${name}`);
+}
+if (lost.length) {
+  console.log('FAIL  classes our scripts add, missing from purgecss.safelist.cjs:\n  ' + lost.join('\n  '));
+  process.exit(1);
+}
+console.log(`PASS  ${scripts.length} scripts, every styled class they add is in the PurgeCSS safelist`);

@@ -422,9 +422,22 @@ document.addEventListener('DOMContentLoaded', () => {
   // =========================================
   // 3. ZAMYKANIE MODALI W TŁO
   // =========================================
+  // Two exceptions, both since 1.8.12:
+  // - a press that began INSIDE the window. Selecting text in a field and
+  //   letting go outside it ends in a click on the dialog itself, and used to
+  //   close the window with everything typed in it;
+  // - the native closedby attribute. "closerequest" (Esc and buttons only) is
+  //   what a window with a long form wants; browsers respect it for their own
+  //   closing, so this one has to as well.
   document.querySelectorAll('dialog.modal-dialog').forEach(modal => {
+    let pressedInside = false;
+    modal.addEventListener('mousedown', (e) => { pressedInside = e.target !== modal; });
     modal.addEventListener('click', (e) => {
-      if (e.target === modal) modal.close();
+      const dragged = pressedInside;
+      pressedInside = false;
+      if (e.target !== modal || dragged) return;
+      if (['closerequest', 'none'].includes(modal.getAttribute('closedby'))) return;
+      modal.close();
     });
   });
 

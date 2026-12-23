@@ -356,6 +356,11 @@ export const DESCRIPTIONS = {
     en: 'A narrow panel that slides in from the side or the bottom.',
     de: 'Ein schmales Panel, das seitlich oder von unten einfährt.',
   },
+  'modal-half': {
+    pl: 'Panel na pół ekranu, z boku albo od dołu.',
+    en: 'A half-screen panel, from the side or the bottom.',
+    de: 'Ein Panel auf halbem Bildschirm, von der Seite oder von unten.',
+  },
   'nav-filters': {
     pl: 'Filtry portfolio.',
     en: 'Portfolio filters.',

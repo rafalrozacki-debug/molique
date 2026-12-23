@@ -383,7 +383,7 @@ check('the Lighthouse dials wait, wind up once and end as plain drawings, or sta
 const SEARCHES = {
   pl: {
     'zakładka': 'examples-tabs', tabela: 'examples-tables', karta: 'examples-cards', animacja: 'examples-icon-anim',
-    'usunąć': 'examples-modals', 'wysrodkowac': 'examples-layout', 'przeciągnij': 'examples-sortable-list', 'brak danych': 'examples-empty-states',
+    'usunąć': 'examples-modals', 'panel boczny': 'examples-modals', 'wysrodkowac': 'examples-layout', 'przeciągnij': 'examples-sortable-list', 'brak danych': 'examples-empty-states',
     'do góry': 'examples-misc-widgets', formularze: 'examples-switches', zadania: 'examples-data-rows', 'galeria zdjęć': 'examples-lightbox', tagi: 'examples-forms-basics', 'odhaczanie': 'examples-data-rows',
     '.row-title': 'examples-data-rows', 'tab-pane': 'examples-tabs', '.grid-cols-4': 'examples-layout', '.command-palette-item': 'docs-command-palette',
   },

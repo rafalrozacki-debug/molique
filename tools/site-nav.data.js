@@ -490,7 +490,7 @@ export const COMPONENTS = [
         page: 'examples-modals',
         selector: '.modal-dialog',
         title: { pl: 'Modale', en: 'Modals', de: 'Modale' },
-        tags: { pl: 'dialog popup okno okna potwierdz usun usuwani', en: 'dialog popup window confirm delete', de: 'dialog popup fenster bestatig losch' },
+        tags: { pl: 'dialog popup okno okna potwierdz usun usuwani panel boczny drawer edycj', en: 'dialog popup window confirm delete side panel drawer edit', de: 'dialog popup fenster bestatig losch panel seitenpanel drawer bearbeit' },
       },
       {
         page: 'examples-toasts',

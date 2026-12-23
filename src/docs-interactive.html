@@ -124,7 +124,8 @@
                 <th scope="row">Zamknięcie kliknięciem w tło</th>
                 <td>
                   Obsługuje <code>molique-script.js</code> globalnie, dla
-                  każdego modala na stronie.
+                  każdego modala na stronie. Wyłącza to atrybut
+                  <code>closedby="closerequest"</code> (od 1.8.12).
                 </td>
               </tr>
               <tr>
@@ -178,6 +179,14 @@
                   Panel boczny na desktopie, a na telefonie panel wysuwany
                   od dołu (bottom sheet). Ten sam markup.
                 </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.modal-half</code></th>
+                <td>Panel na pół ekranu, z prawej, a na telefonie od dołu.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.modal-half-bottom</code></th>
+                <td>Razem z <code>.modal-half</code>: panel na dolnej połowie.</td>
               </tr>
               <tr>
                 <th scope="row"><code>.modal-confirm</code></th>
@@ -238,6 +247,49 @@
               Otwórz modal
             </button>
           </div>
+        </div>
+
+        <h3 id="panel-na-pol-ekranu">Panel na pół ekranu</h3>
+        <p>
+          <code>.modal-half</code> (od 1.8.12) dodany do <code>.modal-dialog</code>
+          zajmuje prawą połowę okna, a z <code>.modal-half-bottom</code> dolną. Budowa
+          jest taka sama jak w zwykłym modalu: <code>.card</code> z nagłówkiem, treścią
+          i stopką. Przewija się tylko treść, także gdy <code>&lt;form&gt;</code>
+          obejmuje całą kartę. Na telefonie oba warianty wysuwają się od dołu
+          i zostawiają nad sobą wąski pasek strony.
+        </p>
+        <p>
+          Inną szerokość albo wysokość ustawisz na oknie: <code>--modal-half-size: 60%</code>.
+          Na tablecie panel z boku ma co najmniej 30rem, żeby formularz się zmieścił.
+          Działający przykład jest w <a href="examples-modals#panel-na-pol-ekranu">przykładach</a>.
+        </p>
+        <div class="component-code">
+          <button class="btn-copy">Kopiuj</button>
+          <pre><code>&lt;dialog id="klient" class="modal-dialog modal-half" closedby="closerequest"&gt;
+  &lt;form method="post"&gt;
+    &lt;div class="card"&gt;
+      &lt;div class="card-header"&gt;Edycja klienta&lt;/div&gt;
+      &lt;div class="card-body"&gt;…&lt;/div&gt;
+      &lt;div class="card-footer d-flex gap-2 justify-content-end"&gt;
+        &lt;!-- zamyka okno, niczego nie wysyła --&gt;
+        &lt;button formmethod="dialog" formnovalidate class="btn btn-outline-dark"&gt;Anuluj&lt;/button&gt;
+        &lt;button class="btn btn-primary"&gt;Zapisz&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/form&gt;
+&lt;/dialog&gt;
+
+&lt;!-- na dolnej połowie --&gt;
+&lt;dialog class="modal-dialog modal-half modal-half-bottom"&gt;…&lt;/dialog&gt;</code></pre>
+        </div>
+        <div class="site-doc-note">
+          <h3>Formularz? Dodaj <code>closedby="closerequest"</code></h3>
+          <p>
+            Kliknięcie obok okna je zamyka. Przy panelu z formularzem łatwo zrobić
+            to niechcący, bo przyciemniona jest cała druga połowa. Z atrybutem
+            <code>closedby="closerequest"</code> okno zamykają tylko przyciski
+            i <kbd>Esc</kbd>. Działa na każdym <code>.modal-dialog</code>.
+          </p>
         </div>
       </section>
 

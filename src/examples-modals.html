@@ -104,6 +104,53 @@
           </div>
         </div>
       </section>
+
+      <!-- Panel na pół ekranu -->
+      <section>
+        <h2 id="panel-na-pol-ekranu">Panel na pół ekranu</h2>
+        <p>
+          Do edycji rekordu bez wychodzenia z listy: druga połowa strony zostaje
+          widoczna. Nagłówek i stopka stoją w miejscu, a przewija się tylko środek.
+          Na telefonie panel wysuwa się od dołu i zajmuje prawie cały ekran.
+          Wszystkie opcje opisuje <a href="docs-interactive#panel-na-pol-ekranu">dokumentacja</a>.
+        </p>
+
+        <div class="component-showcase">
+          <div class="component-preview w-100">
+            <button
+              class="btn btn-primary hover-spring"
+              onclick="document.getElementById('halfModal').showModal()"
+            >
+              Otwórz z prawej
+            </button>
+            <button
+              class="btn btn-secondary hover-spring ml-md-2 mt-2 mt-md-0"
+              onclick="document.getElementById('halfBottomModal').showModal()"
+            >
+              Otwórz od dołu
+            </button>
+          </div>
+          <div class="component-code">
+            <button class="btn-copy">Kopiuj</button>
+            <pre><code>&lt;dialog id="klient" class="modal-dialog modal-half" closedby="closerequest"&gt;
+  &lt;form method="post"&gt;
+    &lt;div class="card"&gt;
+      &lt;div class="card-header"&gt;Edycja klienta&lt;/div&gt;
+      &lt;div class="card-body"&gt;…&lt;/div&gt;
+      &lt;div class="card-footer d-flex gap-2 justify-content-end"&gt;
+        &lt;!-- zamyka okno, niczego nie wysyła --&gt;
+        &lt;button formmethod="dialog" formnovalidate class="btn btn-outline-dark"&gt;Anuluj&lt;/button&gt;
+        &lt;button class="btn btn-primary"&gt;Zapisz&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/form&gt;
+&lt;/dialog&gt;
+
+&lt;!-- na dolnej połowie --&gt;
+&lt;dialog class="modal-dialog modal-half modal-half-bottom"&gt;…&lt;/dialog&gt;</code></pre>
+          </div>
+        </div>
+      </section>
     </main>
 
     <!-- Modale demonstracyjne -->
@@ -112,7 +159,7 @@
         <div
           class="card-header d-flex justify-content-between align-items-center"
         >
-          <h2 class="h5 m-0">Standardowy Modal</h2>
+          <h2 class="text-5 fw-bold m-0">Standardowy Modal</h2>
           <form method="dialog">
             <button class="modal-close-btn">&times;</button>
           </form>
@@ -144,6 +191,69 @@
       </div>
     </dialog>
 
+    <dialog id="halfModal" class="modal-dialog modal-half" closedby="closerequest" aria-label="Edycja klienta">
+      <form>
+        <div class="card">
+          <div class="card-header d-flex justify-content-between align-items-center">
+            <h2 class="text-5 fw-bold m-0">Edycja klienta</h2>
+            <button type="submit" formmethod="dialog" formnovalidate class="modal-close-btn" aria-label="Zamknij">&times;</button>
+          </div>
+          <div class="card-body">
+            <div class="form-floating m-0">
+              <input class="input" id="halfF0" placeholder=" " value="Pracownia Nord">
+              <label for="halfF0">Nazwa firmy</label>
+            </div>
+            <div class="form-floating m-0">
+              <input class="input" id="halfF1" placeholder=" " value="525-000-00-00">
+              <label for="halfF1">NIP</label>
+            </div>
+            <div class="form-floating m-0">
+              <input class="input" id="halfF2" placeholder=" " value="Anna Nowak">
+              <label for="halfF2">Osoba do kontaktu</label>
+            </div>
+            <div class="form-floating m-0">
+              <input class="input" id="halfF3" placeholder=" " value="600 100 200">
+              <label for="halfF3">Telefon</label>
+            </div>
+            <div class="form-floating m-0">
+              <input class="input" id="halfF4" placeholder=" " value="Leśna 4">
+              <label for="halfF4">Ulica i numer</label>
+            </div>
+            <div class="form-floating m-0">
+              <input class="input" id="halfF5" placeholder=" " value="Białystok">
+              <label for="halfF5">Miejscowość</label>
+            </div>
+            <div class="form-floating m-0">
+              <textarea class="input" id="halfNote" placeholder=" " rows="4"></textarea>
+              <label for="halfNote">Uwagi</label>
+            </div>
+          </div>
+          <div class="card-footer d-flex gap-2 justify-content-end">
+            <button type="submit" formmethod="dialog" formnovalidate class="btn btn-outline-dark">Anuluj</button>
+            <button type="submit" formmethod="dialog" class="btn btn-primary">Zapisz</button>
+          </div>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="halfBottomModal" class="modal-dialog modal-half modal-half-bottom" aria-label="Historia zmian">
+      <form>
+        <div class="card">
+          <div class="card-header d-flex justify-content-between align-items-center">
+            <h2 class="text-5 fw-bold m-0">Historia zmian</h2>
+            <button type="submit" formmethod="dialog" formnovalidate class="modal-close-btn" aria-label="Zamknij">&times;</button>
+          </div>
+          <div class="card-body">
+            <ul class="list-unstyled m-0 d-flex flex-column gap-2">
+              <li>Dziś, 10:12: zmiana numeru telefonu</li>
+              <li>Wczoraj, 15:40: nowy adres</li>
+              <li>18.12.2026: klient dodany</li>
+            </ul>
+          </div>
+        </div>
+      </form>
+    </dialog>
+
     <dialog id="confirmModal" class="modal-dialog modal-confirm">
       <div class="card border-0">
         <div class="card-body">
@@ -167,7 +277,7 @@
         <div
           class="card-header d-flex justify-content-between align-items-center"
         >
-          <h2 class="h5 m-0">Mały Modal</h2>
+          <h2 class="text-5 fw-bold m-0">Mały Modal</h2>
           <form method="dialog">
             <button class="modal-close-btn">&times;</button>
           </form>

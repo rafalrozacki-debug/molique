@@ -4078,6 +4078,17 @@ export const CATEGORIES = [
         tags: ['modal', 'mobile'],
       },
       {
+        id: 'modal-half',
+        classes: [['.modal-half', '.modal-half-bottom']],
+        desc: {
+          pl: 'Panel na pół ekranu (od 1.8.12), razem z <code>.modal-dialog</code>: z prawej, a z <code>.modal-half-bottom</code> od dołu. Na telefonie zawsze od dołu, na prawie cały ekran. Przewija się tylko <code>.card-body</code>. Rozmiar: <code>--modal-half-size</code>. Przy formularzu dodaj <code>closedby="closerequest"</code>, wtedy kliknięcie obok nie zamyka okna.',
+          en: 'A half-screen panel (since 1.8.12), together with <code>.modal-dialog</code>: from the right, with <code>.modal-half-bottom</code> from the bottom. On a phone always from the bottom, over almost the whole screen. Only <code>.card-body</code> scrolls. Size: <code>--modal-half-size</code>. With a form add <code>closedby="closerequest"</code>, then a click next to the window does not close it.',
+          de: 'Ein Panel auf halbem Bildschirm (seit 1.8.12), zusammen mit <code>.modal-dialog</code>: von rechts, mit <code>.modal-half-bottom</code> von unten. Auf dem Handy immer von unten, fast über den ganzen Bildschirm. Nur <code>.card-body</code> scrollt. Größe: <code>--modal-half-size</code>. Bei einem Formular <code>closedby="closerequest"</code> hinzufügen, dann schließt ein Klick daneben das Fenster nicht.',
+        },
+        demo: '-',
+        tags: ['modal', 'mobile', 'form'],
+      },
+      {
         id: 'modal-confirm',
         classes: [['.modal-confirm', '.modal-confirm-icon']],
         desc: {

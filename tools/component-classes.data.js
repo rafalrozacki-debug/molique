@@ -94,7 +94,7 @@ export const COMPONENT_CLASSES = {
   'examples-switches': ['form-switch', 'form-switch-input', 'form-switch-label', 'grid-expand', 'grid-expand-unchecked'],
 
   /* Dialogs and messages */
-  'examples-modals': ['modal-dialog', 'modal-confirm', 'modal-context', 'modal-action-btn', 'modal-fallback'],
+  'examples-modals': ['modal-dialog', 'modal-confirm', 'modal-context', 'modal-half', 'modal-action-btn', 'modal-fallback'],
   'examples-toasts': ['toast-container', 'toast-stack', 'toast-progress', 'is-closing', 'data-sound-toggle'],
   'examples-tooltips': ['tooltip-element', 'tooltip-element-bottom', 'tooltip-element-start', 'tooltip-element-wide', 'tooltip-popover'],
   'examples-context-menu': ['popover-context', 'popover-action-btn', 'is-flipped'],
