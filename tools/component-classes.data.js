@@ -54,7 +54,7 @@ export const COMPONENT_CLASSES = {
   /* Buttons and cards */
   'examples-buttons': [
     'btn', 'btn-secondary', 'btn-success', 'btn-warning', 'btn-info', 'btn-dark', 'btn-light', 'btn-outline-primary', 'btn-xs', 'btn-icon',
-    'btn-group', 'btn-action', 'btn-action-group', 'btn-glow', 'btn-glass', 'btn-3d', 'btn-shine', 'btn-gradient', 'btn-stacked', 'btn-is-loading',
+    'btn-group', 'btn-action', 'btn-action-group', 'btn-glow', 'btn-glass', 'btn-3d', 'btn-shine', 'btn-gradient', 'btn-stacked', 'btn-expand', 'btn-is-loading',
   ],
   'examples-badges': ['badge'],
   'examples-alerts': ['alert'],
@@ -82,14 +82,14 @@ export const COMPONENT_CLASSES = {
   'examples-empty-states': ['empty-state'],
 
   /* Forms */
-  'examples-forms-basics': ['input', 'input-sm', 'form-floating', 'feedback-invalid', 'textarea-expandable', 'data-mask', 'tag-input'],
+  'examples-forms-basics': ['input', 'input-sm', 'form-floating', 'feedback-invalid', 'textarea-expandable', 'data-mask', 'tag-input', 'email-suggest'],
   'examples-checkboxes-radio': ['form-check', 'form-check-input', 'form-pill'],
   'examples-input-groups': ['input-group', 'input-range'],
   'examples-file-upload': ['file-upload', 'file-upload-icon', 'file-upload-name'],
   'examples-select': [
     'select-search', 'select-search-trigger', 'select-search-menu', 'select-search-input', 'select-search-list', 'select-search-option',
     'is-selected', 'custom-select', 'custom-select-pills', 'custom-select-dropdown', 'custom-select-search', 'custom-select-list',
-    'custom-select-category', 'custom-select-option', 'icon-chevron', 'search-icon',
+    'custom-select-category', 'custom-select-option', 'icon-chevron', 'search-icon', 'avatar', 'person',
   ],
   'examples-switches': ['form-switch', 'form-switch-input', 'form-switch-label', 'grid-expand', 'grid-expand-unchecked'],
 

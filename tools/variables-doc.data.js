@@ -294,6 +294,8 @@ export const COMPONENT = {
 
   '--_modal-half-away':     ['Panel na pół ekranu', 'internal', 'Skąd wjeżdża <code>.modal-half</code>: z prawej na komputerze, od dołu na telefonie i w <code>.modal-half-bottom</code>. Przy ograniczonym ruchu znika.'],
 
+  '--_btn-expand-size':     ['Przyciski', 'internal', 'Bok zwiniętego <code>.btn-expand</code>: <code>--btn-expand-size</code> albo 44px. Z niego liczy się też odstęp za tekstem.'],
+  '--_avatar-size':         ['Awatar', 'internal', 'Średnica <code>.avatar</code>: <code>--avatar-size</code> albo 36px. Z niej liczy się wielkość inicjałów.'],
   '--_tag-extra':           ['Pole na tagi', 'internal', 'O ile pastylka jest wyższa od linii tekstu, 6px. Rama <code>.tag-input</code> oddaje tyle w paddingu, więc z jednym wierszem ma wysokość zwykłego pola.'],
 
   '--_gallery-gap':         ['Galeria', 'internal', 'Odstęp między kafelkami <code>.gallery-grid</code>: <code>--gallery-gap</code> albo 8px. Potrzebny też do policzenia, ile zajmuje połowa siatki.'],
@@ -363,6 +365,10 @@ export const INPUT = {
   '--gallery-min':           ['Galeria', 'Najmniejsza szerokość kafelka w <code>.gallery-grid</code>, domyślnie <code>10rem</code> (od 1.8.12). Z niej wynika liczba kolumn, a poniżej dwóch siatka nie schodzi.'],
   '--gallery-ratio':         ['Galeria', 'Kadr <code>.gallery-tile</code>, domyślnie <code>4 / 3</code>. Na przykład <code>1</code> daje kwadraty.'],
   '--gallery-gap':           ['Galeria', 'Odstęp między kafelkami <code>.gallery-grid</code>, domyślnie 8px.'],
+  '--btn-expand-size':       ['Przyciski', 'Bok zwiniętego <code>.btn-expand</code>, domyślnie 44px (od 1.8.12).'],
+  '--avatar-size':           ['Awatar', 'Średnica <code>.avatar</code>, domyślnie 36px (od 1.8.12). Można ustawić na rodzicu, na przykład na całej liście. Inicjały rosną razem z nią.'],
+  '--avatar-bg':             ['Awatar', 'Tło pod inicjałami, domyślnie jasny odcień <code>--primary</code> (od 1.8.12). Ustawiając własny kolor, ustaw też <code>--avatar-color</code>.'],
+  '--avatar-color':          ['Awatar', 'Kolor inicjałów, domyślnie <code>--text-main</code> (od 1.8.12).'],
   '--checklist-padding':     ['Lista z odhaczaniem', 'Odstęp nad i pod pozycją <code>.checklist</code>, domyślnie 8px (od 1.8.12). Mniejsza wartość daje gęstszą listę. Na ekranie dotykowym wiersz i tak ma co najmniej 44px.'],
   '--skeleton-lines':        ['Szkielety', 'Ile linii tekstu rysuje jeden <code>.skeleton</code>, domyślnie 1 (od 1.7.64). Ustawiasz w <code>style</code> na elemencie: <code>style="--skeleton-lines: 3"</code> to akapit.'],
   '--skeleton-last-line':    ['Szkielety', 'Szerokość ostatniej linii akapitu, domyślnie <code>60%</code>. Przy jednej linii nie działa - pojedyncza linia zostaje pełna.'],

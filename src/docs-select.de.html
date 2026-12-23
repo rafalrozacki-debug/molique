@@ -159,6 +159,139 @@
           <pre><code>const hidden = document.querySelector('#kunde-id');
 MoliqueSelectSearch.setValue(hidden, '2');</code></pre>
         </div>
+
+        <h3 id="personenauswahl">Auswahl einer Person</h3>
+        <p>
+          Seit v1.8.12. Dasselbe Select, in jeder Option mit Foto oder Initialen, Name und
+          Zusatz. Die gewählte Person erscheint samt Foto im Feld. Gesucht wird nach Vor- und
+          Nachname in beliebiger Reihenfolge, nach Initialen und nach dem Zusatz.
+        </p>
+        <div class="component-showcase">
+          <div class="component-preview d-block bg-surface">
+            <div style="max-width: 420px">
+              <p class="fw-bold mb-2" id="person-demo-label">Wer kümmert sich darum</p>
+              <div class="select-search">
+                <button type="button" class="input select-search-trigger" id="person-demo-button"
+                        popovertarget="person-demo-menu" aria-labelledby="person-demo-label person-demo-button">
+                  <span style="color: var(--text-muted)">Person wählen…</span>
+                </button>
+
+                <div class="select-search-menu" popover id="person-demo-menu">
+                  <input type="text" class="input select-search-input" placeholder="Person suchen…" aria-label="Person suchen">
+                  <div class="select-search-list">
+                    <div class="select-search-option" data-value="">
+                      <span class="person">
+                        <span class="avatar avatar-empty" aria-hidden="true"></span>
+                        <span class="person-name">Nicht zugewiesen</span>
+                      </span>
+                    </div>
+                    <div class="select-search-option" data-value="7">
+                      <span class="person">
+                        <img class="avatar" src="site/photos/woman-200.webp" alt="">
+                        <span class="person-name">Anna Schmidt <small class="person-note">Bauleiterin</small></span>
+                      </span>
+                    </div>
+                    <div class="select-search-option" data-value="8">
+                      <span class="person">
+                        <span class="avatar" aria-hidden="true">PW</span>
+                        <span class="person-name">Peter Wagner <small class="person-note">Kolonne 2</small></span>
+                      </span>
+                    </div>
+                    <div class="select-search-option" data-value="9">
+                      <span class="person">
+                        <span class="avatar" aria-hidden="true">MK</span>
+                        <span class="person-name">Martha Klein <small class="person-note">Büro, Verträge</small></span>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <input type="hidden" name="person_id" class="select-search-hidden">
+              </div>
+            </div>
+          </div>
+          <div class="component-code">
+            <button class="btn-copy">Kopieren</button>
+            <pre><code>&lt;p class="fw-bold mb-2" id="person-label"&gt;Wer kümmert sich darum&lt;/p&gt;
+&lt;div class="select-search"&gt;
+  &lt;button type="button" class="input select-search-trigger" id="person-button"
+          popovertarget="person-menu" aria-labelledby="person-label person-button"&gt;
+    &lt;span style="color: var(--text-muted)"&gt;Person wählen…&lt;/span&gt;
+  &lt;/button&gt;
+
+  &lt;div class="select-search-menu" popover id="person-menu"&gt;
+    &lt;input type="text" class="input select-search-input" placeholder="Person suchen…" aria-label="Person suchen"&gt;
+    &lt;div class="select-search-list"&gt;
+      &lt;div class="select-search-option" data-value=""&gt;
+        &lt;span class="person"&gt;
+          &lt;span class="avatar avatar-empty" aria-hidden="true"&gt;&lt;/span&gt;
+          &lt;span class="person-name"&gt;Nicht zugewiesen&lt;/span&gt;
+        &lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div class="select-search-option" data-value="7"&gt;
+        &lt;span class="person"&gt;
+          &lt;img class="avatar" src="anna.webp" alt=""&gt;
+          &lt;span class="person-name"&gt;Anna Schmidt &lt;small class="person-note"&gt;Bauleiterin&lt;/small&gt;&lt;/span&gt;
+        &lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div class="select-search-option" data-value="8"&gt;
+        &lt;span class="person"&gt;
+          &lt;span class="avatar" aria-hidden="true"&gt;PW&lt;/span&gt;
+          &lt;span class="person-name"&gt;Peter Wagner &lt;small class="person-note"&gt;Kolonne 2&lt;/small&gt;&lt;/span&gt;
+        &lt;/span&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;input type="hidden" name="person_id" class="select-search-hidden"&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </div>
+
+        <div class="overflow-auto">
+          <table class="table site-doc-table">
+            <thead>
+              <tr>
+                <th scope="col">Klasse</th>
+                <th scope="col">Was sie macht</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>.person</code></th>
+                <td>Umschließt eine Person. Die Wahl einer Option mit <code>.person</code> übernimmt die ganze Person ins Feld, nicht nur den Text.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.avatar</code></th>
+                <td>Ein Kreis für ein Foto (<code>&lt;img class="avatar" alt=""&gt;</code>) oder Initialen. Initialen bekommen <code>aria-hidden="true"</code>, der Name steht daneben.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.avatar-sm</code>, <code>.avatar-lg</code></th>
+                <td>24 und 56 Pixel statt 36. Andere Größe: <code>--avatar-size</code>, andere Farbe: <code>--avatar-bg</code> und <code>--avatar-color</code>.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.avatar-empty</code></th>
+                <td>Ein leerer Kreis, zum Beispiel bei „Nicht zugewiesen“. Eine solche Option hat <code>data-value=""</code>.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.person-name</code></th>
+                <td>Vor- und Nachname.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.person-note</code></th>
+                <td>Ein Zusatz darunter: Position oder Abteilung. Im Feld steht er in derselben Zeile.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="site-doc-note">
+          <h3>Ein Wert vom Server</h3>
+          <p>Ist schon jemand zugewiesen, setzen Sie dessen <code>.person</code> in den Button statt
+          „Person wählen…“ und die Nummer in <code>value</code> des versteckten Felds. Die Klassen
+          <code>.avatar</code> und <code>.person</code> funktionieren auch außerhalb eines Selects: in einer
+          Tabelle, auf einer Karte, neben einem Kommentar.</p>
+        </div>
       </section>
 
       <!-- 3. MULTI SELECT                                       -->

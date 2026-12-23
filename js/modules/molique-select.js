@@ -17,6 +17,9 @@
  * list via AJAX) - without this, the module would need to be manually
  * re-initialized after every such change.
  *
+ * An option with a .person in it (avatar and name) shows the same person on
+ * the button after picking; any other option shows only its text.
+ *
  * Also filters the search field of .custom-select. Keyboard and ARIA of both live
  * in molique-combobox.js.
  */
@@ -25,17 +28,38 @@
 const selectSearchNormalize = (value) =>
   window.MoliqueCombobox ? window.MoliqueCombobox.normalize(value) : String(value).toLowerCase();
 
+// Every word counts on its own, so "nowak anna" finds Anna Nowak.
+const selectSearchMatcher = (value) => {
+  const terms = selectSearchNormalize(value).split(/\s+/).filter(Boolean);
+  return (el) => {
+    const text = selectSearchNormalize(el.textContent);
+    return terms.every((term) => text.includes(term));
+  };
+};
+
 function filterSelectSearch(select, value) {
-  const term = selectSearchNormalize(value);
+  const matches = selectSearchMatcher(value);
   select.querySelectorAll('.select-search-option').forEach(option => {
-    option.classList.toggle('is-hidden', !selectSearchNormalize(option.textContent).includes(term));
+    option.classList.toggle('is-hidden', !matches(option));
   });
+}
+
+function showSelectSearchOption(label, option) {
+  const person = option.querySelector('.person');
+  if (!person) {
+    label.textContent = option.textContent.trim();
+    return;
+  }
+  const copy = person.cloneNode(true);
+  copy.removeAttribute('id');
+  copy.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
+  label.replaceChildren(copy);
 }
 
 // Goes through the rows in order, so a category heading stays only while
 // something below it does.
 function filterCustomSelect(select, value) {
-  const term = selectSearchNormalize(value);
+  const matches = selectSearchMatcher(value);
   let heading = null;
   let headingUsed = false;
   const closeHeading = () => {
@@ -48,7 +72,7 @@ function filterCustomSelect(select, value) {
       headingUsed = false;
       return;
     }
-    row.hidden = !selectSearchNormalize(row.textContent).includes(term);
+    row.hidden = !matches(row);
     if (!row.hidden) headingUsed = true;
   });
   closeHeading();
@@ -82,7 +106,7 @@ document.addEventListener('click', (e) => {
   const isPopover = !!(menu && menu.hasAttribute('popover'));
 
   if (trigger) {
-    trigger.textContent = option.textContent.trim();
+    showSelectSearchOption(trigger, option);
     trigger.style.color = 'var(--text-main)';
   }
   if (hiddenInput) {
@@ -156,7 +180,7 @@ window.MoliqueSelectSearch = {
     select.querySelectorAll('.select-search-option').forEach(opt => opt.classList.remove('is-selected'));
     if (option) {
       option.classList.add('is-selected');
-      if (label) label.textContent = option.textContent.trim();
+      if (label) showSelectSearchOption(label, option);
     } else if (label) {
       label.textContent = (trigger && trigger.dataset.placeholder) || label.textContent;
     }

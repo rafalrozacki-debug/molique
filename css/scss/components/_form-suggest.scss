@@ -1,0 +1,51 @@
+// molique - The list of suggestions under a text field.
+//
+// Independent module: can be omitted from a bundle with no compile errors.
+// A quiet (//) comment, so the file's documentation doesn't end up in the CSS.
+//
+// Built by js/modules/molique-suggest.js, one for the whole page. Used by the
+// tag input and by the email field. Nobody writes these classes by hand.
+
+/* =========================================
+   1.10. SUGGESTIONS UNDER A FIELD (since 1.8.12)
+   ========================================= */
+
+/* A popover, so a modal or a card cannot cut it off. It hangs under the field
+   and jumps above it near the bottom of the window. The script says which
+   field it belongs to (position-anchor). */
+.suggest-menu {
+  position: fixed;
+  inset: auto;
+  top: anchor(bottom);
+  left: anchor(left);
+  width: anchor-size(width);
+  position-try-fallbacks: flip-block;
+  margin: 4px 0;
+  max-height: 260px;
+  overflow-y: auto;
+  padding: calc(var(--spacing-unit) * 1);
+  color: var(--text-main);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  corner-shape: var(--corner-shape);
+  box-shadow: var(--shadow-md);
+}
+
+.suggest-option {
+  padding: calc(var(--spacing-unit) * 1) calc(var(--spacing-unit) * 1.5);
+  border-radius: calc(var(--border-radius) / 2);
+  corner-shape: var(--corner-shape);
+  overflow-wrap: anywhere;
+  cursor: pointer;
+
+  &:hover { background-color: var(--card-bg-subtle); }
+
+  /* From the keyboard: the focus stays in the field, so this is the only sign
+     of where you are. */
+  &.is-active {
+    background-color: var(--card-bg-subtle);
+    outline: var(--focus-ring-width) solid var(--focus-ring-color);
+    outline-offset: calc(var(--focus-ring-width) * -1);
+  }
+}

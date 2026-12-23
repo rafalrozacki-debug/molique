@@ -24,6 +24,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: calc(var(--spacing-unit) * 1);
   width: 100%;
   text-align: left;
   /* The trigger is a <button> - unlike <summary> it doesn't inherit the
@@ -33,8 +34,12 @@
   user-select: none;
   background-color: var(--bg-surface);
 
+  /* A long name wraps or shortens instead of pushing the arrow out. */
+  > span { min-width: 0; }
+
   &::after {
     content: "▼";
+    flex-shrink: 0;
     font-size: 0.7rem;
     color: var(--text-muted);
     transition: transform var(--transition-speed);
@@ -73,7 +78,10 @@
   top: anchor(bottom);
   left: anchor(left);
   width: anchor-size(width);
-  margin: 4px 0 0 0;
+  /* Near the bottom of the window it opens above the button (since 1.8.12);
+     before, the last options could be out of reach. */
+  position-try-fallbacks: flip-block;
+  margin: 4px 0;
   max-height: 300px;
   padding: calc(var(--spacing-unit) * 1);
   color: var(--text-main);

@@ -2911,6 +2911,51 @@
   .btn-icon-lg {
     --btn-icon-size: 48px;
   }
+  /* An icon that unfolds into its text: a phone number, an address (since
+     1.8.12). <a class="btn btn-primary btn-expand" href="tel:..."><svg/>
+     <span>600 100 200</span></a>. Folded ONLY where there is a mouse to point
+     with; on a phone the text is there from the start, because nothing could
+     open it there. The text stays in the page all the time, so a screen reader
+     reads the number, not "link".
+
+     The width is animated by grid tracks: 0fr -> 1fr works in every browser,
+     unlike a transition to width: auto. The third track is the space after the
+     text - padding on the text itself would keep a folded button open. */
+  .btn-expand {
+    --_btn-expand-size: var(--btn-expand-size, var(--target-size-min, 44px));
+    display: inline-grid;
+    grid-template-columns: var(--_btn-expand-size) 1fr calc(var(--_btn-expand-size) * 0.4);
+    gap: 0;
+    max-width: 100%;
+    min-height: var(--_btn-expand-size);
+    padding: 0;
+  }
+  .btn-expand > :first-child {
+    justify-self: center;
+    font-size: 1.25em; /* on its own it is the whole button */
+  }
+  .btn-expand > span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  @media (hover: hover) {
+    .btn-expand {
+      transition: background-color var(--transition-speed), border-color var(--transition-speed), color var(--transition-speed), grid-template-columns 0.3s ease;
+    }
+    .btn-expand:not(:hover, :focus-visible) {
+      grid-template-columns: var(--_btn-expand-size) 0fr 0px;
+    }
+    .btn-expand:not(:hover, :focus-visible) > span {
+      text-overflow: clip;
+    }
+  }
+  @media (hover: hover) and (prefers-reduced-motion: reduce) {
+    .btn-expand {
+      transition: none;
+    }
+  }
   /* =========================================
      DEFAULT BUTTON HOVER (opt-in)
      =========================================
@@ -3593,9 +3638,27 @@
   .tag-input:has(> .tag-input-field:disabled) .tag-input-remove {
     display: none;
   }
-  /* SUGGESTIONS. A popover, so a modal or a card cannot cut it off. It hangs
-     under the frame and jumps above it near the bottom of the window. */
-  .tag-input-menu {
+  /* FLOATING LABEL. Its rules ask the .input about its placeholder, and here that
+     is the frame, which has none - the label would always stay up. */
+  .form-floating > .tag-input {
+    padding-top: calc(1.625rem - var(--_tag-extra) / 2);
+    padding-bottom: calc(0.625rem - var(--_tag-extra) / 2);
+  }
+  .form-floating > .tag-input:not(:focus-within):not(:has(> .tag-input-tag)):has(> .tag-input-field:placeholder-shown) ~ label {
+    transform: none;
+  }
+  @keyframes tagInputBump {
+    50% {
+      transform: scale(1.12);
+    }
+  }
+  /* =========================================
+     1.10. SUGGESTIONS UNDER A FIELD (since 1.8.12)
+     ========================================= */
+  /* A popover, so a modal or a card cannot cut it off. It hangs under the field
+     and jumps above it near the bottom of the window. The script says which
+     field it belongs to (position-anchor). */
+  .suggest-menu {
     position: fixed;
     inset: auto;
     top: anchor(bottom);
@@ -3612,39 +3675,74 @@
     border-radius: var(--border-radius);
     corner-shape: var(--corner-shape);
     box-shadow: var(--shadow-md);
-    font-weight: var(--fw-normal);
   }
-  .tag-input-option {
+  .suggest-option {
     padding: calc(var(--spacing-unit) * 1) calc(var(--spacing-unit) * 1.5);
     border-radius: calc(var(--border-radius) / 2);
     corner-shape: var(--corner-shape);
+    overflow-wrap: anywhere;
     cursor: pointer;
   }
-  .tag-input-option:hover {
+  .suggest-option:hover {
     background-color: var(--card-bg-subtle);
   }
-  .tag-input-option {
+  .suggest-option {
     /* From the keyboard: the focus stays in the field, so this is the only sign
        of where you are. */
   }
-  .tag-input-option.is-active {
+  .suggest-option.is-active {
     background-color: var(--card-bg-subtle);
     outline: var(--focus-ring-width) solid var(--focus-ring-color);
     outline-offset: calc(var(--focus-ring-width) * -1);
   }
-  /* FLOATING LABEL. Its rules ask the .input about its placeholder, and here that
-     is the frame, which has none - the label would always stay up. */
-  .form-floating > .tag-input {
-    padding-top: calc(1.625rem - var(--_tag-extra) / 2);
-    padding-bottom: calc(0.625rem - var(--_tag-extra) / 2);
+  /* =========================================
+     1.11. EMAIL HINT (data-email-suggest, since 1.8.12)
+     ========================================= */
+  /* Empty until there is something to say: a live region has to be on the page
+     first, so it takes no room then. */
+  .email-hint {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    color: var(--text-main);
   }
-  .form-floating > .tag-input:not(:focus-within):not(:has(> .tag-input-tag)):has(> .tag-input-field:placeholder-shown) ~ label {
-    transform: none;
+  .email-hint:not(:empty) {
+    margin-block: calc(var(--spacing-unit) * 0.75) calc(var(--spacing-unit) * 2);
   }
-  @keyframes tagInputBump {
-    50% {
-      transform: scale(1.12);
+  /* The space under a floating field moves under the hint. */
+  .form-floating:has(+ .email-hint:not(:empty)) {
+    margin-bottom: 0;
+  }
+  .email-hint-button {
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--primary);
+    font: inherit;
+    font-weight: var(--fw-medium);
+    text-decoration: underline;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+  }
+  .email-hint-button:hover {
+    text-decoration-thickness: 2px;
+  }
+  .email-hint-button {
+    /* 44px to touch (from the base layer) without 44px of space in the text. */
+  }
+  @media (pointer: coarse) {
+    .email-hint-button {
+      margin-block: -0.75rem;
     }
+  }
+  /* .card-body is a flex column with its own gap. */
+  .card-body > .email-hint {
+    margin-block: 0;
+    /* An empty one would still take a second gap. */
+  }
+  .card-body > .email-hint:empty {
+    position: absolute;
   }
   /* =========================================
      1.8. PASSWORD STRENGTH (data-password-strength)
@@ -4071,6 +4169,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: calc(var(--spacing-unit) * 1);
     width: 100%;
     text-align: left;
     /* The trigger is a <button> - unlike <summary> it doesn't inherit the
@@ -4079,9 +4178,14 @@
     cursor: pointer;
     user-select: none;
     background-color: var(--bg-surface);
+    /* A long name wraps or shortens instead of pushing the arrow out. */
+  }
+  .select-search-trigger > span {
+    min-width: 0;
   }
   .select-search-trigger::after {
     content: "▼";
+    flex-shrink: 0;
     font-size: 0.7rem;
     color: var(--text-muted);
     transition: transform var(--transition-speed);
@@ -4118,7 +4222,10 @@
     top: anchor(bottom);
     left: anchor(left);
     width: anchor-size(width);
-    margin: 4px 0 0 0;
+    /* Near the bottom of the window it opens above the button (since 1.8.12);
+       before, the last options could be out of reach. */
+    position-try-fallbacks: flip-block;
+    margin: 4px 0;
     max-height: 300px;
     padding: calc(var(--spacing-unit) * 1);
     color: var(--text-main);
@@ -4294,11 +4401,14 @@
     left: anchor(left);
     /* Same width as the button */
     width: anchor-size(width);
+    /* Near the bottom of the window it opens above the button (since 1.8.12);
+       before, the last options could be out of reach. */
+    position-try-fallbacks: flip-block;
     /* z-index only matters in the fallback - in the top layer, opening
        order decides stacking, not z-index (sticky table headers with
        z-index:10 stop being a problem). */
     z-index: var(--z-index-dropdown);
-    margin: 4px 0 0 0;
+    margin: 4px 0;
     padding: 0;
     min-width: 180px;
     color: var(--text-main);
@@ -9063,6 +9173,79 @@
   .stat-tile-delta-context {
     color: var(--text-muted);
     font-weight: var(--fw-medium);
+  }
+  /* =========================================
+     AVATAR (since 1.8.12)
+     ========================================= */
+  .avatar {
+    --_avatar-size: var(--avatar-size, 2.25rem);
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0; /* a long name next to it would squeeze it into an oval */
+    inline-size: var(--_avatar-size);
+    block-size: var(--_avatar-size);
+    border-radius: 50%;
+    corner-shape: round;
+    overflow: hidden;
+    object-fit: cover;
+    /* --text-main, not the brand colour: on its own 10% tint that one is too
+       pale for letters this small. */
+    background-color: var(--avatar-bg, rgba(var(--primary-rgb), 0.14));
+    color: var(--avatar-color, var(--text-main));
+    font-size: calc(var(--_avatar-size) * 0.38);
+    font-weight: var(--fw-bold);
+    line-height: 1;
+    text-transform: uppercase;
+    user-select: none;
+  }
+  .avatar-sm {
+    --avatar-size: 1.5rem;
+  }
+  .avatar-lg {
+    --avatar-size: 3.5rem;
+  }
+  /* Nobody chosen yet: only an outline. */
+  .avatar-empty {
+    background-color: transparent;
+    border: 1.5px dashed var(--text-muted);
+    color: var(--text-muted);
+  }
+  /* =========================================
+     PERSON (since 1.8.12)
+     ========================================= */
+  .person {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--spacing-unit) * 1.25);
+    min-width: 0;
+  }
+  .person-name {
+    min-width: 0;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+  .person-note {
+    display: block;
+    font-size: 0.8125rem;
+    font-weight: var(--fw-normal);
+    color: var(--text-muted);
+  }
+  /* In a field it is one line, so the field stays as tall as its neighbours. */
+  .input .person {
+    --avatar-size: 1.5rem;
+  }
+  .input .avatar {
+    margin-block: -0.25rem;
+  }
+  .input .person-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    line-height: inherit;
+  }
+  .input .person-note {
+    display: inline;
+    margin-inline-start: 0.35em;
   }
   /* =========================================
      1. BADGES (Pills)

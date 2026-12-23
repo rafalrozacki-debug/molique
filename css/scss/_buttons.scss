@@ -633,6 +633,55 @@ $btn-base-selectors: ".btn";
 .btn-icon-sm { --btn-icon-size: 28px; }
 .btn-icon-lg { --btn-icon-size: 48px; }
 
+/* An icon that unfolds into its text: a phone number, an address (since
+   1.8.12). <a class="btn btn-primary btn-expand" href="tel:..."><svg/>
+   <span>600 100 200</span></a>. Folded ONLY where there is a mouse to point
+   with; on a phone the text is there from the start, because nothing could
+   open it there. The text stays in the page all the time, so a screen reader
+   reads the number, not "link".
+
+   The width is animated by grid tracks: 0fr -> 1fr works in every browser,
+   unlike a transition to width: auto. The third track is the space after the
+   text - padding on the text itself would keep a folded button open. */
+.btn-expand {
+  --_btn-expand-size: var(--btn-expand-size, var(--target-size-min, 44px));
+
+  display: inline-grid;
+  grid-template-columns: var(--_btn-expand-size) 1fr calc(var(--_btn-expand-size) * 0.4);
+  gap: 0;
+  max-width: 100%;
+  min-height: var(--_btn-expand-size);
+  padding: 0;
+
+  > :first-child {
+    justify-self: center;
+    font-size: 1.25em; /* on its own it is the whole button */
+  }
+
+  > span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  @media (hover: hover) {
+    transition: background-color var(--transition-speed),
+      border-color var(--transition-speed), color var(--transition-speed),
+      grid-template-columns 0.3s ease;
+
+    &:not(:hover, :focus-visible) {
+      grid-template-columns: var(--_btn-expand-size) 0fr 0px;
+
+      > span { text-overflow: clip; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+}
+
 /* =========================================
    DEFAULT BUTTON HOVER (opt-in)
    =========================================

@@ -80,8 +80,8 @@ const tags = (page, id = 'tags') => page.evaluate((i) => window.MoliqueTagInput.
 const pills = (page, id = 'tags') => page.evaluate((i) => [...document.getElementById(i).closest('.tag-input').querySelectorAll('.tag-input-tag')].map((el) => el.firstChild.textContent), id);
 const value = (page, name = 'tags') => page.evaluate((n) => document.querySelector(`input[type="hidden"][name="${n}"]`).value, name);
 const list = (page, id = 'tags') => page.evaluate((i) => {
-  const menu = document.getElementById(i).closest('.tag-input').querySelector('.tag-input-menu');
-  return menu.matches(':popover-open') ? [...menu.children].map((el) => (el.classList.contains('is-active') ? '>' : '') + el.textContent) : null;
+  const menu = document.querySelector('.suggest-menu');
+  return document.getElementById(i).getAttribute('aria-expanded') === 'true' && menu.matches(':popover-open') ? [...menu.children].map((el) => (el.classList.contains('is-active') ? '>' : '') + el.textContent) : null;
 }, id);
 const paste = (page, content) => page.evaluate((c) => {
   const data = new DataTransfer();
@@ -179,18 +179,18 @@ const scenarios = {
     await page.keyboard.press('Enter');
     eq('... so Enter adds what was typed', (await tags(page)).at(-1), 'okna');
     await page.keyboard.type('okna d');
-    await page.locator('.tag-input-option').first().click();
+    await page.locator('.suggest-option').first().click();
     eq('a click picks', (await tags(page)).at(-1), 'Okna dachowe');
     eq('... and the typed letters are gone, the focus stays', [await page.inputValue('#tags'), await page.evaluate(() => document.activeElement.id)], ['', 'tags']);
     await page.keyboard.type('ŚCIANKI DZIAŁOWE,');
     eq('the spelling of the list wins', (await tags(page)).at(-1), 'Ścianki działowe');
     await page.keyboard.type('zz');
     await page.evaluate(() => { document.getElementById('known').innerHTML = '<option value="zzz z serwera">'; });
-    await page.waitForFunction(() => document.querySelector('.tag-input-menu:popover-open'), null, { timeout: 2000 }).catch(() => {});
+    await page.waitForFunction(() => document.querySelector('.suggest-menu:popover-open'), null, { timeout: 2000 }).catch(() => {});
     eq('options that come later show up', await list(page), ['zzz z serwera']);
     await page.evaluate(() => { document.body.style.minHeight = '3000px'; window.scrollTo(0, 12); });
     const place = await page.evaluate(() => {
-      const [frame, menu] = [document.getElementById('tags').parentElement, document.querySelector('.tag-input-menu:popover-open')].map((el) => el.getBoundingClientRect());
+      const [frame, menu] = [document.getElementById('tags').parentElement, document.querySelector('.suggest-menu:popover-open')].map((el) => el.getBoundingClientRect());
       return { left: menu.left - frame.left, width: menu.width - frame.width, gap: menu.top - frame.bottom };
     });
     check('the list hangs right under the field', Math.abs(place.left) < 1 && Math.abs(place.width) < 1 && Math.abs(place.gap - 4) < 1, JSON.stringify(place));
@@ -201,8 +201,8 @@ const scenarios = {
     await page.keyboard.type('da');
     eq('in a modal the list opens', await list(page, 'inModal'), ['dach', 'Okna dachowe']);
     check('... above it, where it can be clicked', await page.evaluate(() => {
-      const r = document.querySelector('#modal .tag-input-option').getBoundingClientRect();
-      return document.elementFromPoint(r.left + 20, r.top + r.height / 2)?.className === 'tag-input-option';
+      const r = document.querySelector('#modal .suggest-option').getBoundingClientRect();
+      return document.elementFromPoint(r.left + 20, r.top + r.height / 2)?.className === 'suggest-option';
     }));
     await page.keyboard.press('Escape');
     eq('Esc closes the list and not the modal', [await list(page, 'inModal'), await page.evaluate(() => document.getElementById('modal').open)], [null, true]);

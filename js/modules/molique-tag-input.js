@@ -15,9 +15,9 @@
  * most: a word typed and followed straight by "Save" used to be the classic way
  * to lose it.
  *
- * SUGGESTIONS come from the <datalist>. We draw them ourselves, because the
- * browser's own list cannot leave out the tags already added and looks
- * different in each browser. Options may be put there later (AJAX), an open
+ * SUGGESTIONS come from the <datalist>. We draw them ourselves (molique-suggest.js),
+ * because the browser's own list cannot leave out the tags already added and
+ * looks different in each browser. Options may be put there later (AJAX), an open
  * list follows. The first suggestion is NOT highlighted by itself: Enter means
  * "what I typed", or a new "roof" could not be added next to "roof window".
  *
@@ -30,16 +30,15 @@
 
 (function () {
 const TEXT = {
-  pl: { remove: 'Usuń', added: 'Dodano', removed: 'Usunięto', exists: 'Już jest na liście', list: 'Podpowiedzi' },
-  en: { remove: 'Remove', added: 'Added', removed: 'Removed', exists: 'Already on the list', list: 'Suggestions' },
-  de: { remove: 'Entfernen', added: 'Hinzugefügt', removed: 'Entfernt', exists: 'Bereits in der Liste', list: 'Vorschläge' },
+  pl: { remove: 'Usuń', added: 'Dodano', removed: 'Usunięto', exists: 'Już jest na liście' },
+  en: { remove: 'Remove', added: 'Added', removed: 'Removed', exists: 'Already on the list' },
+  de: { remove: 'Entfernen', added: 'Hinzugefügt', removed: 'Entfernt', exists: 'Bereits in der Liste' },
 };
 const text = (key) =>
   (TEXT[String(document.documentElement.lang || '').split('-')[0]] || TEXT.en)[key];
 
 const SEPARATORS = /[,;\n\r\t]+/;
 const fields = new WeakMap(); // field -> its state
-let lastId = 0;
 
 const clean = (value) => String(value).replace(/\s+/g, ' ').trim();
 const lower = (value) => value.toLocaleLowerCase();
@@ -118,7 +117,7 @@ function removeTag(state, tag) {
 function commit(state) {
   const values = split(state.field.value);
   state.field.value = '';
-  closeMenu(state);
+  window.MoliqueSuggest?.close(state.field);
   addAll(state, values);
 }
 
@@ -128,102 +127,32 @@ function suggestionsOf(state) {
   return state.datalist ? [...state.datalist.options].map((option) => clean(option.value)).filter(Boolean) : [];
 }
 
-const isOpen = (state) => !!state.menu && state.menu.matches(':popover-open');
-
-function highlight(state, option) {
-  state.menu.querySelector('.is-active')?.classList.remove('is-active');
-  if (!option) {
-    state.field.removeAttribute('aria-activedescendant');
-    return;
-  }
-  option.classList.add('is-active');
-  state.field.setAttribute('aria-activedescendant', option.id);
-  option.scrollIntoView({ block: 'nearest' });
-}
-
-function closeMenu(state) {
-  if (!isOpen(state)) return;
-  highlight(state, null);
-  state.menu.hidePopover();
-  state.field.setAttribute('aria-expanded', 'false');
-}
-
-function openMenu(state) {
-  const { menu, field, frame } = state;
-  if (!menu || field.disabled) return;
-  const query = plain(clean(field.value));
+function found(state) {
+  const query = plain(clean(state.field.value));
   const taken = new Set(state.tags.map((tag) => lower(tag.value)));
-  const found = suggestionsOf(state).filter((option) => !taken.has(lower(option)) && plain(option).includes(query));
-  if (!found.length) {
-    closeMenu(state);
-    return;
-  }
-  highlight(state, null);
-  menu.replaceChildren(...found.map((value, i) => {
-    const option = document.createElement('div');
-    option.className = 'tag-input-option';
-    option.id = `${menu.id}-${i}`;
-    option.setAttribute('role', 'option');
-    option.setAttribute('aria-selected', 'false');
-    option.textContent = value;
-    return option;
-  }));
-  if (!isOpen(state)) menu.showPopover();
-  field.setAttribute('aria-expanded', 'true');
-  // Browsers without anchor positioning: the place is worked out by hand.
-  if (!window.CSS?.supports?.('top: anchor(bottom)')) {
-    const box = frame.getBoundingClientRect();
-    Object.assign(menu.style, { top: `${box.bottom}px`, left: `${box.left}px`, width: `${box.width}px` });
-  }
+  return suggestionsOf(state).filter((option) => !taken.has(lower(option)) && plain(option).includes(query));
 }
 
-function step(state, delta) {
-  const options = [...state.menu.children];
-  const index = options.findIndex((option) => option.classList.contains('is-active'));
-  const next = index < 0 ? (delta > 0 ? 0 : options.length - 1) : (index + delta + options.length) % options.length;
-  highlight(state, options[next]);
-}
-
-function choose(state, option) {
-  state.field.value = '';
-  closeMenu(state);
-  addAll(state, [option.textContent]);
+/** Until the list has loaded, the browser's own one works. */
+function connect(state) {
+  const { field, frame, datalist } = state;
+  if (state.connected || !datalist || !window.MoliqueSuggest) return;
+  state.connected = true;
+  field.removeAttribute('list'); // or the browser shows its own list as well
+  window.MoliqueSuggest.attach(field, {
+    frame,
+    items: () => found(state),
+    pick(value) {
+      field.value = '';
+      addAll(state, [value]);
+    },
+  });
+  new MutationObserver(() => {
+    if (document.activeElement === field && clean(field.value)) window.MoliqueSuggest.open(field);
+  }).observe(datalist, { childList: true });
 }
 
 /* ---------- 3. Building ---------- */
-
-function buildMenu(state) {
-  const { field, frame } = state;
-  const menu = document.createElement('div');
-  menu.className = 'tag-input-menu';
-  menu.id = `molique-tag-input-${++lastId}`;
-  // "manual": an ordinary popover closes on a click outside it, and the field
-  // somebody is typing in is outside.
-  menu.setAttribute('popover', 'manual');
-  menu.setAttribute('role', 'listbox');
-  menu.setAttribute('aria-label', text('list'));
-  frame.style.setProperty('anchor-name', `--${menu.id}`);
-  menu.style.setProperty('position-anchor', `--${menu.id}`);
-  frame.append(menu);
-  state.menu = menu;
-
-  field.removeAttribute('list'); // or the browser shows its own list as well
-  field.setAttribute('role', 'combobox');
-  field.setAttribute('aria-autocomplete', 'list');
-  field.setAttribute('aria-controls', menu.id);
-  field.setAttribute('aria-expanded', 'false');
-
-  // Pressing on the list must not take the focus from the field.
-  menu.addEventListener('pointerdown', (e) => e.preventDefault());
-  menu.addEventListener('mousedown', (e) => e.preventDefault());
-  menu.addEventListener('click', (e) => {
-    const option = e.target.closest('.tag-input-option');
-    if (option) choose(state, option);
-  });
-  new MutationObserver(() => {
-    if (document.activeElement === field && clean(field.value)) openMenu(state);
-  }).observe(state.datalist, { childList: true });
-}
 
 function build(field) {
   if (fields.has(field)) return;
@@ -241,7 +170,7 @@ function build(field) {
   const state = {
     field, frame, hidden, status,
     tags: [],
-    menu: null,
+    connected: false,
     datalist: field.list,
     required: field.required,
     placeholder: field.placeholder,
@@ -261,7 +190,7 @@ function build(field) {
   field.before(frame);
   frame.append(field, hidden, status);
   if (focused) field.focus();
-  if (state.datalist) buildMenu(state);
+  connect(state);
 
   values.forEach((value) => add(state, value, { silent: true }));
   sync(state, { silent: true });
@@ -299,8 +228,9 @@ function onInput(event) {
     field.value = parts.pop().trimStart();
     addAll(state, parts);
   }
-  if (clean(field.value)) openMenu(state);
-  else closeMenu(state);
+  connect(state);
+  if (clean(field.value)) window.MoliqueSuggest?.open(field);
+  else window.MoliqueSuggest?.close(field);
 }
 
 function onPaste(event) {
@@ -318,29 +248,14 @@ function onKeydown(event) {
   const field = event.target;
   if (!isField(field) || event.isComposing) return;
   const state = fields.get(field);
+  connect(state);
+  if (window.MoliqueSuggest?.key(event)) return;
   switch (event.key) {
-    case 'Enter': {
+    case 'Enter':
       // Never submits the form: one Enter too many after the last tag would
       // send it half filled.
       event.preventDefault();
-      const active = isOpen(state) ? state.menu.querySelector('.is-active') : null;
-      if (active) choose(state, active);
-      else commit(state);
-      break;
-    }
-    case 'ArrowDown':
-    case 'ArrowUp':
-      if (!state.menu) return;
-      event.preventDefault();
-      if (!isOpen(state)) openMenu(state);
-      if (isOpen(state)) step(state, event.key === 'ArrowDown' ? 1 : -1);
-      break;
-    case 'Escape':
-      if (!isOpen(state)) return;
-      // Closes the list and not the modal around it.
-      event.preventDefault();
-      event.stopPropagation();
-      closeMenu(state);
+      commit(state);
       break;
     case 'Backspace': {
       // A held key stops here, or it would eat the tags one after another.
@@ -353,6 +268,10 @@ function onKeydown(event) {
     }
     default:
   }
+}
+
+function onFocusIn(event) {
+  if (isField(event.target)) connect(fields.get(event.target));
 }
 
 function onFocusOut(event) {
@@ -377,7 +296,7 @@ function set(field, values) {
   if (!state) return;
   state.tags.splice(0).forEach((tag) => tag.el.remove());
   field.value = '';
-  closeMenu(state);
+  window.MoliqueSuggest?.close(field);
   // One item is one tag here, unless it carries a comma: the server could not
   // tell it apart from two anyway.
   values.flatMap(split).forEach((value) => add(state, value, { silent: true }));
@@ -391,6 +310,7 @@ function initTagInput() {
   document.addEventListener('input', onInput);
   document.addEventListener('paste', onPaste);
   document.addEventListener('keydown', onKeydown);
+  document.addEventListener('focusin', onFocusIn);
   document.addEventListener('focusout', onFocusOut);
   document.addEventListener('reset', onReset);
   // Fields from a fetched fragment.

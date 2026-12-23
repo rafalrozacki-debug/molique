@@ -409,6 +409,15 @@ ok. 2,5 minuty. Nowy zestaw dołącza sam, wystarczy jego skrypt. Tylko część
   (`window.MoliqueCombobox?`), a nie przy ładowaniu. Integrator nie powinien czekać
   na moduł: dane z serwera idą przez zdarzenie (`command:search`, `sortable:update`),
   które można podpiąć zawsze.
+- **Lista podpowiedzi pod polem jest jedna na stronę** (`molique-suggest.js`, `.suggest-menu`), wspólna dla
+  `data-tag-input` i `data-email-suggest`. Kolejne pole z podpowiedziami ma jej użyć (`attach`, `open`, `key`),
+  a nie rysować własną. Zależność, której nie widać w klasach SCSS, wpisz w `SCRIPT_DEPS` w `tools/gen-chunks.js`.
+- **Element dokładany po wyjściu z pola przesuwa stronę** między wciśnięciem a puszczeniem myszy i klik w „Zapisz”
+  przepada. Czekaj na `pointerup`, wzór: `showLater()` w `molique-email-suggest.js`.
+- **Menu kotwiczone do pola potrzebuje `position-try-fallbacks: flip-block`**, inaczej nisko na ekranie wychodzi
+  poza okno (select miał to do 1.8.12).
+- **Test nie może otwierać widocznego okna przeglądarki** (`headless: false`): przejmuje klawiaturę Rafała, nawet
+  gdy stoi poza ekranem. Natywnej listy `<datalist>` w trybie ukrytym nie da się sprawdzić.
 - **Klawiatura listy: dwa wzorce, nie jeden** (`molique-combobox.js`). Combobox
   (`aria-activedescendant`, fokus w polu) dla `.select-search` i `.command-palette`.
   `.custom-select` ma prawdziwe checkboxy, więc strzałki przenoszą fokus, a rola

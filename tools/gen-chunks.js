@@ -73,7 +73,7 @@ const CAT = [
   [/^(tables|data-row|list-|checklist|counters|grid-expand)/,             'Dane'],
   [/^(pricing|progress|timeline|stepper|testimonials|word-rotator|nav-filters)/, 'Biznes'],
   [/^(modal|lightbox|gallery-grid|onboarding-slides|context-menu|accordion|tabs|carousel)/,    'Okna i media'],
-  [/^(cards|hero|code-preview|charts|chart-)/,                  'Prezentacja'],
+  [/^(avatar|cards|hero|code-preview|charts|chart-)/,                  'Prezentacja'],
   [/^(admin-|dashboard)/,                                       'Panel admina'],
   [/^theme-editor$/,                                            'Narzędzia'],
 ];
@@ -139,6 +139,10 @@ for (const c of chunks) {
 }
 
 /* ---------- 4. Dependency detection ---------- */
+
+// Joined only by a script, so the class names say nothing about it: the list
+// under a tag input is drawn by molique-suggest.js.
+const SCRIPT_DEPS = { 'form-tag-input': ['form-suggest'], 'form-email-hint': ['form-suggest'] };
 // defines: a class appearing as the FIRST part of a selector
 // uses:    every other class in the selector (descendant / compound)
 
@@ -200,6 +204,7 @@ for (const c of chunks) {
     const owner = defines.get(cls);
     if (owner && owner !== c.id) deps.add(owner);
   }
+  for (const id of SCRIPT_DEPS[c.id] || []) deps.add(id);
   c.deps = [...deps].sort();
   delete c._css;
 }

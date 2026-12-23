@@ -141,6 +141,11 @@ export const DESCRIPTIONS = {
     en: 'Messages inside the page.',
     de: 'Hinweise innerhalb der Seite.',
   },
+  avatar: {
+    pl: 'Awatar i osoba: zdjęcie albo inicjały, obok imię i dopisek.',
+    en: 'An avatar and a person: a photo or initials, with a name and a note next to it.',
+    de: 'Avatar und Person: ein Foto oder Initialen, daneben Name und Zusatz.',
+  },
   badges: {
     pl: 'Małe etykiety, na przykład ze statusem.',
     en: 'Small labels, for example with a status.',
@@ -265,6 +270,16 @@ export const DESCRIPTIONS = {
     pl: 'Pole na tagi: wpisane słowa zamieniają się w pastylki.',
     en: 'A tag input: typed words turn into pills.',
     de: 'Ein Tag-Eingabefeld: Getippte Wörter werden zu Pillen.',
+  },
+  'form-suggest': {
+    pl: 'Lista podpowiedzi pod polem, używana przez pole na tagi i pole e-mail.',
+    en: 'A list of suggestions under a field, used by the tag input and the email field.',
+    de: 'Eine Vorschlagsliste unter einem Feld, für das Tag-Eingabefeld und das E-Mail-Feld.',
+  },
+  'form-email-hint': {
+    pl: 'Pole e-mail: podpowiedzi domen i wyłapywanie literówek w adresie.',
+    en: 'An email field: domain suggestions and typos caught in the address.',
+    de: 'Ein E-Mail-Feld: Domainvorschläge und erkannte Tippfehler in der Adresse.',
   },
   'form-password-strength': {
     pl: 'Siła hasła: natywny wskaźnik i słowny opis pod polem.',

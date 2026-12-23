@@ -1,0 +1,87 @@
+// molique - Avatar and person: a photo or initials, with a name next to it.
+//
+// Independent module: can be omitted from a bundle with no compile errors.
+// A quiet (//) comment, so the file's documentation doesn't end up in the CSS.
+//
+//   <span class="person">
+//     <span class="avatar" aria-hidden="true">AK</span>
+//     <span class="person-name">Anna Kowalska <small class="person-note">Site manager</small></span>
+//   </span>
+//
+// A photo is the same class on an <img>. Inside a .select-search-option the
+// whole .person goes into the button when somebody picks it.
+
+/* =========================================
+   AVATAR (since 1.8.12)
+   ========================================= */
+.avatar {
+  --_avatar-size: var(--avatar-size, 2.25rem);
+
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0; /* a long name next to it would squeeze it into an oval */
+  inline-size: var(--_avatar-size);
+  block-size: var(--_avatar-size);
+  border-radius: 50%;
+  corner-shape: round;
+  overflow: hidden;
+  object-fit: cover;
+  /* --text-main, not the brand colour: on its own 10% tint that one is too
+     pale for letters this small. */
+  background-color: var(--avatar-bg, rgba(var(--primary-rgb), 0.14));
+  color: var(--avatar-color, var(--text-main));
+  font-size: calc(var(--_avatar-size) * 0.38);
+  font-weight: var(--fw-bold);
+  line-height: 1;
+  text-transform: uppercase;
+  user-select: none;
+}
+
+.avatar-sm { --avatar-size: 1.5rem; }
+.avatar-lg { --avatar-size: 3.5rem; }
+
+/* Nobody chosen yet: only an outline. */
+.avatar-empty {
+  background-color: transparent;
+  border: 1.5px dashed var(--text-muted);
+  color: var(--text-muted);
+}
+
+/* =========================================
+   PERSON (since 1.8.12)
+   ========================================= */
+.person {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing-unit) * 1.25);
+  min-width: 0;
+}
+
+.person-name {
+  min-width: 0;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.person-note {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: var(--fw-normal);
+  color: var(--text-muted);
+}
+
+/* In a field it is one line, so the field stays as tall as its neighbours. */
+.input .person { --avatar-size: 1.5rem; }
+.input .avatar { margin-block: -0.25rem; }
+
+.input .person-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: inherit;
+}
+
+.input .person-note {
+  display: inline;
+  margin-inline-start: 0.35em;
+}

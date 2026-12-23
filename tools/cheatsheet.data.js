@@ -1278,6 +1278,21 @@ export const CATEGORIES = [
         tags: ['icon', 'a11y', 'button'],
       },
       {
+        id: 'btn-expand',
+        classes: [['.btn-expand']],
+        desc: {
+          pl: 'Ikona, która po najechaniu albo z klawiatury rozwija się w numer telefonu lub adres (od 1.8.12). Na telefonie tekst widać od razu. W środku ikona i <code>&lt;span&gt;</code>. Rozmiar: <code>--btn-expand-size</code>.',
+          en: 'An icon that unfolds into a phone number or an address on hover or from the keyboard (since 1.8.12). On a phone the text is visible right away. Inside: an icon and a <code>&lt;span&gt;</code>. Size: <code>--btn-expand-size</code>.',
+          de: 'Ein Icon, das beim Überfahren oder per Tastatur zu einer Telefonnummer oder Adresse ausklappt (seit 1.8.12). Auf dem Handy ist der Text sofort sichtbar. Darin: ein Icon und ein <code>&lt;span&gt;</code>. Größe: <code>--btn-expand-size</code>.',
+        },
+        demo: {
+          pl: '<a class="btn btn-primary btn-expand" href="tel:+48123456789"> <svg class="icon" aria-hidden="true"><use href="img/icons-sprite.svg#ph-phone"></use></svg> <span>+48 123 456 789</span> </a>',
+          en: '<a class="btn btn-primary btn-expand" href="tel:+442079460100"> <svg class="icon" aria-hidden="true"><use href="img/icons-sprite.svg#ph-phone"></use></svg> <span>+44 20 7946 0100</span> </a>',
+          de: '<a class="btn btn-primary btn-expand" href="tel:+493023125000"> <svg class="icon" aria-hidden="true"><use href="img/icons-sprite.svg#ph-phone"></use></svg> <span>+49 30 23125 000</span> </a>',
+        },
+        tags: ['icon', 'button', 'mobile'],
+      },
+      {
         id: 'btn-action',
         classes: [['.btn-action']],
         desc: {
@@ -1302,6 +1317,34 @@ export const CATEGORIES = [
         },
         demo: '<div class="btn-action-group with-dividers"> <button class="btn-action px-2 py-1">A</button> <button class="btn-action px-2 py-1">B</button> </div>',
         tags: ['table', 'form', 'button'],
+      },
+      {
+        id: 'avatar',
+        classes: [['.avatar'], ['.avatar-sm', '.avatar-lg'], ['.avatar-empty']],
+        desc: {
+          pl: 'Kółko ze zdjęciem albo inicjałami użytkownika (od 1.8.12), 36px. Na <code>&lt;img&gt;</code> albo <code>&lt;span&gt;</code>. <code>.avatar-empty</code> to samo obramowanie, gdy nikogo jeszcze nie wybrano. Rozmiar i kolor: <code>--avatar-size</code>, <code>--avatar-bg</code>, <code>--avatar-color</code>.',
+          en: 'A circle with a photo or initials of a user (since 1.8.12), 36px. On an <code>&lt;img&gt;</code> or a <code>&lt;span&gt;</code>. <code>.avatar-empty</code> is only an outline, for when nobody has been chosen. Size and colour: <code>--avatar-size</code>, <code>--avatar-bg</code>, <code>--avatar-color</code>.',
+          de: 'Ein Kreis mit Foto oder Initialen eines Benutzers (seit 1.8.12), 36px. An einem <code>&lt;img&gt;</code> oder <code>&lt;span&gt;</code>. <code>.avatar-empty</code> ist nur ein Umriss, solange niemand gewählt ist. Größe und Farbe: <code>--avatar-size</code>, <code>--avatar-bg</code>, <code>--avatar-color</code>.',
+        },
+        demo: '<span class="avatar avatar-sm">AK</span> <span class="avatar">AK</span> <span class="avatar avatar-lg">AK</span>',
+        source: 'docs-select',
+        tags: ['admin'],
+      },
+      {
+        id: 'person',
+        classes: [['.person', '.person-name', '.person-note']],
+        desc: {
+          pl: 'Osoba: awatar, imię i dopisek (od 1.8.12). W opcji <code>.select-search-option</code> daje wybór osoby z listy, a wybrana trafia do pola ze zdjęciem. W polu wszystko stoi w jednej linii.',
+          en: 'A person: an avatar, a name and a note (since 1.8.12). Inside a <code>.select-search-option</code> it makes a person picker, and the chosen one goes into the field with the photo. In a field everything stands in one line.',
+          de: 'Eine Person: Avatar, Name und Zusatz (seit 1.8.12). In einer <code>.select-search-option</code> entsteht daraus eine Personenauswahl, die gewählte steht samt Foto im Feld. Im Feld steht alles in einer Zeile.',
+        },
+        demo: {
+          pl: '<span class="person"><span class="avatar" aria-hidden="true">AK</span><span class="person-name">Anna Kowalska <small class="person-note">Biuro</small></span></span>',
+          en: '<span class="person"><span class="avatar" aria-hidden="true">AS</span><span class="person-name">Anna Smith <small class="person-note">Office</small></span></span>',
+          de: '<span class="person"><span class="avatar" aria-hidden="true">AS</span><span class="person-name">Anna Schmidt <small class="person-note">Büro</small></span></span>',
+        },
+        source: 'docs-select',
+        tags: ['form', 'admin'],
       },
       {
         id: 'badge',
@@ -1774,7 +1817,7 @@ export const CATEGORIES = [
       },
       {
         id: 'tag-input',
-        classes: [['.tag-input', '.tag-input-field'], ['.tag-input-tag', '.tag-input-remove', '.is-duplicate'], ['.tag-input-menu', '.tag-input-option']],
+        classes: [['.tag-input', '.tag-input-field'], ['.tag-input-tag', '.tag-input-remove', '.is-duplicate']],
         desc: {
           pl: 'Pole na tagi (od 1.8.12). Piszesz tylko <code>data-tag-input</code> na <code>input.input</code>, klasy dokłada skrypt. Tagi z serwera w <code>value</code> po przecinku, podpowiedzi z <code>&lt;datalist&gt;</code>. Serwer dostaje tekst z przecinkami, także bez JS.',
           en: 'A tag input (since 1.8.12). You only write <code>data-tag-input</code> on an <code>input.input</code>, the script adds the classes. Tags from the server go in <code>value</code>, separated by commas, suggestions in a <code>&lt;datalist&gt;</code>. The server gets text with commas, also without JS.',
@@ -1784,6 +1827,21 @@ export const CATEGORIES = [
           pl: '<input class="input" data-tag-input value="dach, okna" aria-label="Tagi">',
           en: '<input class="input" data-tag-input value="roof, windows" aria-label="Tags">',
           de: '<input class="input" data-tag-input value="Dach, Fenster" aria-label="Tags">',
+        },
+        tags: ['form'],
+      },
+      {
+        id: 'email-suggest',
+        classes: [['[data-email-suggest]'], ['.email-hint', '.email-hint-button'], ['.suggest-menu', '.suggest-option']],
+        desc: {
+          pl: 'Pole e-mail, które po <code>@</code> podpowiada domeny, a po wyjściu wyłapuje literówkę („Czy chodziło o jan@gmail.com?”). Od 1.8.12. Piszesz tylko <code>data-email-suggest</code> na <code>input type="email"</code>, klasy dokłada skrypt. Niczego nie blokuje. Lista <code>.suggest-menu</code> jest wspólna z polem na tagi.',
+          en: 'An email field that suggests domains after <code>@</code> and catches a typo after leaving it (“Did you mean jan@gmail.com?”). Since 1.8.12. You only write <code>data-email-suggest</code> on an <code>input type="email"</code>, the script adds the classes. It blocks nothing. The <code>.suggest-menu</code> list is shared with the tag input.',
+          de: 'Ein E-Mail-Feld, das nach dem <code>@</code> Domains vorschlägt und beim Verlassen Tippfehler erkennt („Meinten Sie jan@gmail.com?“). Seit 1.8.12. Sie schreiben nur <code>data-email-suggest</code> an ein <code>input type="email"</code>, die Klassen setzt das Skript. Es blockiert nichts. Die Liste <code>.suggest-menu</code> teilt es sich mit dem Tag-Eingabefeld.',
+        },
+        demo: {
+          pl: '<input type="email" class="input" data-email-suggest placeholder="jan@" aria-label="E-mail">',
+          en: '<input type="email" class="input" data-email-suggest placeholder="jan@" aria-label="Email">',
+          de: '<input type="email" class="input" data-email-suggest placeholder="jan@" aria-label="E-Mail">',
         },
         tags: ['form'],
       },

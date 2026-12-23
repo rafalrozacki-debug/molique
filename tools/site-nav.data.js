@@ -344,7 +344,7 @@ export const COMPONENTS = [
         page: 'examples-buttons',
         selector: '.btn-primary',
         title: { pl: 'Przyciski', en: 'Buttons', de: 'Buttons' },
-        tags: { pl: 'cta ikon ladow kopiow', en: 'cta icon loading copy', de: 'cta schaltflache icon laden kopier' },
+        tags: { pl: 'cta ikon ladow kopiow telefon rozwijan', en: 'cta icon loading copy phone', de: 'cta schaltflache icon laden kopier telefon' },
       },
       {
         page: 'examples-badges',
@@ -448,7 +448,7 @@ export const COMPONENTS = [
         page: 'examples-forms-basics',
         selector: '.form-floating',
         title: { pl: 'Podstawy formularzy', en: 'Form basics', de: 'Formular-Grundlagen' },
-        tags: { pl: 'input pole pola walidacj blad bledy maska tag tagi pastyl', en: 'input field validation error mask tag pills', de: 'input feld validierung fehler maske tag pillen' },
+        tags: { pl: 'input pole pola walidacj blad bledy maska tag tagi pastyl email e-mail literowk', en: 'input field validation error mask tag pills email typo', de: 'input feld validierung fehler maske tag pillen email e-mail tippfehler' },
       },
       {
         page: 'examples-checkboxes-radio',
@@ -472,7 +472,7 @@ export const COMPONENTS = [
         page: 'examples-select',
         selector: '.select-search',
         title: { pl: 'Searchable select', en: 'Searchable select', de: 'Durchsuchbares Select' },
-        tags: { pl: 'wybor lista wielokrotn wyszukiw szukaj szukan', en: 'choice list multiselect search', de: 'auswahl liste mehrfach suche' },
+        tags: { pl: 'wybor lista wielokrotn wyszukiw szukaj szukan osob uzytkownik pracownik awatar avatar', en: 'choice list multiselect search person people user avatar', de: 'auswahl liste mehrfach suche person benutzer mitarbeit avatar' },
       },
       {
         page: 'examples-switches',
