@@ -271,7 +271,20 @@ naraz (ten sam katalog roboczy). Konsekwencje:
 - Nigdy nie usuwaj/nie nadpisuj plików w `.claude/` - to lokalna
   konfiguracja narzędzia, nie część projektu.
 
+## Testy: `npm test`
+
+`npm test` puszcza wszystkie skrypty `test:*` z `package.json`, po sześć naraz (`tools/run-tests.mjs`),
+ok. 2,5 minuty. Nowy zestaw dołącza sam, wystarczy jego skrypt. Tylko część: `npm test -- toast modal`.
+
+- Zestawy przeglądarkowe potrzebują Playwrighta przez `NODE_PATH`. Bez niego kończą się kodem 0, więc podsumowanie
+  liczy je osobno jako SKIP: to nie jest zaliczony test.
+- `test:site` sprawdza zbudowaną stronę, więc najpierw `npm run build`.
+
 ## Znane pułapki (żeby nie powtarzać tych samych błędów)
+
+- **Opis strony (`description` w `locals`) ma najwyżej 165 znaków**, bo Google ucina dłuższy. Pilnuje tego `test:site`.
+- **`.htaccess` nie trafia do `_site`.** Po jego zmianie trzeba go wgrać na serwer osobno. Tam jest też przekierowanie
+  z `www.molique.dev`.
 
 - **Apostrof w `locals='{"..."}'`:** atrybut `locals` na
   `<include src="partials/head.html">` jest w pojedynczym cudzysłowie -

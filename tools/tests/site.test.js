@@ -64,6 +64,9 @@ check('canonical is one of the hreflang addresses',
   pages.filter((p) => !p.alternates.includes(p.canonical)).map((p) => p.file));
 check('every page has a description',
   pages.filter((p) => !p.description).map((p) => p.file));
+// Google cuts a longer one, and the end is where the page says what is in it.
+check('every description fits in 165 characters',
+  pages.filter((p) => (p.description || '').length > 165).map((p) => `${p.file}: ${p.description.length}`));
 const seen = new Map();
 pages.forEach((p) => p.description && seen.set(p.description, [...(seen.get(p.description) || []), p.file]));
 check('no two pages share a description',

@@ -44,3 +44,14 @@ test('real classes still match', async () => {
   assert.ok(matchedUtilityClasses.includes('p-3'));
   assert.ok(matchedComponents.includes('cards'));
 });
+
+// A class rule can sit in several modules: ".btn" has more of them in the
+// input groups than some modules have in total. Counting occurrences alone
+// gave ".btn" to "form-groups", and since our own scripts use buttons, every
+// project got the input groups too: 6 KB nobody asked for (until 0.2.17).
+test('a class brings the module it is named after', async () => {
+  const components = async (html) => (await buildFrom(html)).matchedComponents;
+  const button = await components('<a class="btn">Go</a>');
+  assert.ok(button.includes('buttons'));
+  assert.ok(!button.includes('form-groups'));
+});

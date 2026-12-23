@@ -1,11 +1,15 @@
 # =========================================
-# 1. PRZEKIEROWANIE NA HTTPS
+# 1. JEDEN ADRES: HTTPS, BEZ WWW
 # =========================================
 RewriteEngine On
 # Jawna baza dla przepisywania - na niektórych hostingach (zwłaszcza
 # subdomenach, jak molique.dev) Apache źle zgaduje ją sam, co
 # cicho wyłącza reguły niżej bez żadnego błędu w logach.
 RewriteBase /
+# www idzie od razu na adres docelowy, żeby http://www nie robiło dwóch
+# przekierowań. Bez tego każda strona działała pod dwoma adresami.
+RewriteCond %{HTTP_HOST} ^www\.molique\.dev$ [NC]
+RewriteRule ^(.*)$ https://molique.dev%{REQUEST_URI} [L,R=301]
 RewriteCond %{HTTPS} off
 RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 

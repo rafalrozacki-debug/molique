@@ -289,7 +289,7 @@ const classIndex = {};
   }
   for (const [cls, m] of compCounts) {
     const byName = [...m.keys()]
-      .filter((id) => cls === id || cls.startsWith(id + '-'))
+      .filter((id) => isNamedAfter(cls, id))
       .sort((a, b) => b.length - a.length)[0];
     classIndex[cls] = byName || [...m.entries()].sort((a, b) => b[1] - a[1])[0][0];
   }
