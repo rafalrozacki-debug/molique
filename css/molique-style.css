@@ -499,7 +499,6 @@
      RESET, BASE & A11Y
      ========================================= */
   html {
-    scroll-behavior: smooth;
     scroll-padding-top: var(--scroll-padding);
     /* Global anti-blowout shield. NOTE: must be "clip", not "hidden" -
        "hidden" forces overflow-y:auto (axis coupling per the CSS Overflow
@@ -508,6 +507,13 @@
        (e.g. .admin-sidebar). */
     overflow-x: clip;
     width: 100%;
+    /* A11y: a long page flying past is exactly the kind of motion the system
+       setting asks to leave out. With it the page jumps, as without molique. */
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
   *, *::before, *::after {
     box-sizing: border-box;
@@ -8176,12 +8182,20 @@
     display: flex;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
-    scroll-behavior: smooth;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
   }
   .carousel-track::-webkit-scrollbar {
     display: none;
+  }
+  .carousel-track {
+    /* A11y: no gliding for users with prefers-reduced-motion. The arrows and
+       dots scroll from JS and ask for the same setting there. */
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .carousel-track {
+      scroll-behavior: smooth;
+    }
   }
   .carousel-slide {
     scroll-snap-align: start;
@@ -9058,6 +9072,8 @@
   .status-dot::before {
     content: "";
     display: block;
+    /* Next to a label that wraps, flexbox would squeeze the dot into an oval. */
+    flex-shrink: 0;
     width: 8px;
     height: 8px;
     border-radius: 50%;
@@ -14219,7 +14235,14 @@
     overflow-y: auto;
     /* Forces snapping to a section's edge */
     scroll-snap-type: y mandatory;
-    scroll-behavior: smooth;
+    /* A11y: no gliding for users with prefers-reduced-motion */
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .stacking-container-snap {
+      scroll-behavior: smooth;
+    }
+  }
+  .stacking-container-snap {
     /* Hide the scrollbar for a "clean presentation" effect */
     scrollbar-width: none;
   }
@@ -14280,6 +14303,9 @@
     inset: 0;
     width: 100%;
     height: 100%;
+    /* Also for a plain <img> (the poster under a video): without it the photo
+       is squeezed into the shape of the section. */
+    object-fit: cover;
     z-index: -2;
     pointer-events: none;
     /* If this is a <picture> tag, we need to style the <img> inside it */
@@ -14293,7 +14319,6 @@
   }
   /* Video-specific (GPU acceleration) */
   video.bg-video {
-    object-fit: cover;
     transform: translateZ(0);
     will-change: transform;
   }

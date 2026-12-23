@@ -296,6 +296,24 @@
     });
   }
 
+  /**
+   * The dials of Lighthouse wind up once, when half of them is on screen. The sheet
+   * does the moving. Classes only from here: without a script the dials are full.
+   */
+  function initDials() {
+    const dials = document.querySelector('.site-dials');
+    if (!dials || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    dials.classList.add('is-waiting');
+    new IntersectionObserver(([entry], observer) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      dials.classList.replace('is-waiting', 'is-winding');
+      // Back to plain drawings and real text. Settled also when an animation is cut short.
+      Promise.allSettled(dials.getAnimations({ subtree: true }).map(({ finished }) => finished))
+        .then(() => dials.classList.remove('is-winding'));
+    }, { threshold: 0.5 }).observe(dials);
+  }
+
   /** A click adds a notification, and the legend moves to the class that shows it. */
   function initBell() {
     const bell = document.querySelector('.site-bell');
@@ -354,6 +372,7 @@
   initTreeFilter();
   initIndex(initSpy());
   initLayers();
+  initDials();
   initBell();
   initSort();
   initSkeleton();

@@ -132,10 +132,16 @@ Kafelki grup, kratki wagi, tarcze Lighthouse, próbki koloru i blok `:root` dok�
   Nagłówek obiecuje cztery setki, więc przy niższym wyniku build się zatrzyma.
 - „Narzędzia” w pasku prowadzą do sekcji na tej stronie (`#narzedzia`, `#tools`).
 - `css/molique-style-icon-anim.css` build zostawia tylko na stronach, które mają
-  `.icon-anim*` w atrybucie `class` (`dropUnusedIconAnim` w `vite.config.js`).
+  `.icon-anim*` w atrybucie `class`, i przenosi go tam z `<head>` na koniec strony
+  (`placeIconAnim` w `vite.config.js`). Dlatego animowanych ikon nie ma w pasku strony: arkusz
+  108 KB ładowałby się wszędzie.
+- Adres zestawu ikon dostaje w buildzie `?v=<wersja>` (`versionIcons`). Serwer trzyma pliki rok,
+  więc bez tego nowa ikona jest pusta u każdego, kto już był na stronie. W źródle pisz zwykły adres.
 - Warstwy tła przycina `overflow: hidden` na `.site-layers`, nie na sekcji. `clip` Lighthouse
-  pomija i zgłasza zły kontrast tekstu pod spodem, a `hidden` na sekcji zatrzymuje animację
-  tarcz: `view()` liczy się wtedy od niej, a nie od strony.
+  pomija i zgłasza zły kontrast tekstu pod spodem.
+- Tarcze Lighthouse napełniają się raz: `initDials()` w `site/molique-site.js` daje `.is-waiting`,
+  potem `.is-winding`, a po animacji zdejmuje obie. Kreski i liczbę rusza jedna zmienna `--site-score`.
+  Bez JavaScriptu i przy ograniczonym ruchu tarcze są od razu pełne.
 
 ## Pozostałe strony (changelog, pobieranie, konfigurator, edytor, polityka, blog, 404)
 

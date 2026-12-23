@@ -132,7 +132,11 @@ overflow-y: auto;
 
 /* Forces snapping to a section's edge */
 scroll-snap-type: y mandatory;
-scroll-behavior: smooth;
+
+/* A11y: no gliding for users with prefers-reduced-motion */
+@media (prefers-reduced-motion: no-preference) {
+  scroll-behavior: smooth;
+}
 
 /* Hide the scrollbar for a "clean presentation" effect */
 scrollbar-width: none;
@@ -198,6 +202,9 @@ picture.bg-image {
   inset: 0;
   width: 100%;
   height: 100%;
+  /* Also for a plain <img> (the poster under a video): without it the photo
+     is squeezed into the shape of the section. */
+  object-fit: cover;
   z-index: -2;
   pointer-events: none;
 
@@ -211,7 +218,6 @@ picture.bg-image {
 
 /* Video-specific (GPU acceleration) */
 video.bg-video {
-  object-fit: cover;
   transform: translateZ(0);
   will-change: transform;
 }

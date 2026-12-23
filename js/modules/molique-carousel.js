@@ -16,6 +16,10 @@ const carouselDotLabel = (index) => {
   return `Go to slide ${n}`;
 };
 
+// Read at the click, not at load: the setting can change while the page is open.
+// 'instant', because 'auto' would hand the decision back to the project's CSS.
+const carouselScroll = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth');
+
 document.querySelectorAll('.carousel').forEach(carousel => {
   const track = carousel.querySelector('.carousel-track');
   if (!track) return;
@@ -45,7 +49,7 @@ document.querySelectorAll('.carousel').forEach(carousel => {
       dot.setAttribute('aria-label', carouselDotLabel(index));
       dot.addEventListener('click', () => {
         const slideWidth = slides[0].getBoundingClientRect().width;
-        track.scrollTo({ left: slideWidth * index, behavior: 'smooth' });
+        track.scrollTo({ left: slideWidth * index, behavior: carouselScroll() });
       });
       dotsContainer.appendChild(dot);
     });
@@ -53,8 +57,8 @@ document.querySelectorAll('.carousel').forEach(carousel => {
 
   const dots = dotsContainer ? Array.from(dotsContainer.querySelectorAll('.carousel-dot')) : [];
 
-  if (btnNext) btnNext.addEventListener('click', () => track.scrollBy({ left: slides[0].clientWidth, behavior: 'smooth' }));
-  if (btnPrev) btnPrev.addEventListener('click', () => track.scrollBy({ left: -slides[0].clientWidth, behavior: 'smooth' }));
+  if (btnNext) btnNext.addEventListener('click', () => track.scrollBy({ left: slides[0].clientWidth, behavior: carouselScroll() }));
+  if (btnPrev) btnPrev.addEventListener('click', () => track.scrollBy({ left: -slides[0].clientWidth, behavior: carouselScroll() }));
 
   if (dots.length > 0 || isBgSync) {
     const observer = new IntersectionObserver((entries) => {

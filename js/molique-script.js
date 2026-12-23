@@ -508,7 +508,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     scrollTopBtn.addEventListener('click', (e) => {
       e.preventDefault();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: calm ? 'instant' : 'smooth' });
     });
   }
 

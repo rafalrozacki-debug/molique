@@ -25,6 +25,13 @@
 
 @layer reset, base, layout, components, modules, utilities;
 
+/* Registered, so that it can be animated: whole numbers, one line of a dial each. */
+@property --site-score {
+  syntax: '<integer>';
+  inherits: true;
+  initial-value: 100;
+}
+
 @layer modules {
   /* =========================================
      1. SITE VARIABLES
@@ -68,13 +75,8 @@
     &:hover { scale: 1.03; }
     &:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
   }
-  .site-btn-solid { background: #fff; color: #14162B; }
+  .site-btn-solid { background: #fff; color: #14162B; > .icon { margin-right: 8px; } }
   .site-btn-line { color: #fff; }
-
-  /* The framework scrolls smoothly for everyone. */
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-  }
 
   /* A search has no right answer, so not the green frame the framework gives to
      a field that was filled in correctly. */
@@ -971,8 +973,7 @@
   .site-layers {
     position: absolute;
     inset: 0;
-    /* Not "clip": Lighthouse does not know it and measures the text below against the planes.
-       And not on the section: the dials would then follow its scrolling, not that of the page. */
+    /* Not "clip": Lighthouse does not know it and measures the text below against the planes. */
     overflow: hidden;
     border-radius: inherit;
     corner-shape: inherit;
@@ -1309,20 +1310,37 @@
     span { margin-top: 20px; font-size: 1.125rem; font-weight: 600; text-align: center; }
   }
   .site-dial-off { opacity: 0.26; }
-  .site-dial-on { transform-origin: 100px 100px; }
 
-  /* The dials wind up as they come into view. No script, and only what a graphics
-     card can do alone. Without scroll-driven animations they are simply full. */
-  @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-      .site-dials { view-timeline: --site-dials; }
-      .site-dial-on { animation: siteDialWind linear both; animation-timeline: --site-dials; animation-range: entry 25% cover 34%; }
-      li:nth-child(2) > svg > .site-dial-on { animation-range: entry 35% cover 37%; }
-      li:nth-child(3) > svg > .site-dial-on { animation-range: entry 45% cover 40%; }
-      li:nth-child(4) > svg > .site-dial-on { animation-range: entry 55% cover 43%; }
+  /* The dials wind up when they come into view, once: the lines light up one by one
+     and the number counts them. molique-site.js adds the classes, so without a script
+     the dials are simply full. */
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .site-dials.is-waiting > li { opacity: 0; }
+    .site-dials.is-winding {
+      > li {
+        animation:
+          siteDialRise 0.7s var(--_delay, 0s) cubic-bezier(0.22, 1, 0.36, 1) backwards,
+          siteDialWind 1.8s calc(var(--_delay, 0s) + 0.15s) cubic-bezier(0.3, 0, 0.15, 1) backwards;
+      }
+      > li:nth-child(2) { --_delay: 0.16s; }
+      > li:nth-child(3) { --_delay: 0.32s; }
+      > li:nth-child(4) { --_delay: 0.48s; }
+      /* From half a line before the top, so that no line is cut in two. */
+      .site-dial-lit { mask-image: conic-gradient(from -1.8deg, #000 calc(var(--site-score) * 1%), transparent 0); }
+      strong { position: relative; color: transparent; }
+      strong::after {
+        content: counter(site-score);
+        position: absolute;
+        inset: 0;
+        counter-reset: site-score var(--site-score);
+        color: #fff;
+        text-align: center;
+        font-variant-numeric: tabular-nums;
+      }
     }
   }
-  @keyframes siteDialWind { from { opacity: 0; transform: rotate(-150deg); } }
+  @keyframes siteDialWind { from { --site-score: 0; } }
+  @keyframes siteDialRise { from { opacity: 0; transform: scale(0.88); } }
 
   .site-swatches { gap: 14px; margin-top: 30px; }
   .site-swatch {
@@ -1374,14 +1392,15 @@
     li { margin: 0; border-top: 1px solid var(--site-line); }
   }
   .site-tool {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 32px;
+    display: grid;
+    grid-template-columns: 28px 190px minmax(0, 1fr);
+    gap: 4px 20px;
     padding: 24px 0;
     color: var(--text-main);
     text-decoration: none;
-    strong { flex: 0 0 210px; font-size: 1.25rem; font-weight: 600; line-height: 1.4; }
-    span { flex: 1 1 280px; color: var(--text-muted); font-size: 1.0625rem; line-height: 1.55; }
+    .icon { width: 28px; height: 28px; color: var(--primary); }
+    strong { font-size: 1.25rem; font-weight: 600; line-height: 1.4; }
+    span { color: var(--text-muted); font-size: 1.0625rem; line-height: 1.55; }
     &:hover strong { color: var(--primary); }
   }
 
@@ -1393,6 +1412,7 @@
   }
   @media (max-width: 767px) {
     .site-hero-body { padding-block: 64px 352px; }
+    .site-tool { grid-template-columns: 28px minmax(0, 1fr); span { grid-column: 2; } }
     .site-show-body { grid-template-columns: minmax(0, 1fr); }
     .site-show-menu, .site-show-panel .admin-topbar-search { display: none; }
     .site-show-main { gap: 12px; padding: 16px 16px 76px; }
@@ -1512,6 +1532,7 @@
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
     gap: 40px 48px;
     > div { display: flex; flex-direction: column; align-items: flex-start; padding-top: 24px; border-top: 1px solid var(--site-line); }
+    > div > .icon { margin-bottom: 14px; color: var(--primary); }
     h3 { margin: 0 0 8px; font-size: 1.25rem; font-weight: 600; line-height: 1.4; }
     p { margin: 0; color: var(--text-muted); line-height: 1.6; }
     .site-link { margin-top: 10px; }

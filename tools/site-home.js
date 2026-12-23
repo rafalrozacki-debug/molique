@@ -177,11 +177,16 @@ function scoreDial(key, lang) {
   const score = SCORES[key];
   return el(
     'li',
-    {},
+    { style: `--site-score: ${score}` },
     el(
       'svg',
       { viewBox: '0 0 200 200', 'aria-hidden': 'true' },
-      el('path', { class: 'site-dial-off', d: dialArc(100), pathLength: '100' }, ''),
+      el('path', { class: 'site-dial-off', d: dialArc(100), pathLength: '100' }, '')
+    ),
+    // A drawing of its own: the animation uncovers it line by line with a mask.
+    el(
+      'svg',
+      { class: 'site-dial-lit', viewBox: '0 0 200 200', 'aria-hidden': 'true' },
       el('path', { class: 'site-dial-on', d: dialArc(score), pathLength: score }, '')
     ),
     el('strong', {}, String(score)),

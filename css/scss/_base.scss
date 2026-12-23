@@ -10,7 +10,6 @@
    RESET, BASE & A11Y
    ========================================= */
 html {
-  scroll-behavior: smooth;
   scroll-padding-top: var(--scroll-padding);
   /* Global anti-blowout shield. NOTE: must be "clip", not "hidden" -
      "hidden" forces overflow-y:auto (axis coupling per the CSS Overflow
@@ -19,6 +18,12 @@ html {
      (e.g. .admin-sidebar). */
   overflow-x: clip;
   width: 100%;
+
+  /* A11y: a long page flying past is exactly the kind of motion the system
+     setting asks to leave out. With it the page jumps, as without molique. */
+  @media (prefers-reduced-motion: no-preference) {
+    scroll-behavior: smooth;
+  }
 }
 
 *, *::before, *::after {

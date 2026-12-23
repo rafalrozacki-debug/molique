@@ -286,6 +286,88 @@ try {
     }, [prefix, nav]);
     check(`${name}: the dots are centred between Skip and the buttons`, Math.abs(gaps[0] - gaps[1]) <= 2, gaps.map(Math.round).join(' / '));
   }
+
+  /* ---------- status dot, poster, smooth scrolling ---------- */
+  const slides = '<div class="carousel-slide" style="height:40px">x</div>'.repeat(3);
+  await page.setContent(`<!doctype html><html><head><style>${CSS}</style></head><body><div style="height:3000px">`
+    + '<div style="width:90px"><span id="dot" class="status-dot status-done">Waiting for the customer to accept the offer</span></div>'
+    + '<div class="bg-video-container" style="height:200px"><img id="poster" class="bg-video" alt=""></div>'
+    + `<div class="carousel"><div id="track" class="carousel-track">${slides}</div></div><div id="snap" class="stacking-container-snap"></div></div></body></html>`);
+  check('status dot: the label wraps in this test', (await rect('#dot')).height > 30, String((await rect('#dot')).height));
+  const dot = [await style('#dot', 'width', '::before'), await style('#dot', 'height', '::before')].join(' x ');
+  check('status dot: still round next to a label of several lines', dot === '8px x 8px', dot);
+  check('the poster under a video is cropped, not squeezed', (await style('#poster', 'objectFit')) === 'cover', await style('#poster', 'objectFit'));
+  for (const [motion, expected] of [['no-preference', 'smooth'], ['reduce', 'auto']]) {
+    await page.emulateMedia({ reducedMotion: motion });
+    for (const sel of ['html', '#track', '#snap']) {
+      const got = await style(sel, 'scrollBehavior');
+      check(`scrolling, prefers-reduced-motion ${motion}: ${sel} is ${expected}`, got === expected, got);
+    }
+  }
+  // The same promise for scrolling started by a script. What it asks for is recorded,
+  // because how far a page has got after a click depends on the machine.
+  await page.setViewportSize({ width: 1200, height: 400 });
+  await page.evaluate(() => {
+    window.asked = [];
+    window.scrollTo = (options) => window.asked.push(options.behavior);
+    Element.prototype.scrollTo = Element.prototype.scrollBy = (options) => window.asked.push(options.behavior);
+    document.querySelector('.carousel').insertAdjacentHTML('beforeend', '<button class="carousel-prev">p</button><button class="carousel-next">n</button>');
+    document.body.insertAdjacentHTML('beforeend', '<button class="scroll-to-top">up</button>');
+  });
+  const JS_DIR = process.env.MOLIQUE_TEST_JS_DIR || path.join(ROOT, 'js');
+  await page.addScriptTag({ content: fs.readFileSync(path.join(JS_DIR, 'modules', 'molique-carousel.js'), 'utf8') });
+  await page.addScriptTag({ content: fs.readFileSync(path.join(JS_DIR, 'molique-script.js'), 'utf8') });
+  await page.evaluate(() => document.dispatchEvent(new Event('DOMContentLoaded')));
+  for (const [motion, expected] of [['reduce', 'instant'], ['no-preference', 'smooth']]) {
+    await page.emulateMedia({ reducedMotion: motion });
+    const asked = await page.evaluate(() => {
+      window.asked = [];
+      for (const s of ['.carousel-prev', '.carousel-next', '.carousel-dot', '.scroll-to-top']) document.querySelector(s).click();
+      return window.asked.join(' ');
+    });
+    check(`scrolling from a script, ${motion}: arrows, dots and "to top" ask for ${expected}`, asked === Array(4).fill(expected).join(' '), asked);
+  }
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+
+  /* ---------- the fade at the end of the admin sidebar ---------- */
+  // The sidebar's color is slightly see-through, so a gradient of the same color
+  // on top of it added up to a darker rectangle. Compared on pixels: an empty part
+  // of the sidebar inside the fade has the color of an empty part far above it.
+  const sidebar = (n) => `<!doctype html><html><head><style>${CSS} .admin-sidebar { transition: none !important; }</style></head><body><div class="admin-layout">`
+    + `<aside class="admin-sidebar fade-bottom"><ul class="admin-nav">${'<li><a href="#" class="admin-nav-link" style="visibility:hidden">Item</a></li>'.repeat(n)}</ul></aside><main class="admin-main">x</main></div></body></html>`;
+  const pixels = async () => {
+    const box = await rect('.admin-sidebar');
+    const x = Math.round(box.left + box.width / 2);
+    const colorAt = async (y) => {
+      const shot = await page.screenshot({ clip: { x, y, width: 1, height: 1 } });
+      return page.evaluate(async (src) => {
+        const image = new Image();
+        image.src = src;
+        await image.decode();
+        const context = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d');
+        context.drawImage(image, 0, 0);
+        return [...context.getImageData(0, 0, 1, 1).data].slice(0, 3);
+      }, `data:image/png;base64,${shot.toString('base64')}`);
+    };
+    return [await colorAt(Math.round(box.top + 200)), await colorAt(Math.round(box.bottom - 35))];
+  };
+  const fade = () => style('.admin-sidebar', 'opacity', '::after');
+  await page.setViewportSize({ width: 1200, height: 800 });
+  await page.setContent(sidebar(60));
+  for (const theme of ['light', 'dark']) {
+    await page.evaluate((name) => document.documentElement.setAttribute('data-theme', name), theme);
+    const [above, inside] = await pixels();
+    check(`sidebar fade, ${theme}: no darker rectangle`, above.every((value, i) => Math.abs(value - inside[i]) <= 2), `${above} vs ${inside}`);
+  }
+  check('sidebar fade: visible while there is more below', (await fade()) === '1', await fade());
+  const reach = [await style('.admin-sidebar', 'bottom', '::after'), await style('.admin-sidebar', 'paddingBottom')];
+  check('sidebar fade: covers the padding too, so no label shows below it', reach[0] === `-${reach[1]}`, reach.join(' and '));
+  await page.evaluate(() => { document.querySelector('.admin-sidebar').scrollTop = 1e5; });
+  await page.waitForTimeout(100);
+  check('sidebar fade: gone at the end of the list', (await fade()) === '0', await fade());
+  await page.setContent(sidebar(3));
+  await page.waitForTimeout(100);
+  check('sidebar fade: none in a menu that fits', (await fade()) === '0', await fade());
 } catch (err) {
   check('the run reached the end', false, err.message);
 } finally {

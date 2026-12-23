@@ -308,12 +308,24 @@ function addMainAnchor() {
 }
 
 // Animacje ikon to osobny arkusz (108 KB), a uzywa ich kilka stron z prawie
-// trzystu. Reszta go nie laduje: LCP strony glownej krotszy o 0,15 s. Na gotowym
-// HTML-u, bo przyklady w spisie klas sa w drzewie posthtml zwyklym tekstem.
-function dropUnusedIconAnim(html) {
-  if (/ class="[^"]*\bicon-anim/.test(html)) return html;
-  return html.replace(/ *<link rel="stylesheet" href="css\/molique-style-icon-anim\.css[^>]*>\n?/, '');
+// trzystu. Reszta go nie laduje. Tam, gdzie zostaje, schodzi z <head> na koniec
+// strony: ikona w spoczynku go nie potrzebuje, a w <head> opoznialby pierwszy
+// obraz (LCP strony glownej o 0,15 s). Na gotowym HTML-u, bo przyklady w spisie
+// klas sa w drzewie posthtml zwyklym tekstem.
+const ICON_ANIM_LINK = / *<link rel="stylesheet" href="css\/molique-style-icon-anim\.css[^>]*>\n?/;
+function placeIconAnim(html) {
+  const [link] = html.match(ICON_ANIM_LINK) ?? [];
+  if (!link) return html;
+  const rest = html.replace(ICON_ANIM_LINK, '');
+  if (!/ class="[^"]*\bicon-anim/.test(rest)) return rest;
+  return rest.replace(/ *<script[^>]* src="js\/molique-script\.js/, (script) => `${link.trimEnd()}\n${script}`);
 }
+
+// Serwer kaze trzymac pliki przez rok, a arkusze i skrypty maja w adresie numer
+// wersji. Zestaw ikon go nie mial, wiec nowa ikona byla pusta u kazdego, kto juz
+// odwiedzil strone. Tylko prawdziwe <use>: w przykladach kodu "<" jest zapisane
+// jako &lt;, wiec do skopiowania zostaje zwykly adres.
+const versionIcons = (html) => html.replace(/(<use href="img\/icons-[a-z0-9-]+\.svg)#/g, `$1?v=${APP_VERSION}#`);
 
 // Mini-plugin: rozwija <include src="partials/…"> w czasie builda (posthtml +
 // posthtml-include). Własny zamiast vite-plugin-posthtml (porzucony, wywala się
@@ -367,7 +379,7 @@ function moliqueInclude() {
         ]).process(html, {
           from: ctx.filename,
         });
-        return dropUnusedIconAnim(result.html);
+        return versionIcons(placeIconAnim(result.html));
       },
     },
   };

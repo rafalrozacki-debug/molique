@@ -262,6 +262,15 @@ check('the home page shows the measured Lighthouse scores, a line on the dial fo
     return said === SCORED && drawn === SCORED ? [] : [`${file}: says ${said || 'nothing'}, draws ${drawn || 'nothing'}, measured ${SCORED}`];
   }));
 
+// The server lets browsers keep a file for a year, so without the version in the address
+// an icon added today is an empty square for everyone who has been here before.
+const VERSIONED = `.svg?v=${JSON.parse(fs.readFileSync(path.join(REPO, 'package.json'), 'utf8')).version}#`;
+check('every icon asks for the icon set of this version',
+  [...markup].flatMap(([file, html]) => {
+    const old = [...html.matchAll(/<use href="(img\/icons-[^"]+)"/g)].find(([, href]) => !href.includes(VERSIONED));
+    return old ? [`${file}: ${old[1]}`] : [];
+  }));
+
 // Typed in once by measure-css-weight.mjs, so they grow old quietly: 277 KB stood
 // on the pages for a long time after the core had lost its icons.
 const weight = JSON.parse(fs.readFileSync(path.join(REPO, 'tools', 'css-weight.data.json'), 'utf8'));
@@ -327,6 +336,31 @@ async function openIndex(name, lang, query = '') {
   await page.waitForFunction(() => window.MoliqueTableSearch);
   return page;
 }
+
+/* ---------- the dials of the home page ---------- */
+
+const stuck = [];
+for (const reducedMotion of ['no-preference', 'reduce']) {
+  const context = await browser.newContext({ reducedMotion, viewport: { width: 1200, height: 800 } });
+  const page = await context.newPage();
+  await page.route((url) => url.hostname !== '127.0.0.1', (route) => route.abort());
+  await page.goto(`http://127.0.0.1:${server.address().port}/index.html`, { waitUntil: 'load' });
+  const dials = () => page.evaluate(() => {
+    const list = document.querySelector('.site-dials');
+    return { state: list.className.replace('site-dials', '').trim(), first: getComputedStyle(list.children[0]).opacity };
+  });
+  const before = await dials();
+  const waiting = reducedMotion === 'reduce' ? '' : 'is-waiting';
+  if (before.state !== waiting) stuck.push(`${reducedMotion}: starts as "${before.state}", not "${waiting}"`);
+  await page.locator('.site-dials').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(200);
+  await page.waitForFunction(() => document.querySelector('.site-dials').className.trim() === 'site-dials', null, { timeout: 8000 })
+    .catch(() => stuck.push(`${reducedMotion}: the animation never ends`));
+  const after = await dials();
+  if (after.first !== '1') stuck.push(`${reducedMotion}: a dial stays at opacity ${after.first}`);
+  await context.close();
+}
+check('the Lighthouse dials wait, wind up once and end as plain drawings, or stand still with reduced motion', stuck);
 
 /* ---------- searching the component index ---------- */
 

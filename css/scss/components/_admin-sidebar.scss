@@ -132,15 +132,46 @@ body:has(.admin-layout) .navbar-sticky.is-hidden {
 
 /* Fading content at the bottom of the scrollable sidebar (opt-in: the
    .fade-bottom class from the layout layer). The gradient must use the
-   sidebar's background color (always dark), not the page surface's. */
+   sidebar's background color (always dark), not the page surface's.
+
+   --sidebar-bg lets 8% of the page through, so a gradient in that color laid
+   over the sidebar is not invisible: it adds up to a darker rectangle. Here the
+   layer repeats what the eye sees behind the menu (the sidebar's color over the
+   page) and a mask does the fading, so only the links fade. */
 .admin-sidebar.fade-bottom {
   --fade-color: var(--sidebar-bg);
+
+  &::after {
+    /* Down over the sidebar's own padding: a sticky box stops above it, and
+       the tops of the next label showed in that strip, at full strength. */
+    bottom: calc(var(--spacing-unit) * -2.5);
+    background: linear-gradient(var(--fade-color), var(--fade-color)), var(--bg-body);
+    mask-image: linear-gradient(to top, #000 15%, transparent);
+  }
+
+  /* The fade says "there is more below", so it leaves at the end of the list,
+     and a menu that fits has none: with nothing to scroll the timeline is not
+     active and the opacity stays 0. Browsers without scroll-driven animations
+     keep the fade all the time. */
+  @supports (animation-timeline: scroll()) {
+    &::after {
+      opacity: 0;
+      animation: adminSidebarFade linear both;
+      animation-timeline: scroll();
+      animation-range: calc(100% - var(--fade-height)) 100%;
+    }
+  }
 
   /* On mobile the sidebar turns into a horizontal bottom bar - a
      vertical gradient would obscure the navigation pills. */
   @media (max-width: 768px) {
     &::after { display: none; }
   }
+}
+
+@keyframes adminSidebarFade {
+  from { opacity: 1; }
+  to { opacity: 0; }
 }
 
 /* Sidebar logo.
