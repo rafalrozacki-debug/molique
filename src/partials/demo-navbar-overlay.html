@@ -1,0 +1,54 @@
+<!-- A page in a window of its own: an overlay bar changes when the PAGE scrolls and folds into a
+     hamburger by the width of the WINDOW, so neither can be seen in a box in the middle of an article.
+     "variant" is the class of the bar: navbar-transparent or navbar-pill. -->
+<div class="site-demo-window">
+  <iframe title="{{ title }}" loading="lazy" srcdoc='<!doctype html>
+<html lang="{{ __lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }}</title>
+  <link rel="stylesheet" href="css/molique-style.css?v={{ __version }}">
+</head>
+<body>
+  <nav class="navbar {{ variant }}">
+    <div class="container navbar-container">
+      <input type="checkbox" id="mobile-nav-toggle" class="navbar-offcanvas-toggle">
+      <label for="mobile-nav-toggle" class="navbar-offcanvas-backdrop"></label>
+      <a href="#" class="navbar-brand">Logo</a>
+      <label for="mobile-nav-toggle" class="navbar-toggle"><span></span><span></span><span></span></label>
+      <div class="navbar-menu navbar-menu-offcanvas">
+        <a href="#" class="navbar-item">{{ offer }}</a>
+        <a href="#" class="navbar-item">{{ projects }}</a>
+        <a href="#" class="navbar-item">{{ contact }}</a>
+        <a href="#" class="btn btn-primary">{{ quote }}</a>
+      </div>
+    </div>
+  </nav>
+  <header class="has-overlay d-flex align-items-center" style="min-height: 500px; padding-top: var(--navbar-h); background: url(site/navbar-demo.webp) center / cover">
+    <div class="overlay overlay-dark overlay-60"></div>
+    <div class="container position-relative z-10 text-center">
+      <h2 class="text-white text-10 mb-3">{{ heading }}</h2>
+      <p class="text-white text-7 mb-0">{{ lead }}</p>
+    </div>
+  </header>
+  <section class="container py-6">
+    <div class="grid-md-cols-3 gap-4">
+      <div class="card"><div class="card-body"><h3 class="text-7 mb-2">{{ one }}</h3><p class="text-muted mb-0">{{ oneText }}</p></div></div>
+      <div class="card"><div class="card-body"><h3 class="text-7 mb-2">{{ two }}</h3><p class="text-muted mb-0">{{ twoText }}</p></div></div>
+      <div class="card"><div class="card-body"><h3 class="text-7 mb-2">{{ three }}</h3><p class="text-muted mb-0">{{ threeText }}</p></div></div>
+    </div>
+  </section>
+  <script src="js/molique-script.js?v={{ __version }}"></script>
+  <script>
+    // The links lead nowhere, and in srcdoc "#" would open the article inside the window.
+    document.addEventListener("click", (event) => { if (event.target.closest("a")) event.preventDefault(); });
+    // The page follows the theme of the article around it.
+    const page = parent.document.documentElement;
+    const follow = () => document.documentElement.setAttribute("data-theme", page.getAttribute("data-theme") || "light");
+    follow();
+    new MutationObserver(follow).observe(page, { attributeFilter: ["data-theme"] });
+  </script>
+</body>
+</html>'></iframe>
+</div>

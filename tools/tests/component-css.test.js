@@ -329,6 +329,30 @@ try {
   }
   await page.emulateMedia({ reducedMotion: 'no-preference' });
 
+  /* ---------- the open mobile menu of the overlay bars ---------- */
+  // Over a photo the bar has its own colors, and the panel that slides out has a
+  // background of its own. Whenever only one of them changed, the menu was there
+  // but nobody could see it: white on white, or navy on navy after scrolling.
+  await page.setViewportSize({ width: 390, height: 700 });
+  for (const variant of ['navbar-transparent', 'navbar-pill']) for (const theme of ['light', 'dark']) for (const state of ['', 'is-scrolled']) {
+    await page.setContent(`<!doctype html><html data-theme="${theme}"><head><style>${CSS} * { transition: none !important; }</style></head><body><nav class="navbar ${variant} ${state}"><div class="container navbar-container">`
+      + '<input type="checkbox" id="menu" class="navbar-offcanvas-toggle" checked><label for="menu" class="navbar-offcanvas-backdrop"></label><a href="#" class="navbar-brand">Logo</a>'
+      + '<label for="menu" class="navbar-toggle"><span></span><span></span><span></span></label><div class="navbar-menu navbar-menu-offcanvas"><a href="#" class="navbar-item">Link</a></div></div></nav></body></html>');
+    const contrast = await page.evaluate(() => {
+      const light = (color) => {
+        const context = document.createElement('canvas').getContext('2d');
+        context.fillStyle = color;
+        context.fillRect(0, 0, 1, 1);
+        const [r, g, b] = [...context.getImageData(0, 0, 1, 1).data].map((v) => (v / 255 <= 0.04045 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4));
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      };
+      const panel = light(getComputedStyle(document.querySelector('.navbar-menu')).backgroundColor);
+      return [getComputedStyle(document.querySelector('.navbar-item')).color, getComputedStyle(document.querySelector('.navbar-toggle span')).backgroundColor]
+        .map(light).map((own) => (Math.max(own, panel) + 0.05) / (Math.min(own, panel) + 0.05));
+    });
+    check(`open menu, ${variant} ${theme} ${state || 'at the top'}: the links and the cross can be seen`, contrast.every((ratio) => ratio >= 4.5), contrast.map((ratio) => ratio.toFixed(1)).join(' and '));
+  }
+
   /* ---------- the fade at the end of the admin sidebar ---------- */
   // The sidebar's color is slightly see-through, so a gradient of the same color
   // on top of it added up to a darker rectangle. Compared on pixels: an empty part
