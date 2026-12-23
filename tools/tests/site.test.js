@@ -384,16 +384,16 @@ const SEARCHES = {
   pl: {
     'zakładka': 'examples-tabs', tabela: 'examples-tables', karta: 'examples-cards', animacja: 'examples-icon-anim',
     'usunąć': 'examples-modals', 'wysrodkowac': 'examples-layout', 'przeciągnij': 'examples-sortable-list', 'brak danych': 'examples-empty-states',
-    'do góry': 'examples-misc-widgets', formularze: 'examples-switches',
+    'do góry': 'examples-misc-widgets', formularze: 'examples-switches', zadania: 'examples-data-rows', 'odhaczanie': 'examples-data-rows',
     '.row-title': 'examples-data-rows', 'tab-pane': 'examples-tabs', '.grid-cols-4': 'examples-layout', '.command-palette-item': 'docs-command-palette',
   },
   en: {
     tab: 'examples-tabs', tables: 'examples-tables', delete: 'examples-modals', centering: 'examples-layout', 'no results': 'examples-empty-states',
-    loading: 'examples-progress-bars', forms: 'examples-switches', '.btn-outline-primary': 'examples-buttons',
+    loading: 'examples-progress-bars', forms: 'examples-switches', todo: 'examples-data-rows', '.btn-outline-primary': 'examples-buttons',
   },
   de: {
     Tabelle: 'examples-tables', 'löschen': 'examples-modals', zentrieren: 'examples-layout', Sprache: 'examples-language-switch',
-    'Übersetzung': 'examples-language-switch', Formular: 'examples-switches', '.swatch': 'examples-ratings-swatches',
+    'Übersetzung': 'examples-language-switch', Formular: 'examples-switches', Aufgaben: 'examples-data-rows', '.swatch': 'examples-ratings-swatches',
   },
 };
 const ALL = COMPONENTS.reduce((sum, group) => sum + group.items.length, 0);

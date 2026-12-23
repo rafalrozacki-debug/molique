@@ -8,7 +8,7 @@
     <main class="site-doc">
       <h1>Tables &amp; Lists</h1>
       <p class="site-lead">
-        Four ways to show a list of records - from a classic table to
+        Five ways to show a list of records - from a classic table to
         rows on a grid. This page explains which one to pick and what
         each of them requires. Ready-made layouts are in the
         <a href="examples-tables.en">examples</a>.
@@ -62,6 +62,13 @@
                   A simple clickable list of items: settings menu, picking from a list.
                 </td>
                 <td data-label="What it's built on">Flexbox</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.checklist</code></th>
+                <td data-label="When">
+                  Things to tick off: tasks, steps, a control list.
+                </td>
+                <td data-label="What it's built on">A checkbox and CSS Grid</td>
               </tr>
             </tbody>
           </table>
@@ -572,6 +579,168 @@
 &lt;/div&gt;</code></pre>
         </div>
 
+        <h3 id="checklist">Checklist</h3>
+        <p>
+          Tasks, onboarding steps, a packing list. <code>.checklist</code> (since
+          1.8.12) crosses an item out the moment it is clicked, with no
+          JavaScript. The whole width of the row is clickable, and the buttons and
+          links next to it work independently of the checkbox.
+        </p>
+        <div class="component-showcase">
+          <div class="component-preview d-block w-100 bg-surface">
+            <div class="card border-0 shadow-sm mx-auto" style="max-width: 460px">
+              <div class="card-body">
+                <ul class="checklist checklist-divided" role="list">
+                  <li class="checklist-item">
+                    <input type="checkbox" class="form-check-input" id="task-1" aria-describedby="task-1-info" checked>
+                    <label class="checklist-label" for="task-1">Measure the windows on site</label>
+                    <div class="checklist-details" id="task-1-info"><span>John Smith</span><span>8 Jan 2027</span></div>
+                  </li>
+
+                  <li class="checklist-item">
+                    <input type="checkbox" class="form-check-input" id="task-2" aria-describedby="task-2-info">
+                    <label class="checklist-label" for="task-2">Prepare the construction site</label>
+                    <div class="checklist-details" id="task-2-info">subtasks: 1 of 2</div>
+                    <div class="checklist-actions">
+                      <button type="button" class="btn-action btn-icon btn-icon-sm" popovertarget="task-2-menu" aria-label="More">
+                        <svg class="icon" aria-hidden="true"><use href="img/icons-sprite.svg#ph-dots-three-vertical"></use></svg>
+                      </button>
+                      <div class="dropdown-menu dropdown-menu-end" popover id="task-2-menu">
+                        <button type="button" class="dropdown-item">Edit</button>
+                        <button type="button" class="dropdown-item text-danger">Delete</button>
+                      </div>
+                    </div>
+                    <ul class="checklist" role="list">
+                      <li class="checklist-item">
+                        <input type="checkbox" class="form-check-input" id="task-3" checked>
+                        <label class="checklist-label" for="task-3">Fence the area</label>
+                      </li>
+                      <li class="checklist-item">
+                        <input type="checkbox" class="form-check-input" id="task-4">
+                        <label class="checklist-label" for="task-4">Put up the information board</label>
+                      </li>
+                    </ul>
+                  </li>
+
+                  <li class="checklist-item">
+                    <input type="checkbox" class="form-check-input" id="task-5" aria-describedby="task-5-info">
+                    <label class="checklist-label" for="task-5">Confirm with the surveyor when the building will be staked out</label>
+                    <div class="checklist-details" id="task-5-info"><span class="text-danger">10 Jan 2027 (overdue)</span></div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="component-code">
+            <button class="btn-copy">Copy</button>
+            <pre><code>&lt;ul class="checklist checklist-divided" role="list"&gt;
+  &lt;li class="checklist-item"&gt;
+    &lt;input type="checkbox" class="form-check-input" id="task-1" aria-describedby="task-1-info" checked&gt;
+    &lt;label class="checklist-label" for="task-1"&gt;Measure the windows on site&lt;/label&gt;
+    &lt;div class="checklist-details" id="task-1-info"&gt;&lt;span&gt;John Smith&lt;/span&gt;&lt;span&gt;8 Jan 2027&lt;/span&gt;&lt;/div&gt;
+  &lt;/li&gt;
+
+  &lt;li class="checklist-item"&gt;
+    &lt;input type="checkbox" class="form-check-input" id="task-2" aria-describedby="task-2-info"&gt;
+    &lt;label class="checklist-label" for="task-2"&gt;Prepare the construction site&lt;/label&gt;
+    &lt;div class="checklist-details" id="task-2-info"&gt;subtasks: 1 of 2&lt;/div&gt;
+    &lt;div class="checklist-actions"&gt;
+      &lt;button type="button" class="btn-action btn-icon btn-icon-sm" popovertarget="task-2-menu" aria-label="More"&gt;
+        &lt;svg class="icon" aria-hidden="true"&gt;&lt;use href="img/icons-sprite.svg#ph-dots-three-vertical"&gt;&lt;/use&gt;&lt;/svg&gt;
+      &lt;/button&gt;
+      &lt;div class="dropdown-menu dropdown-menu-end" popover id="task-2-menu"&gt;
+        &lt;button type="button" class="dropdown-item"&gt;Edit&lt;/button&gt;
+        &lt;button type="button" class="dropdown-item text-danger"&gt;Delete&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;ul class="checklist" role="list"&gt;
+      &lt;li class="checklist-item"&gt;
+        &lt;input type="checkbox" class="form-check-input" id="task-3" checked&gt;
+        &lt;label class="checklist-label" for="task-3"&gt;Fence the area&lt;/label&gt;
+      &lt;/li&gt;
+      &lt;li class="checklist-item"&gt;
+        &lt;input type="checkbox" class="form-check-input" id="task-4"&gt;
+        &lt;label class="checklist-label" for="task-4"&gt;Put up the information board&lt;/label&gt;
+      &lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+
+  &lt;li class="checklist-item"&gt;
+    &lt;input type="checkbox" class="form-check-input" id="task-5" aria-describedby="task-5-info"&gt;
+    &lt;label class="checklist-label" for="task-5"&gt;Confirm with the surveyor when the building will be staked out&lt;/label&gt;
+    &lt;div class="checklist-details" id="task-5-info"&gt;&lt;span class="text-danger"&gt;10 Jan 2027 (overdue)&lt;/span&gt;&lt;/div&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+          </div>
+        </div>
+        <ul>
+          <li><strong>Done:</strong> only the text is crossed out. The person and the date in <code>.checklist-details</code> stay readable.</li>
+          <li><strong>Subtasks:</strong> the same <code>.checklist</code> inside an item. Ticking a task does not tick its subtasks.</li>
+          <li><strong>Long text</strong> wraps, and the checkbox and the buttons stay at the first line.</li>
+          <li><strong>State from the server:</strong> print the <code>checked</code> attribute, no other class is needed.</li>
+          <li>Keep <code>role="list"</code>: without it Safari does not announce a list that has no bullets.</li>
+        </ul>
+
+        <div class="overflow-auto">
+          <table class="table site-doc-table">
+            <thead>
+              <tr>
+                <th scope="col">Class</th>
+                <th scope="col">What it does</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>.checklist</code></th>
+                <td>The list. Inside an item: its subtasks, indented under a line.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.checklist-item</code></th>
+                <td>An item: <code>.form-check-input</code>, a label and, optionally, details, actions and subtasks.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.checklist-label</code></th>
+                <td><code>&lt;label for&gt;</code> with the text. Grey and crossed out when ticked.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.checklist-details</code></th>
+                <td>The second line: a person, a date. It is not crossed out.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.checklist-actions</code></th>
+                <td>Buttons on the right, at the first line. They do not make the row taller.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.checklist-divided</code></th>
+                <td>On the list: a line between the items.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Set the density on the list: <code>--checklist-padding</code> is the space
+          above and below an item (8px by default), <code>--form-check-size</code> is
+          the side of the checkbox. On a touch screen a row is at least 44px tall anyway.
+        </p>
+
+        <h3 id="saving-a-tick">Saving a tick</h3>
+        <p>
+          The framework handles the look and the ticking, your project handles the
+          saving. Listen for <code>change</code> on the list, and take the tick back
+          when the server refuses:
+        </p>
+        <div class="component-code" data-lang="JavaScript">
+          <button class="btn-copy">Copy</button>
+          <pre><code>document.querySelector('.checklist').addEventListener('change', async ({ target }) =&gt; {
+  const body = new URLSearchParams({ done: target.checked ? '1' : '0' });
+  const response = await fetch('/tasks/' + target.id, { method: 'POST', body }).catch(() =&gt; null);
+  if (response?.ok) return;
+
+  target.checked = !target.checked;
+  MoliqueToast.show({ message: 'Could not save. Please try again.', type: 'danger' });
+});</code></pre>
+        </div>
+
         <h3>Icon lists</h3>
         <p>
           Bullets replaced with an icon - typically a feature list in
@@ -732,6 +901,21 @@
               it announces rows and columns where there are none. Use a
               grid for layout instead: <code>.grid-cols-*</code> or
               <code>.data-row</code>.
+            </p>
+          </li>
+
+          <li data-components="examples-data-rows">
+            <h3>A whole list row inside a <code>&lt;label&gt;</code></h3>
+            <p>
+              When a <code>&lt;label&gt;</code> wraps the whole row, a click on a menu or
+              a link in that row ticks the task too. In <code>.checklist</code> the label
+              holds the text only, and the whole width is clickable anyway.
+            </p>
+            <p>
+              The other common mistake is <code>aria-label="Mark as done"</code> on every
+              checkbox. A screen reader then says the same thing at every item. Point the
+              label's <code>for</code> at the checkbox's <code>id</code> and it reads the
+              name of the task. The pattern: <a href="docs-tables.en#checklist">Checklist</a>.
             </p>
           </li>
         </ol>

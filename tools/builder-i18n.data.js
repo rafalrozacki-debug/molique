@@ -321,6 +321,11 @@ export const DESCRIPTIONS = {
     en: 'Lists with icons: a check, an arrow, a cross.',
     de: 'Listen mit Icons: Haken, Pfeil, Kreuz.',
   },
+  checklist: {
+    pl: 'Lista z odhaczaniem: zadania, podzadania, kroki.',
+    en: 'A list to tick off: tasks, subtasks, steps.',
+    de: 'Eine Liste zum Abhaken: Aufgaben, Unteraufgaben, Schritte.',
+  },
   'mega-menu': {
     pl: 'Szerokie menu z kolumnami, które na telefonie zmienia się w akordeon.',
     en: 'A wide menu with columns that becomes an accordion on a phone.',

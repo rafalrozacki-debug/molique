@@ -393,7 +393,7 @@ export const COMPONENTS = [
         page: 'examples-data-rows',
         selector: '.data-row',
         title: { pl: 'Data rows', en: 'Data rows', de: 'Datenzeilen' },
-        tags: { pl: 'wiersz crm lista', en: 'crm list', de: 'crm liste' },
+        tags: { pl: 'wiersz crm lista zadani odhacz checklist', en: 'crm list checklist todo task', de: 'crm liste checklist aufgabe abhaken' },
       },
       {
         page: 'examples-sortable-list',

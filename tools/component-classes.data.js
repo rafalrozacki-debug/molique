@@ -72,7 +72,7 @@ export const COMPONENT_CLASSES = {
     'table-wrapper', 'table-cards', 'table-sort', 'thead-light', 'table-sm', 'table-lg', 'table-striped', 'table-hover', 'table-borderless',
     'thead-sm', 'thead-lg',
   ],
-  'examples-data-rows': ['data-row', 'icon-square', 'row-title', 'row-details', 'row-actions', 'data-row-compact', 'data-row-compact-wrap', 'list-group'],
+  'examples-data-rows': ['data-row', 'icon-square', 'row-title', 'row-details', 'row-actions', 'data-row-compact', 'data-row-compact-wrap', 'list-group', 'checklist'],
   'examples-sortable-list': ['sortable-list', 'sortable-content', 'data-row-compact'],
   'examples-stats-cards': ['stat-card', 'stat-title', 'r-chart-wrapper', 'chart-sparkline', 'stat-tile', 'stat-tile-sm', 'stat-tile-unit', 'stat-tile-delta-context'],
   'examples-charts-basic': ['r-chart-wrapper', 'chart-sparkline', 'chart-radial', 'chart-heatmap', 'chart-area', 'area-line', 'chart-pie', 'pie-bg'],

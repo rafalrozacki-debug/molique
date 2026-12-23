@@ -9,7 +9,7 @@
 
 Lekki, rygorystycznie zoptymalizowany framework CSS B2B. Zbudowany na
 natywnych warstwach kaskadowych (`@layer`), bez wojen na specyficzność i bez
-zależności (zero jQuery). Wersja: **1.8.11**.
+zależności (zero jQuery). Wersja: **1.8.12**.
 
 ## Struktura repozytorium
 
@@ -154,7 +154,7 @@ module.exports = {
 
 Dostępne grupy: `colors`, `grid`, `spacing`, `status`.
 
-**Efekt na realnej stronie** (navbar + karta + przyciski): `255 KB → 52 KB` (−80%),
+**Efekt na realnej stronie** (navbar + karta + przyciski): `258 KB → 52 KB` (−80%),
 przy zachowaniu wszystkiego, co dodaje JS.
 
 > **Uwaga:** zanim sięgniesz po PurgeCSS, sprawdź czy wystarczy dobór modułów wyżej -

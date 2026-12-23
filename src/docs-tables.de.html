@@ -8,7 +8,7 @@
     <main class="site-doc">
       <h1>Tabellen &amp; Listen</h1>
       <p class="site-lead">
-        Vier Wege, eine Liste von Datensätzen zu zeigen - von der klassischen
+        Fünf Wege, eine Liste von Datensätzen zu zeigen - von der klassischen
         Tabelle bis zur Zeile im Raster. Diese Seite erklärt, was wann
         die richtige Wahl ist und was jede Variante voraussetzt. Fertige
         Layouts finden Sie in den
@@ -63,6 +63,13 @@
                   Eine einfache klickbare Liste von Einträgen: Einstellungsmenü, Auswahl aus einer Liste.
                 </td>
                 <td data-label="Worauf basiert es">Flexbox</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.checklist</code></th>
+                <td data-label="Wann">
+                  Dinge zum Abhaken: Aufgaben, Schritte, eine Prüfliste.
+                </td>
+                <td data-label="Worauf basiert es">Checkbox und CSS Grid</td>
               </tr>
             </tbody>
           </table>
@@ -581,6 +588,169 @@
 &lt;/div&gt;</code></pre>
         </div>
 
+        <h3 id="liste-zum-abhaken">Liste zum Abhaken</h3>
+        <p>
+          Aufgaben, Schritte einer Einführung, eine Packliste.
+          <code>.checklist</code> (seit 1.8.12) streicht einen Eintrag sofort beim
+          Klick durch, ohne JavaScript. Klickbar ist die ganze Zeilenbreite, und
+          Buttons und Links daneben funktionieren unabhängig von der Checkbox.
+        </p>
+        <div class="component-showcase">
+          <div class="component-preview d-block w-100 bg-surface">
+            <div class="card border-0 shadow-sm mx-auto" style="max-width: 460px">
+              <div class="card-body">
+                <ul class="checklist checklist-divided" role="list">
+                  <li class="checklist-item">
+                    <input type="checkbox" class="form-check-input" id="task-1" aria-describedby="task-1-info" checked>
+                    <label class="checklist-label" for="task-1">Fenster auf der Baustelle ausmessen</label>
+                    <div class="checklist-details" id="task-1-info"><span>Max Müller</span><span>08.01.2027</span></div>
+                  </li>
+
+                  <li class="checklist-item">
+                    <input type="checkbox" class="form-check-input" id="task-2" aria-describedby="task-2-info">
+                    <label class="checklist-label" for="task-2">Baustelle vorbereiten</label>
+                    <div class="checklist-details" id="task-2-info">Unteraufgaben: 1 von 2</div>
+                    <div class="checklist-actions">
+                      <button type="button" class="btn-action btn-icon btn-icon-sm" popovertarget="task-2-menu" aria-label="Mehr">
+                        <svg class="icon" aria-hidden="true"><use href="img/icons-sprite.svg#ph-dots-three-vertical"></use></svg>
+                      </button>
+                      <div class="dropdown-menu dropdown-menu-end" popover id="task-2-menu">
+                        <button type="button" class="dropdown-item">Bearbeiten</button>
+                        <button type="button" class="dropdown-item text-danger">Löschen</button>
+                      </div>
+                    </div>
+                    <ul class="checklist" role="list">
+                      <li class="checklist-item">
+                        <input type="checkbox" class="form-check-input" id="task-3" checked>
+                        <label class="checklist-label" for="task-3">Gelände einzäunen</label>
+                      </li>
+                      <li class="checklist-item">
+                        <input type="checkbox" class="form-check-input" id="task-4">
+                        <label class="checklist-label" for="task-4">Bauschild aufstellen</label>
+                      </li>
+                    </ul>
+                  </li>
+
+                  <li class="checklist-item">
+                    <input type="checkbox" class="form-check-input" id="task-5" aria-describedby="task-5-info">
+                    <label class="checklist-label" for="task-5">Mit dem Vermesser den Termin für die Absteckung des Gebäudes bestätigen</label>
+                    <div class="checklist-details" id="task-5-info"><span class="text-danger">10.01.2027 (überfällig)</span></div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="component-code">
+            <button class="btn-copy">Kopieren</button>
+            <pre><code>&lt;ul class="checklist checklist-divided" role="list"&gt;
+  &lt;li class="checklist-item"&gt;
+    &lt;input type="checkbox" class="form-check-input" id="task-1" aria-describedby="task-1-info" checked&gt;
+    &lt;label class="checklist-label" for="task-1"&gt;Fenster auf der Baustelle ausmessen&lt;/label&gt;
+    &lt;div class="checklist-details" id="task-1-info"&gt;&lt;span&gt;Max Müller&lt;/span&gt;&lt;span&gt;08.01.2027&lt;/span&gt;&lt;/div&gt;
+  &lt;/li&gt;
+
+  &lt;li class="checklist-item"&gt;
+    &lt;input type="checkbox" class="form-check-input" id="task-2" aria-describedby="task-2-info"&gt;
+    &lt;label class="checklist-label" for="task-2"&gt;Baustelle vorbereiten&lt;/label&gt;
+    &lt;div class="checklist-details" id="task-2-info"&gt;Unteraufgaben: 1 von 2&lt;/div&gt;
+    &lt;div class="checklist-actions"&gt;
+      &lt;button type="button" class="btn-action btn-icon btn-icon-sm" popovertarget="task-2-menu" aria-label="Mehr"&gt;
+        &lt;svg class="icon" aria-hidden="true"&gt;&lt;use href="img/icons-sprite.svg#ph-dots-three-vertical"&gt;&lt;/use&gt;&lt;/svg&gt;
+      &lt;/button&gt;
+      &lt;div class="dropdown-menu dropdown-menu-end" popover id="task-2-menu"&gt;
+        &lt;button type="button" class="dropdown-item"&gt;Bearbeiten&lt;/button&gt;
+        &lt;button type="button" class="dropdown-item text-danger"&gt;Löschen&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;ul class="checklist" role="list"&gt;
+      &lt;li class="checklist-item"&gt;
+        &lt;input type="checkbox" class="form-check-input" id="task-3" checked&gt;
+        &lt;label class="checklist-label" for="task-3"&gt;Gelände einzäunen&lt;/label&gt;
+      &lt;/li&gt;
+      &lt;li class="checklist-item"&gt;
+        &lt;input type="checkbox" class="form-check-input" id="task-4"&gt;
+        &lt;label class="checklist-label" for="task-4"&gt;Bauschild aufstellen&lt;/label&gt;
+      &lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+
+  &lt;li class="checklist-item"&gt;
+    &lt;input type="checkbox" class="form-check-input" id="task-5" aria-describedby="task-5-info"&gt;
+    &lt;label class="checklist-label" for="task-5"&gt;Mit dem Vermesser den Termin für die Absteckung des Gebäudes bestätigen&lt;/label&gt;
+    &lt;div class="checklist-details" id="task-5-info"&gt;&lt;span class="text-danger"&gt;10.01.2027 (überfällig)&lt;/span&gt;&lt;/div&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+          </div>
+        </div>
+        <ul>
+          <li><strong>Erledigt:</strong> Nur der Text wird durchgestrichen. Person und Termin in <code>.checklist-details</code> bleiben lesbar.</li>
+          <li><strong>Unteraufgaben:</strong> dieselbe <code>.checklist</code> innerhalb eines Eintrags. Eine abgehakte Aufgabe hakt ihre Unteraufgaben nicht ab.</li>
+          <li><strong>Langer Text</strong> bricht um, Checkbox und Buttons bleiben an der ersten Zeile.</li>
+          <li><strong>Zustand vom Server:</strong> Geben Sie das Attribut <code>checked</code> aus, eine weitere Klasse ist nicht nötig.</li>
+          <li>Lassen Sie <code>role="list"</code> stehen: Ohne das Attribut kündigt Safari eine Liste ohne Aufzählungszeichen nicht an.</li>
+        </ul>
+
+        <div class="overflow-auto">
+          <table class="table site-doc-table">
+            <thead>
+              <tr>
+                <th scope="col">Klasse</th>
+                <th scope="col">Funktion</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>.checklist</code></th>
+                <td>Die Liste. Innerhalb eines Eintrags: seine Unteraufgaben, eingerückt unter einer Linie.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.checklist-item</code></th>
+                <td>Ein Eintrag: <code>.form-check-input</code>, Label und optional Details, Aktionen und Unteraufgaben.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.checklist-label</code></th>
+                <td><code>&lt;label for&gt;</code> mit dem Text. Abgehakt grau und durchgestrichen.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.checklist-details</code></th>
+                <td>Zweite Zeile: Person, Termin. Wird nicht durchgestrichen.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.checklist-actions</code></th>
+                <td>Buttons rechts, an der ersten Zeile. Sie machen die Zeile nicht höher.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.checklist-divided</code></th>
+                <td>An der Liste: eine Linie zwischen den Einträgen.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Die Dichte stellen Sie an der Liste ein: <code>--checklist-padding</code> ist
+          der Abstand über und unter einem Eintrag (Standard 8px),
+          <code>--form-check-size</code> die Seitenlänge der Checkbox. Auf einem
+          Touchscreen ist eine Zeile trotzdem mindestens 44px hoch.
+        </p>
+
+        <h3 id="abhaken-speichern">Abhaken speichern</h3>
+        <p>
+          Das Framework übernimmt Aussehen und Abhaken, das Speichern macht Ihr
+          Projekt. Hören Sie an der Liste auf <code>change</code> und nehmen Sie das
+          Häkchen zurück, wenn der Server ablehnt:
+        </p>
+        <div class="component-code" data-lang="JavaScript">
+          <button class="btn-copy">Kopieren</button>
+          <pre><code>document.querySelector('.checklist').addEventListener('change', async ({ target }) =&gt; {
+  const body = new URLSearchParams({ erledigt: target.checked ? '1' : '0' });
+  const response = await fetch('/aufgaben/' + target.id, { method: 'POST', body }).catch(() =&gt; null);
+  if (response?.ok) return;
+
+  target.checked = !target.checked;
+  MoliqueToast.show({ message: 'Speichern fehlgeschlagen. Bitte noch einmal versuchen.', type: 'danger' });
+});</code></pre>
+        </div>
+
         <h3>Icon-Listen</h3>
         <p>
           Aufzählungszeichen ersetzt durch ein Icon - typischerweise eine
@@ -747,6 +917,22 @@
               kündigt Zeilen und Spalten dort an, wo es keine gibt. Für
               das Layout dient ein Raster:
               <code>.grid-cols-*</code> oder <code>.data-row</code>.
+            </p>
+          </li>
+
+          <li data-components="examples-data-rows">
+            <h3>Eine ganze Listenzeile im <code>&lt;label&gt;</code></h3>
+            <p>
+              Umschließt ein <code>&lt;label&gt;</code> die ganze Zeile, hakt ein Klick auf
+              ein Menü oder einen Link in dieser Zeile auch die Aufgabe ab. In
+              <code>.checklist</code> enthält das Label nur den Text, klickbar ist trotzdem
+              die ganze Breite.
+            </p>
+            <p>
+              Der zweite häufige Fehler ist <code>aria-label="Als erledigt markieren"</code>
+              an jeder Checkbox. Ein Screenreader sagt dann bei jedem Eintrag dasselbe.
+              Verbinden Sie <code>for</code> des Labels mit der <code>id</code> der Checkbox,
+              dann liest er den Namen der Aufgabe. Das Muster: <a href="docs-tables.de#liste-zum-abhaken">Liste zum Abhaken</a>.
             </p>
           </li>
         </ol>

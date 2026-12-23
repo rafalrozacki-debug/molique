@@ -262,6 +262,12 @@ export const TAGS = {
     pl: 'powiadom licznik nieprzeczyt',
     en: 'notif counter unread',
     de: 'benachricht zahler ungelesen'
+  },
+  /* A to-do list: "zadania/zadanie", "odhaczanie/odhaczyć", German "Aufgabe(n)". */
+  todo: {
+    pl: 'zadani odhacz',
+    en: 'todo task tick',
+    de: 'aufgabe abhaken'
   }
 };
 
@@ -2125,6 +2131,21 @@ export const CATEGORIES = [
         },
         demo: '-',
         tags: ['order', 'sort', 'a11y', 'mobile'],
+      },
+      {
+        id: 'checklist',
+        classes: [['.checklist', '.checklist-item', '.checklist-label'], ['.checklist-details', '.checklist-actions', '.checklist-divided']],
+        desc: {
+          pl: 'Lista z odhaczaniem (od 1.8.12), bez JS. W pozycji: <code>.form-check-input</code>, <code>&lt;label for&gt;</code> z klasą <code>.checklist-label</code>, a opcjonalnie szczegóły (nieprzekreślane), akcje i zagnieżdżona <code>.checklist</code> z podzadaniami. <code>.checklist-divided</code> dodaje linie między pozycjami. Gęstość: <code>--checklist-padding</code>.',
+          en: 'A list to tick off (since 1.8.12), with no JS. In an item: <code>.form-check-input</code>, a <code>&lt;label for&gt;</code> with <code>.checklist-label</code> and, optionally, details (not crossed out), actions and a nested <code>.checklist</code> with subtasks. <code>.checklist-divided</code> adds lines between the items. Density: <code>--checklist-padding</code>.',
+          de: 'Eine Liste zum Abhaken (seit 1.8.12), ohne JS. In einem Eintrag: <code>.form-check-input</code>, ein <code>&lt;label for&gt;</code> mit <code>.checklist-label</code> und optional Details (nicht durchgestrichen), Aktionen und eine verschachtelte <code>.checklist</code> mit Unteraufgaben. <code>.checklist-divided</code> setzt Linien zwischen die Einträge. Dichte: <code>--checklist-padding</code>.',
+        },
+        demo: {
+          pl: '<ul class="checklist" role="list" style="--checklist-padding: 2px"><li class="checklist-item"><input type="checkbox" class="form-check-input" aria-label="Oferta" checked><span class="checklist-label">Oferta</span></li><li class="checklist-item"><input type="checkbox" class="form-check-input" aria-label="Umowa"><span class="checklist-label">Umowa</span></li></ul>',
+          en: '<ul class="checklist" role="list" style="--checklist-padding: 2px"><li class="checklist-item"><input type="checkbox" class="form-check-input" aria-label="Offer" checked><span class="checklist-label">Offer</span></li><li class="checklist-item"><input type="checkbox" class="form-check-input" aria-label="Contract"><span class="checklist-label">Contract</span></li></ul>',
+          de: '<ul class="checklist" role="list" style="--checklist-padding: 2px"><li class="checklist-item"><input type="checkbox" class="form-check-input" aria-label="Angebot" checked><span class="checklist-label">Angebot</span></li><li class="checklist-item"><input type="checkbox" class="form-check-input" aria-label="Vertrag"><span class="checklist-label">Vertrag</span></li></ul>',
+        },
+        tags: ['form', 'state', 'todo', 'zerojs'],
       },
       {
         id: 'list-group',

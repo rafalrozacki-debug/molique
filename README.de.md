@@ -9,7 +9,7 @@
 
 Ein leichtgewichtiges, konsequent optimiertes CSS-Framework für B2B.
 Aufgebaut auf nativen Cascade Layers (`@layer`), ohne Spezifitätskämpfe und
-ohne Abhängigkeiten (kein jQuery). Version: **1.8.11**.
+ohne Abhängigkeiten (kein jQuery). Version: **1.8.12**.
 
 ## Repository-Struktur
 
@@ -161,7 +161,7 @@ module.exports = {
 
 Verfügbare Gruppen: `colors`, `grid`, `spacing`, `status`.
 
-**Effekt auf einer echten Seite** (Navbar + Karte + Buttons): `255 KB → 52 KB`
+**Effekt auf einer echten Seite** (Navbar + Karte + Buttons): `258 KB → 52 KB`
 (−80 %), unter Beibehaltung von allem, was JS hinzufügt.
 
 > **Hinweis:** Bevor Sie zu PurgeCSS greifen, prüfen Sie, ob die richtige
