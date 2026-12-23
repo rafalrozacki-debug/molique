@@ -3321,12 +3321,13 @@
     padding: 1rem 0.75rem;
     pointer-events: none;
     transform-origin: 0 0;
-    transition: opacity var(--transition-speed), transform var(--transition-speed);
+    transition: transform var(--transition-speed);
     color: var(--text-muted);
   }
   .form-floating .input:focus ~ label,
   .form-floating .input:not(:placeholder-shown) ~ label {
-    opacity: 0.8;
+    /* No opacity here: until 1.8.12 it was 0.8, which left the smallest text of
+       the form at 3.5:1 where 4.5:1 is required. */
     transform: scale(0.85) translateY(-0.75rem) translateX(0.15rem);
   }
   .form-floating .input {
@@ -3638,7 +3639,6 @@
     padding-bottom: calc(0.625rem - var(--_tag-extra) / 2);
   }
   .form-floating > .tag-input:not(:focus-within):not(:has(> .tag-input-tag)):has(> .tag-input-field:placeholder-shown) ~ label {
-    opacity: 1;
     transform: none;
   }
   @keyframes tagInputBump {

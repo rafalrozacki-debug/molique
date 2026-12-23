@@ -73,6 +73,7 @@ const colours = `<p class="text-muted" id="muted">x</p><p class="text-secondary"
 <div class="nav-filters"><button class="is-active" id="filter">x</button></div>
 <div class="progress"><div class="progress-bar" id="progress" style="width:50%">50%</div></div>
 <input class="input" id="field" placeholder="x">
+<div class="card"><div class="form-floating"><input class="input" id="filled" placeholder=" " value="x"><label for="filled" id="raised">x</label></div></div>
 ${TINTS.map((color) => `<span class="badge bg-${color}-subtle" id="tint-${color}">x</span>
 <div class="card"><span class="badge bg-${color}-subtle" id="tint-${color}-card">x</span></div>
 <button class="btn btn-outline-${color} btn-outline-soft" id="soft-${color}">x</button>`).join('')}`;
@@ -402,6 +403,7 @@ const contrast = (theme) => async (p) => {
   };
   for (const id of ['muted', 'secondary', 'warning', 'month', 'danger', 'dangerSubtle', 'page', 'filter', 'progress']) await enough(id);
   await enough('field', 'the hint in an empty field', '::placeholder');
+  await enough('raised', 'the floating label of a filled field');
   for (const color of TINTS) {
     await enough(`tint-${color}`, `.bg-${color}-subtle on the page`);
     await enough(`tint-${color}-card`, `.bg-${color}-subtle on a card`);
