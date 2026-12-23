@@ -614,6 +614,7 @@ document.addEventListener('DOMContentLoaded', () => {
     { selectors: '[data-mask]', file: 'modules/molique-mask.js', init: 'initMask' },
     { selectors: '[data-char-count]', file: 'modules/molique-char-count.js', init: 'initCharCount' },
     { selectors: '.otp', file: 'modules/molique-otp.js', init: 'initOtp' },
+    { selectors: 'input[data-tag-input]', file: 'modules/molique-tag-input.js', init: 'initTagInput' },
     { selectors: '[data-password-strength]', file: 'modules/molique-password-strength.js', init: 'initPasswordStrength' },
     { selectors: '.popover-context', file: 'modules/molique-context-menu.js', init: 'initContextMenu' },
     { selectors: '.dropdown-menu[popover], .popover-context, .select-search-menu, .custom-select-dropdown', file: 'modules/molique-popover-anchor.js', init: 'initPopoverAnchor' },

@@ -1004,9 +1004,112 @@
         </div>
       </section>
 
-      <!-- 10. ZMIENNE                                           -->
+      <!-- 10. POLE NA TAGI -->
       <section>
-        <h2>10. Zmienne</h2>
+        <h2>10. Pole na tagi</h2>
+        <p>
+          Od v1.8.12. Atrybut <code>data-tag-input</code> zamienia wpisane słowa
+          w pastylki. <kbd>Enter</kbd> albo przecinek dodaje tag, a można też wkleić
+          całą listę naraz. Wyjście z pola też dodaje, więc słowo wpisane tuż przed
+          kliknięciem „Zapisz” nie ginie.
+        </p>
+
+        <p>Pole poniżej jest prawdziwe. Wpisz „o”, żeby zobaczyć podpowiedzi.</p>
+        <div class="component-showcase">
+          <div class="component-preview d-block">
+            <div class="form-floating">
+              <input class="input" id="tagsDemo" name="zakres" placeholder=" "
+                     value="dach, elewacja" list="tagsDemo-list" data-tag-input>
+              <label for="tagsDemo">Zakres prac</label>
+            </div>
+            <datalist id="tagsDemo-list">
+              <option value="dach"></option>
+              <option value="elewacja"></option>
+              <option value="okna"></option>
+              <option value="ogród"></option>
+              <option value="instalacja elektryczna"></option>
+              <option value="ocieplenie"></option>
+            </datalist>
+          </div>
+          <div class="component-code">
+            <button class="btn-copy">Kopiuj</button>
+            <pre><code>&lt;div class="form-floating"&gt;
+  &lt;input class="input" id="tagi" name="zakres" placeholder=" "
+         value="dach, elewacja" list="tagi-list" data-tag-input&gt;
+  &lt;label for="tagi"&gt;Zakres prac&lt;/label&gt;
+&lt;/div&gt;
+&lt;datalist id="tagi-list"&gt;
+  &lt;option value="dach"&gt;&lt;/option&gt;
+  &lt;option value="elewacja"&gt;&lt;/option&gt;
+  &lt;option value="okna"&gt;&lt;/option&gt;
+  &lt;option value="ogród"&gt;&lt;/option&gt;
+  &lt;option value="instalacja elektryczna"&gt;&lt;/option&gt;
+  &lt;option value="ocieplenie"&gt;&lt;/option&gt;
+&lt;/datalist&gt;</code></pre>
+          </div>
+        </div>
+
+        <div class="overflow-auto">
+          <table class="table site-doc-table">
+            <thead>
+              <tr>
+                <th scope="col">Element</th>
+                <th scope="col">Rola</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>data-tag-input</code></th>
+                <td>Na zwykłym <code>&lt;input class="input"&gt;</code>. Działa też w <code>.form-floating</code>, z <code>.input-sm</code>, <code>.input-lg</code> i <code>required</code>.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>value</code></th>
+                <td>Tagi z serwera, rozdzielone przecinkami.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>list</code></th>
+                <td>Podpowiedzi z <code>&lt;datalist&gt;</code>, bez tych już dodanych. Szukanie pomija polskie znaki. Opcje możesz dopisać później, na przykład AJAX-em.</td>
+              </tr>
+              <tr>
+                <th scope="row"><kbd>Backspace</kbd></th>
+                <td>W pustym polu cofa ostatni tag do edycji, zamiast go kasować.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>change</code></th>
+                <td>Zdarzenie na ukrytym polu przy każdej zmianie, dochodzi do formularza. Tagi: <code>e.target.value</code>.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>MoliqueTagInput</code></th>
+                <td><code>.get(pole)</code> zwraca tablicę tagów, a <code>.set(pole, ['dach', 'okna'])</code> ustawia je z kodu.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid-md-cols-2 gap-3">
+          <div class="site-doc-note">
+            <h3>Co dostaje serwer</h3>
+            <p>
+              Jeden tekst z przecinkami: <code>dach, elewacja</code>. Bez JavaScriptu to
+              zwykłe pole tekstowe i serwer dostaje to samo. W PHP rozdzielisz go przez
+              <code>array_filter(array_map('trim', explode(',', $zakres)))</code>. Tag nie
+              może zawierać przecinka ani średnika.
+            </p>
+          </div>
+          <div class="site-doc-note">
+            <h3>Tagi czy lista do wyboru</h3>
+            <p>
+              Podpowiedzi niczego nie wymuszają: można dodać słowo spoza listy. Gdy wybór
+              ma być tylko z listy, użyj <a href="examples-select">multi-selecta</a>.
+              Serwer i tak sprawdza, co dostał.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11. ZMIENNE                                           -->
+      <section>
+        <h2 id="10-zmienne">11. Zmienne</h2>
         <div class="overflow-auto">
           <table class="table site-doc-table">
             <thead>
@@ -1056,9 +1159,9 @@
         </p>
       </section>
 
-      <!-- 11. PUŁAPKI                                           -->
+      <!-- 12. PUŁAPKI                                           -->
       <section>
-        <h2>11. Pułapki</h2>
+        <h2 id="11-pulapki">12. Pułapki</h2>
 
         <ol class="site-doc-traps">
           <li data-components="examples-forms-basics">
@@ -1124,9 +1227,9 @@
         </ol>
       </section>
 
-      <!-- 12. POWIĄZANE                                         -->
+      <!-- 13. POWIĄZANE                                         -->
       <section>
-        <h2>12. Powiązane strony</h2>
+        <h2 id="12-powiazane-strony">13. Powiązane strony</h2>
         <ul class="site-doc-links">
           <li>
                 <a href="docs-select">Select &amp; Switche</a>

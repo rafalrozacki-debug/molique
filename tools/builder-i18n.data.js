@@ -261,6 +261,11 @@ export const DESCRIPTIONS = {
     en: 'A one-time code: one native field drawn as separate cells.',
     de: 'Ein Einmalcode: ein natives Feld, als einzelne Zellen gezeichnet.',
   },
+  'form-tag-input': {
+    pl: 'Pole na tagi: wpisane słowa zamieniają się w pastylki.',
+    en: 'A tag input: typed words turn into pills.',
+    de: 'Ein Tag-Eingabefeld: Getippte Wörter werden zu Pillen.',
+  },
   'form-password-strength': {
     pl: 'Siła hasła: natywny wskaźnik i słowny opis pod polem.',
     en: 'Password strength: a native meter and a word under the field.',

@@ -448,7 +448,7 @@ export const COMPONENTS = [
         page: 'examples-forms-basics',
         selector: '.form-floating',
         title: { pl: 'Podstawy formularzy', en: 'Form basics', de: 'Formular-Grundlagen' },
-        tags: { pl: 'input pole pola walidacj blad bledy maska', en: 'input field validation error mask', de: 'input feld validierung fehler maske' },
+        tags: { pl: 'input pole pola walidacj blad bledy maska tag tagi pastyl', en: 'input field validation error mask tag pills', de: 'input feld validierung fehler maske tag pillen' },
       },
       {
         page: 'examples-checkboxes-radio',

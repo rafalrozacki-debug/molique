@@ -1019,9 +1019,114 @@
         </div>
       </section>
 
-      <!-- 10. VARIABLEN                                         -->
+      <!-- 10. TAG-EINGABEFELD -->
       <section>
-        <h2>10. Variablen</h2>
+        <h2>10. Tag-Eingabefeld</h2>
+        <p>
+          Seit v1.8.12. Das Attribut <code>data-tag-input</code> macht aus getippten
+          Wörtern Pillen. <kbd>Enter</kbd> oder ein Komma fügt einen Tag hinzu, auch
+          eine ganze Liste lässt sich auf einmal einfügen. Beim Verlassen des Felds
+          geschieht dasselbe, ein Wort kurz vor dem Klick auf „Speichern“ geht also
+          nicht verloren.
+        </p>
+
+        <p>Das Feld unten ist echt. Tippen Sie „da“, um die Vorschläge zu sehen.</p>
+        <div class="component-showcase">
+          <div class="component-preview d-block">
+            <div class="form-floating">
+              <input class="input" id="tagsDemo" name="umfang" placeholder=" "
+                     value="Dach, Fassade" list="tagsDemo-list" data-tag-input>
+              <label for="tagsDemo">Umfang der Arbeiten</label>
+            </div>
+            <datalist id="tagsDemo-list">
+              <option value="Dach"></option>
+              <option value="Fassade"></option>
+              <option value="Fenster"></option>
+              <option value="Garten"></option>
+              <option value="Elektroinstallation"></option>
+              <option value="Dämmung"></option>
+            </datalist>
+          </div>
+          <div class="component-code">
+            <button class="btn-copy">Kopieren</button>
+            <pre><code>&lt;div class="form-floating"&gt;
+  &lt;input class="input" id="tags" name="umfang" placeholder=" "
+         value="Dach, Fassade" list="tags-list" data-tag-input&gt;
+  &lt;label for="tags"&gt;Umfang der Arbeiten&lt;/label&gt;
+&lt;/div&gt;
+&lt;datalist id="tags-list"&gt;
+  &lt;option value="Dach"&gt;&lt;/option&gt;
+  &lt;option value="Fassade"&gt;&lt;/option&gt;
+  &lt;option value="Fenster"&gt;&lt;/option&gt;
+  &lt;option value="Garten"&gt;&lt;/option&gt;
+  &lt;option value="Elektroinstallation"&gt;&lt;/option&gt;
+  &lt;option value="Dämmung"&gt;&lt;/option&gt;
+&lt;/datalist&gt;</code></pre>
+          </div>
+        </div>
+
+        <div class="overflow-auto">
+          <table class="table site-doc-table">
+            <thead>
+              <tr>
+                <th scope="col">Element</th>
+                <th scope="col">Rolle</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>data-tag-input</code></th>
+                <td>An einem normalen <code>&lt;input class="input"&gt;</code>. Funktioniert auch in <code>.form-floating</code>, mit <code>.input-sm</code>, <code>.input-lg</code> und <code>required</code>.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>value</code></th>
+                <td>Tags vom Server, durch Kommas getrennt.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>list</code></th>
+                <td>Vorschläge aus einer <code>&lt;datalist&gt;</code>, ohne die bereits hinzugefügten. Die Suche ignoriert diakritische Zeichen. Optionen können später dazukommen, zum Beispiel per AJAX.</td>
+              </tr>
+              <tr>
+                <th scope="row"><kbd>Backspace</kbd></th>
+                <td>Holt im leeren Feld den letzten Tag zum Bearbeiten zurück, statt ihn zu löschen.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>change</code></th>
+                <td>Ereignis am versteckten Feld bei jeder Änderung, es erreicht das Formular. Die Tags: <code>e.target.value</code>.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>MoliqueTagInput</code></th>
+                <td><code>.get(feld)</code> liefert ein Array der Tags, <code>.set(feld, ['Dach', 'Fenster'])</code> setzt sie per Code.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid-md-cols-2 gap-3">
+          <div class="site-doc-note">
+            <h3>Was der Server bekommt</h3>
+            <p>
+              Einen Text mit Kommas: <code>Dach, Fassade</code>. Ohne JavaScript ist es ein
+              normales Textfeld, und der Server bekommt dasselbe. In PHP trennen Sie ihn
+              mit <code>array_filter(array_map('trim', explode(',', $umfang)))</code>. Ein
+              Tag darf kein Komma und kein Semikolon enthalten.
+            </p>
+          </div>
+          <div class="site-doc-note">
+            <h3>Tags oder eine Auswahlliste</h3>
+            <p>
+              Die Vorschläge erzwingen nichts: Auch ein Wort außerhalb der Liste lässt sich
+              hinzufügen. Soll nur die Liste erlaubt sein, nehmen Sie ein
+              <a href="examples-select.de">Multi-Select</a>. Der Server prüft ohnehin, was
+              er bekommen hat.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11. VARIABLEN                                         -->
+      <section>
+        <h2 id="10-variablen">11. Variablen</h2>
         <div class="overflow-auto">
           <table class="table site-doc-table">
             <thead>
@@ -1071,9 +1176,9 @@
         </p>
       </section>
 
-      <!-- 11. FALLSTRICKE                                       -->
+      <!-- 12. FALLSTRICKE                                       -->
       <section>
-        <h2>11. Fallstricke</h2>
+        <h2 id="11-fallstricke">12. Fallstricke</h2>
 
         <ol class="site-doc-traps">
           <li data-components="examples-forms-basics">
@@ -1141,9 +1246,9 @@
         </ol>
       </section>
 
-      <!-- 12. VERWANDTE SEITEN                                  -->
+      <!-- 13. VERWANDTE SEITEN                                  -->
       <section>
-        <h2>12. Verwandte Seiten</h2>
+        <h2 id="12-verwandte-seiten">13. Verwandte Seiten</h2>
         <ul class="site-doc-links">
           <li>
                 <a href="docs-select.de">Select &amp; Switches</a>

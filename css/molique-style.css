@@ -593,9 +593,11 @@
      reason - this rule would otherwise inflate either into a tall pill/
      rectangle regardless of that technique. .table-sort (a button in a
      table header) gets its hit area from the whole header cell instead -
-     44px on the label would make the header row taller. */
-  button:not(.carousel-dot):not(.onboarding-dot):not(.tour-dot):not(.btn-icon):not(.table-sort),
-  input:not([type=checkbox]):not([type=radio]):not([type=color]),
+     44px on the label would make the header row taller. .tag-input-remove is
+     the cross inside a pill, with a hit area of its own as well, and
+     .tag-input-field sits in a frame that has the height. */
+  button:not(.carousel-dot):not(.onboarding-dot):not(.tour-dot):not(.btn-icon):not(.table-sort):not(.tag-input-remove),
+  input:not([type=checkbox]):not([type=radio]):not([type=color]):not(.tag-input-field),
   select,
   textarea {
     min-height: 36px;
@@ -611,8 +613,8 @@
      Excluding those classes HERE, at the source, is the only place that
      can actually win - overriding it again downstream cannot. */
   @media (pointer: coarse) {
-    button:not(.carousel-dot):not(.onboarding-dot):not(.tour-dot):not(.btn-icon):not(.table-sort),
-    input:not([type=checkbox]):not([type=radio]):not([type=color]),
+    button:not(.carousel-dot):not(.onboarding-dot):not(.tour-dot):not(.btn-icon):not(.table-sort):not(.tag-input-remove),
+    input:not([type=checkbox]):not([type=radio]):not([type=color]):not(.tag-input-field),
     select,
     textarea,
     .form-switch-label,
@@ -3470,6 +3472,178 @@
   @keyframes otpCaretBlink {
     50% {
       opacity: 0;
+    }
+  }
+  /* =========================================
+     1.9. TAG INPUT (since 1.8.12)
+     ========================================= */
+  /* The frame: an .input that holds pills and the field. A pill is 6px taller
+     than a line of text, and the frame gives those 6px back in its padding, so
+     with one row it is exactly as tall as the fields next to it. */
+  .tag-input {
+    --_tag-extra: 6px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    cursor: text;
+  }
+  .tag-input:focus-within {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 var(--focus-ring-width) var(--focus-ring-color);
+  }
+  .tag-input:has(> .tag-input-field:user-invalid) {
+    border-color: var(--danger);
+  }
+  .tag-input:has(> .tag-input-field:disabled) {
+    background-color: var(--bg-body);
+    opacity: 0.7;
+    cursor: not-allowed;
+  }
+  /* Both classes, to weigh as much as .input.input-sm, which sets its padding. */
+  .input.tag-input {
+    padding-block: calc(var(--input-padding-y) - var(--_tag-extra) / 2);
+    /* What the base layer gives a real field. */
+  }
+  @media (pointer: coarse) {
+    .input.tag-input {
+      min-height: var(--target-size-min, 44px) !important;
+    }
+  }
+  .tag-input:has(> .tag-input-field:user-invalid) ~ .feedback-invalid {
+    display: block;
+  }
+  .tag-input-field {
+    flex: 1 1 8ch;
+    min-width: 8ch;
+    height: calc(1.5em + var(--_tag-extra));
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+  }
+  .tag-input-field::placeholder {
+    color: var(--text-muted);
+    opacity: 1;
+  }
+  .tag-input-field:disabled {
+    cursor: inherit;
+  }
+  .tag-input-tag {
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+    min-height: calc(1.5em + var(--_tag-extra));
+    padding-inline: 0.7em 2px;
+    border-radius: calc(0.75em + var(--_tag-extra) / 2);
+    corner-shape: round;
+    background-color: rgba(var(--primary-rgb), 0.1);
+    color: var(--text-main);
+    cursor: default;
+    overflow-wrap: anywhere;
+    /* Typed again: the pill that is already there answers. */
+  }
+  .tag-input-tag.is-duplicate {
+    animation: tagInputBump 0.3s ease;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tag-input-tag.is-duplicate {
+      animation: none;
+      outline: 2px solid var(--primary);
+    }
+  }
+  .tag-input-remove {
+    position: relative;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    corner-shape: round;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 1.125em;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .tag-input-remove:hover {
+    background-color: rgba(var(--primary-rgb), 0.15);
+    color: var(--text-main);
+  }
+  .tag-input-remove {
+    /* A bigger place to touch without a bigger button. */
+  }
+  @media (pointer: coarse) {
+    .tag-input-remove::before {
+      content: "";
+      position: absolute;
+      inset: -8px -4px;
+    }
+  }
+  .tag-input:has(> .tag-input-field:disabled) .tag-input-tag {
+    padding-inline-end: 0.7em;
+  }
+  .tag-input:has(> .tag-input-field:disabled) .tag-input-remove {
+    display: none;
+  }
+  /* SUGGESTIONS. A popover, so a modal or a card cannot cut it off. It hangs
+     under the frame and jumps above it near the bottom of the window. */
+  .tag-input-menu {
+    position: fixed;
+    inset: auto;
+    top: anchor(bottom);
+    left: anchor(left);
+    width: anchor-size(width);
+    position-try-fallbacks: flip-block;
+    margin: 4px 0;
+    max-height: 260px;
+    overflow-y: auto;
+    padding: calc(var(--spacing-unit) * 1);
+    color: var(--text-main);
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    corner-shape: var(--corner-shape);
+    box-shadow: var(--shadow-md);
+    font-weight: var(--fw-normal);
+  }
+  .tag-input-option {
+    padding: calc(var(--spacing-unit) * 1) calc(var(--spacing-unit) * 1.5);
+    border-radius: calc(var(--border-radius) / 2);
+    corner-shape: var(--corner-shape);
+    cursor: pointer;
+  }
+  .tag-input-option:hover {
+    background-color: var(--card-bg-subtle);
+  }
+  .tag-input-option {
+    /* From the keyboard: the focus stays in the field, so this is the only sign
+       of where you are. */
+  }
+  .tag-input-option.is-active {
+    background-color: var(--card-bg-subtle);
+    outline: var(--focus-ring-width) solid var(--focus-ring-color);
+    outline-offset: calc(var(--focus-ring-width) * -1);
+  }
+  /* FLOATING LABEL. Its rules ask the .input about its placeholder, and here that
+     is the frame, which has none - the label would always stay up. */
+  .form-floating > .tag-input {
+    padding-top: calc(1.625rem - var(--_tag-extra) / 2);
+    padding-bottom: calc(0.625rem - var(--_tag-extra) / 2);
+  }
+  .form-floating > .tag-input:not(:focus-within):not(:has(> .tag-input-tag)):has(> .tag-input-field:placeholder-shown) ~ label {
+    opacity: 1;
+    transform: none;
+  }
+  @keyframes tagInputBump {
+    50% {
+      transform: scale(1.12);
     }
   }
   /* =========================================

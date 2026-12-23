@@ -82,7 +82,7 @@ export const COMPONENT_CLASSES = {
   'examples-empty-states': ['empty-state'],
 
   /* Forms */
-  'examples-forms-basics': ['input', 'input-sm', 'form-floating', 'feedback-invalid', 'textarea-expandable', 'data-mask'],
+  'examples-forms-basics': ['input', 'input-sm', 'form-floating', 'feedback-invalid', 'textarea-expandable', 'data-mask', 'tag-input'],
   'examples-checkboxes-radio': ['form-check', 'form-check-input', 'form-pill'],
   'examples-input-groups': ['input-group', 'input-range'],
   'examples-file-upload': ['file-upload', 'file-upload-icon', 'file-upload-name'],

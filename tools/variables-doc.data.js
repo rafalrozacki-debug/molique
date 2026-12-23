@@ -292,6 +292,8 @@ export const COMPONENT = {
   '--_stat-tile-icon':      ['Stat Tile', 'internal', 'Bok ikony kafelka: 30px, w <code>.stat-tile-sm</code> 22px.'],
   '--_stat-tile-value':     ['Stat Tile', 'internal', 'Wielkość liczby: <code>--h2-size</code>, w <code>.stat-tile-sm</code> <code>--h4-size</code>. Jedna na cały wariant - nie zmieniaj jej per kafelek, to sedno komponentu.'],
 
+  '--_tag-extra':           ['Pole na tagi', 'internal', 'O ile pastylka jest wyższa od linii tekstu, 6px. Rama <code>.tag-input</code> oddaje tyle w paddingu, więc z jednym wierszem ma wysokość zwykłego pola.'],
+
   '--_gallery-gap':         ['Galeria', 'internal', 'Odstęp między kafelkami <code>.gallery-grid</code>: <code>--gallery-gap</code> albo 8px. Potrzebny też do policzenia, ile zajmuje połowa siatki.'],
 
   '--_checklist-size':      ['Lista z odhaczaniem', 'internal', 'Bok checkboxa w <code>.checklist</code>: <code>--form-check-size</code> albo 1.5rem. Z niego liczy się wyrównanie do pierwszej linii i wcięcie podzadań.'],

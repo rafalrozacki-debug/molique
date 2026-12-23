@@ -1773,6 +1773,21 @@ export const CATEGORIES = [
         tags: ['form'],
       },
       {
+        id: 'tag-input',
+        classes: [['.tag-input', '.tag-input-field'], ['.tag-input-tag', '.tag-input-remove', '.is-duplicate'], ['.tag-input-menu', '.tag-input-option']],
+        desc: {
+          pl: 'Pole na tagi (od 1.8.12). Piszesz tylko <code>data-tag-input</code> na <code>input.input</code>, klasy dokłada skrypt. Tagi z serwera w <code>value</code> po przecinku, podpowiedzi z <code>&lt;datalist&gt;</code>. Serwer dostaje tekst z przecinkami, także bez JS.',
+          en: 'A tag input (since 1.8.12). You only write <code>data-tag-input</code> on an <code>input.input</code>, the script adds the classes. Tags from the server go in <code>value</code>, separated by commas, suggestions in a <code>&lt;datalist&gt;</code>. The server gets text with commas, also without JS.',
+          de: 'Ein Tag-Eingabefeld (seit 1.8.12). Sie schreiben nur <code>data-tag-input</code> an ein <code>input.input</code>, die Klassen setzt das Skript. Tags vom Server stehen kommagetrennt in <code>value</code>, Vorschläge in einer <code>&lt;datalist&gt;</code>. Der Server bekommt Text mit Kommas, auch ohne JS.',
+        },
+        demo: {
+          pl: '<input class="input" data-tag-input value="dach, okna" aria-label="Tagi">',
+          en: '<input class="input" data-tag-input value="roof, windows" aria-label="Tags">',
+          de: '<input class="input" data-tag-input value="Dach, Fenster" aria-label="Tags">',
+        },
+        tags: ['form'],
+      },
+      {
         id: 'password-strength',
         classes: [['.password-strength', '.password-strength-label']],
         desc: {
