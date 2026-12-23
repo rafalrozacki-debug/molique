@@ -72,7 +72,7 @@ const CAT = [
   [/^(badges|alerts|toasts|status-|stock-bar|tooltips|spotlight-tour)/,        'Feedback'],
   [/^(tables|data-row|list-|checklist|counters|grid-expand)/,             'Dane'],
   [/^(pricing|progress|timeline|stepper|testimonials|word-rotator|nav-filters)/, 'Biznes'],
-  [/^(modal|lightbox|onboarding-slides|context-menu|accordion|tabs|carousel)/,    'Okna i media'],
+  [/^(modal|lightbox|gallery-grid|onboarding-slides|context-menu|accordion|tabs|carousel)/,    'Okna i media'],
   [/^(cards|hero|code-preview|charts|chart-)/,                  'Prezentacja'],
   [/^(admin-|dashboard)/,                                       'Panel admina'],
   [/^theme-editor$/,                                            'Narzędzia'],

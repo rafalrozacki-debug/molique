@@ -307,15 +307,15 @@
 
         <div class="component-showcase">
           <div class="component-preview w-100 bg-surface">
-            <div class="grid-auto w-100 gap-3">
-              <a href="site/photos/workspace-1200.webp" data-lightbox data-gallery="demo-gallery" class="hover-gpu-shadow hover-spring">
-                <img src="site/photos/workspace-400.webp" alt="Miniatur 1" class="w-100 rounded-2" style="aspect-ratio: 4/3; object-fit: cover" />
+            <div class="gallery-grid w-100">
+              <a class="gallery-tile" href="site/photos/workspace-1200.webp" data-lightbox data-gallery="demo-gallery">
+                <img src="site/photos/workspace-400.webp" alt="Ein Arbeitsplatz mit zwei Bildschirmen">
               </a>
-              <a href="site/photos/laptop-1200.webp" data-lightbox data-gallery="demo-gallery" class="hover-gpu-shadow hover-spring">
-                <img src="site/photos/laptop-400.webp" alt="Miniatur 2" class="w-100 rounded-2" style="aspect-ratio: 4/3; object-fit: cover" />
+              <a class="gallery-tile" href="site/photos/laptop-1200.webp" data-lightbox data-gallery="demo-gallery">
+                <img src="site/photos/laptop-400.webp" alt="Ein Laptop mit geöffnetem Code">
               </a>
-              <a href="site/photos/code-1200.webp" data-lightbox data-gallery="demo-gallery" class="hover-gpu-shadow hover-spring">
-                <img src="site/photos/code-400.webp" alt="Miniatur 3" class="w-100 rounded-2" style="aspect-ratio: 4/3; object-fit: cover" />
+              <a class="gallery-tile" href="site/photos/code-1200.webp" data-lightbox data-gallery="demo-gallery">
+                <img src="site/photos/code-400.webp" alt="Der Code einer Seite auf dem Bildschirm">
               </a>
             </div>
           </div>
@@ -342,7 +342,11 @@
               </tr>
               <tr>
                 <th scope="row"><code>data-gallery</code></th>
-                <td>Verbindet Links mit demselben Wert zu einer Galerie mit Zähler und Pfeilen. Ohne dieses Attribut ist jeder Link eine eigene, einelementige „Galerie".</td>
+                <td>Verbindet Links mit demselben Wert zu einer Galerie mit Zähler und Pfeilen. Links ohne dieses Attribut bilden zusammen eine gemeinsame Galerie. Geben Sie einem einzelnen Foto deshalb einen eigenen Namen.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>data-caption</code></th>
+                <td>Bildunterschrift unter dem vergrößerten Foto (seit 1.8.12). Immer reiner Text, HTML darin hat keine Wirkung.</td>
               </tr>
             </tbody>
           </table>
@@ -359,6 +363,52 @@
             angeklickten Miniatur zurück.
           </p>
         </div>
+
+        <p>Später hinzugefügte Fotos, zum Beispiel per AJAX, öffnen sich von selbst (seit 1.8.12).</p>
+
+        <h3 id="galerie-raster">Galerie-Raster</h3>
+        <p>
+          <code>.gallery-grid</code> (seit 1.8.12) ordnet Miniaturen in gleich großen
+          Kacheln an. Geben Sie dem Link <code>.gallery-tile</code> und der Miniatur
+          ein <code>alt</code>: Dieselbe Beschreibung hört, wer die vergrößerten Fotos
+          mit einem Screenreader durchgeht. Ein Live-Beispiel mit Bildunterschriften
+          und einer „+2“-Kachel steht in den <a href="examples-lightbox.de">Beispielen</a>.
+        </p>
+        <div class="overflow-auto">
+          <table class="table site-doc-table">
+            <thead>
+              <tr>
+                <th scope="col">Klasse</th>
+                <th scope="col">Funktion</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>.gallery-grid</code></th>
+                <td>Das Raster: so viele Spalten, wie passen, nie weniger als zwei.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.gallery-tile</code></th>
+                <td>Eine Kachel, am <code>&lt;a&gt;</code>. Funktioniert auch außerhalb des Rasters, für ein einzelnes Foto.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.gallery-tile-lg</code></th>
+                <td>Eine große Kachel: zwei Spalten und zwei Zeilen.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.gallery-more</code></th>
+                <td>Das „+12“ auf der letzten sichtbaren Kachel. Geben Sie die übrigen Fotos danach als Links mit dem Attribut <code>hidden</code> aus.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Am Raster setzen Sie <code>--gallery-min</code> (die kleinste Kachelbreite,
+          10rem), <code>--gallery-ratio</code> (die Form, <code>4 / 3</code>) und
+          <code>--gallery-gap</code> (den Abstand, 8px). Einen Button auf dem Foto, etwa
+          einen Papierkorb, stellen Sie neben den Link und nicht hinein: beide in ein
+          <code>div.position-relative</code>.
+        </p>
 
         <h3>Struktur des generierten Modals</h3>
         <p>
@@ -382,6 +432,10 @@
               <tr>
                 <th scope="row"><code>.lightbox-content</code></th>
                 <td>Die Hülle um das vergrößerte Foto.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.lightbox-caption</code></th>
+                <td>Die Bildunterschrift aus <code>data-caption</code>. Ausgeblendet, wenn das Foto keine hat.</td>
               </tr>
               <tr>
                 <th scope="row"><code>.lightbox-top-bar</code></th>

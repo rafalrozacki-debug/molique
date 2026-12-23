@@ -4085,12 +4085,27 @@ export const CATEGORIES = [
         tags: ['modal', 'menu', 'clip'],
       },
       {
-        id: 'lightbox-overlay',
-        classes: [['.lightbox-overlay', '.lightbox-content'], ['.lightbox-top-bar', '.lightbox-counter', '.lightbox-close'], ['.lightbox-nav', '.lightbox-prev', '.lightbox-next']],
+        id: 'gallery-grid',
+        classes: [['.gallery-grid', '.gallery-tile'], ['.gallery-tile-lg', '.gallery-more']],
         desc: {
-          pl: 'Pełnoekranowa galeria zdjęć. Wystarczy <code >&lt;a href="duze.jpg" data-lightbox data-gallery="nazwa"&gt;</code > - reszta dzieje się automatycznie.',
-          en: 'A full-screen photo gallery. All you need is <code >&lt;a href="large.jpg" data-lightbox data-gallery="name"&gt;</code > - the rest happens automatically.',
-          de: 'Eine Vollbild-Fotogalerie. Es genügt <code >&lt;a href="groß.jpg" data-lightbox data-gallery="name"&gt;</code > - der Rest geschieht automatisch.',
+          pl: 'Siatka galerii (od 1.8.12): <code>.gallery-tile</code> na linku z <code>data-lightbox</code>, a w nim miniatura z <code>alt</code>. Kafelki mają jeden kadr, na telefonie są co najmniej dwie kolumny. <code>.gallery-tile-lg</code> to duży kafelek 2×2, <code>.gallery-more</code> napis „+12” na ostatnim, a reszta zdjęć stoi za nim jako linki z <code>hidden</code>. Ustawienia: <code>--gallery-min</code>, <code>--gallery-ratio</code>, <code>--gallery-gap</code>.',
+          en: 'A gallery grid (since 1.8.12): <code>.gallery-tile</code> on a link with <code>data-lightbox</code>, with a thumbnail and its <code>alt</code> inside. The tiles share one shape, and a phone shows at least two columns. <code>.gallery-tile-lg</code> is a big 2×2 tile, <code>.gallery-more</code> the “+12” on the last one, and the rest of the photos stand after it as links with <code>hidden</code>. Settings: <code>--gallery-min</code>, <code>--gallery-ratio</code>, <code>--gallery-gap</code>.',
+          de: 'Ein Galerie-Raster (seit 1.8.12): <code>.gallery-tile</code> am Link mit <code>data-lightbox</code>, darin die Miniatur mit <code>alt</code>. Alle Kacheln haben dieselbe Form, auf dem Handy stehen mindestens zwei Spalten. <code>.gallery-tile-lg</code> ist eine große 2×2-Kachel, <code>.gallery-more</code> das „+12“ auf der letzten, die übrigen Fotos folgen als Links mit <code>hidden</code>. Einstellungen: <code>--gallery-min</code>, <code>--gallery-ratio</code>, <code>--gallery-gap</code>.',
+        },
+        demo: {
+          pl: '<div class="gallery-grid w-100" style="--gallery-min: 5rem"><a class="gallery-tile" href="site/photos/desk-1200.webp" data-lightbox data-gallery="class-list"><img src="site/photos/desk-200.webp" alt="Notatnik i laptop na drewnianym biurku" loading="lazy"></a><a class="gallery-tile" href="site/photos/laptop-1200.webp" data-lightbox data-gallery="class-list"><img src="site/photos/laptop-200.webp" alt="Laptop z otwartym kodem" loading="lazy"></a><a class="gallery-tile" href="site/photos/code-1200.webp" data-lightbox data-gallery="class-list"><img src="site/photos/code-200.webp" alt="Kod strony na ekranie" loading="lazy"></a></div>',
+          en: '<div class="gallery-grid w-100" style="--gallery-min: 5rem"><a class="gallery-tile" href="site/photos/desk-1200.webp" data-lightbox data-gallery="class-list"><img src="site/photos/desk-200.webp" alt="A notepad and a laptop on a wooden desk" loading="lazy"></a><a class="gallery-tile" href="site/photos/laptop-1200.webp" data-lightbox data-gallery="class-list"><img src="site/photos/laptop-200.webp" alt="A laptop with code open" loading="lazy"></a><a class="gallery-tile" href="site/photos/code-1200.webp" data-lightbox data-gallery="class-list"><img src="site/photos/code-200.webp" alt="The code of a page on a screen" loading="lazy"></a></div>',
+          de: '<div class="gallery-grid w-100" style="--gallery-min: 5rem"><a class="gallery-tile" href="site/photos/desk-1200.webp" data-lightbox data-gallery="class-list"><img src="site/photos/desk-200.webp" alt="Notizblock und Laptop auf einem Holztisch" loading="lazy"></a><a class="gallery-tile" href="site/photos/laptop-1200.webp" data-lightbox data-gallery="class-list"><img src="site/photos/laptop-200.webp" alt="Ein Laptop mit geöffnetem Code" loading="lazy"></a><a class="gallery-tile" href="site/photos/code-1200.webp" data-lightbox data-gallery="class-list"><img src="site/photos/code-200.webp" alt="Der Code einer Seite auf dem Bildschirm" loading="lazy"></a></div>',
+        },
+        tags: ['modal', 'ratio', 'responsive'],
+      },
+      {
+        id: 'lightbox-overlay',
+        classes: [['.lightbox-overlay', '.lightbox-content'], ['.lightbox-caption', '.lightbox-top-bar', '.lightbox-counter', '.lightbox-close'], ['.lightbox-nav', '.lightbox-prev', '.lightbox-next']],
+        desc: {
+          pl: 'Pełnoekranowa galeria zdjęć. Wystarczy <code >&lt;a href="duze.jpg" data-lightbox data-gallery="nazwa"&gt;</code > - reszta dzieje się automatycznie. Podpis: <code>data-caption</code>.',
+          en: 'A full-screen photo gallery. All you need is <code >&lt;a href="large.jpg" data-lightbox data-gallery="name"&gt;</code > - the rest happens automatically. A caption: <code>data-caption</code>.',
+          de: 'Eine Vollbild-Fotogalerie. Es genügt <code >&lt;a href="groß.jpg" data-lightbox data-gallery="name"&gt;</code > - der Rest geschieht automatisch. Bildunterschrift: <code>data-caption</code>.',
         },
         demo: '-',
         tags: ['modal', 'overlay'],

@@ -6662,6 +6662,28 @@
     user-select: none;
     will-change: transform, opacity;
   }
+  /* The caption (data-caption, since 1.8.12) stands under the photo, and the
+     photo gives way: both have to fit in the height of .lightbox-content. */
+  .lightbox-content:has(> .lightbox-caption:not([hidden])) {
+    flex-direction: column;
+    gap: calc(var(--spacing-unit) * 1.5);
+  }
+  .lightbox-content:has(> .lightbox-caption:not([hidden])) img {
+    flex: 0 1 auto;
+    min-height: 0;
+    object-fit: contain;
+  }
+  .lightbox-caption {
+    flex-shrink: 0;
+    max-width: 60ch;
+    max-height: 20vh;
+    overflow-y: auto;
+    margin: 0;
+    color: #fff;
+    font-size: 0.875rem;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
   .lightbox-top-bar {
     position: absolute;
     top: 20px;
@@ -6720,6 +6742,83 @@
     }
     .lightbox-content img {
       max-height: 75vh;
+    }
+  }
+  /* =========================================
+     GALLERY GRID (since 1.8.12)
+     =========================================
+     <div class="gallery-grid">
+       <a class="gallery-tile" href="large.webp" data-lightbox data-gallery="house">
+         <img src="small.webp" alt="..." loading="lazy">
+       </a>
+     </div>
+
+     Every tile has the same shape whatever the photo, and there are as many
+     columns as fit. auto-fill, not auto-fit: with two photos the second one
+     would leave them blown up across the whole page. */
+  .gallery-grid {
+    --_gallery-gap: var(--gallery-gap, var(--spacing-unit));
+    display: grid;
+    gap: var(--_gallery-gap);
+    /* Never fewer than two columns: one photo per screen is not a gallery, and
+       .gallery-tile-lg needs two to stand on. */
+    grid-template-columns: repeat(auto-fill, minmax(min(var(--gallery-min, 10rem), (100% - var(--_gallery-gap)) / 2), 1fr));
+  }
+  /* Works outside the grid too, for a single photo that opens. */
+  .gallery-tile {
+    display: block;
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    aspect-ratio: var(--gallery-ratio, 4/3);
+    border-radius: var(--border-radius);
+    corner-shape: var(--corner-shape);
+    /* Seen until the photo arrives. */
+    background-color: var(--border-color);
+    cursor: zoom-in;
+  }
+  .gallery-tile img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+  @media (hover: hover) {
+    .gallery-tile:hover img {
+      transform: scale(1.05);
+    }
+  }
+  /* The photo to show off: two columns wide and two rows tall. It keeps its
+     shape, or a gallery of this one photo would have no height; the minimum
+     makes up for the gap between the two rows next to it. */
+  .gallery-grid > .gallery-tile-lg {
+    grid-column: span 2;
+    grid-row: span 2;
+    min-height: 100%;
+  }
+  /* "+12" on the last visible tile. The rest of the photos stand after it as
+     links with the hidden attribute: nothing is loaded, and the Lightbox still
+     goes through all of them. */
+  .gallery-more {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background-color: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    font-size: var(--h4-size);
+    font-weight: var(--fw-bold);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .gallery-tile img {
+      transition: none;
+    }
+    .gallery-tile:hover img {
+      transform: none;
     }
   }
   /* =========================================

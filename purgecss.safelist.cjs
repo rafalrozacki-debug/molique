@@ -65,6 +65,7 @@ const runtime = {
     'lang-suggest-actions',
     'lang-suggest-bar',
     'lang-suggest-text',
+    'lightbox-caption',
     'lightbox-close',
     'lightbox-content',
     'lightbox-counter',

@@ -292,6 +292,8 @@ export const COMPONENT = {
   '--_stat-tile-icon':      ['Stat Tile', 'internal', 'Bok ikony kafelka: 30px, w <code>.stat-tile-sm</code> 22px.'],
   '--_stat-tile-value':     ['Stat Tile', 'internal', 'Wielkość liczby: <code>--h2-size</code>, w <code>.stat-tile-sm</code> <code>--h4-size</code>. Jedna na cały wariant - nie zmieniaj jej per kafelek, to sedno komponentu.'],
 
+  '--_gallery-gap':         ['Galeria', 'internal', 'Odstęp między kafelkami <code>.gallery-grid</code>: <code>--gallery-gap</code> albo 8px. Potrzebny też do policzenia, ile zajmuje połowa siatki.'],
+
   '--_checklist-size':      ['Lista z odhaczaniem', 'internal', 'Bok checkboxa w <code>.checklist</code>: <code>--form-check-size</code> albo 1.5rem. Z niego liczy się wyrównanie do pierwszej linii i wcięcie podzadań.'],
   '--_checklist-gap':       ['Lista z odhaczaniem', 'internal', 'Odstęp między checkboxem, treścią i akcjami w <code>.checklist</code>.'],
   '--_checklist-padding':   ['Lista z odhaczaniem', 'internal', 'Odstęp nad i pod pozycją: <code>--checklist-padding</code> albo 8px, a na ekranie dotykowym tyle, żeby wiersz miał co najmniej 44px.'],
@@ -353,6 +355,9 @@ export const INPUT = {
   '--btn-spinner-thickness': ['Spinner', 'Grubość kreski pierścienia w przycisku, domyślnie <code>0.11em</code> - nieco cieńsza niż w samodzielnym spinnerze, bo pierścień stoi na kolorowym tle, gdzie kontrast jest wyższy.'],
   '--btn-disabled-opacity':  ['Przyciski', 'Krycie przycisku z <code>disabled</code> albo <code>aria-disabled="true"</code>, domyślnie <code>0.5</code> (od 1.7.54). Nie dotyczy przycisku w trakcie ładowania (<code>.is-loading</code>, <code>aria-busy</code>) - ten zostaje w pełnym kolorze, żeby pierścień był wyraźny.'],
   '--indicator-size':        ['Wskaźnik', 'Wysokość wskaźnika z liczbą albo ikoną, domyślnie <code>1.125rem</code> = 18px (od 1.7.63). Jest też minimalną szerokością, więc jedna cyfra daje koło, a „12” pigułkę. W remach, nie w em: ten sam rozmiar na przycisku 28 i 48 px.'],
+  '--gallery-min':           ['Galeria', 'Najmniejsza szerokość kafelka w <code>.gallery-grid</code>, domyślnie <code>10rem</code> (od 1.8.12). Z niej wynika liczba kolumn, a poniżej dwóch siatka nie schodzi.'],
+  '--gallery-ratio':         ['Galeria', 'Kadr <code>.gallery-tile</code>, domyślnie <code>4 / 3</code>. Na przykład <code>1</code> daje kwadraty.'],
+  '--gallery-gap':           ['Galeria', 'Odstęp między kafelkami <code>.gallery-grid</code>, domyślnie 8px.'],
   '--checklist-padding':     ['Lista z odhaczaniem', 'Odstęp nad i pod pozycją <code>.checklist</code>, domyślnie 8px (od 1.8.12). Mniejsza wartość daje gęstszą listę. Na ekranie dotykowym wiersz i tak ma co najmniej 44px.'],
   '--skeleton-lines':        ['Szkielety', 'Ile linii tekstu rysuje jeden <code>.skeleton</code>, domyślnie 1 (od 1.7.64). Ustawiasz w <code>style</code> na elemencie: <code>style="--skeleton-lines: 3"</code> to akapit.'],
   '--skeleton-last-line':    ['Szkielety', 'Szerokość ostatniej linii akapitu, domyślnie <code>60%</code>. Przy jednej linii nie działa - pojedyncza linia zostaje pełna.'],

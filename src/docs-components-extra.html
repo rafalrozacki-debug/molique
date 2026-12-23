@@ -303,15 +303,15 @@
 
         <div class="component-showcase">
           <div class="component-preview w-100 bg-surface">
-            <div class="grid-auto w-100 gap-3">
-              <a href="site/photos/workspace-1200.webp" data-lightbox data-gallery="demo-gallery" class="hover-gpu-shadow hover-spring">
-                <img src="site/photos/workspace-400.webp" alt="Miniatura 1" class="w-100 rounded-2" style="aspect-ratio: 4/3; object-fit: cover" />
+            <div class="gallery-grid w-100">
+              <a class="gallery-tile" href="site/photos/workspace-1200.webp" data-lightbox data-gallery="demo-gallery">
+                <img src="site/photos/workspace-400.webp" alt="Stanowisko pracy z dwoma ekranami">
               </a>
-              <a href="site/photos/laptop-1200.webp" data-lightbox data-gallery="demo-gallery" class="hover-gpu-shadow hover-spring">
-                <img src="site/photos/laptop-400.webp" alt="Miniatura 2" class="w-100 rounded-2" style="aspect-ratio: 4/3; object-fit: cover" />
+              <a class="gallery-tile" href="site/photos/laptop-1200.webp" data-lightbox data-gallery="demo-gallery">
+                <img src="site/photos/laptop-400.webp" alt="Laptop z otwartym kodem">
               </a>
-              <a href="site/photos/code-1200.webp" data-lightbox data-gallery="demo-gallery" class="hover-gpu-shadow hover-spring">
-                <img src="site/photos/code-400.webp" alt="Miniatura 3" class="w-100 rounded-2" style="aspect-ratio: 4/3; object-fit: cover" />
+              <a class="gallery-tile" href="site/photos/code-1200.webp" data-lightbox data-gallery="demo-gallery">
+                <img src="site/photos/code-400.webp" alt="Kod strony na ekranie">
               </a>
             </div>
           </div>
@@ -338,7 +338,11 @@
               </tr>
               <tr>
                 <th scope="row"><code>data-gallery</code></th>
-                <td>Łączy linki o tej samej wartości w jedną galerię z licznikiem i strzałkami. Bez niego każdy link to osobna, jednoelementowa „galeria".</td>
+                <td>Łączy linki o tej samej wartości w jedną galerię z licznikiem i strzałkami. Linki bez tego atrybutu tworzą razem jedną wspólną galerię, więc pojedynczemu zdjęciu daj własną nazwę.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>data-caption</code></th>
+                <td>Podpis pod powiększonym zdjęciem (od 1.8.12). Zawsze jako zwykły tekst, więc HTML w nim nie zadziała.</td>
               </tr>
             </tbody>
           </table>
@@ -354,6 +358,51 @@
             klikniętej miniatury po zamknięciu.
           </p>
         </div>
+
+        <p>Zdjęcia dodane później, na przykład AJAX-em, otwierają się same (od 1.8.12).</p>
+
+        <h3 id="siatka-galerii">Siatka galerii</h3>
+        <p>
+          <code>.gallery-grid</code> (od 1.8.12) układa miniatury w równe kafelki.
+          Daj <code>.gallery-tile</code> na link, a <code>alt</code> na miniaturę:
+          ten sam opis usłyszy ktoś, kto przegląda powiększone zdjęcia z czytnikiem
+          ekranu. Żywy przykład z podpisami i kafelkiem „+2” jest w
+          <a href="examples-lightbox">przykładach</a>.
+        </p>
+        <div class="overflow-auto">
+          <table class="table site-doc-table">
+            <thead>
+              <tr>
+                <th scope="col">Klasa</th>
+                <th scope="col">Co robi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>.gallery-grid</code></th>
+                <td>Siatka: tyle kolumn, ile się zmieści, nigdy mniej niż dwie.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.gallery-tile</code></th>
+                <td>Kafelek na <code>&lt;a&gt;</code>. Działa też poza siatką, przy jednym zdjęciu.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.gallery-tile-lg</code></th>
+                <td>Duży kafelek: dwie kolumny i dwa wiersze.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.gallery-more</code></th>
+                <td>Napis „+12” na ostatnim widocznym kafelku. Resztę zdjęć wypisz za nim jako linki z atrybutem <code>hidden</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Na siatce ustawisz <code>--gallery-min</code> (najmniejsza szerokość
+          kafelka, 10rem), <code>--gallery-ratio</code> (kadr, <code>4 / 3</code>)
+          i <code>--gallery-gap</code> (odstęp, 8px). Przycisk na zdjęciu, na przykład
+          kosz, postaw obok linku, a nie w nim: oba w <code>div.position-relative</code>.
+        </p>
 
         <h3>Struktura wygenerowanego modala</h3>
         <p>
@@ -376,6 +425,10 @@
               <tr>
                 <th scope="row"><code>.lightbox-content</code></th>
                 <td>Wrapper wokół powiększonego zdjęcia.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.lightbox-caption</code></th>
+                <td>Podpis z <code>data-caption</code>. Ukryty, gdy zdjęcie go nie ma.</td>
               </tr>
               <tr>
                 <th scope="row"><code>.lightbox-top-bar</code></th>

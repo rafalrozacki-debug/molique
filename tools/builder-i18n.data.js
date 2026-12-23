@@ -306,6 +306,11 @@ export const DESCRIPTIONS = {
     en: 'A language switch.',
     de: 'Ein Sprachumschalter.',
   },
+  'gallery-grid': {
+    pl: 'Siatka zdjęć w równych kafelkach, otwierana w Lightboksie.',
+    en: 'A grid of photos in equal tiles, opened in the Lightbox.',
+    de: 'Ein Raster gleich großer Fotokacheln, geöffnet in der Lightbox.',
+  },
   lightbox: {
     pl: 'Galeria zdjęć na cały ekran.',
     en: 'A full-screen photo gallery.',

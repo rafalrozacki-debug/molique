@@ -98,7 +98,7 @@ export const COMPONENT_CLASSES = {
   'examples-toasts': ['toast-container', 'toast-stack', 'toast-progress', 'is-closing', 'data-sound-toggle'],
   'examples-tooltips': ['tooltip-element', 'tooltip-element-bottom', 'tooltip-element-start', 'tooltip-element-wide', 'tooltip-popover'],
   'examples-context-menu': ['popover-context', 'popover-action-btn', 'is-flipped'],
-  'examples-lightbox': ['lightbox-overlay'],
+  'examples-lightbox': ['gallery-grid', 'lightbox-overlay'],
   'examples-status-feedback': ['status-icon-toggle', 'status-dot', 'shake', 'grid-expand', 'is-open'],
 
   /* Motion and widgets */

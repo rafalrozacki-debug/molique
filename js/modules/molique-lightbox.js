@@ -50,9 +50,12 @@ if (lightboxTriggers.length > 0) {
       <button class="lightbox-nav lightbox-prev" aria-label="${t.prev}">&#10094;</button>
       <div class="lightbox-content">
         <img src="" alt="${t.zoom}">
+        <p class="lightbox-caption" hidden></p>
       </div>
       <button class="lightbox-nav lightbox-next" aria-label="${t.next}">&#10095;</button>
+      <span class="sr-only" aria-live="polite"></span>
     `;
+    lightboxOverlay.setAttribute('aria-label', t.zoom);
     document.body.appendChild(lightboxOverlay);
   }
 
@@ -61,10 +64,11 @@ if (lightboxTriggers.length > 0) {
   const btnPrev = lightboxOverlay.querySelector('.lightbox-prev');
   const btnNext = lightboxOverlay.querySelector('.lightbox-next');
   const counter = lightboxOverlay.querySelector('.lightbox-counter');
+  const caption = lightboxOverlay.querySelector('.lightbox-caption');
+  const announcer = lightboxOverlay.querySelector('[aria-live]');
 
   let currentGallery = [];
   let currentIndex = 0;
-  const galleries = {};
 
   const SLIDE_MS = 220;
   const SLIDE_DISTANCE = 56;
@@ -75,22 +79,46 @@ if (lightboxTriggers.length > 0) {
   const prefersReducedMotion = () =>
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  lightboxTriggers.forEach(trigger => {
-    const galleryName = trigger.getAttribute('data-gallery') || 'default';
-    if (!galleries[galleryName]) galleries[galleryName] = [];
-    galleries[galleryName].push(trigger);
+  const galleryOf = (trigger) => trigger.getAttribute('data-gallery') || 'default';
 
-    trigger.addEventListener('click', (e) => {
-      e.preventDefault();
-      currentGallery = galleries[galleryName];
-      currentIndex = currentGallery.indexOf(trigger);
-      updateLightbox();
-      lightboxOverlay.showModal();
-    });
-  });
+  // The gallery is read from the page at the moment of the click, so photos
+  // that were added, removed or moved since the page loaded are counted right.
+  function openLightbox(e) {
+    e.preventDefault();
+    const trigger = e.currentTarget;
+    currentGallery = [...document.querySelectorAll('[data-lightbox]')]
+      .filter((other) => galleryOf(other) === galleryOf(trigger));
+    currentIndex = currentGallery.indexOf(trigger);
+    updateLightbox();
+    lightboxOverlay.showModal();
+  }
+
+  // Each link gets its own listener, not one on the document: a button inside
+  // the link that stops its click (a delete icon) keeps the gallery closed.
+  // The same function added twice is one listener, so repeating is safe.
+  const bindTriggers = () => document.querySelectorAll('[data-lightbox]')
+    .forEach((trigger) => trigger.addEventListener('click', openLightbox));
+  bindTriggers();
+
+  // Photos that come later (AJAX). Until 1.8.12 they opened as a plain link.
+  let bindQueued = false;
+  new MutationObserver(() => {
+    if (bindQueued) return;
+    bindQueued = true;
+    setTimeout(() => { bindQueued = false; bindTriggers(); }, 100);
+  }).observe(document.body, { childList: true, subtree: true });
 
   function slideUrl(trigger) {
     return trigger.getAttribute('href') || trigger.getAttribute('data-lightbox');
+  }
+
+  // What the photo shows, for somebody who cannot see it: the description of
+  // its thumbnail, or the text of a link without one (a file name on a list).
+  function slideAlt(trigger) {
+    return trigger.querySelector('img')?.alt
+      || trigger.getAttribute('aria-label')
+      || trigger.textContent.trim()
+      || lightboxText().zoom;
   }
 
   // Preload adjacent images in the background, so the arrows/swipe feel
@@ -108,6 +136,10 @@ if (lightboxTriggers.length > 0) {
   function updateLightbox() {
     const trigger = currentGallery[currentIndex];
     lightboxImg.src = slideUrl(trigger);
+    lightboxImg.alt = slideAlt(trigger);
+    // Text, never HTML: captions often come from what somebody typed in.
+    caption.textContent = trigger.getAttribute('data-caption') || '';
+    caption.hidden = !caption.textContent;
     if (currentGallery.length > 1) {
       counter.textContent = `${currentIndex + 1} / ${currentGallery.length}`;
       btnPrev.style.display = '';
@@ -119,6 +151,11 @@ if (lightboxTriggers.length > 0) {
       counter.style.display = 'none';
     }
     preloadAdjacent();
+  }
+
+  // A changed image says nothing by itself, so the arrows seemed to do nothing.
+  function announceSlide() {
+    announcer.textContent = `${counter.textContent}: ${caption.textContent || lightboxImg.alt}`;
   }
 
   function advanceIndex(direction) {
@@ -143,6 +180,7 @@ if (lightboxTriggers.length > 0) {
     if (prefersReducedMotion()) {
       advanceIndex(direction);
       updateLightbox();
+      announceSlide();
       settleImage();
       return true;
     }
@@ -154,6 +192,7 @@ if (lightboxTriggers.length > 0) {
     setTimeout(() => {
       advanceIndex(direction);
       updateLightbox();
+      announceSlide();
       lightboxImg.style.transition = 'none';
       lightboxImg.style.transform = `translateX(${direction * SLIDE_DISTANCE}px)`;
       void lightboxImg.offsetWidth; // force reflow, so the next transition actually takes effect

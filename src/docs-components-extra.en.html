@@ -305,15 +305,15 @@
 
         <div class="component-showcase">
           <div class="component-preview w-100 bg-surface">
-            <div class="grid-auto w-100 gap-3">
-              <a href="site/photos/workspace-1200.webp" data-lightbox data-gallery="demo-gallery" class="hover-gpu-shadow hover-spring">
-                <img src="site/photos/workspace-400.webp" alt="Thumbnail 1" class="w-100 rounded-2" style="aspect-ratio: 4/3; object-fit: cover" />
+            <div class="gallery-grid w-100">
+              <a class="gallery-tile" href="site/photos/workspace-1200.webp" data-lightbox data-gallery="demo-gallery">
+                <img src="site/photos/workspace-400.webp" alt="A workstation with two screens">
               </a>
-              <a href="site/photos/laptop-1200.webp" data-lightbox data-gallery="demo-gallery" class="hover-gpu-shadow hover-spring">
-                <img src="site/photos/laptop-400.webp" alt="Thumbnail 2" class="w-100 rounded-2" style="aspect-ratio: 4/3; object-fit: cover" />
+              <a class="gallery-tile" href="site/photos/laptop-1200.webp" data-lightbox data-gallery="demo-gallery">
+                <img src="site/photos/laptop-400.webp" alt="A laptop with code open">
               </a>
-              <a href="site/photos/code-1200.webp" data-lightbox data-gallery="demo-gallery" class="hover-gpu-shadow hover-spring">
-                <img src="site/photos/code-400.webp" alt="Thumbnail 3" class="w-100 rounded-2" style="aspect-ratio: 4/3; object-fit: cover" />
+              <a class="gallery-tile" href="site/photos/code-1200.webp" data-lightbox data-gallery="demo-gallery">
+                <img src="site/photos/code-400.webp" alt="The code of a page on a screen">
               </a>
             </div>
           </div>
@@ -340,7 +340,11 @@
               </tr>
               <tr>
                 <th scope="row"><code>data-gallery</code></th>
-                <td>Groups links with the same value into a single gallery with a counter and arrows. Without it, every link is its own single-item "gallery".</td>
+                <td>Groups links with the same value into a single gallery with a counter and arrows. Links without this attribute form one shared gallery together, so give a single photo a name of its own.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>data-caption</code></th>
+                <td>The caption under the enlarged photo (since 1.8.12). Always plain text, so HTML in it does nothing.</td>
               </tr>
             </tbody>
           </table>
@@ -355,6 +359,52 @@
             button and returns to the clicked thumbnail once closed.
           </p>
         </div>
+
+        <p>Photos added later, with AJAX for example, open on their own (since 1.8.12).</p>
+
+        <h3 id="gallery-grid">Gallery grid</h3>
+        <p>
+          <code>.gallery-grid</code> (since 1.8.12) puts thumbnails into equal tiles.
+          Give the link <code>.gallery-tile</code> and the thumbnail an
+          <code>alt</code>: somebody going through the enlarged photos with a screen
+          reader hears the same description. A live example with captions and a “+2”
+          tile is in the <a href="examples-lightbox.en">examples</a>.
+        </p>
+        <div class="overflow-auto">
+          <table class="table site-doc-table">
+            <thead>
+              <tr>
+                <th scope="col">Class</th>
+                <th scope="col">What it does</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>.gallery-grid</code></th>
+                <td>The grid: as many columns as fit, never fewer than two.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.gallery-tile</code></th>
+                <td>A tile, on an <code>&lt;a&gt;</code>. Works outside the grid too, for a single photo.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.gallery-tile-lg</code></th>
+                <td>A big tile: two columns and two rows.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.gallery-more</code></th>
+                <td>The “+12” on the last visible tile. Print the rest of the photos after it as links with the <code>hidden</code> attribute.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          On the grid you can set <code>--gallery-min</code> (the smallest width of a
+          tile, 10rem), <code>--gallery-ratio</code> (its shape, <code>4 / 3</code>)
+          and <code>--gallery-gap</code> (the gap, 8px). Put a button that sits on the
+          photo, a delete icon for example, next to the link and not inside it: both in
+          a <code>div.position-relative</code>.
+        </p>
 
         <h3>Structure of the generated modal</h3>
         <p>
@@ -378,6 +428,10 @@
               <tr>
                 <th scope="row"><code>.lightbox-content</code></th>
                 <td>The wrapper around the enlarged photo.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>.lightbox-caption</code></th>
+                <td>The caption from <code>data-caption</code>. Hidden when the photo has none.</td>
               </tr>
               <tr>
                 <th scope="row"><code>.lightbox-top-bar</code></th>

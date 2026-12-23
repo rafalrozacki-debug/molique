@@ -514,7 +514,7 @@ export const COMPONENTS = [
         page: 'examples-lightbox',
         selector: 'data-lightbox',
         title: same('Lightbox'),
-        tags: { pl: 'galeri zdjec powieksz', en: 'gallery photos zoom', de: 'galerie bilder vergrosser' },
+        tags: { pl: 'galeri zdjec powieksz miniatur portfolio realizacj', en: 'gallery photos zoom thumbnail portfolio', de: 'galerie bilder foto vergrosser miniatur portfolio' },
       },
       {
         page: 'examples-status-feedback',
