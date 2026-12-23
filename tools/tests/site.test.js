@@ -271,6 +271,17 @@ check('every icon asks for the icon set of this version',
     return old ? [`${file}: ${old[1]}`] : [];
   }));
 
+// A photo on somebody else's server disappeared one day and left grey boxes on twelve
+// pages. Links may lead anywhere, but whatever a page shows has to be ours. Code to
+// copy is written with &lt;, so it is not taken for a tag here.
+check('no page loads a picture, a script or a style from another server',
+  [...markup].flatMap(([file, html]) => [
+    ...html.matchAll(/<(?!a\b)[a-z][^<>]*?\s(?:src|srcset|poster|data-[a-z-]+)\s*=\s*["']?(https?:)?\/\/[^"'\s>]+/gi),
+    ...html.matchAll(/<link\b[^<>]*rel="(?:stylesheet|preload|icon)"[^<>]*href="https?:[^"]+/gi),
+    ...html.matchAll(/<a\b[^<>]*href="https?:[^"]*(?:images\.unsplash\.com|\.(?:png|jpe?g|webp|avif|gif|mp4|webm))\b[^"]*/gi),
+    ...html.matchAll(/style="[^"]*url\((?:&quot;|&#34;|')?https?:[^)]+/gi),
+  ].map(([tag]) => tag.match(/https?:.*|\/\/.*/)[0]).filter((url) => !/^https:\/\/molique\.dev\//.test(url)).map((url) => `${file}: ${url.slice(0, 90)}`)));
+
 // Typed in once by measure-css-weight.mjs, so they grow old quietly: 277 KB stood
 // on the pages for a long time after the core had lost its icons.
 const weight = JSON.parse(fs.readFileSync(path.join(REPO, 'tools', 'css-weight.data.json'), 'utf8'));

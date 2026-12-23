@@ -701,6 +701,18 @@
     resize: horizontal;
     iframe { display: block; width: calc(100% / 0.75); height: calc(100% / 0.75); border: 0; scale: 0.75; transform-origin: 0 0; }
   }
+  /* The same page on a phone and on a wider screen. */
+  .site-demo-pair {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px;
+    width: 100%;
+    .site-demo-window { resize: none; border: 1px solid var(--border-color); border-radius: calc(12px * var(--corner-radius-scale)); corner-shape: var(--corner-shape); }
+    .site-demo-window:first-child { flex: none; width: 300px; }
+    /* Smaller, so that the page inside is always over 768 px and has the full menu. */
+    .site-demo-window:last-child { flex: 1 1 440px; iframe { width: calc(100% / 0.56); height: calc(100% / 0.56); scale: 0.56; } }
+  }
 
   @media (max-width: 767px) {
     :is(.site-doc, .site-page) {
@@ -727,6 +739,7 @@
     .site-doc-note { padding: 18px 16px; }
     ol.site-doc-traps > li { padding-left: 28px; }
     .site-demo-window { resize: none; }
+    .site-demo-pair .site-demo-window { &:first-child { width: 100%; min-width: 0; } &:last-child { display: none; } }
     /* Only a mouse can drag that corner. */
     .site-doc-wide { display: none; }
   }

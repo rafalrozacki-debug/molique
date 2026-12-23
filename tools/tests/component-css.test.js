@@ -353,6 +353,11 @@ try {
     check(`open menu, ${variant} ${theme} ${state || 'at the top'}: the links and the cross can be seen`, contrast.every((ratio) => ratio >= 4.5), contrast.map((ratio) => ratio.toFixed(1)).join(' and '));
   }
 
+  const shadow = () => style('.navbar-menu', 'boxShadow');
+  const opened = await shadow();
+  await page.evaluate(() => { document.querySelector('#menu').checked = false; });
+  check('the closed menu casts no shadow over the edge of the screen', opened !== 'none' && (await shadow()) === 'none', await shadow());
+
   /* ---------- the fade at the end of the admin sidebar ---------- */
   // The sidebar's color is slightly see-through, so a gradient of the same color
   // on top of it added up to a darker rectangle. Compared on pixels: an empty part

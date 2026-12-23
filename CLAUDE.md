@@ -66,8 +66,11 @@ Wstecz/Dalej i pasek nad kodem z `.btn-copy`. Wygląd siedzi w `site/molique-sit
   klasy było nim demo na `examples-navbar` i po przewinięciu wyrywało się z ramki.
 - Demo potrzebujące całego okna (panel admina) stoi w `iframe srcdoc`:
   `src/partials/demo-admin-layout.html`, a pasek reagujący na przewijanie strony:
-  `src/partials/demo-navbar-overlay.html`. Drugi `h1` w demie zamień na `h2`
+  `src/partials/demo-navbar.html`. Drugi `h1` w demie zamień na `h2`
   z tym samym wyglądem, `test:site` liczy je na stronie.
+- **Zdjęcia do przykładów leżą u nas**, w `site/photos/<nazwa>-<szerokość>.webp` (200, 400, 800, 1200).
+  Zdjęcie z Unsplash zniknęło kiedyś z 12 plików naraz i nikt tego nie zauważył. `test:site` nie
+  przepuszcza niczego, co strona wczytuje z cudzego serwera.
 - Partiali `docs-sidebar` i `examples-sidebar` już nie ma: listę stron rysuje
   rama z `tools/site-nav.data.js`.
 
